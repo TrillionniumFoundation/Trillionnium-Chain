@@ -1,0 +1,55 @@
+test_current_owner_commit_rollback_and_independent_membership (hia.tests.test_node_history_persistent_full_owner_current_v2.NodeHistoryPersistentFullOwnerCurrentV2.test_current_owner_commit_rollback_and_independent_membership) ... ERROR
+test_actual_current_reorg_lifecycle_rows (hia.tests.test_node_history_reorg_lifecycle_selection_current_v2.NodeHistoryReorgLifecycleSelectionCurrentV2.test_actual_current_reorg_lifecycle_rows) ... ERROR
+test_current_same_transaction_commit_and_refusals (hia.tests.test_node_history_reorg_lifecycle_live_current_v2.NodeHistoryReorgLifecycleLiveCurrentV2.test_current_same_transaction_commit_and_refusals) ... ERROR
+
+======================================================================
+ERROR: test_current_owner_commit_rollback_and_independent_membership (hia.tests.test_node_history_persistent_full_owner_current_v2.NodeHistoryPersistentFullOwnerCurrentV2.test_current_owner_commit_rollback_and_independent_membership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_persistent_full_owner_current_v2.py", line 129, in test_current_owner_commit_rollback_and_independent_membership
+    workspace, overlay = make_overlay(directory)
+                         ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_persistent_full_owner_current_v2.py", line 55, in make_overlay
+    retained.exact_sources()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 916, in exact_sources
+    historical = retain_historical(ROOT)
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 890, in retain_historical
+    archive.extractall(view, filter="data")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/tarfile.py", line 2445, in extractall
+    self._extract_one(tarinfo, path, set_attrs=not tarinfo.isdir(),
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      numeric_owner=numeric_owner,
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      filter_function=filter_function)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/tarfile.py", line 2555, in _extract_one
+    self._handle_fatal_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/tarfile.py", line 2549, in _extract_one
+    self._extract_member(tarinfo, os.path.join(path, tarinfo.name),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         set_attrs=set_attrs,
+                         ^^^^^^^^^^^^^^^^^^^^
+                         numeric_owner=numeric_owner,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         filter_function=filter_function,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         extraction_root=path)
+                         ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/tarfile.py", line 2638, in _extract_member
+    self.makefile(tarinfo, targetpath)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/tarfile.py", line 2687, in makefile
+    with bltn_open(targetpath, "wb") as target:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded
+
+======================================================================
+ERROR: test_actual_current_reorg_lifecycle_rows (hia.tests.test_node_history_reorg_lifecycle_selection_current_v2.NodeHistoryReorgLifecycleSelectionCurrentV2.test_actual_current_reorg_lifecycle_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_selection_current_v2.py", line 88, in test_actual_current_reorg_lifecycle_rows
+    workspace, staged = overlay(directory)
+     

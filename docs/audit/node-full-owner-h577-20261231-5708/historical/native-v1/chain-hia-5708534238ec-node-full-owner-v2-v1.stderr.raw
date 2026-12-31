@@ -1,0 +1,80 @@
+test_current_owner_commit_rollback_and_independent_membership (hia.tests.test_node_history_persistent_full_owner_current_v2.NodeHistoryPersistentFullOwnerCurrentV2.test_current_owner_commit_rollback_and_independent_membership) ... ERROR
+test_actual_current_reorg_lifecycle_rows (hia.tests.test_node_history_reorg_lifecycle_selection_current_v2.NodeHistoryReorgLifecycleSelectionCurrentV2.test_actual_current_reorg_lifecycle_rows) ... ERROR
+test_current_same_transaction_commit_and_refusals (hia.tests.test_node_history_reorg_lifecycle_live_current_v2.NodeHistoryReorgLifecycleLiveCurrentV2.test_current_same_transaction_commit_and_refusals) ... ERROR
+
+======================================================================
+ERROR: test_current_owner_commit_rollback_and_independent_membership (hia.tests.test_node_history_persistent_full_owner_current_v2.NodeHistoryPersistentFullOwnerCurrentV2.test_current_owner_commit_rollback_and_independent_membership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_persistent_full_owner_current_v2.py", line 128, in test_current_owner_commit_rollback_and_independent_membership
+    workspace, overlay = make_overlay(directory)
+                         ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_persistent_full_owner_current_v2.py", line 54, in make_overlay
+    retained.exact_sources()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 233, in exact_sources
+    current = current_snapshot(ROOT)
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 198, in current_snapshot
+    records = capture_tree(root / "trillionnium", tree_roster(root, tree))
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 184, in capture_tree
+    require(oid == expected["git_blob"] and stat.S_IMODE(physical[2]) == expected["mode"],
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "whole original file bytes or mode differs: " + name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 76, in require
+    raise ValueError("Current full Node owner: " + message)
+ValueError: Current full Node owner: whole original file bytes or mode differs: Cargo.lock
+
+======================================================================
+ERROR: test_actual_current_reorg_lifecycle_rows (hia.tests.test_node_history_reorg_lifecycle_selection_current_v2.NodeHistoryReorgLifecycleSelectionCurrentV2.test_actual_current_reorg_lifecycle_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_selection_current_v2.py", line 88, in test_actual_current_reorg_lifecycle_rows
+    workspace, staged = overlay(directory)
+                        ~~~~~~~^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_selection_current_v2.py", line 41, in overlay
+    owner.retained.exact_sources()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 233, in exact_sources
+    current = current_snapshot(ROOT)
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 198, in current_snapshot
+    records = capture_tree(root / "trillionnium", tree_roster(root, tree))
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 184, in capture_tree
+    require(oid == expected["git_blob"] and stat.S_IMODE(physical[2]) == expected["mode"],
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "whole original file bytes or mode differs: " + name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 76, in require
+    raise ValueError("Current full Node owner: " + message)
+ValueError: Current full Node owner: whole original file bytes or mode differs: Cargo.lock
+
+======================================================================
+ERROR: test_current_same_transaction_commit_and_refusals (hia.tests.test_node_history_reorg_lifecycle_live_current_v2.NodeHistoryReorgLifecycleLiveCurrentV2.test_current_same_transaction_commit_and_refusals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_live_current_v2.py", line 47, in test_current_same_transaction_commit_and_refusals
+    workspace, pinned = make_overlay(directory)
+                        ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_live_current_v2.py", line 23, in make_overlay
+    workspace, unchanged = prior.overlay(directory)
+                           ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_selection_current_v2.py", line 41, in overlay
+    owner.retained.exact_sources()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 233, in exact_sources
+    current = current_snapshot(ROOT)
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 198, in current_snapshot
+    records = capture_tree(root / "trillionnium", tree_roster(root, tree))
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 184, in capture_tree
+    require(oid == expected["git_blob"] and stat.S_IMODE(physical[2]) == expected["mode"],
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "whole original file bytes or mode differs: " + name)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 76, in require
+    raise ValueError("Current full Node owner: " + message)
+ValueError: Current full Node owner: whole original file bytes or mode differs: Cargo.lock
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.615s
+
+FAILED (errors=3)

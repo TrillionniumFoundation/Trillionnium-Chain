@@ -1,0 +1,454 @@
+{
+  "baseline_parent": "357ab8ad36cc02eefd38143b27a4af49d367ce35",
+  "control_logs": [
+    {
+      "durable_job": "1a2cbcb8e69-13a23-3d25",
+      "name": "source_controls_15",
+      "native_execution_claimed": false,
+      "stderr": {
+        "bytes": 3567,
+        "path": "/tmp/chain-hia-5708534238ec-node-owner-evidence-before-final-v1/source_controls_15.stderr.raw",
+        "sha256": "0465d940fc0a1f75416c7582744c03a146718d8b5cc2a513eedc548ffc366ab6"
+      },
+      "stdout": {
+        "bytes": 1772,
+        "path": "/tmp/chain-hia-5708534238ec-node-owner-evidence-before-final-v1/source_controls_15.stdout.raw",
+        "sha256": "a7d354507503724f55569489686d1874e919991e082b9a0de7115d887b938e86"
+      },
+      "unittest_summaries": [
+        [
+          "15",
+          "0.225",
+          "OK"
+        ]
+      ]
+    },
+    {
+      "durable_job": "1a2cbd2a954-13a23-3e27",
+      "name": "source_controls_16_guarded",
+      "native_execution_claimed": false,
+      "stderr": {
+        "bytes": 3791,
+        "path": "/tmp/chain-hia-5708534238ec-node-owner-evidence-before-final-v1/source_controls_16_guarded.stderr.raw",
+        "sha256": "bf472aa4f762ec4be6745fe52e91c71b484bf10ff585d9a5077f0b711399e3ca"
+      },
+      "stdout": {
+        "bytes": 1773,
+        "path": "/tmp/chain-hia-5708534238ec-node-owner-evidence-before-final-v1/source_controls_16_guarded.stdout.raw",
+        "sha256": "b8df10d75471d64e498ed4703a86e3000c37c167b1ada1c00f670b4830aa3d28"
+      },
+      "unittest_summaries": [
+        [
+          "16",
+          "0.246",
+          "OK"
+        ]
+      ]
+    },
+    {
+      "durable_job": "1a2cbdb79d5-13a23-3f6f",
+      "name": "route_chain_controls_20",
+      "native_execution_claimed": false,
+      "stderr": {
+        "bytes": 0,
+        "path": "/tmp/chain-hia-5708534238ec-node-owner-evidence-before-final-v1/route_chain_controls_20.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 6815,
+        "path": "/tmp/chain-hia-5708534238ec-node-owner-evidence-before-final-v1/route_chain_controls_20.stdout.raw",
+        "sha256": "e4bf65574b67d785b3c613ea38e9a924080a73efebda2abcbc181272b53bef85"
+      },
+      "unittest_summaries": [
+        [
+          "20",
+          "0.055",
+          "OK"
+        ]
+      ]
+    },
+    {
+      "durable_job": "1a2cbde71c5-13a23-3fc1",
+      "later_diagnostic_failure": "ImportError: cannot import name verify_all; separate from the completed 40-test unittest process",
+      "name": "central_route_controls_40",
+      "native_execution_claimed": false,
+      "stderr": {
+        "bytes": 9106,
+        "path": "/tmp/chain-hia-5708534238ec-node-owner-evidence-before-final-v1/central_route_controls_40.stderr.raw",
+        "sha256": "e6889e7f3dccf34071f6733d01a91bba9ecce314326908568b55fefe3eb7bb19"
+      },
+      "stdout": {
+        "bytes": 185,
+        "path": "/tmp/chain-hia-5708534238ec-node-owner-evidence-before-final-v1/central_route_controls_40.stdout.raw",
+        "sha256": "ed99e1bb478a88c47b2eb65e326f44c61446b618175d8a46477c1de41120184f"
+      },
+      "unittest_gate": "PASS",
+      "unittest_summaries": [
+        [
+          "40",
+          "0.388",
+          "OK"
+        ]
+      ]
+    },
+    {
+      "durable_job": "1a2cbcf91c4-13a23-3dbd",
+      "name": "registry_source_readiness",
+      "native_execution_claimed": false,
+      "stderr": {
+        "bytes": 0,
+        "path": "/tmp/chain-hia-5708534238ec-node-owner-evidence-before-final-v1/registry_source_readiness.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 918,
+        "path": "/tmp/chain-hia-5708534238ec-node-owner-evidence-before-final-v1/registry_source_readiness.stdout.raw",
+        "sha256": "0f70c4c845cc781d47a007e9cc88f5cafb0292923947bcbc4f1e2655dca79a21"
+      },
+      "unittest_summaries": []
+    }
+  ],
+  "frozen_callers": [
+    {
+      "current": {
+        "bytes": 13486,
+        "path": "hia/tests/test_node_history_persistent_full_owner_current_v2.py",
+        "sha256": "46fe840c364548519c42a93a501ab8459088a663e590bbf78971af2b5d4988c1"
+      },
+      "exact_complete_file_relation": true,
+      "original": {
+        "bytes": 13403,
+        "path": "hia/tests/test_node_history_persistent_full_owner.py",
+        "sha256": "0f3dfa44a7c520ca7b4379f99c68e9dd83f3e6d59ea1f56ddc9da7e63209c6ea"
+      },
+      "reviewed_replacements": [
+        {
+          "after": "from hia.tests import node_history_full_owner_current_reference_v2 as retained\n",
+          "before": "from hia.tests import test_node_history_native_delta_row as retained\n"
+        },
+        {
+          "after": "    \"hia/toolchain.lock.json\",\n)\nBUILD_INPUTS = (*BUILD_INPUTS, *retained.CURRENT_BUILD_INPUTS)\n",
+          "before": "    \"hia/toolchain.lock.json\",\n)\n"
+        },
+        {
+          "after": "class NodeHistoryPersistentFullOwnerCurrentV2(unittest.TestCase):\n",
+          "before": "class NodeHistoryPersistentFullOwner(unittest.TestCase):\n"
+        },
+        {
+          "after": "    def test_current_owner_commit_rollback_and_independent_membership(self):\n",
+          "before": "    def test_actual_owner_commit_rollback_and_independent_membership(self):\n"
+        }
+      ],
+      "role": "persistent_full_owner"
+    },
+    {
+      "current": {
+        "bytes": 7244,
+        "path": "hia/tests/test_node_history_reorg_lifecycle_selection_current_v2.py",
+        "sha256": "fcca49df002f99a5c9b53e47adf80d221ac6917573b7a89525f625211db54bf6"
+      },
+      "exact_complete_file_relation": true,
+      "original": {
+        "bytes": 7225,
+        "path": "hia/tests/test_node_history_reorg_lifecycle_selection.py",
+        "sha256": "8da35e69f0687229f1b49bc84eab0596a15e30c119b296f370350f1e3df6f1a5"
+      },
+      "reviewed_replacements": [
+        {
+          "after": "from hia.tests import test_node_history_persistent_full_owner_current_v2 as owner\n",
+          "before": "from hia.tests import test_node_history_persistent_full_owner as owner\n"
+        },
+        {
+          "after": "class NodeHistoryReorgLifecycleSelectionCurrentV2(unittest.TestCase):\n",
+          "before": "class NodeHistoryReorgLifecycleSelection(unittest.TestCase):\n"
+        },
+        {
+          "after": "    def test_actual_current_reorg_lifecycle_rows(self):\n",
+          "before": "    def test_actual_original_reorg_lifecycle_rows(self):\n"
+        }
+      ],
+      "role": "reorg_lifecycle_selection"
+    },
+    {
+      "current": {
+        "bytes": 4115,
+        "path": "hia/tests/test_node_history_reorg_lifecycle_live_current_v2.py",
+        "sha256": "24e9d208c43d655db0ad788992ae6ce840165ec7fe4b836c53196ed6009f6c08"
+      },
+      "exact_complete_file_relation": true,
+      "original": {
+        "bytes": 4092,
+        "path": "hia/tests/test_node_history_reorg_lifecycle_live.py",
+        "sha256": "ade907a9457c0601544ce2547b6c59464c52039c2df76e1b5940a6123baa64ef"
+      },
+      "reviewed_replacements": [
+        {
+          "after": "from hia.tests import test_node_history_reorg_lifecycle_selection_current_v2 as prior\n",
+          "before": "from hia.tests import test_node_history_reorg_lifecycle_selection as prior\n"
+        },
+        {
+          "after": "class NodeHistoryReorgLifecycleLiveCurrentV2(unittest.TestCase):\n",
+          "before": "class NodeHistoryReorgLifecycleLive(unittest.TestCase):\n"
+        },
+        {
+          "after": "    def test_current_same_transaction_commit_and_refusals(self):\n",
+          "before": "    def test_real_same_transaction_commit_and_refusals(self):\n"
+        }
+      ],
+      "role": "reorg_lifecycle_live"
+    }
+  ],
+  "historical_commit": "4487f7537f8aa0003154b65419d203454f0c8a85",
+  "historical_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "historical_tree_execution_claimed": false,
+  "native_complete_pass_claimed": false,
+  "native_method_count": 3,
+  "pinned_complete_inputs": [
+    {
+      "bytes": 5178,
+      "mode": "0o644",
+      "path": "hia/src/mempool/TYPED_CURRENT_V2.md",
+      "sha256": "5fe2100e57c804f987a14a66735ad7341600fb28cea46340476d25ee88685611"
+    },
+    {
+      "bytes": 5642,
+      "mode": "0o644",
+      "path": "hia/src/mempool/TYPED_PHASES_V2.md",
+      "sha256": "8d35ae0e6418cb3a6b433481a6afc3173971f328db179b40c480e35cd0f39269"
+    },
+    {
+      "bytes": 11519,
+      "mode": "0o644",
+      "path": "hia/src/mempool/typed_phases_v2.hepta",
+      "sha256": "db73be0ddde78c338db5b4830c3f28e3e5b9d47121a9ae213a886cf38e8c4024"
+    },
+    {
+      "bytes": 5054,
+      "mode": "0o644",
+      "path": "hia/src/node/reorg_lifecycle_selection.hepta",
+      "sha256": "5bc78410990ab0cb4139c167a585dceed26f648f7a4f663182307de8062edbf2"
+    },
+    {
+      "bytes": 10492,
+      "mode": "0o644",
+      "path": "hia/tests/mempool_typed_phases_current_scope_v2.py",
+      "sha256": "95467c3f29421432d94e89259992d4e0adcec64839eb5639b6a957367641dc42"
+    },
+    {
+      "bytes": 5480,
+      "mode": "0o600",
+      "path": "hia/tests/node_history_binding_current_scope_v3.py",
+      "sha256": "95e05dcb42259b74fd5e8955f2f5ae68d48280ff815e1aeea72a65bac6306baa"
+    },
+    {
+      "bytes": 10596,
+      "mode": "0o644",
+      "path": "hia/tests/node_history_full_owner_current_rust_v2.json",
+      "sha256": "18b650560955ba9e1bc24fbd0d1e6dd0a15de893773aa16a08cdd5b6d6c5a345"
+    },
+    {
+      "bytes": 3037,
+      "mode": "0o600",
+      "path": "hia/tests/persistent_full_owner_worker.py",
+      "sha256": "bbd0cf249bf97b4654bc4e4ef52f0df676769510ee556834281e852cdfe46ea8"
+    },
+    {
+      "bytes": 1799,
+      "mode": "0o600",
+      "path": "hia/tests/reorg_lifecycle_worker.py",
+      "sha256": "ee0679af2f46dbe79776621ff2784253743dde1554069b840ab5c013611c0e9f"
+    },
+    {
+      "bytes": 11088,
+      "mode": "0o644",
+      "path": "hia/tests/rust_mempool_typed_phases_v2_reference.rs",
+      "sha256": "5459536f1fb0be40508524e0dfc16eec1f1aa6a14c1ea764575c94b2b39ff63f"
+    },
+    {
+      "bytes": 20107,
+      "mode": "0o600",
+      "path": "hia/tests/rust_persistent_full_owner_probe.rs",
+      "sha256": "1dbb283796065eb3fae2e7a8349342b6b56a498ff2aa8e04efe0392e89c0b9f8"
+    },
+    {
+      "bytes": 7131,
+      "mode": "0o600",
+      "path": "hia/tests/rust_reorg_lifecycle_live.rs",
+      "sha256": "62d35c498ce5fa3703f7a7710fa72a6a10f5916ee406c2faaf7cff7d37d29123"
+    },
+    {
+      "bytes": 4183,
+      "mode": "0o600",
+      "path": "hia/tests/rust_reorg_lifecycle_probe.rs",
+      "sha256": "331c441a47ad2c49a90e3b43bf521d3e3b23d021560a45d27d6c1f4674525f0e"
+    },
+    {
+      "bytes": 12477,
+      "mode": "0o644",
+      "path": "hia/tests/test_mempool_current_source_v2.py",
+      "sha256": "8b5d175a70dee15664c90395d440a5d63f54945231134b210c79574631bf1da9"
+    },
+    {
+      "bytes": 12544,
+      "mode": "0o644",
+      "path": "hia/tests/test_mempool_typed_phases_current_route_v2.py",
+      "sha256": "549cdb76abe320a8305c0c6475d86027fa39ff0039c431435c3147192757b66d"
+    },
+    {
+      "bytes": 6604,
+      "mode": "0o644",
+      "path": "hia/tests/test_mempool_typed_phases_current_scope_v2.py",
+      "sha256": "4a58fe3b5a9b13d570b985bb996351d1a39be560835c17978f3f476bfe04c70d"
+    },
+    {
+      "bytes": 10742,
+      "mode": "0o644",
+      "path": "hia/tests/test_mempool_typed_phases_current_v2.py",
+      "sha256": "7fc53940dc1ffbcfec8e710c60b7888b1bf43937cca75ef095da4c53dc54d852"
+    },
+    {
+      "bytes": 10501,
+      "mode": "0o644",
+      "path": "hia/tests/test_mempool_typed_phases_v2.py",
+      "sha256": "93f378b925d7eedd93d78b56b5c797d1994b9943eebf1960de02dffbd954df57"
+    },
+    {
+      "bytes": 5217,
+      "mode": "0o644",
+      "path": "hia/tools/mempool_typed_phases_current_route_v2.py",
+      "sha256": "254819fc45a42b016a8bfadf001947b07652b965e91ee8ed60895efe77d90fc3"
+    },
+    {
+      "bytes": 604107,
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "sha256": "aefe7ac6b7f3028e94908e9ebf8d1b0797f1e6838c86388e8fb14a2d638e9386"
+    },
+    {
+      "bytes": 19969,
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-pon-node/src/store/reorg_cancellation.rs",
+      "sha256": "e728928074fc586ea32e5b7e8933fa5dd668de3c8031405db2c170ac91917b1b"
+    },
+    {
+      "bytes": 41577,
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-pon-node/src/store/reorg_cancellation/tests.rs",
+      "sha256": "2b914cba0efefed6368a5fc9a659380bfe9b2a4d15379df3cdc9ec72cd5db902"
+    }
+  ],
+  "previous_native_attempts": [
+    {
+      "attempt": "v1",
+      "failed": true,
+      "failure_tail": "ssage)\nValueError: Current full Node owner: whole original file bytes or mode differs: Cargo.lock\n\n======================================================================\nERROR: test_current_same_transaction_commit_and_refusals (hia.tests.test_node_history_reorg_lifecycle_live_current_v2.NodeHistoryReorgLifecycleLiveCurrentV2.test_current_same_transaction_commit_and_refusals)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_live_current_v2.py\", line 47, in test_current_same_transaction_commit_and_refusals\n    workspace, pinned = make_overlay(directory)\n                        ~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_live_current_v2.py\", line 23, in make_overlay\n    workspace, unchanged = prior.overlay(directory)\n                           ~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_selection_current_v2.py\", line 41, in overlay\n    owner.retained.exact_sources()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py\", line 233, in exact_sources\n    current = current_snapshot(ROOT)\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py\", line 198, in current_snapshot\n    records = capture_tree(root / \"trillionnium\", tree_roster(root, tree))\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py\", line 184, in capture_tree\n    require(oid == expected[\"git_blob\"] and stat.S_IMODE(physical[2]) == expected[\"mode\"],\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            \"whole original file bytes or mode differs: \" + name)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py\", line 76, in require\n    raise ValueError(\"Current full Node owner: \" + message)\nValueError: Current full Node owner: whole original file bytes or mode differs: Cargo.lock\n\n----------------------------------------------------------------------\nRan 3 tests in 0.615s\n\nFAILED (errors=3)\n",
+      "logs": [
+        {
+          "bytes": 0,
+          "path": "/tmp/chain-hia-5708534238ec-node-full-owner-v2-v1.stdout.raw",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 7136,
+          "path": "/tmp/chain-hia-5708534238ec-node-full-owner-v2-v1.stderr.raw",
+          "sha256": "fb0278d88f218333ea6b4d00e789e45306c8a7813f89131155c7f72496e8f801"
+        }
+      ],
+      "registry_dependency_failure": false,
+      "unittest_summaries": [
+        [
+          "3",
+          "0.615",
+          "FAILED (errors=3)"
+        ]
+      ]
+    },
+    {
+      "attempt": "v2",
+      "failed": true,
+      "failure_tail": "38ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py\", line 114, in execute\n    return row.execute(arguments, **kwargs)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_settlement_schema_read.py\", line 27, in execute\n    raise ValueError(answer.stderr.decode(errors=\"replace\"))\nValueError: warning: lazy fetching disabled; some objects may not be available\nfatal: could not fetch 6b1822543306b516e8f2ab82409e2d9b14fd1f46 from promisor remote\n\n\n======================================================================\nERROR: test_current_same_transaction_commit_and_refusals (hia.tests.test_node_history_reorg_lifecycle_live_current_v2.NodeHistoryReorgLifecycleLiveCurrentV2.test_current_same_transaction_commit_and_refusals)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_live_current_v2.py\", line 47, in test_current_same_transaction_commit_and_refusals\n    workspace, pinned = make_overlay(directory)\n                        ~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_live_current_v2.py\", line 23, in make_overlay\n    workspace, unchanged = prior.overlay(directory)\n                           ~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_selection_current_v2.py\", line 49, in overlay\n    raw = owner.retained.execute([*git, \"archive\", \"--format=tar\", revision, *paths], timeout=45).stdout\n          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py\", line 114, in execute\n    return row.execute(arguments, **kwargs)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_settlement_schema_read.py\", line 27, in execute\n    raise ValueError(answer.stderr.decode(errors=\"replace\"))\nValueError: warning: lazy fetching disabled; some objects may not be available\nfatal: could not fetch 6b1822543306b516e8f2ab82409e2d9b14fd1f46 from promisor remote\n\n\n----------------------------------------------------------------------\nRan 3 tests in 7.684s\n\nFAILED (errors=3)\n",
+      "logs": [
+        {
+          "bytes": 533,
+          "path": "/tmp/chain-hia-5708534238ec-node-full-owner-v2-v2.stdout.raw",
+          "sha256": "4ca2d50f4a768cfd6978b14d90811f06c6f06fe003b680e5a20b3aa91ee06bed"
+        },
+        {
+          "bytes": 5811,
+          "path": "/tmp/chain-hia-5708534238ec-node-full-owner-v2-v2.stderr.raw",
+          "sha256": "14e222d7cf16e62fe55b009832b106739a5ad2d940f8852151f91ad351693a62"
+        }
+      ],
+      "registry_dependency_failure": false,
+      "unittest_summaries": [
+        [
+          "3",
+          "7.684",
+          "FAILED (errors=3)"
+        ]
+      ]
+    },
+    {
+      "attempt": "v3",
+      "failed": true,
+      "failure_tail": "::native_reorg_same_transaction_receipt_preserves_original_state ... FAILED\n\nfailures:\n\nfailures:\n    store::reorg_cancellation::tests::native_reorg_same_transaction_receipt_preserves_original_state\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 0.35s\n\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/reorg_lifecycle_worker.py\", line 44, in <module>\n    main(*sys.argv[1:])\n    ~~~~^^^^^^^^^^^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/reorg_lifecycle_worker.py\", line 15, in main\n    with NativeModule(SOURCE, backend=backend, byte_exports=(\"f0\",)) as module:\n         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/native_support.py\", line 84, in __init__\n    self.receipt, self.document = build_native(self.source, self.library,\n                                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        byte_exports=self.byte_exports, backend=backend, **options)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py\", line 184, in build_native\n    checked, raw, root, pin, inputs = checked_source(source)\n                                      ~~~~~~~~~~~~~~^^^^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py\", line 168, in checked_source\n    raw, inputs = compose_source(source)\n                  ~~~~~~~~~~~~~~^^^^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py\", line 105, in compose_source\n    _source_path(key)\n    ~~~~~~~~~~~~^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py\", line 68, in _source_path\n    raise ValueError(\"Missing HIA dependency\")\nValueError: Missing HIA dependency\n\nthread 'store::reorg_cancellation::tests::native_reorg_same_transaction_receipt_preserves_original_state' (569936) panicked at crates/trnm-pon-node/src/store/reorg_cancellation/hia_live_reorg_overlay.rs:51:81:\ncalled `Result::unwrap()` on an `Err` value: \"boot\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\n----------------------------------------------------------------------\nRan 3 tests in 266.635s\n\nFAILED (failures=2, errors=1)\n",
+      "logs": [
+        {
+          "bytes": 557,
+          "path": "/tmp/chain-hia-5708534238ec-node-full-owner-v2-v3.stdout.raw",
+          "sha256": "bdc0c891440f21ea64c525b03006f3e8bfbf9db5d3bfc17199a600cab18eac20"
+        },
+        {
+          "bytes": 9942,
+          "path": "/tmp/chain-hia-5708534238ec-node-full-owner-v2-v3.stderr.raw",
+          "sha256": "2432eeb40f39cd57276ef8cd654566f1553edc83af7a72cc69128222f7b363c0"
+        }
+      ],
+      "registry_dependency_failure": true,
+      "unittest_summaries": [
+        [
+          "3",
+          "266.635",
+          "FAILED (failures=2, errors=1)"
+        ]
+      ]
+    }
+  ],
+  "provisional_current_rust_tree": "690fbfe81829dce169b1c11b4d17076cee68a361",
+  "retained_execution_limits_seconds": {
+    "compile_owner": 420,
+    "full_owner": 90,
+    "live_reorg": 45,
+    "selection": 90
+  },
+  "schema": "trnm.node-full-owner-evidence-before-final.v1",
+  "source_proofs": [
+    {
+      "auxiliary_files": 543,
+      "bytes": 1370843,
+      "current_files": 2315,
+      "current_rust_tree": "690fbfe81829dce169b1c11b4d17076cee68a361",
+      "historical_files": 1715,
+      "historical_source_only": true,
+      "historical_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+      "native_execution_claimed": false,
+      "path": "/tmp/trnm-full-owner-historical-hlbmawwj/source-admission.json",
+      "sha256": "4866a9e78e624e7dfe71935dbe0e65c64470b40a70744188f90eec1ee0a000ac",
+      "status": "SOURCE_ADMITTED_NOT_QUALIFIED"
+    },
+    {
+      "auxiliary_files": 543,
+      "bytes": 1370843,
+      "current_files": 2315,
+      "current_rust_tree": "690fbfe81829dce169b1c11b4d17076cee68a361",
+      "historical_files": 1715,
+      "historical_source_only": true,
+      "historical_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+      "native_execution_claimed": false,
+      "path": "/tmp/trnm-full-owner-historical-23jkwxt_/source-admission.json",
+      "sha256": "a747ac9ad3fea60dddfe542f099bdf4e6b8b0ab7de482ada1e756043acf0b7e5",
+      "status": "SOURCE_ADMITTED_NOT_QUALIFIED"
+    }
+  ],
+  "status": "WAITING_FOR_FINAL_WORKER_PUBLICATION_AND_COMPLETE_NATIVE_METHODS"
+}

@@ -1,0 +1,45 @@
+{
+  "complete_source_admission": {
+    "auxiliary_files": 544,
+    "complete_current_files": 2315,
+    "complete_historical_files": 1715,
+    "current_tree": "690fbfe81829dce169b1c11b4d17076cee68a361",
+    "proof_path": "/tmp/trnm-full-owner-historical-bmes_k2s/source-admission.json",
+    "proof_sha256": "fd35449f01a14677c35e517df1d1938ea3192d81631b3fbc03fea2a240e2d888",
+    "source_admission_status": "SOURCE_ADMITTED_NOT_QUALIFIED",
+    "source_state": "committed",
+    "stable_double_capture": true,
+    "status": "PASS"
+  },
+  "elapsed_seconds": 3.096,
+  "evidence_only_successor_rule": "These controls ran only on executed_head. Evidence-commit equivalence and verification are separate observations.",
+  "executed_head": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+  "expected_control_count": 40,
+  "head_after": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+  "logs": [
+    {
+      "bytes": 0,
+      "path": "/tmp/chain-hia-5708534238ec-node-final-controls-v1.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8877,
+      "path": "/tmp/chain-hia-5708534238ec-node-final-controls-v1.stderr.raw",
+      "sha256": "79ae1684458f594ff76ff77755d46d5cbb89c398f82bdb9be4450831052dc179"
+    }
+  ],
+  "native_original_methods_executed": false,
+  "observed_control_count": 40,
+  "observed_skip_count": 0,
+  "schema": "trnm.node-current-40-controls-executed-head.v1",
+  "status": "PASS",
+  "test_modules": [
+    "hia.tests.test_node_history_full_owner_current_scope_v2",
+    "hia.tests.test_node_history_full_owner_current_route_v2",
+    "hia.tests.test_node_history_current_route_lifecycle_v1",
+    "hia.tests.test_node_history_persistent_current_route_v2",
+    "hia.tests.test_node_history_binding_current_route_v3",
+    "hia.tests.test_node_history_legacy_kv_current_route_v2"
+  ],
+  "unittest_returncode": 0
+}

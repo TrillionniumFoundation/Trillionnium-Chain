@@ -1,0 +1,144 @@
+test_current_owner_commit_rollback_and_independent_membership (hia.tests.test_node_history_persistent_full_owner_current_v2.NodeHistoryPersistentFullOwnerCurrentV2.test_current_owner_commit_rollback_and_independent_membership) ... FAIL
+test_actual_current_reorg_lifecycle_rows (hia.tests.test_node_history_reorg_lifecycle_selection_current_v2.NodeHistoryReorgLifecycleSelectionCurrentV2.test_actual_current_reorg_lifecycle_rows) ... ERROR
+test_current_same_transaction_commit_and_refusals (hia.tests.test_node_history_reorg_lifecycle_live_current_v2.NodeHistoryReorgLifecycleLiveCurrentV2.test_current_same_transaction_commit_and_refusals) ... FAIL
+
+======================================================================
+ERROR: test_actual_current_reorg_lifecycle_rows (hia.tests.test_node_history_reorg_lifecycle_selection_current_v2.NodeHistoryReorgLifecycleSelectionCurrentV2.test_actual_current_reorg_lifecycle_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_selection_current_v2.py", line 125, in test_actual_current_reorg_lifecycle_rows
+    with NativeModule(SOURCE, backend=backend, byte_exports=("f0",)) as module:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/native_support.py", line 84, in __init__
+    self.receipt, self.document = build_native(self.source, self.library,
+                                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        byte_exports=self.byte_exports, backend=backend, **options)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py", line 184, in build_native
+    checked, raw, root, pin, inputs = checked_source(source)
+                                      ~~~~~~~~~~~~~~^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py", line 168, in checked_source
+    raw, inputs = compose_source(source)
+                  ~~~~~~~~~~~~~~^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py", line 105, in compose_source
+    _source_path(key)
+    ~~~~~~~~~~~~^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py", line 68, in _source_path
+    raise ValueError("Missing HIA dependency")
+ValueError: Missing HIA dependency
+
+======================================================================
+FAIL: test_current_owner_commit_rollback_and_independent_membership (hia.tests.test_node_history_persistent_full_owner_current_v2.NodeHistoryPersistentFullOwnerCurrentV2.test_current_owner_commit_rollback_and_independent_membership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_persistent_full_owner_current_v2.py", line 164, in test_current_owner_commit_rollback_and_independent_membership
+    [live] = run(OBSERVED, {**clean_env, "TRNM_TEST_OWNER_MODE": mode,
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            "TRNM_TEST_OWNER_BACKEND": backend,
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            "TRNM_TEST_OWNER_ROOT": str(ROOT),
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            "TRNM_TEST_OWNER_PYTHON": sys.executable})
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_persistent_full_owner_current_v2.py", line 136, in run
+    self.assertEqual(raw.returncode, 0, (raw.stdout + raw.stderr).decode(errors="replace"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 101 != 0 : 
+running 1 test
+test store::native_ancestry_tests::private_hia_full_owner_observes_commit_and_original_rollback ... FAILED
+
+failures:
+
+failures:
+    store::native_ancestry_tests::private_hia_full_owner_observes_commit_and_original_rollback
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 0.21s
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/persistent_full_owner_worker.py", line 67, in <module>
+    serve(*sys.argv[1:])
+    ~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/persistent_full_owner_worker.py", line 24, in serve
+    with (NativeModule(writer.SOURCE, backend=backend, byte_exports=("f0",)) as w,
+          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/native_support.py", line 84, in __init__
+    self.receipt, self.document = build_native(self.source, self.library,
+                                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        byte_exports=self.byte_exports, backend=backend, **options)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py", line 184, in build_native
+    checked, raw, root, pin, inputs = checked_source(source)
+                                      ~~~~~~~~~~~~~~^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py", line 168, in checked_source
+    raw, inputs = compose_source(source)
+                  ~~~~~~~~~~~~~~^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py", line 105, in compose_source
+    _source_path(key)
+    ~~~~~~~~~~~~^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py", line 68, in _source_path
+    raise ValueError("Missing HIA dependency")
+ValueError: Missing HIA dependency
+
+thread 'store::native_ancestry_tests::private_hia_full_owner_observes_commit_and_original_rollback' (546348) panicked at crates/trnm-pon-node/src/persistent_hia_owner_overlay.rs:111:82:
+called `Result::unwrap()` on an `Err` value: Disconnected
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+======================================================================
+FAIL: test_current_same_transaction_commit_and_refusals (hia.tests.test_node_history_reorg_lifecycle_live_current_v2.NodeHistoryReorgLifecycleLiveCurrentV2.test_current_same_transaction_commit_and_refusals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_live_current_v2.py", line 69, in test_current_same_transaction_commit_and_refusals
+    result = run(TEST_SELECTOR, options)
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_live_current_v2.py", line 54, in run
+    self.assertEqual(result.returncode, 0, (result.stdout + result.stderr).decode())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 101 != 0 : 
+running 1 test
+test store::reorg_cancellation::tests::native_reorg_same_transaction_receipt_preserves_original_state ... FAILED
+
+failures:
+
+failures:
+    store::reorg_cancellation::tests::native_reorg_same_transaction_receipt_preserves_original_state
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 0.35s
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/reorg_lifecycle_worker.py", line 44, in <module>
+    main(*sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/reorg_lifecycle_worker.py", line 15, in main
+    with NativeModule(SOURCE, backend=backend, byte_exports=("f0",)) as module:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/native_support.py", line 84, in __init__
+    self.receipt, self.document = build_native(self.source, self.library,
+                                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        byte_exports=self.byte_exports, backend=backend, **options)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py", line 184, in build_native
+    checked, raw, root, pin, inputs = checked_source(source)
+                                      ~~~~~~~~~~~~~~^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py", line 168, in checked_source
+    raw, inputs = compose_source(source)
+                  ~~~~~~~~~~~~~~^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py", line 105, in compose_source
+    _source_path(key)
+    ~~~~~~~~~~~~^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tools/toolchain.py", line 68, in _source_path
+    raise ValueError("Missing HIA dependency")
+ValueError: Missing HIA dependency
+
+thread 'store::reorg_cancellation::tests::native_reorg_same_transaction_receipt_preserves_original_state' (569936) panicked at crates/trnm-pon-node/src/store/reorg_cancellation/hia_live_reorg_overlay.rs:51:81:
+called `Result::unwrap()` on an `Err` value: "boot"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 266.635s
+
+FAILED (failures=2, errors=1)

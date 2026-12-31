@@ -1,0 +1,34 @@
+{
+  "available_bytes": 51123466240,
+  "base": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1",
+  "fixed_package": "/tmp/chain-hia-runtime-ci-5708-final/hia-observations/worker-runtime-package/libc6_2.43-2ubuntu2.9_amd64.deb",
+  "head": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+  "runners": {
+    "evidence-commit-readback.py": {
+      "bytes": 6333,
+      "mode": "0644",
+      "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/runners/evidence-commit-readback.py",
+      "sha256": "905717fe6ac54b511110abb3b7ad2fab37b2f7379c78bd8d7479ad71be63698d"
+    },
+    "global-controls.py": {
+      "bytes": 7294,
+      "mode": "0644",
+      "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/runners/global-controls.py",
+      "sha256": "9eab3b9736d7d00d32c7bfa0262a651ef74e6576028c457bdf868d8324ea4bcf"
+    },
+    "isolated-worker-eight.py": {
+      "bytes": 4806,
+      "mode": "0644",
+      "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/runners/isolated-worker-eight.py",
+      "sha256": "e7112ca2294c1fd48f214e77b8ebffa6c424bdadffa778c0c0475066f45e6465"
+    }
+  },
+  "schema": "trnm.worker-final-home-observation-preparation.v1",
+  "source_mutated": false,
+  "status": "READY",
+  "tests_executed": 0,
+  "tmpdir": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/tmp",
+  "uid": 1000,
+  "write_fsync_readback_bytes": 4096,
+  "write_readback_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+}

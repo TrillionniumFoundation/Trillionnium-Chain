@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2cc9f9102-13a23-4eec\",\n  \"stderr\": {\n    \"bytes_hex\": \"576f726b65722070726f63657373206869612e74657374732e746573745f776f726b65725f7375627265617065725f636f6e73756d65725f63757272656e745f76323a206f627365727665642c20657869743d300a\",\n    \"eof\": true,\n    \"next_offset\": 85,\n    \"offset\": 0,\n    \"size\": 85,\n    \"text\": \"Worker process hia.tests.test_worker_subreaper_consumer_current_v2: observed, exit=0\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22737461747573223a202250415353222c202268656164223a202235373763623334643037613563346137346534343739366563303138663237656633643933643364222c202274657374735f72756e223a20382c2022636f6d706c6574655f736f757263655f636f756e74223a20383338352c202261637475616c5f776f726b65725f706964223a20313339353336382c202261637475616c5f776f726b65725f706172656e745f706964223a20313339353336372c2022706172656e745f6d6f756e745f6e616d657370616365223a20343032363533313833322c202261637475616c5f776f726b65725f6d6f756e745f6e616d657370616365223a20343032363533333132307d0a\",\n    \"eof\": true,\n    \"next_offset\": 268,\n    \"offset\": 0,\n    \"size\": 268,\n    \"text\": \"{\\\"status\\\": \\\"PASS\\\", \\\"head\\\": \\\"577cb34d07a5c4a74e44796ec018f27ef3d93d3d\\\", \\\"tests_run\\\": 8, \\\"complete_source_count\\\": 8385, \\\"actual_worker_pid\\\": 1395368, \\\"actual_worker_parent_pid\\\": 1395367, \\\"parent_mount_namespace\\\": 4026531832, \\\"actual_worker_mount_namespace\\\": 4026533120}\\n\"\n  }\n}",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "structuredContent": null
+}

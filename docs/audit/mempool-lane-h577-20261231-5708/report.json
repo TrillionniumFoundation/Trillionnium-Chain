@@ -1,0 +1,35 @@
+{
+  "duration_seconds": 0.062234863988123834,
+  "head": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+  "inputs": {
+    "hia/tests/test_mempool_lane_configuration_projection.py": {
+      "bytes": 8037,
+      "git_blob": "d7a07ac3796d6cc19d82cccd002cabd1bd7f6c42",
+      "mode": 420,
+      "nlink": 1,
+      "sha256": "1efd46b4915a27e1db9e40185a526d2485d4e2d3da589efff4cbd9366b423dab"
+    },
+    "trillionnium/crates/trnm-mempool/src/lib.rs": {
+      "bytes": 191609,
+      "git_blob": "b68188bffa46f72afc99f6163a826ef0dbc62719",
+      "mode": 420,
+      "nlink": 1,
+      "sha256": "fbedebcceda67c951c052bf30cd144d6ce1cb21e58f8fa29e380941a17682d38"
+    }
+  },
+  "native_qualification_claimed": false,
+  "returncode": 1,
+  "schema": "trnm.m05.H-original-lane-guard-counterexample.v1",
+  "source_interval_unchanged": true,
+  "source_modified": false,
+  "status": "CONFIRMED_ORIGINAL_TEST_REFUSES_H_SOURCE_IDENTITY",
+  "stderr": {
+    "bytes": 1353,
+    "sha256": "339f733350ece5551e33953b6d647f4b4b8ae10a5ac444dec7a9c9a112f9be05"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "test_id": "hia.tests.test_mempool_lane_configuration_projection.NativeMempoolLaneConfigurationTests.test_actual_original_full_width_and_bounded_constructor"
+}

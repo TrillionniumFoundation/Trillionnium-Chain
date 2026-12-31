@@ -1,0 +1,37 @@
+{
+  "elapsed_seconds": 296.79,
+  "evidence_only_successor_rule": "This execution belongs only to executed_head. A later evidence commit requires separate byte/Git-mode equivalence and read-only verification; it is not an execution head.",
+  "executed_head": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+  "expected_original_method_count": 3,
+  "head_after": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+  "logs": [
+    {
+      "bytes": 2250,
+      "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/node-v5/logs/node-full-owner-v2-v5.stdout.raw",
+      "sha256": "43339f39a0955d7c5abce919f87f45d281755cac6c8724b2f43eb20f1fd224f0"
+    },
+    {
+      "bytes": 742,
+      "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/node-v5/logs/node-full-owner-v2-v5.stderr.raw",
+      "sha256": "06a04c6d3f94d6d5c7d2236cb27a4247d934e2c081b63d25df093eceb97d7915"
+    }
+  ],
+  "observed_method_count": 3,
+  "observed_skip_count": 0,
+  "original_helper_time_limits_unchanged": true,
+  "outer_timeout_reached": false,
+  "outer_timeout_seconds": 1800,
+  "prior_resource_failed_attempt": "/tmp/chain-hia-5708534238ec-node-full-owner-v2-v4.stderr.raw",
+  "requested_original_test_modules": [
+    "hia.tests.test_node_history_persistent_full_owner_current_v2",
+    "hia.tests.test_node_history_reorg_lifecycle_selection_current_v2",
+    "hia.tests.test_node_history_reorg_lifecycle_live_current_v2"
+  ],
+  "resource_recovery": "Same host and committed H; standard tempfile root moved from tmpfs user quota to verified home filesystem; original helper/test code and time limits unchanged",
+  "returncode": 0,
+  "rust_tree": "690fbfe81829dce169b1c11b4d17076cee68a361",
+  "rust_tree_after": "690fbfe81829dce169b1c11b4d17076cee68a361",
+  "schema": "trnm.node-full-owner-current-v2-executed-head-report.v1",
+  "status": "PASS",
+  "temporary_root": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/node-v5/tmp"
+}

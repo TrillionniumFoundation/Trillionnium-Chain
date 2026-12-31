@@ -1,0 +1,4634 @@
+{
+  "actual_worker_mount_namespace": 4026533120,
+  "actual_worker_parent_pid": 1395367,
+  "actual_worker_pid": 1395368,
+  "actual_worker_process_group": 1395367,
+  "committed_source_verified": true,
+  "complete_source_count": 8385,
+  "complete_source_sha256": "743f321b6c9414c00179ff06e5e43128ffcd606499d333357783acd290763bd2",
+  "evidence_identity": {
+    "evidence_commit_is_separate": true,
+    "execution_head": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+    "historical_executions_relabelled": false,
+    "later_evidence_readback_is_not_a_test_rerun": true
+  },
+  "global_qualification_source_interval_unchanged": true,
+  "head": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+  "old_receipt_validator_used": true,
+  "outputs_after": {
+    "trillionnium/crates/trnm-worker-agent/native/worker_subreaper_selfhost.hex": {
+      "bytes": 81921,
+      "mode": 420,
+      "sha256": "c9e8b6bbc78437b1fee24c8848c147c557205507897948420cd7eb6954adb47e",
+      "state": {
+        "st_ctime_ns": 1798709587980857648,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3456924,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798709587980857648,
+        "st_nlink": 1,
+        "st_size": 81921,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_subreaper_selfhost.manifest": {
+      "bytes": 10718,
+      "mode": 420,
+      "sha256": "3a5a03451febcd203bcaf90ae676b42f0fb051cdcbdc51b547f9627f667da939",
+      "state": {
+        "st_ctime_ns": 1798709587980918372,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3456925,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798709587980918372,
+        "st_nlink": 1,
+        "st_size": 10718,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    }
+  },
+  "outputs_before": {
+    "trillionnium/crates/trnm-worker-agent/native/worker_subreaper_selfhost.hex": {
+      "bytes": 81921,
+      "mode": 420,
+      "sha256": "c9e8b6bbc78437b1fee24c8848c147c557205507897948420cd7eb6954adb47e",
+      "state": {
+        "st_ctime_ns": 1798709587980857648,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3456924,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798709587980857648,
+        "st_nlink": 1,
+        "st_size": 81921,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_subreaper_selfhost.manifest": {
+      "bytes": 10718,
+      "mode": 420,
+      "sha256": "3a5a03451febcd203bcaf90ae676b42f0fb051cdcbdc51b547f9627f667da939",
+      "state": {
+        "st_ctime_ns": 1798709587980918372,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3456925,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798709587980918372,
+        "st_nlink": 1,
+        "st_size": 10718,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    }
+  },
+  "parent_mount_namespace": 4026531832,
+  "processes": {
+    "all_process_receipts_validated": true,
+    "git_head": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+    "max_processes": 2,
+    "modules": [
+      {
+        "launcher_pid": 1395367,
+        "module": "hia.tests.test_worker_subreaper_consumer_current_v2",
+        "pid": 1395368,
+        "receipt": "hia_tests_test_worker_subreaper_consumer_current_v2/receipt.json",
+        "receipt_sha256": "5dc5f8357c1b094e8f6c6f6bd521071a2cae9d08339ced3ba3ffa83ed27f0778",
+        "request": "hia_tests_test_worker_subreaper_consumer_current_v2/request.json",
+        "returncode": 0,
+        "runtime_profile": {
+          "actual_runtime": {
+            "after": {
+              "libc": {
+                "libc_bytes": 2190608,
+                "libc_identity": {
+                  "bytes": 2190608,
+                  "mode": 493,
+                  "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa",
+                  "state": {
+                    "st_ctime_ns": 1798729341297529332,
+                    "st_dev": 66306,
+                    "st_gid": 1000,
+                    "st_ino": 28707139,
+                    "st_mode": 33261,
+                    "st_mtime_ns": 1797868307000000000,
+                    "st_nlink": 1,
+                    "st_size": 2190608,
+                    "st_uid": 1000
+                  },
+                  "xattrs": {}
+                },
+                "libc_path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+                "libc_sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa",
+                "libc_version": "2.43",
+                "loaded_symbol_map": "7ce253c28000-7ce253dc0000 r-xp 00028000 103:02 28707139                  /usr/lib/x86_64-linux-gnu/libc.so.6",
+                "loader_identity": {
+                  "bytes": 254864,
+                  "mode": 493,
+                  "sha256": "762c680e5d2f5c391602b431e5b6c5ee79ee360bf98b86fdc72863da6e98e0dc",
+                  "state": {
+                    "st_ctime_ns": 1798729341294528725,
+                    "st_dev": 66306,
+                    "st_gid": 1000,
+                    "st_ino": 28707133,
+                    "st_mode": 33261,
+                    "st_mtime_ns": 1797868307000000000,
+                    "st_nlink": 1,
+                    "st_size": 254864,
+                    "st_uid": 1000
+                  },
+                  "xattrs": {}
+                },
+                "loader_path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+                "profile": "construction-errno"
+              },
+              "mount_namespace": 4026533120,
+              "pgrp": 1395367,
+              "pid": 1395368,
+              "pid_namespace": 4026531836,
+              "ppid": 1395367,
+              "profile": "trnm.hia.worker-subreaper-libc-2.43.mount.v1"
+            },
+            "before": {
+              "libc": {
+                "libc_bytes": 2190608,
+                "libc_identity": {
+                  "bytes": 2190608,
+                  "mode": 493,
+                  "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa",
+                  "state": {
+                    "st_ctime_ns": 1798729341297529332,
+                    "st_dev": 66306,
+                    "st_gid": 1000,
+                    "st_ino": 28707139,
+                    "st_mode": 33261,
+                    "st_mtime_ns": 1797868307000000000,
+                    "st_nlink": 1,
+                    "st_size": 2190608,
+                    "st_uid": 1000
+                  },
+                  "xattrs": {}
+                },
+                "libc_path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+                "libc_sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa",
+                "libc_version": "2.43",
+                "loaded_symbol_map": "7ce253c28000-7ce253dc0000 r-xp 00028000 103:02 28707139                  /usr/lib/x86_64-linux-gnu/libc.so.6",
+                "loader_identity": {
+                  "bytes": 254864,
+                  "mode": 493,
+                  "sha256": "762c680e5d2f5c391602b431e5b6c5ee79ee360bf98b86fdc72863da6e98e0dc",
+                  "state": {
+                    "st_ctime_ns": 1798729341294528725,
+                    "st_dev": 66306,
+                    "st_gid": 1000,
+                    "st_ino": 28707133,
+                    "st_mode": 33261,
+                    "st_mtime_ns": 1797868307000000000,
+                    "st_nlink": 1,
+                    "st_size": 254864,
+                    "st_uid": 1000
+                  },
+                  "xattrs": {}
+                },
+                "loader_path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+                "profile": "construction-errno"
+              },
+              "mount_namespace": 4026533120,
+              "pgrp": 1395367,
+              "pid": 1395368,
+              "pid_namespace": 4026531836,
+              "ppid": 1395367,
+              "profile": "trnm.hia.worker-subreaper-libc-2.43.mount.v1"
+            }
+          },
+          "host_libraries": {
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+              "bytes": 254864,
+              "sha256": "762c680e5d2f5c391602b431e5b6c5ee79ee360bf98b86fdc72863da6e98e0dc",
+              "state": {
+                "st_ctime_ns": 1798197692582127257,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170830,
+                "st_mode": 33261,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 254864,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libBrokenLocale.so.1": {
+              "bytes": 14624,
+              "sha256": "d31d1bab963fcd44a4b16af50e778fc716f82781cc994c332ecd671a343b6e9d",
+              "state": {
+                "st_ctime_ns": 1798197692582127257,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170836,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14624,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libanl.so.1": {
+              "bytes": 14408,
+              "sha256": "0143affcef9a3eb04d6edf0693178aa556dda0c356a042327461925096b737b8",
+              "state": {
+                "st_ctime_ns": 1798197692582127257,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170840,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14408,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+              "bytes": 2190608,
+              "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa",
+              "state": {
+                "st_ctime_ns": 1798197692582127257,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170842,
+                "st_mode": 33261,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 2190608,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libc_malloc_debug.so.0": {
+              "bytes": 56472,
+              "sha256": "d3126448e83afa4709317b6dea99928370b92d52154234910ad99035d61d7f1a",
+              "state": {
+                "st_ctime_ns": 1798197692582127257,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170843,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 56472,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libdl.so.2": {
+              "bytes": 14408,
+              "sha256": "7f34c5203940591a7d02bcdef32ece64afe720f28c7d27160c04a1fbb649d4b0",
+              "state": {
+                "st_ctime_ns": 1798197692582127257,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170847,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14408,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+              "bytes": 1198376,
+              "sha256": "9f9e1940647ef9b9fca3c1f683ca26757244faf8010232493d45b4cecbad3a08",
+              "state": {
+                "st_ctime_ns": 1798197692582127257,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170852,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 1198376,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libmemusage.so": {
+              "bytes": 18712,
+              "sha256": "c67b4d59e79871530bb943524f507afb5245e93883315e71ffe24ee9582cf505",
+              "state": {
+                "st_ctime_ns": 1798197692582127257,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170864,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 18712,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libmvec.so.1": {
+              "bytes": 1022240,
+              "sha256": "719fe2f250a5311d187616c9695fe3a87ee6d85f418f490e39965155fe58de9f",
+              "state": {
+                "st_ctime_ns": 1798197692582127257,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170874,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 1022240,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libnsl.so.1": {
+              "bytes": 100640,
+              "sha256": "ddb80c4849f66881156c9e34a2c083e34f942d30e6ed95b71e896225e6afcff8",
+              "state": {
+                "st_ctime_ns": 1798197692582127257,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170880,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 100640,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libnss_compat.so.2": {
+              "bytes": 43736,
+              "sha256": "475433164b41cd9730dbc0f996cbdf52c79a6ea7a0e90e34e8e34e02b617c61c",
+              "state": {
+                "st_ctime_ns": 1798197692582127257,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170888,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 43736,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libnss_dns.so.2": {
+              "bytes": 14336,
+              "sha256": "da6761c849bc910cf703133744e45290bca800ed26486ed2fe0e47cada4aec6d",
+              "state": {
+                "st_ctime_ns": 1798197692582127257,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170891,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14336,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libnss_files.so.2": {
+              "bytes": 14336,
+              "sha256": "481d01ac00f0e99cad6fd91030743c51081a3b84881ac9a395f28b60d2746099",
+              "state": {
+                "st_ctime_ns": 1798197692582127257,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170892,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14336,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libnss_hesiod.so.2": {
+              "bytes": 26912,
+              "sha256": "96474d38daea0271433b0f3d2b0ef0a193c5da62810d1f7a1d6be9c4914928e6",
+              "state": {
+                "st_ctime_ns": 1798197692582127257,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170908,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 26912,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libpcprofile.so": {
+              "bytes": 14544,
+              "sha256": "36afb2fc208115ef2a4c003e7a4ecbdee0a54af78f91e8a302a26b23f6272bac",
+              "state": {
+                "st_ctime_ns": 1798197692583127256,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170909,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14544,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libpthread.so.0": {
+              "bytes": 14408,
+              "sha256": "c425a65eac658164ef3f3d5aaac0d9e5e49d640d0a35062b228739eb7976b86a",
+              "state": {
+                "st_ctime_ns": 1798197692583127256,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170917,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14408,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libresolv.so.2": {
+              "bytes": 68104,
+              "sha256": "d8e8e0c97d007cd1e14fbcffa0a6af48136be087b512d89ef3be7fd5f7d00719",
+              "state": {
+                "st_ctime_ns": 1798197692583127256,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17170929,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 68104,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/librt.so.1": {
+              "bytes": 14624,
+              "sha256": "f04ee8a5c23a2d9c752c606eca858ae56c1cd84109e477741b82cb9764f414f5",
+              "state": {
+                "st_ctime_ns": 1798197692583127256,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17175856,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14624,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libthread_db.so.1": {
+              "bytes": 52008,
+              "sha256": "723a723f01025b8b7a93d343788692436c230b2d2e470efbba9c1598a861deaa",
+              "state": {
+                "st_ctime_ns": 1798197692583127256,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17182519,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 52008,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/lib/x86_64-linux-gnu/libutil.so.1": {
+              "bytes": 14408,
+              "sha256": "d29414d1e8ec7b91e292abe7f8e14b2c261b42c8a89d254aeb49999e6af50084",
+              "state": {
+                "st_ctime_ns": 1798197692583127256,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17184553,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14408,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            }
+          },
+          "identity": {
+            "launcher_pid": 1395367,
+            "mount_namespace": 4026533120,
+            "pgrp": 1395367,
+            "pid": 1395368,
+            "pid_namespace": 4026531836,
+            "ppid": 1395367,
+            "start_time_ticks": 22147156
+          },
+          "inputs": {
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+              "bytes": 254864,
+              "mode": 493,
+              "sha256": "762c680e5d2f5c391602b431e5b6c5ee79ee360bf98b86fdc72863da6e98e0dc",
+              "state": {
+                "st_ctime_ns": 1798729341294528725,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707133,
+                "st_mode": 33261,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 254864,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libBrokenLocale.so.1": {
+              "bytes": 14624,
+              "mode": 420,
+              "sha256": "d31d1bab963fcd44a4b16af50e778fc716f82781cc994c332ecd671a343b6e9d",
+              "state": {
+                "st_ctime_ns": 1798729341294528725,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707134,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14624,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libanl.so.1": {
+              "bytes": 14408,
+              "mode": 420,
+              "sha256": "0143affcef9a3eb04d6edf0693178aa556dda0c356a042327461925096b737b8",
+              "state": {
+                "st_ctime_ns": 1798729341294528725,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707137,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14408,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libc.so.6": {
+              "bytes": 2190608,
+              "mode": 493,
+              "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa",
+              "state": {
+                "st_ctime_ns": 1798729341297529332,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707139,
+                "st_mode": 33261,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 2190608,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libc_malloc_debug.so.0": {
+              "bytes": 56472,
+              "mode": 420,
+              "sha256": "d3126448e83afa4709317b6dea99928370b92d52154234910ad99035d61d7f1a",
+              "state": {
+                "st_ctime_ns": 1798729341297529332,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707140,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 56472,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libdl.so.2": {
+              "bytes": 14408,
+              "mode": 420,
+              "sha256": "7f34c5203940591a7d02bcdef32ece64afe720f28c7d27160c04a1fbb649d4b0",
+              "state": {
+                "st_ctime_ns": 1798729341297529332,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707146,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14408,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libm.so.6": {
+              "bytes": 1198376,
+              "mode": 420,
+              "sha256": "9f9e1940647ef9b9fca3c1f683ca26757244faf8010232493d45b4cecbad3a08",
+              "state": {
+                "st_ctime_ns": 1798729341299529737,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707147,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 1198376,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libmemusage.so": {
+              "bytes": 18712,
+              "mode": 420,
+              "sha256": "c67b4d59e79871530bb943524f507afb5245e93883315e71ffe24ee9582cf505",
+              "state": {
+                "st_ctime_ns": 1798729341299529737,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707149,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 18712,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libmvec.so.1": {
+              "bytes": 1022240,
+              "mode": 420,
+              "sha256": "719fe2f250a5311d187616c9695fe3a87ee6d85f418f490e39965155fe58de9f",
+              "state": {
+                "st_ctime_ns": 1798729341300529940,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707150,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 1022240,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libnsl.so.1": {
+              "bytes": 100640,
+              "mode": 420,
+              "sha256": "ddb80c4849f66881156c9e34a2c083e34f942d30e6ed95b71e896225e6afcff8",
+              "state": {
+                "st_ctime_ns": 1798729341300529940,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707151,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 100640,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libnss_compat.so.2": {
+              "bytes": 43736,
+              "mode": 420,
+              "sha256": "475433164b41cd9730dbc0f996cbdf52c79a6ea7a0e90e34e8e34e02b617c61c",
+              "state": {
+                "st_ctime_ns": 1798729341300529940,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707153,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 43736,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libnss_dns.so.2": {
+              "bytes": 14336,
+              "mode": 420,
+              "sha256": "da6761c849bc910cf703133744e45290bca800ed26486ed2fe0e47cada4aec6d",
+              "state": {
+                "st_ctime_ns": 1798729341300529940,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707154,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14336,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libnss_files.so.2": {
+              "bytes": 14336,
+              "mode": 420,
+              "sha256": "481d01ac00f0e99cad6fd91030743c51081a3b84881ac9a395f28b60d2746099",
+              "state": {
+                "st_ctime_ns": 1798729341300529940,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707156,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14336,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libnss_hesiod.so.2": {
+              "bytes": 26912,
+              "mode": 420,
+              "sha256": "96474d38daea0271433b0f3d2b0ef0a193c5da62810d1f7a1d6be9c4914928e6",
+              "state": {
+                "st_ctime_ns": 1798729341300529940,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707157,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 26912,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libpcprofile.so": {
+              "bytes": 14544,
+              "mode": 420,
+              "sha256": "36afb2fc208115ef2a4c003e7a4ecbdee0a54af78f91e8a302a26b23f6272bac",
+              "state": {
+                "st_ctime_ns": 1798729341300529940,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707158,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14544,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libpthread.so.0": {
+              "bytes": 14408,
+              "mode": 420,
+              "sha256": "c425a65eac658164ef3f3d5aaac0d9e5e49d640d0a35062b228739eb7976b86a",
+              "state": {
+                "st_ctime_ns": 1798729341300529940,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707160,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14408,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libresolv.so.2": {
+              "bytes": 68104,
+              "mode": 420,
+              "sha256": "d8e8e0c97d007cd1e14fbcffa0a6af48136be087b512d89ef3be7fd5f7d00719",
+              "state": {
+                "st_ctime_ns": 1798729341300529940,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707163,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 68104,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/librt.so.1": {
+              "bytes": 14624,
+              "mode": 420,
+              "sha256": "f04ee8a5c23a2d9c752c606eca858ae56c1cd84109e477741b82cb9764f414f5",
+              "state": {
+                "st_ctime_ns": 1798729341300529940,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707209,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14624,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libthread_db.so.1": {
+              "bytes": 52008,
+              "mode": 420,
+              "sha256": "723a723f01025b8b7a93d343788692436c230b2d2e470efbba9c1598a861deaa",
+              "state": {
+                "st_ctime_ns": 1798729341300529940,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707213,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 52008,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libutil.so.1": {
+              "bytes": 14408,
+              "mode": 420,
+              "sha256": "d29414d1e8ec7b91e292abe7f8e14b2c261b42c8a89d254aeb49999e6af50084",
+              "state": {
+                "st_ctime_ns": 1798729341300529940,
+                "st_dev": 66306,
+                "st_gid": 1000,
+                "st_ino": 28707214,
+                "st_mode": 33188,
+                "st_mtime_ns": 1797868307000000000,
+                "st_nlink": 1,
+                "st_size": 14408,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/tmp/chain-hia-runtime-ci-5708-final/hia-observations/worker-runtime-package/libc6_2.43-2ubuntu2.9_amd64.deb": {
+              "bytes": 2105392,
+              "mode": 384,
+              "sha256": "7da449937f888e93ff88cdd94a0025b6093a635fe0ff3627a16cf76c1e907754",
+              "state": {
+                "st_ctime_ns": 1798712891423629196,
+                "st_dev": 51,
+                "st_gid": 1000,
+                "st_ino": 3860784,
+                "st_mode": 33152,
+                "st_mtime_ns": 1798712891423629196,
+                "st_nlink": 1,
+                "st_size": 2105392,
+                "st_uid": 1000
+              },
+              "xattrs": {}
+            },
+            "/usr/bin/bwrap": {
+              "bytes": 80424,
+              "mode": 493,
+              "sha256": "523da3e7399044be5163aee6f57a77a6bef7454376e28f0a0627920bae1b76b6",
+              "state": {
+                "st_ctime_ns": 1791091102056216920,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17180687,
+                "st_mode": 33261,
+                "st_mtime_ns": 1789675933000000000,
+                "st_nlink": 1,
+                "st_size": 80424,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            },
+            "/usr/bin/dpkg-deb": {
+              "bytes": 150176,
+              "mode": 493,
+              "sha256": "bc825dec17d653be14a7de7a64486b89b084ab5a3d7f2d6e1094d64e7cb20039",
+              "state": {
+                "st_ctime_ns": 1797421937450124053,
+                "st_dev": 66306,
+                "st_gid": 0,
+                "st_ino": 17185403,
+                "st_mode": 33261,
+                "st_mtime_ns": 1795790119000000000,
+                "st_nlink": 1,
+                "st_size": 150176,
+                "st_uid": 0
+              },
+              "xattrs": {}
+            }
+          },
+          "mounts": [
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+              "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libBrokenLocale.so.1",
+              "/usr/lib/x86_64-linux-gnu/libBrokenLocale.so.1"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libanl.so.1",
+              "/usr/lib/x86_64-linux-gnu/libanl.so.1"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libc.so.6",
+              "/usr/lib/x86_64-linux-gnu/libc.so.6"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libc_malloc_debug.so.0",
+              "/usr/lib/x86_64-linux-gnu/libc_malloc_debug.so.0"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libdl.so.2",
+              "/usr/lib/x86_64-linux-gnu/libdl.so.2"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libm.so.6",
+              "/usr/lib/x86_64-linux-gnu/libm.so.6"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libmemusage.so",
+              "/usr/lib/x86_64-linux-gnu/libmemusage.so"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libmvec.so.1",
+              "/usr/lib/x86_64-linux-gnu/libmvec.so.1"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libnsl.so.1",
+              "/usr/lib/x86_64-linux-gnu/libnsl.so.1"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libnss_compat.so.2",
+              "/usr/lib/x86_64-linux-gnu/libnss_compat.so.2"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libnss_dns.so.2",
+              "/usr/lib/x86_64-linux-gnu/libnss_dns.so.2"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libnss_files.so.2",
+              "/usr/lib/x86_64-linux-gnu/libnss_files.so.2"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libnss_hesiod.so.2",
+              "/usr/lib/x86_64-linux-gnu/libnss_hesiod.so.2"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libpcprofile.so",
+              "/usr/lib/x86_64-linux-gnu/libpcprofile.so"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+              "/usr/lib/x86_64-linux-gnu/libpthread.so.0"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libresolv.so.2",
+              "/usr/lib/x86_64-linux-gnu/libresolv.so.2"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/librt.so.1",
+              "/usr/lib/x86_64-linux-gnu/librt.so.1"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libthread_db.so.1",
+              "/usr/lib/x86_64-linux-gnu/libthread_db.so.1"
+            ],
+            [
+              "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/package/usr/lib/x86_64-linux-gnu/libutil.so.1",
+              "/usr/lib/x86_64-linux-gnu/libutil.so.1"
+            ]
+          ],
+          "physical_interval_unchanged": true,
+          "profile": "trnm.hia.worker-subreaper-libc-2.43.mount.v1"
+        },
+        "stderr": "hia_tests_test_worker_subreaper_consumer_current_v2/stderr.txt",
+        "stdout": "hia_tests_test_worker_subreaper_consumer_current_v2/stdout.txt",
+        "tests_run": 8,
+        "validated": true,
+        "wall_seconds": 1.3605242779885884
+      }
+    ],
+    "nonce": "c3c1074f920213e9ee8c3f4582fc8967718418cefe665ec9",
+    "schema": "trnm.hia.worker-suite-process.v1",
+    "selected": [
+      "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_actual_candidate_and_full_image",
+      "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_corrupt_complete_image_and_once_refused",
+      "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_current_libc_and_loader_physical_identity_required",
+      "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_incomplete_extra_and_reordered_source_roster_refused",
+      "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_malformed_source_identity_refused",
+      "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_original_install_and_deadline_bodies_retained",
+      "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_public_reader_requires_actual_committed_sources",
+      "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_real_git_oracle_ignores_inherited_redirects"
+    ],
+    "source_set_sha256": "743f321b6c9414c00179ff06e5e43128ffcd606499d333357783acd290763bd2",
+    "wall_seconds": 1.5272628480161075
+  },
+  "requested_head": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+  "runtime_profile": {
+    "after": {
+      "libc": {
+        "libc_bytes": 2190608,
+        "libc_identity": {
+          "bytes": 2190608,
+          "mode": 493,
+          "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa",
+          "state": {
+            "st_ctime_ns": 1798729341297529332,
+            "st_dev": 66306,
+            "st_gid": 1000,
+            "st_ino": 28707139,
+            "st_mode": 33261,
+            "st_mtime_ns": 1797868307000000000,
+            "st_nlink": 1,
+            "st_size": 2190608,
+            "st_uid": 1000
+          },
+          "xattrs": {}
+        },
+        "libc_path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "libc_sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa",
+        "libc_version": "2.43",
+        "loaded_symbol_map": "7ce253c28000-7ce253dc0000 r-xp 00028000 103:02 28707139                  /usr/lib/x86_64-linux-gnu/libc.so.6",
+        "loader_identity": {
+          "bytes": 254864,
+          "mode": 493,
+          "sha256": "762c680e5d2f5c391602b431e5b6c5ee79ee360bf98b86fdc72863da6e98e0dc",
+          "state": {
+            "st_ctime_ns": 1798729341294528725,
+            "st_dev": 66306,
+            "st_gid": 1000,
+            "st_ino": 28707133,
+            "st_mode": 33261,
+            "st_mtime_ns": 1797868307000000000,
+            "st_nlink": 1,
+            "st_size": 254864,
+            "st_uid": 1000
+          },
+          "xattrs": {}
+        },
+        "loader_path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "profile": "construction-errno"
+      },
+      "mount_namespace": 4026533120,
+      "pgrp": 1395367,
+      "pid": 1395368,
+      "pid_namespace": 4026531836,
+      "ppid": 1395367,
+      "profile": "trnm.hia.worker-subreaper-libc-2.43.mount.v1"
+    },
+    "before": {
+      "libc": {
+        "libc_bytes": 2190608,
+        "libc_identity": {
+          "bytes": 2190608,
+          "mode": 493,
+          "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa",
+          "state": {
+            "st_ctime_ns": 1798729341297529332,
+            "st_dev": 66306,
+            "st_gid": 1000,
+            "st_ino": 28707139,
+            "st_mode": 33261,
+            "st_mtime_ns": 1797868307000000000,
+            "st_nlink": 1,
+            "st_size": 2190608,
+            "st_uid": 1000
+          },
+          "xattrs": {}
+        },
+        "libc_path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "libc_sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa",
+        "libc_version": "2.43",
+        "loaded_symbol_map": "7ce253c28000-7ce253dc0000 r-xp 00028000 103:02 28707139                  /usr/lib/x86_64-linux-gnu/libc.so.6",
+        "loader_identity": {
+          "bytes": 254864,
+          "mode": 493,
+          "sha256": "762c680e5d2f5c391602b431e5b6c5ee79ee360bf98b86fdc72863da6e98e0dc",
+          "state": {
+            "st_ctime_ns": 1798729341294528725,
+            "st_dev": 66306,
+            "st_gid": 1000,
+            "st_ino": 28707133,
+            "st_mode": 33261,
+            "st_mtime_ns": 1797868307000000000,
+            "st_nlink": 1,
+            "st_size": 254864,
+            "st_uid": 1000
+          },
+          "xattrs": {}
+        },
+        "loader_path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "profile": "construction-errno"
+      },
+      "mount_namespace": 4026533120,
+      "pgrp": 1395367,
+      "pid": 1395368,
+      "pid_namespace": 4026531836,
+      "ppid": 1395367,
+      "profile": "trnm.hia.worker-subreaper-libc-2.43.mount.v1"
+    }
+  },
+  "schema": "trnm.worker-subreaper-actual-isolated-worker-suite.v2",
+  "selected": [
+    "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_actual_candidate_and_full_image",
+    "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_corrupt_complete_image_and_once_refused",
+    "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_current_libc_and_loader_physical_identity_required",
+    "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_incomplete_extra_and_reordered_source_roster_refused",
+    "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_malformed_source_identity_refused",
+    "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_original_install_and_deadline_bodies_retained",
+    "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_public_reader_requires_actual_committed_sources",
+    "hia.tests.test_worker_subreaper_consumer_current_v2.CurrentOrdinarySubreaperConsumerTests.test_real_git_oracle_ignores_inherited_redirects"
+  ],
+  "source_after": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 489878,
+      "mode": 420,
+      "sha256": "e0da58212197d29ae4b856b42fe4ac2d9e4c6f9a132cf4e1fa929a6f1c44593a",
+      "state": {
+        "st_ctime_ns": 1798714613554975260,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3432642,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798714613554975260,
+        "st_nlink": 1,
+        "st_size": 489878,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/components.json": {
+      "bytes": 1101573,
+      "mode": 420,
+      "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68",
+      "state": {
+        "st_ctime_ns": 1798709123595829294,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3433083,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151061054121,
+        "st_nlink": 1,
+        "st_size": 1101573,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/bench/main_build.py": {
+      "bytes": 21076,
+      "mode": 420,
+      "sha256": "50aa213d6786909c544c0a0d8f24722422831d28bbf65b4a62acb7cd7b25d10e",
+      "state": {
+        "st_ctime_ns": 1798719164566597034,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229508,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164566597034,
+        "st_nlink": 1,
+        "st_size": 21076,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/build.py": {
+      "bytes": 11808,
+      "mode": 420,
+      "sha256": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129",
+      "state": {
+        "st_ctime_ns": 1798709123598829275,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3433087,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151062131172,
+        "st_nlink": 1,
+        "st_size": 11808,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_pidfd_v1/CONTRACT.md": {
+      "bytes": 3333,
+      "mode": 420,
+      "sha256": "9911b8e4753be8979dcc1c88d9ee8b93fff12b501095c19220df08716216b670",
+      "state": {
+        "st_ctime_ns": 1798719164568493074,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229568,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568493074,
+        "st_nlink": 1,
+        "st_size": 3333,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_pidfd_v1/abi_check.c": {
+      "bytes": 509,
+      "mode": 420,
+      "sha256": "310b13d71a02e0c5403d79ddb6d30b4030f45981c4f76b193037c9f1f2e612e3",
+      "state": {
+        "st_ctime_ns": 1798719164568517870,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229569,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568517870,
+        "st_nlink": 1,
+        "st_size": 509,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_pidfd_v1/linux_x64.S": {
+      "bytes": 322,
+      "mode": 420,
+      "sha256": "d1ee37437ea400053438a2feacbdd1816a5cd94083d080c9f5709e7807576565",
+      "state": {
+        "st_ctime_ns": 1798719164568540703,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229570,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568540703,
+        "st_nlink": 1,
+        "st_size": 322,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_pidfd_v1/static_build.py": {
+      "bytes": 8229,
+      "mode": 420,
+      "sha256": "6dfd983254ead3d265f1878816bfde1dcaab4e027977899b5ad3b11de8b05a59",
+      "state": {
+        "st_ctime_ns": 1798719164568563245,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229571,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568563245,
+        "st_nlink": 1,
+        "st_size": 8229,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_pidfd_v1/step.hepta": {
+      "bytes": 7718,
+      "mode": 420,
+      "sha256": "ec54ee713fbe6ca555f6537890ab1979940227b28181895cffa13897fdbf3ce8",
+      "state": {
+        "st_ctime_ns": 1798719164568591598,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229572,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568591598,
+        "st_nlink": 1,
+        "st_size": 7718,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_pipe_drain/contract.py": {
+      "bytes": 1932,
+      "mode": 420,
+      "sha256": "6fe3f149e21ce9cbdedad38449bcc262b978933b4b961bbce900aa80f6800508",
+      "state": {
+        "st_ctime_ns": 1798719164568621785,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229573,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568621785,
+        "st_nlink": 1,
+        "st_size": 1932,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_pipe_drain/original.py": {
+      "bytes": 10116,
+      "mode": 420,
+      "sha256": "63453085070c43689f91fc07c0a0a670aad619705ccda5c8c6b1db3c5b5ebc42",
+      "state": {
+        "st_ctime_ns": 1798719164568646120,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229574,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568646120,
+        "st_nlink": 1,
+        "st_size": 10116,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_children_callable_v1/static_build.py": {
+      "bytes": 15368,
+      "mode": 420,
+      "sha256": "c2ab6fd4b3ac0bc3854edc86de3f29efe3d79e084b72fe4652d64c38307d3d8c",
+      "state": {
+        "st_ctime_ns": 1798719164568734115,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229577,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568734115,
+        "st_nlink": 1,
+        "st_size": 15368,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_children_consumer_v1/coexist.py": {
+      "bytes": 23175,
+      "mode": 420,
+      "sha256": "a5c31f36e2ecd07c15d550e321e8431d23384cec57bfc84a6a586a9b51317c96",
+      "state": {
+        "st_ctime_ns": 1798708711268251334,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448473,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268251334,
+        "st_nlink": 1,
+        "st_size": 23175,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_children_consumer_v1/publish.py": {
+      "bytes": 17099,
+      "mode": 420,
+      "sha256": "558e394c6fee0e5233d88bb709ff50f93596d512744faf20023c4899f2fcea33",
+      "state": {
+        "st_ctime_ns": 1798719164568818874,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229580,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568818874,
+        "st_nlink": 1,
+        "st_size": 17099,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_identity/abi.json": {
+      "bytes": 1530,
+      "mode": 420,
+      "sha256": "d802d2531c8cf74e0b38b10b96ff58be7e78a6c653bde1a5b6f7cc20cf1111de",
+      "state": {
+        "st_ctime_ns": 1798719164568898853,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229582,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568898853,
+        "st_nlink": 1,
+        "st_size": 1530,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_identity/adapter_linux_x64.S": {
+      "bytes": 4126,
+      "mode": 420,
+      "sha256": "84e89c8db7fd6d70dd206ea3e82fcca5cab39c470a4ed86714bcdf4554d3217e",
+      "state": {
+        "st_ctime_ns": 1798719164568922828,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229583,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568922828,
+        "st_nlink": 1,
+        "st_size": 4126,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_identity/authoring/generate_emitter.py": {
+      "bytes": 9375,
+      "mode": 420,
+      "sha256": "1fb765c4b0e21493ae0df891f5d7c51535a61518435fb21a125a1a2abc410cc8",
+      "state": {
+        "st_ctime_ns": 1798719164568953706,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229584,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568953706,
+        "st_nlink": 1,
+        "st_size": 9375,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_identity/build.py": {
+      "bytes": 12291,
+      "mode": 420,
+      "sha256": "8d065ac837542237563b2054bdc6aa6eb20338466c41c44fef7198d3c065f1d9",
+      "state": {
+        "st_ctime_ns": 1798719164568984083,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229585,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568984083,
+        "st_nlink": 1,
+        "st_size": 12291,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_identity/emitter.hepta": {
+      "bytes": 30381,
+      "mode": 420,
+      "sha256": "a44583992b7dd2a7787ca2e0599d7f5e1f7f5e6c9d671c7e9d13bf4aebfb9eb9",
+      "state": {
+        "st_ctime_ns": 1798719164569016403,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229586,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569016403,
+        "st_nlink": 1,
+        "st_size": 30381,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/CONTRACT.md": {
+      "bytes": 4407,
+      "mode": 420,
+      "sha256": "39f9cb62dbe8221636509ea68b5598ac37a53fded29f02b000839ad9f8add986",
+      "state": {
+        "st_ctime_ns": 1798708711268328438,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448475,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268328438,
+        "st_nlink": 1,
+        "st_size": 4407,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/authoring.py": {
+      "bytes": 8806,
+      "mode": 420,
+      "sha256": "8fc32b316c36a2db54ec1106a98011d57aff735f8b4229b7656c516da5da91fc",
+      "state": {
+        "st_ctime_ns": 1798708711268377990,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448476,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268377990,
+        "st_nlink": 1,
+        "st_size": 8806,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/binding.rs": {
+      "bytes": 20749,
+      "mode": 420,
+      "sha256": "9c9c3213dd92eb5d8cf4b176ed0bc19a29ec36dd724bc229921a6571e6e9758d",
+      "state": {
+        "st_ctime_ns": 1798708711268442300,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448477,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268442300,
+        "st_nlink": 1,
+        "st_size": 20749,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/constructor.py": {
+      "bytes": 14705,
+      "mode": 420,
+      "sha256": "6f340fbb5891350f5a2f82e95f2d63a53986cc29c9bca9ef4434707c1fe4d5a3",
+      "state": {
+        "st_ctime_ns": 1798708711268500840,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448478,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268500840,
+        "st_nlink": 1,
+        "st_size": 14705,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/controls.py": {
+      "bytes": 8185,
+      "mode": 420,
+      "sha256": "c698080c40ad7f9c854726ae297ecd77162079e8f6c64c80db004a6bf2060936",
+      "state": {
+        "st_ctime_ns": 1798708711268546204,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448479,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268546204,
+        "st_nlink": 1,
+        "st_size": 8185,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/emitter.hepta": {
+      "bytes": 77446,
+      "mode": 420,
+      "sha256": "28724ed2797a23dd2196b0bddae7df43806ae87a5637465b8a4843186cdc746a",
+      "state": {
+        "st_ctime_ns": 1798708711268714167,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448480,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268714167,
+        "st_nlink": 1,
+        "st_size": 77446,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/libc_profile.py": {
+      "bytes": 3416,
+      "mode": 420,
+      "sha256": "1b21bace15e11ea0382ef1b1c3e1cdd2181551a3d6998d36b59ca4675f571250",
+      "state": {
+        "st_ctime_ns": 1798708711268788586,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448481,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268788586,
+        "st_nlink": 1,
+        "st_size": 3416,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/oracle.py": {
+      "bytes": 5304,
+      "mode": 420,
+      "sha256": "7ea4c6ecc722c9b05ec3cba1b7e81e99ecf128d44edc1c185324f320ef58bc19",
+      "state": {
+        "st_ctime_ns": 1798708711268819233,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448482,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268819233,
+        "st_nlink": 1,
+        "st_size": 5304,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/pidfd_callback_linux_x64.S": {
+      "bytes": 989,
+      "mode": 420,
+      "sha256": "34c22abe71653c2e6620a6db6009d24cb4234ba021f6bd009915d7ff1faf0c70",
+      "state": {
+        "st_ctime_ns": 1798708711268843739,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448483,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268843739,
+        "st_nlink": 1,
+        "st_size": 989,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/provenance.py": {
+      "bytes": 2625,
+      "mode": 420,
+      "sha256": "1bf91f3a47bca5395385456d7f4dd8341c4d26fb53862f86e8f13104d797e961",
+      "state": {
+        "st_ctime_ns": 1798708711268867964,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448484,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268867964,
+        "st_nlink": 1,
+        "st_size": 2625,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/publish.py": {
+      "bytes": 7853,
+      "mode": 420,
+      "sha256": "3c808e4ac37edd5f24a90eaef70d55e4abe7a16329b98fe22fbbf1ecbb865887",
+      "state": {
+        "st_ctime_ns": 1798708711268904512,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448485,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268904512,
+        "st_nlink": 1,
+        "st_size": 7853,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/qualify.py": {
+      "bytes": 21465,
+      "mode": 420,
+      "sha256": "4ea8e6390e81c0b9705baf4d27dbab50dff40ae57ea80fb8c1128cf749a3509e",
+      "state": {
+        "st_ctime_ns": 1798708711268966498,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448486,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268966498,
+        "st_nlink": 1,
+        "st_size": 21465,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/qualify_ordinary.py": {
+      "bytes": 11542,
+      "mode": 420,
+      "sha256": "8af159eb739e0f08fb2b2910a853056f90f0af292fd5b765c0b4c702275a1f00",
+      "state": {
+        "st_ctime_ns": 1798708711269018384,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448487,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269018384,
+        "st_nlink": 1,
+        "st_size": 11542,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/rust_boundary.rs": {
+      "bytes": 16613,
+      "mode": 420,
+      "sha256": "756562315ec2d4139918248bb3f4e0a9fc08761aec47fd1a309cb6ab32b1c4c5",
+      "state": {
+        "st_ctime_ns": 1798708711269073537,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448488,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269073537,
+        "st_nlink": 1,
+        "st_size": 16613,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/source_contract.py": {
+      "bytes": 11314,
+      "mode": 420,
+      "sha256": "b9f87d10920a8dffe6a2e2daa704da5f79d2cc3ee3589b83867c8839f64e5395",
+      "state": {
+        "st_ctime_ns": 1798708711269128149,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448489,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269128149,
+        "st_nlink": 1,
+        "st_size": 11314,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/unwind_return_linux_x64.S": {
+      "bytes": 460,
+      "mode": 420,
+      "sha256": "e20836b31362a06f458ab5f809d688de27386552f80e3b4667cbaa6ed6ba86ae",
+      "state": {
+        "st_ctime_ns": 1798708711269155170,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448490,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269155170,
+        "st_nlink": 1,
+        "st_size": 460,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/verification.py": {
+      "bytes": 9982,
+      "mode": 420,
+      "sha256": "eb7d7b194666b09bc6fe763061b8bf3ce9254f8523289c4ac722a2e94de8746b",
+      "state": {
+        "st_ctime_ns": 1798708711269194533,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448491,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269194533,
+        "st_nlink": 1,
+        "st_size": 9982,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/README.md": {
+      "bytes": 5430,
+      "mode": 420,
+      "sha256": "4562e7716c7c6ede005b34b4d4c516f2dd5cabdf87e7d55b373e06c5326f087d",
+      "state": {
+        "st_ctime_ns": 1798715902651379620,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448493,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798715902651379620,
+        "st_nlink": 1,
+        "st_size": 5430,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/__init__.py": {
+      "bytes": 81,
+      "mode": 420,
+      "sha256": "e57424712e3005989457722b591f1860a4e64d92a61935c582a96480e9bc6110",
+      "state": {
+        "st_ctime_ns": 1798708711269253202,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448494,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269253202,
+        "st_nlink": 1,
+        "st_size": 81,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/oracle.py": {
+      "bytes": 4621,
+      "mode": 420,
+      "sha256": "4ac2661a20747b90ffa9fe9b7fd271131bd3690ff764e7ddf08261efc773201b",
+      "state": {
+        "st_ctime_ns": 1798708711269280463,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448495,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269280463,
+        "st_nlink": 1,
+        "st_size": 4621,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/pidfd.py": {
+      "bytes": 5339,
+      "mode": 420,
+      "sha256": "1c8ba5de1106513c353911261294f0f3ba9b181102b632fed782a41681256410",
+      "state": {
+        "st_ctime_ns": 1798708711269333732,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448496,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269333732,
+        "st_nlink": 1,
+        "st_size": 5339,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/publish.py": {
+      "bytes": 6344,
+      "mode": 420,
+      "sha256": "74e18fb34dc16cdb646f1897ed8ee3d66baa7eb4a6858d30573956ddf0963b41",
+      "state": {
+        "st_ctime_ns": 1798708711269608274,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448497,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269608274,
+        "st_nlink": 1,
+        "st_size": 6344,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/qualify.py": {
+      "bytes": 22083,
+      "mode": 420,
+      "sha256": "c13f638b9c679f8ef85d3441a5425b6291ec8809645715f40b642c2967fcdb8a",
+      "state": {
+        "st_ctime_ns": 1798708946492750399,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448498,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708946492750399,
+        "st_nlink": 1,
+        "st_size": 22083,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/source-transition.json": {
+      "bytes": 9738,
+      "mode": 420,
+      "sha256": "eb2d0922a685b9acd347370d0f7117917a6f650486d084e4a579995aea8bc5d5",
+      "state": {
+        "st_ctime_ns": 1798708711269764646,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448499,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269764646,
+        "st_nlink": 1,
+        "st_size": 9738,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/source_contract.py": {
+      "bytes": 10330,
+      "mode": 420,
+      "sha256": "c076fdbf683472a6a4df436dd4c2eebfc92124a92c3f2403a138f9da9add5e7f",
+      "state": {
+        "st_ctime_ns": 1798713124432591398,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448500,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798713124432591398,
+        "st_nlink": 1,
+        "st_size": 10330,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/README.md": {
+      "bytes": 17137,
+      "mode": 420,
+      "sha256": "b46976bd3524553d53c8d6629f4313a846f12756a54890e993e348c53bb4c280",
+      "state": {
+        "st_ctime_ns": 1798719164569270609,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229594,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569270609,
+        "st_nlink": 1,
+        "st_size": 17137,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/abi.json": {
+      "bytes": 5115,
+      "mode": 420,
+      "sha256": "1d1acddda06dbd2eaada0806e5fe860d398f4ab86006effaed4d08e3da094100",
+      "state": {
+        "st_ctime_ns": 1798719164569354546,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229595,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569354546,
+        "st_nlink": 1,
+        "st_size": 5115,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/adapter_linux_x64.S": {
+      "bytes": 12510,
+      "mode": 420,
+      "sha256": "aa7a7165e7185d741c12191eb96023f6bcdf1f4d0c9eb51f14e6c792f722dc95",
+      "state": {
+        "st_ctime_ns": 1798719164569440026,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229596,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569440026,
+        "st_nlink": 1,
+        "st_size": 12510,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/authoring/generate_emitter.py": {
+      "bytes": 6728,
+      "mode": 420,
+      "sha256": "ce8c02ae5cd67c3c346c33341ec720313b931927993e237ebcedc4288a9fa809",
+      "state": {
+        "st_ctime_ns": 1798719164569487926,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229598,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569487926,
+        "st_nlink": 1,
+        "st_size": 6728,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/build.py": {
+      "bytes": 15239,
+      "mode": 420,
+      "sha256": "4f57ce730d7bc225e26e7238e5cf4cef3dee8df180ef83092253da026f713b70",
+      "state": {
+        "st_ctime_ns": 1798719164569524605,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229599,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569524605,
+        "st_nlink": 1,
+        "st_size": 15239,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/emitter.hepta": {
+      "bytes": 75287,
+      "mode": 420,
+      "sha256": "2b68e2e65b080aed99ecfcb31b3696bdd4246616f9df27e3a64e97f369987553",
+      "state": {
+        "st_ctime_ns": 1798719164569563828,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229600,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569563828,
+        "st_nlink": 1,
+        "st_size": 75287,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/libc_profile.py": {
+      "bytes": 3233,
+      "mode": 420,
+      "sha256": "3ef486222d15d0611d0f7d68adb7cd0434c93c61cb71d27c71cbc2eea4784854",
+      "state": {
+        "st_ctime_ns": 1798719164569631745,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229601,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569631745,
+        "st_nlink": 1,
+        "st_size": 3233,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/original.py": {
+      "bytes": 11579,
+      "mode": 420,
+      "sha256": "a4fcd045f8287851b0fd4cfe1ce5ab98f93bf3e2e353c202109d33baa382b449",
+      "state": {
+        "st_ctime_ns": 1798719164569657163,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229602,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569657163,
+        "st_nlink": 1,
+        "st_size": 11579,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/README.md": {
+      "bytes": 8891,
+      "mode": 420,
+      "sha256": "275915113cc1dc8840eeb1b6c476ad62d76d181e28638430fc216da2ae9e43f4",
+      "state": {
+        "st_ctime_ns": 1798719164569689103,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229603,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569689103,
+        "st_nlink": 1,
+        "st_size": 8891,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/adapter_linux_x64.S": {
+      "bytes": 6260,
+      "mode": 420,
+      "sha256": "c90e24a78e70510afa6f9c83359a6302b58515feb8e2a952265c780704b83988",
+      "state": {
+        "st_ctime_ns": 1798719164569719379,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229604,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569719379,
+        "st_nlink": 1,
+        "st_size": 6260,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/authoring/generate_emitter.py": {
+      "bytes": 6221,
+      "mode": 420,
+      "sha256": "56c4e42642b11121bf390e85f26b6a325f02f9729230d343c04f12e2536832e0",
+      "state": {
+        "st_ctime_ns": 1798719164569749616,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229605,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569749616,
+        "st_nlink": 1,
+        "st_size": 6221,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/build.py": {
+      "bytes": 13840,
+      "mode": 420,
+      "sha256": "3048c3d2b2810eac04810a01b43878119b5db0867e9085739a650f6b69cf20c3",
+      "state": {
+        "st_ctime_ns": 1798719164569777578,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229606,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569777578,
+        "st_nlink": 1,
+        "st_size": 13840,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/contract.py": {
+      "bytes": 4395,
+      "mode": 420,
+      "sha256": "4a81c7b38aa8cb7d92c1f2fd8e7492514f943096d7890431110a33fc5de1d3a7",
+      "state": {
+        "st_ctime_ns": 1798719164569808626,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229607,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569808626,
+        "st_nlink": 1,
+        "st_size": 4395,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/controls.py": {
+      "bytes": 16895,
+      "mode": 420,
+      "sha256": "fe20ea7e6c63920df67b0c53b6feb5126444967d3173bd0dea79d064743e6231",
+      "state": {
+        "st_ctime_ns": 1798719164569835176,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229608,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569835176,
+        "st_nlink": 1,
+        "st_size": 16895,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/emitter.hepta": {
+      "bytes": 36464,
+      "mode": 420,
+      "sha256": "55a46e44b44be5faa0d0469265782c39ed9d75ced7aa53d1b7104b82bd271fff",
+      "state": {
+        "st_ctime_ns": 1798719164569868368,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229609,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569868368,
+        "st_nlink": 1,
+        "st_size": 36464,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/normal.py": {
+      "bytes": 5959,
+      "mode": 420,
+      "sha256": "2f9373e6638d7c6323966432be1db6bca3ddc8b7f7cc1a50edde53edb986de28",
+      "state": {
+        "st_ctime_ns": 1798719164569912310,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229610,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569912310,
+        "st_nlink": 1,
+        "st_size": 5959,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/original.py": {
+      "bytes": 6046,
+      "mode": 420,
+      "sha256": "3f1c357e409c00812f283b5207bc4f1b07c81e2d3215cb19e3943052dc91f042",
+      "state": {
+        "st_ctime_ns": 1798719164569938379,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229611,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569938379,
+        "st_nlink": 1,
+        "st_size": 6046,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/qualify.py": {
+      "bytes": 18256,
+      "mode": 420,
+      "sha256": "a274384f74bd27838b269fd60efb7e665d8e207f420e59133236539648586e87",
+      "state": {
+        "st_ctime_ns": 1798719164569965179,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229612,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569965179,
+        "st_nlink": 1,
+        "st_size": 18256,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/rust_reference.rs": {
+      "bytes": 6259,
+      "mode": 420,
+      "sha256": "f7852eeaf24955183ed25a14b3c372ee76e5b67eadbaf4efbb081a92fcd47fb5",
+      "state": {
+        "st_ctime_ns": 1798719164569998452,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229613,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569998452,
+        "st_nlink": 1,
+        "st_size": 6259,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/verification.py": {
+      "bytes": 37299,
+      "mode": 420,
+      "sha256": "4ec2c49e3098317efe283b5e10e3a87c8ba2ba11360f5824d6904a6cfdf43766",
+      "state": {
+        "st_ctime_ns": 1798719164570025462,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229614,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164570025462,
+        "st_nlink": 1,
+        "st_size": 37299,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/worker_subreaper_shared.h": {
+      "bytes": 1714,
+      "mode": 420,
+      "sha256": "26c7fd31c9183ecbbe71ca41a8204f3addeefe9c39546a6d2b0339b66b1a05d9",
+      "state": {
+        "st_ctime_ns": 1798719164570070617,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229615,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164570070617,
+        "st_nlink": 1,
+        "st_size": 1714,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/qualification/compiler-binding.json": {
+      "bytes": 878,
+      "mode": 420,
+      "sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+      "state": {
+        "st_ctime_ns": 1798719164570097046,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229616,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164570097046,
+        "st_nlink": 1,
+        "st_size": 878,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "mode": 420,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+      "state": {
+        "st_ctime_ns": 1798709123601829256,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3433275,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151071197279,
+        "st_nlink": 1,
+        "st_size": 8258,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/src/worker_agent/audit_metadata_normalize.hepta": {
+      "bytes": 10356,
+      "mode": 420,
+      "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9",
+      "state": {
+        "st_ctime_ns": 1798709123604829237,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3434216,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151114052688,
+        "st_nlink": 1,
+        "st_size": 10356,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/src/worker_agent/proc_identity.hepta": {
+      "bytes": 9430,
+      "mode": 420,
+      "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37",
+      "state": {
+        "st_ctime_ns": 1798709123608829211,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3434313,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151119052553,
+        "st_nlink": 1,
+        "st_size": 9430,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/__init__.py": {
+      "bytes": 67,
+      "mode": 420,
+      "sha256": "ee993341b42b684a9bdfb9df86302b0c52c39b7350aed8d10270c9106a804c30",
+      "state": {
+        "st_ctime_ns": 1798709123611829192,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3434328,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151120009832,
+        "st_nlink": 1,
+        "st_size": 67,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "mode": 420,
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b",
+      "state": {
+        "st_ctime_ns": 1798709123615829167,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3434415,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151125227957,
+        "st_nlink": 1,
+        "st_size": 11826,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/test_worker_proc_identity.py": {
+      "bytes": 12015,
+      "mode": 420,
+      "sha256": "5456f24e78e10c5ad2cb7de2d7ea5073fd0ac77bff52d70c165cb71683c1a9a0",
+      "state": {
+        "st_ctime_ns": 1798709123619829141,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3436080,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151178050959,
+        "st_nlink": 1,
+        "st_size": 12015,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/test_worker_runtime_profile.py": {
+      "bytes": 13096,
+      "mode": 420,
+      "sha256": "7f8afd3b231f493b5c50861630118c4176500e337da930ebac068cb5bde73a61",
+      "state": {
+        "st_ctime_ns": 1798715902651322794,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3857976,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798715902651322794,
+        "st_nlink": 1,
+        "st_size": 13096,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/test_worker_subreaper_consumer.py": {
+      "bytes": 4932,
+      "mode": 420,
+      "sha256": "ddcb37d663e8b94c1579043379dc2a0b94d88b71a7514e7f16bc75e9236207a5",
+      "state": {
+        "st_ctime_ns": 1798708711269856918,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448501,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269856918,
+        "st_nlink": 1,
+        "st_size": 4932,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/test_worker_subreaper_consumer_current_v2.py": {
+      "bytes": 5083,
+      "mode": 420,
+      "sha256": "f75fe2e016a4db8c2cfecf29e645207de968813fee8b843467e885de3e907d48",
+      "state": {
+        "st_ctime_ns": 1798711286082907576,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3605363,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798711286082907576,
+        "st_nlink": 1,
+        "st_size": 5083,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/test_worker_subreaper_current_route_v2.py": {
+      "bytes": 14251,
+      "mode": 420,
+      "sha256": "91f660bc17cd73cdd2eee654fae7db6a426df9021031c6d3400cd412deb60fda",
+      "state": {
+        "st_ctime_ns": 1798712306971065564,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3605364,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798712306971065564,
+        "st_nlink": 1,
+        "st_size": 14251,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/test_worker_subreaper_current_v2.py": {
+      "bytes": 9878,
+      "mode": 420,
+      "sha256": "d2a1795a23189dae14e37afdbcc7023a085c54c72a50728d295a3b3d5829a399",
+      "state": {
+        "st_ctime_ns": 1798709151370193151,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448502,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798709151370193151,
+        "st_nlink": 1,
+        "st_size": 9878,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/worker_subreaper_consumer_current_scope_v2.py": {
+      "bytes": 3339,
+      "mode": 420,
+      "sha256": "59733a456d6ca13b18e30fa87ec2a53753916e53c921c4e871996290ae548070",
+      "state": {
+        "st_ctime_ns": 1798711286082881216,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3605362,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798711286082881216,
+        "st_nlink": 1,
+        "st_size": 3339,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "mode": 420,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+      "state": {
+        "st_ctime_ns": 1798709123623829116,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3436187,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151186786189,
+        "st_nlink": 1,
+        "st_size": 221,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/component_partition.py": {
+      "bytes": 41354,
+      "mode": 420,
+      "sha256": "5c4a39cc602f9d457136181e10f1d9cefa73f68fe855709ec4dcca648447b549",
+      "state": {
+        "st_ctime_ns": 1798716683949695639,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4186563,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798716618449147496,
+        "st_nlink": 1,
+        "st_size": 41354,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/ml_dsa_original.py": {
+      "bytes": 16262,
+      "mode": 420,
+      "sha256": "431f2db8c40a43e9fc66f2910438aba1e013d87f5ba0662ef680838f0571b992",
+      "state": {
+        "st_ctime_ns": 1798709123625829103,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3436217,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151188050688,
+        "st_nlink": 1,
+        "st_size": 16262,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/qualify.py": {
+      "bytes": 63886,
+      "mode": 420,
+      "sha256": "3a3cc1e07f9039431e87e2b1b508ef79219000f72a8b2fb9023368ad38235f4d",
+      "state": {
+        "st_ctime_ns": 1798716172521633018,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3451737,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798716172521633018,
+        "st_nlink": 1,
+        "st_size": 63886,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/qualify_components_ci.py": {
+      "bytes": 22840,
+      "mode": 420,
+      "sha256": "faa5343ff7ceb0502f6593d2322ff626b0a4c2c2247a58ed7a5a55de75aa5a66",
+      "state": {
+        "st_ctime_ns": 1798712306970935030,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3436225,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798712306970935030,
+        "st_nlink": 1,
+        "st_size": 22840,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "mode": 420,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63",
+      "state": {
+        "st_ctime_ns": 1798709123628829084,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3436255,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151191050607,
+        "st_nlink": 1,
+        "st_size": 14370,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/worker_runtime_profile.py": {
+      "bytes": 14825,
+      "mode": 420,
+      "sha256": "503d77b228dc10accb06769e262120bc1217ef00cebd9a5a8aa103e5fc7a1195",
+      "state": {
+        "st_ctime_ns": 1798715902651240009,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3857974,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798715902651240009,
+        "st_nlink": 1,
+        "st_size": 14825,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/worker_subreaper_current_route_v2.py": {
+      "bytes": 6794,
+      "mode": 420,
+      "sha256": "4fdb9e574110b948802171ee56d0bfd9a9062c746b347a65562d19f696969320",
+      "state": {
+        "st_ctime_ns": 1798711286082961216,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3605365,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798711286082961216,
+        "st_nlink": 1,
+        "st_size": 6794,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/worker_suite.py": {
+      "bytes": 17909,
+      "mode": 420,
+      "sha256": "14362d3c7d663b0f4ff406f6a361ab5b73558e1d86da5bae29bfc43382fd81bb",
+      "state": {
+        "st_ctime_ns": 1798716877704687002,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3857972,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798716877704687002,
+        "st_nlink": 1,
+        "st_size": 17909,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "mode": 420,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+      "state": {
+        "st_ctime_ns": 1798709123630829072,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3436259,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151191050607,
+        "st_nlink": 1,
+        "st_size": 86,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "scripts/ci/prepare_worker_subreaper_runtime.sh": {
+      "bytes": 1535,
+      "mode": 493,
+      "sha256": "875cd5b0da41c7882dd150a90aa9724c3eba5deba2a3b5cbad4859083c46f863",
+      "state": {
+        "st_ctime_ns": 1798716172521760817,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3860780,
+        "st_mode": 33261,
+        "st_mtime_ns": 1798716172521760817,
+        "st_nlink": 1,
+        "st_size": 1535,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "mode": 420,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+      "state": {
+        "st_ctime_ns": 1798709123632829059,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3437283,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151240049283,
+        "st_nlink": 1,
+        "st_size": 42774,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2366,
+      "mode": 420,
+      "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d",
+      "state": {
+        "st_ctime_ns": 1798709123634829046,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3437284,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151241138602,
+        "st_nlink": 1,
+        "st_size": 2366,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 2564,
+      "mode": 420,
+      "sha256": "f32d4554ff9603b3ec4d529cdd7835022665b2cc57d405f0cce89a45bc3d017c",
+      "state": {
+        "st_ctime_ns": 1798708711269955001,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439365,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269955001,
+        "st_nlink": 1,
+        "st_size": 2564,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "bytes": 26398,
+      "mode": 420,
+      "sha256": "9c9fa1177ca047e52ae27fc51b23f0b2637ed78566a4dd82dccb64abfde72a48",
+      "state": {
+        "st_ctime_ns": 1798708711270037344,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439367,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711270037344,
+        "st_nlink": 1,
+        "st_size": 26398,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_pidfd.rs": {
+      "bytes": 4669,
+      "mode": 420,
+      "sha256": "2a87c5ebc1cbed82c167732706a54a8919a6b11598a263af62146898a8615e5a",
+      "state": {
+        "st_ctime_ns": 1798709123637829027,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439374,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151383915895,
+        "st_nlink": 1,
+        "st_size": 4669,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_subreaper.rs": {
+      "bytes": 12613,
+      "mode": 420,
+      "sha256": "e9ae8a0564a042399c1aa09029e5f6894764d7bcee4ed1f2184c4d2e2910fc17",
+      "state": {
+        "st_ctime_ns": 1798708711270099120,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448503,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711270099120,
+        "st_nlink": 1,
+        "st_size": 12613,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_archive.hex": {
+      "bytes": 18181,
+      "mode": 420,
+      "sha256": "b7279f6f8625b9d7105dda8ef800053df09f99b299ca3c991a4e6c1791f798b7",
+      "state": {
+        "st_ctime_ns": 1798709123641829002,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439388,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151384360297,
+        "st_nlink": 1,
+        "st_size": 18181,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_binding.rs": {
+      "bytes": 3257,
+      "mode": 420,
+      "sha256": "e29d3c05f5bac5116ad031f0c63e3d93a397e016fd8a375ae897ae5af58c3bec",
+      "state": {
+        "st_ctime_ns": 1798709123643828989,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439389,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151384360297,
+        "st_nlink": 1,
+        "st_size": 3257,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_manifest.json": {
+      "bytes": 16946,
+      "mode": 420,
+      "sha256": "039c833c12b795e79ae2e9788cabaca6f05dea17edf938c1ca2cf2f9b7532e60",
+      "state": {
+        "st_ctime_ns": 1798709123646828970,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439390,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151384360297,
+        "st_nlink": 1,
+        "st_size": 16946,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "bytes": 37290,
+      "mode": 420,
+      "sha256": "88b819185718b5193553a70439ecb9ac0c92848aad43a2fc89ac63a2078f17f1",
+      "state": {
+        "st_ctime_ns": 1798708711270196852,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439444,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711270196852,
+        "st_nlink": 1,
+        "st_size": 37290,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia.rs": {
+      "bytes": 3051,
+      "mode": 420,
+      "sha256": "1e90fb8fb6aef87cbaf59cb2561844081c15b5c0c2cee41f3cd2b7f9f29cab79",
+      "state": {
+        "st_ctime_ns": 1798709123651828938,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439448,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151386045337,
+        "st_nlink": 1,
+        "st_size": 3051,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia_tests.rs": {
+      "bytes": 9870,
+      "mode": 420,
+      "sha256": "f88262de36fad5c75275d05c7ea766c4deaa1e7a3e08b46e7daf40244520c763",
+      "state": {
+        "st_ctime_ns": 1798709123654828919,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439449,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151386045337,
+        "st_nlink": 1,
+        "st_size": 9870,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_subreaper_hia.rs": {
+      "bytes": 3818,
+      "mode": 420,
+      "sha256": "174c917d356b2f65986142d1260cd5be954c78ac12d7642ed32ba3a6d8fa52fc",
+      "state": {
+        "st_ctime_ns": 1798708711270261072,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448504,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711270261072,
+        "st_nlink": 1,
+        "st_size": 3818,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    }
+  },
+  "source_before": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 489878,
+      "mode": 420,
+      "sha256": "e0da58212197d29ae4b856b42fe4ac2d9e4c6f9a132cf4e1fa929a6f1c44593a",
+      "state": {
+        "st_ctime_ns": 1798714613554975260,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3432642,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798714613554975260,
+        "st_nlink": 1,
+        "st_size": 489878,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/components.json": {
+      "bytes": 1101573,
+      "mode": 420,
+      "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68",
+      "state": {
+        "st_ctime_ns": 1798709123595829294,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3433083,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151061054121,
+        "st_nlink": 1,
+        "st_size": 1101573,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/bench/main_build.py": {
+      "bytes": 21076,
+      "mode": 420,
+      "sha256": "50aa213d6786909c544c0a0d8f24722422831d28bbf65b4a62acb7cd7b25d10e",
+      "state": {
+        "st_ctime_ns": 1798719164566597034,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229508,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164566597034,
+        "st_nlink": 1,
+        "st_size": 21076,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/build.py": {
+      "bytes": 11808,
+      "mode": 420,
+      "sha256": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129",
+      "state": {
+        "st_ctime_ns": 1798709123598829275,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3433087,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151062131172,
+        "st_nlink": 1,
+        "st_size": 11808,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_pidfd_v1/CONTRACT.md": {
+      "bytes": 3333,
+      "mode": 420,
+      "sha256": "9911b8e4753be8979dcc1c88d9ee8b93fff12b501095c19220df08716216b670",
+      "state": {
+        "st_ctime_ns": 1798719164568493074,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229568,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568493074,
+        "st_nlink": 1,
+        "st_size": 3333,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_pidfd_v1/abi_check.c": {
+      "bytes": 509,
+      "mode": 420,
+      "sha256": "310b13d71a02e0c5403d79ddb6d30b4030f45981c4f76b193037c9f1f2e612e3",
+      "state": {
+        "st_ctime_ns": 1798719164568517870,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229569,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568517870,
+        "st_nlink": 1,
+        "st_size": 509,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_pidfd_v1/linux_x64.S": {
+      "bytes": 322,
+      "mode": 420,
+      "sha256": "d1ee37437ea400053438a2feacbdd1816a5cd94083d080c9f5709e7807576565",
+      "state": {
+        "st_ctime_ns": 1798719164568540703,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229570,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568540703,
+        "st_nlink": 1,
+        "st_size": 322,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_pidfd_v1/static_build.py": {
+      "bytes": 8229,
+      "mode": 420,
+      "sha256": "6dfd983254ead3d265f1878816bfde1dcaab4e027977899b5ad3b11de8b05a59",
+      "state": {
+        "st_ctime_ns": 1798719164568563245,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229571,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568563245,
+        "st_nlink": 1,
+        "st_size": 8229,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_pidfd_v1/step.hepta": {
+      "bytes": 7718,
+      "mode": 420,
+      "sha256": "ec54ee713fbe6ca555f6537890ab1979940227b28181895cffa13897fdbf3ce8",
+      "state": {
+        "st_ctime_ns": 1798719164568591598,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229572,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568591598,
+        "st_nlink": 1,
+        "st_size": 7718,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_pipe_drain/contract.py": {
+      "bytes": 1932,
+      "mode": 420,
+      "sha256": "6fe3f149e21ce9cbdedad38449bcc262b978933b4b961bbce900aa80f6800508",
+      "state": {
+        "st_ctime_ns": 1798719164568621785,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229573,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568621785,
+        "st_nlink": 1,
+        "st_size": 1932,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_pipe_drain/original.py": {
+      "bytes": 10116,
+      "mode": 420,
+      "sha256": "63453085070c43689f91fc07c0a0a670aad619705ccda5c8c6b1db3c5b5ebc42",
+      "state": {
+        "st_ctime_ns": 1798719164568646120,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229574,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568646120,
+        "st_nlink": 1,
+        "st_size": 10116,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_children_callable_v1/static_build.py": {
+      "bytes": 15368,
+      "mode": 420,
+      "sha256": "c2ab6fd4b3ac0bc3854edc86de3f29efe3d79e084b72fe4652d64c38307d3d8c",
+      "state": {
+        "st_ctime_ns": 1798719164568734115,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229577,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568734115,
+        "st_nlink": 1,
+        "st_size": 15368,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_children_consumer_v1/coexist.py": {
+      "bytes": 23175,
+      "mode": 420,
+      "sha256": "a5c31f36e2ecd07c15d550e321e8431d23384cec57bfc84a6a586a9b51317c96",
+      "state": {
+        "st_ctime_ns": 1798708711268251334,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448473,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268251334,
+        "st_nlink": 1,
+        "st_size": 23175,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_children_consumer_v1/publish.py": {
+      "bytes": 17099,
+      "mode": 420,
+      "sha256": "558e394c6fee0e5233d88bb709ff50f93596d512744faf20023c4899f2fcea33",
+      "state": {
+        "st_ctime_ns": 1798719164568818874,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229580,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568818874,
+        "st_nlink": 1,
+        "st_size": 17099,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_identity/abi.json": {
+      "bytes": 1530,
+      "mode": 420,
+      "sha256": "d802d2531c8cf74e0b38b10b96ff58be7e78a6c653bde1a5b6f7cc20cf1111de",
+      "state": {
+        "st_ctime_ns": 1798719164568898853,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229582,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568898853,
+        "st_nlink": 1,
+        "st_size": 1530,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_identity/adapter_linux_x64.S": {
+      "bytes": 4126,
+      "mode": 420,
+      "sha256": "84e89c8db7fd6d70dd206ea3e82fcca5cab39c470a4ed86714bcdf4554d3217e",
+      "state": {
+        "st_ctime_ns": 1798719164568922828,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229583,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568922828,
+        "st_nlink": 1,
+        "st_size": 4126,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_identity/authoring/generate_emitter.py": {
+      "bytes": 9375,
+      "mode": 420,
+      "sha256": "1fb765c4b0e21493ae0df891f5d7c51535a61518435fb21a125a1a2abc410cc8",
+      "state": {
+        "st_ctime_ns": 1798719164568953706,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229584,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568953706,
+        "st_nlink": 1,
+        "st_size": 9375,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_identity/build.py": {
+      "bytes": 12291,
+      "mode": 420,
+      "sha256": "8d065ac837542237563b2054bdc6aa6eb20338466c41c44fef7198d3c065f1d9",
+      "state": {
+        "st_ctime_ns": 1798719164568984083,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229585,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164568984083,
+        "st_nlink": 1,
+        "st_size": 12291,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_proc_identity/emitter.hepta": {
+      "bytes": 30381,
+      "mode": 420,
+      "sha256": "a44583992b7dd2a7787ca2e0599d7f5e1f7f5e6c9d671c7e9d13bf4aebfb9eb9",
+      "state": {
+        "st_ctime_ns": 1798719164569016403,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229586,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569016403,
+        "st_nlink": 1,
+        "st_size": 30381,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/CONTRACT.md": {
+      "bytes": 4407,
+      "mode": 420,
+      "sha256": "39f9cb62dbe8221636509ea68b5598ac37a53fded29f02b000839ad9f8add986",
+      "state": {
+        "st_ctime_ns": 1798708711268328438,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448475,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268328438,
+        "st_nlink": 1,
+        "st_size": 4407,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/authoring.py": {
+      "bytes": 8806,
+      "mode": 420,
+      "sha256": "8fc32b316c36a2db54ec1106a98011d57aff735f8b4229b7656c516da5da91fc",
+      "state": {
+        "st_ctime_ns": 1798708711268377990,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448476,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268377990,
+        "st_nlink": 1,
+        "st_size": 8806,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/binding.rs": {
+      "bytes": 20749,
+      "mode": 420,
+      "sha256": "9c9c3213dd92eb5d8cf4b176ed0bc19a29ec36dd724bc229921a6571e6e9758d",
+      "state": {
+        "st_ctime_ns": 1798708711268442300,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448477,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268442300,
+        "st_nlink": 1,
+        "st_size": 20749,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/constructor.py": {
+      "bytes": 14705,
+      "mode": 420,
+      "sha256": "6f340fbb5891350f5a2f82e95f2d63a53986cc29c9bca9ef4434707c1fe4d5a3",
+      "state": {
+        "st_ctime_ns": 1798708711268500840,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448478,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268500840,
+        "st_nlink": 1,
+        "st_size": 14705,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/controls.py": {
+      "bytes": 8185,
+      "mode": 420,
+      "sha256": "c698080c40ad7f9c854726ae297ecd77162079e8f6c64c80db004a6bf2060936",
+      "state": {
+        "st_ctime_ns": 1798708711268546204,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448479,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268546204,
+        "st_nlink": 1,
+        "st_size": 8185,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/emitter.hepta": {
+      "bytes": 77446,
+      "mode": 420,
+      "sha256": "28724ed2797a23dd2196b0bddae7df43806ae87a5637465b8a4843186cdc746a",
+      "state": {
+        "st_ctime_ns": 1798708711268714167,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448480,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268714167,
+        "st_nlink": 1,
+        "st_size": 77446,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/libc_profile.py": {
+      "bytes": 3416,
+      "mode": 420,
+      "sha256": "1b21bace15e11ea0382ef1b1c3e1cdd2181551a3d6998d36b59ca4675f571250",
+      "state": {
+        "st_ctime_ns": 1798708711268788586,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448481,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268788586,
+        "st_nlink": 1,
+        "st_size": 3416,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/oracle.py": {
+      "bytes": 5304,
+      "mode": 420,
+      "sha256": "7ea4c6ecc722c9b05ec3cba1b7e81e99ecf128d44edc1c185324f320ef58bc19",
+      "state": {
+        "st_ctime_ns": 1798708711268819233,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448482,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268819233,
+        "st_nlink": 1,
+        "st_size": 5304,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/pidfd_callback_linux_x64.S": {
+      "bytes": 989,
+      "mode": 420,
+      "sha256": "34c22abe71653c2e6620a6db6009d24cb4234ba021f6bd009915d7ff1faf0c70",
+      "state": {
+        "st_ctime_ns": 1798708711268843739,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448483,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268843739,
+        "st_nlink": 1,
+        "st_size": 989,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/provenance.py": {
+      "bytes": 2625,
+      "mode": 420,
+      "sha256": "1bf91f3a47bca5395385456d7f4dd8341c4d26fb53862f86e8f13104d797e961",
+      "state": {
+        "st_ctime_ns": 1798708711268867964,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448484,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268867964,
+        "st_nlink": 1,
+        "st_size": 2625,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/publish.py": {
+      "bytes": 7853,
+      "mode": 420,
+      "sha256": "3c808e4ac37edd5f24a90eaef70d55e4abe7a16329b98fe22fbbf1ecbb865887",
+      "state": {
+        "st_ctime_ns": 1798708711268904512,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448485,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268904512,
+        "st_nlink": 1,
+        "st_size": 7853,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/qualify.py": {
+      "bytes": 21465,
+      "mode": 420,
+      "sha256": "4ea8e6390e81c0b9705baf4d27dbab50dff40ae57ea80fb8c1128cf749a3509e",
+      "state": {
+        "st_ctime_ns": 1798708711268966498,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448486,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711268966498,
+        "st_nlink": 1,
+        "st_size": 21465,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/qualify_ordinary.py": {
+      "bytes": 11542,
+      "mode": 420,
+      "sha256": "8af159eb739e0f08fb2b2910a853056f90f0af292fd5b765c0b4c702275a1f00",
+      "state": {
+        "st_ctime_ns": 1798708711269018384,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448487,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269018384,
+        "st_nlink": 1,
+        "st_size": 11542,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/rust_boundary.rs": {
+      "bytes": 16613,
+      "mode": 420,
+      "sha256": "756562315ec2d4139918248bb3f4e0a9fc08761aec47fd1a309cb6ab32b1c4c5",
+      "state": {
+        "st_ctime_ns": 1798708711269073537,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448488,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269073537,
+        "st_nlink": 1,
+        "st_size": 16613,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/source_contract.py": {
+      "bytes": 11314,
+      "mode": 420,
+      "sha256": "b9f87d10920a8dffe6a2e2daa704da5f79d2cc3ee3589b83867c8839f64e5395",
+      "state": {
+        "st_ctime_ns": 1798708711269128149,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448489,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269128149,
+        "st_nlink": 1,
+        "st_size": 11314,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/unwind_return_linux_x64.S": {
+      "bytes": 460,
+      "mode": 420,
+      "sha256": "e20836b31362a06f458ab5f809d688de27386552f80e3b4667cbaa6ed6ba86ae",
+      "state": {
+        "st_ctime_ns": 1798708711269155170,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448490,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269155170,
+        "st_nlink": 1,
+        "st_size": 460,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_consumer_v1/verification.py": {
+      "bytes": 9982,
+      "mode": 420,
+      "sha256": "eb7d7b194666b09bc6fe763061b8bf3ce9254f8523289c4ac722a2e94de8746b",
+      "state": {
+        "st_ctime_ns": 1798708711269194533,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448491,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269194533,
+        "st_nlink": 1,
+        "st_size": 9982,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/README.md": {
+      "bytes": 5430,
+      "mode": 420,
+      "sha256": "4562e7716c7c6ede005b34b4d4c516f2dd5cabdf87e7d55b373e06c5326f087d",
+      "state": {
+        "st_ctime_ns": 1798715902651379620,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448493,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798715902651379620,
+        "st_nlink": 1,
+        "st_size": 5430,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/__init__.py": {
+      "bytes": 81,
+      "mode": 420,
+      "sha256": "e57424712e3005989457722b591f1860a4e64d92a61935c582a96480e9bc6110",
+      "state": {
+        "st_ctime_ns": 1798708711269253202,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448494,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269253202,
+        "st_nlink": 1,
+        "st_size": 81,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/oracle.py": {
+      "bytes": 4621,
+      "mode": 420,
+      "sha256": "4ac2661a20747b90ffa9fe9b7fd271131bd3690ff764e7ddf08261efc773201b",
+      "state": {
+        "st_ctime_ns": 1798708711269280463,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448495,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269280463,
+        "st_nlink": 1,
+        "st_size": 4621,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/pidfd.py": {
+      "bytes": 5339,
+      "mode": 420,
+      "sha256": "1c8ba5de1106513c353911261294f0f3ba9b181102b632fed782a41681256410",
+      "state": {
+        "st_ctime_ns": 1798708711269333732,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448496,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269333732,
+        "st_nlink": 1,
+        "st_size": 5339,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/publish.py": {
+      "bytes": 6344,
+      "mode": 420,
+      "sha256": "74e18fb34dc16cdb646f1897ed8ee3d66baa7eb4a6858d30573956ddf0963b41",
+      "state": {
+        "st_ctime_ns": 1798708711269608274,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448497,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269608274,
+        "st_nlink": 1,
+        "st_size": 6344,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/qualify.py": {
+      "bytes": 22083,
+      "mode": 420,
+      "sha256": "c13f638b9c679f8ef85d3441a5425b6291ec8809645715f40b642c2967fcdb8a",
+      "state": {
+        "st_ctime_ns": 1798708946492750399,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448498,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708946492750399,
+        "st_nlink": 1,
+        "st_size": 22083,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/source-transition.json": {
+      "bytes": 9738,
+      "mode": 420,
+      "sha256": "eb2d0922a685b9acd347370d0f7117917a6f650486d084e4a579995aea8bc5d5",
+      "state": {
+        "st_ctime_ns": 1798708711269764646,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448499,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269764646,
+        "st_nlink": 1,
+        "st_size": 9738,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_current_v2/source_contract.py": {
+      "bytes": 10330,
+      "mode": 420,
+      "sha256": "c076fdbf683472a6a4df436dd4c2eebfc92124a92c3f2403a138f9da9add5e7f",
+      "state": {
+        "st_ctime_ns": 1798713124432591398,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448500,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798713124432591398,
+        "st_nlink": 1,
+        "st_size": 10330,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/README.md": {
+      "bytes": 17137,
+      "mode": 420,
+      "sha256": "b46976bd3524553d53c8d6629f4313a846f12756a54890e993e348c53bb4c280",
+      "state": {
+        "st_ctime_ns": 1798719164569270609,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229594,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569270609,
+        "st_nlink": 1,
+        "st_size": 17137,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/abi.json": {
+      "bytes": 5115,
+      "mode": 420,
+      "sha256": "1d1acddda06dbd2eaada0806e5fe860d398f4ab86006effaed4d08e3da094100",
+      "state": {
+        "st_ctime_ns": 1798719164569354546,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229595,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569354546,
+        "st_nlink": 1,
+        "st_size": 5115,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/adapter_linux_x64.S": {
+      "bytes": 12510,
+      "mode": 420,
+      "sha256": "aa7a7165e7185d741c12191eb96023f6bcdf1f4d0c9eb51f14e6c792f722dc95",
+      "state": {
+        "st_ctime_ns": 1798719164569440026,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229596,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569440026,
+        "st_nlink": 1,
+        "st_size": 12510,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/authoring/generate_emitter.py": {
+      "bytes": 6728,
+      "mode": 420,
+      "sha256": "ce8c02ae5cd67c3c346c33341ec720313b931927993e237ebcedc4288a9fa809",
+      "state": {
+        "st_ctime_ns": 1798719164569487926,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229598,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569487926,
+        "st_nlink": 1,
+        "st_size": 6728,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/build.py": {
+      "bytes": 15239,
+      "mode": 420,
+      "sha256": "4f57ce730d7bc225e26e7238e5cf4cef3dee8df180ef83092253da026f713b70",
+      "state": {
+        "st_ctime_ns": 1798719164569524605,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229599,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569524605,
+        "st_nlink": 1,
+        "st_size": 15239,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/emitter.hepta": {
+      "bytes": 75287,
+      "mode": 420,
+      "sha256": "2b68e2e65b080aed99ecfcb31b3696bdd4246616f9df27e3a64e97f369987553",
+      "state": {
+        "st_ctime_ns": 1798719164569563828,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229600,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569563828,
+        "st_nlink": 1,
+        "st_size": 75287,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/libc_profile.py": {
+      "bytes": 3233,
+      "mode": 420,
+      "sha256": "3ef486222d15d0611d0f7d68adb7cd0434c93c61cb71d27c71cbc2eea4784854",
+      "state": {
+        "st_ctime_ns": 1798719164569631745,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229601,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569631745,
+        "st_nlink": 1,
+        "st_size": 3233,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_install/original.py": {
+      "bytes": 11579,
+      "mode": 420,
+      "sha256": "a4fcd045f8287851b0fd4cfe1ce5ab98f93bf3e2e353c202109d33baa382b449",
+      "state": {
+        "st_ctime_ns": 1798719164569657163,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229602,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569657163,
+        "st_nlink": 1,
+        "st_size": 11579,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/README.md": {
+      "bytes": 8891,
+      "mode": 420,
+      "sha256": "275915113cc1dc8840eeb1b6c476ad62d76d181e28638430fc216da2ae9e43f4",
+      "state": {
+        "st_ctime_ns": 1798719164569689103,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229603,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569689103,
+        "st_nlink": 1,
+        "st_size": 8891,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/adapter_linux_x64.S": {
+      "bytes": 6260,
+      "mode": 420,
+      "sha256": "c90e24a78e70510afa6f9c83359a6302b58515feb8e2a952265c780704b83988",
+      "state": {
+        "st_ctime_ns": 1798719164569719379,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229604,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569719379,
+        "st_nlink": 1,
+        "st_size": 6260,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/authoring/generate_emitter.py": {
+      "bytes": 6221,
+      "mode": 420,
+      "sha256": "56c4e42642b11121bf390e85f26b6a325f02f9729230d343c04f12e2536832e0",
+      "state": {
+        "st_ctime_ns": 1798719164569749616,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229605,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569749616,
+        "st_nlink": 1,
+        "st_size": 6221,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/build.py": {
+      "bytes": 13840,
+      "mode": 420,
+      "sha256": "3048c3d2b2810eac04810a01b43878119b5db0867e9085739a650f6b69cf20c3",
+      "state": {
+        "st_ctime_ns": 1798719164569777578,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229606,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569777578,
+        "st_nlink": 1,
+        "st_size": 13840,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/contract.py": {
+      "bytes": 4395,
+      "mode": 420,
+      "sha256": "4a81c7b38aa8cb7d92c1f2fd8e7492514f943096d7890431110a33fc5de1d3a7",
+      "state": {
+        "st_ctime_ns": 1798719164569808626,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229607,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569808626,
+        "st_nlink": 1,
+        "st_size": 4395,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/controls.py": {
+      "bytes": 16895,
+      "mode": 420,
+      "sha256": "fe20ea7e6c63920df67b0c53b6feb5126444967d3173bd0dea79d064743e6231",
+      "state": {
+        "st_ctime_ns": 1798719164569835176,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229608,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569835176,
+        "st_nlink": 1,
+        "st_size": 16895,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/emitter.hepta": {
+      "bytes": 36464,
+      "mode": 420,
+      "sha256": "55a46e44b44be5faa0d0469265782c39ed9d75ced7aa53d1b7104b82bd271fff",
+      "state": {
+        "st_ctime_ns": 1798719164569868368,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229609,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569868368,
+        "st_nlink": 1,
+        "st_size": 36464,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/normal.py": {
+      "bytes": 5959,
+      "mode": 420,
+      "sha256": "2f9373e6638d7c6323966432be1db6bca3ddc8b7f7cc1a50edde53edb986de28",
+      "state": {
+        "st_ctime_ns": 1798719164569912310,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229610,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569912310,
+        "st_nlink": 1,
+        "st_size": 5959,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/original.py": {
+      "bytes": 6046,
+      "mode": 420,
+      "sha256": "3f1c357e409c00812f283b5207bc4f1b07c81e2d3215cb19e3943052dc91f042",
+      "state": {
+        "st_ctime_ns": 1798719164569938379,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229611,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569938379,
+        "st_nlink": 1,
+        "st_size": 6046,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/qualify.py": {
+      "bytes": 18256,
+      "mode": 420,
+      "sha256": "a274384f74bd27838b269fd60efb7e665d8e207f420e59133236539648586e87",
+      "state": {
+        "st_ctime_ns": 1798719164569965179,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229612,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569965179,
+        "st_nlink": 1,
+        "st_size": 18256,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/rust_reference.rs": {
+      "bytes": 6259,
+      "mode": 420,
+      "sha256": "f7852eeaf24955183ed25a14b3c372ee76e5b67eadbaf4efbb081a92fcd47fb5",
+      "state": {
+        "st_ctime_ns": 1798719164569998452,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229613,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164569998452,
+        "st_nlink": 1,
+        "st_size": 6259,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/verification.py": {
+      "bytes": 37299,
+      "mode": 420,
+      "sha256": "4ec2c49e3098317efe283b5e10e3a87c8ba2ba11360f5824d6904a6cfdf43766",
+      "state": {
+        "st_ctime_ns": 1798719164570025462,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229614,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164570025462,
+        "st_nlink": 1,
+        "st_size": 37299,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/platform/worker_subreaper_shared/worker_subreaper_shared.h": {
+      "bytes": 1714,
+      "mode": 420,
+      "sha256": "26c7fd31c9183ecbbe71ca41a8204f3addeefe9c39546a6d2b0339b66b1a05d9",
+      "state": {
+        "st_ctime_ns": 1798719164570070617,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229615,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164570070617,
+        "st_nlink": 1,
+        "st_size": 1714,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/qualification/compiler-binding.json": {
+      "bytes": 878,
+      "mode": 420,
+      "sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+      "state": {
+        "st_ctime_ns": 1798719164570097046,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4229616,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798719164570097046,
+        "st_nlink": 1,
+        "st_size": 878,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "mode": 420,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+      "state": {
+        "st_ctime_ns": 1798709123601829256,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3433275,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151071197279,
+        "st_nlink": 1,
+        "st_size": 8258,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/src/worker_agent/audit_metadata_normalize.hepta": {
+      "bytes": 10356,
+      "mode": 420,
+      "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9",
+      "state": {
+        "st_ctime_ns": 1798709123604829237,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3434216,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151114052688,
+        "st_nlink": 1,
+        "st_size": 10356,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/src/worker_agent/proc_identity.hepta": {
+      "bytes": 9430,
+      "mode": 420,
+      "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37",
+      "state": {
+        "st_ctime_ns": 1798709123608829211,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3434313,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151119052553,
+        "st_nlink": 1,
+        "st_size": 9430,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/__init__.py": {
+      "bytes": 67,
+      "mode": 420,
+      "sha256": "ee993341b42b684a9bdfb9df86302b0c52c39b7350aed8d10270c9106a804c30",
+      "state": {
+        "st_ctime_ns": 1798709123611829192,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3434328,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151120009832,
+        "st_nlink": 1,
+        "st_size": 67,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "mode": 420,
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b",
+      "state": {
+        "st_ctime_ns": 1798709123615829167,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3434415,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151125227957,
+        "st_nlink": 1,
+        "st_size": 11826,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/test_worker_proc_identity.py": {
+      "bytes": 12015,
+      "mode": 420,
+      "sha256": "5456f24e78e10c5ad2cb7de2d7ea5073fd0ac77bff52d70c165cb71683c1a9a0",
+      "state": {
+        "st_ctime_ns": 1798709123619829141,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3436080,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151178050959,
+        "st_nlink": 1,
+        "st_size": 12015,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/test_worker_runtime_profile.py": {
+      "bytes": 13096,
+      "mode": 420,
+      "sha256": "7f8afd3b231f493b5c50861630118c4176500e337da930ebac068cb5bde73a61",
+      "state": {
+        "st_ctime_ns": 1798715902651322794,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3857976,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798715902651322794,
+        "st_nlink": 1,
+        "st_size": 13096,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/test_worker_subreaper_consumer.py": {
+      "bytes": 4932,
+      "mode": 420,
+      "sha256": "ddcb37d663e8b94c1579043379dc2a0b94d88b71a7514e7f16bc75e9236207a5",
+      "state": {
+        "st_ctime_ns": 1798708711269856918,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448501,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269856918,
+        "st_nlink": 1,
+        "st_size": 4932,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/test_worker_subreaper_consumer_current_v2.py": {
+      "bytes": 5083,
+      "mode": 420,
+      "sha256": "f75fe2e016a4db8c2cfecf29e645207de968813fee8b843467e885de3e907d48",
+      "state": {
+        "st_ctime_ns": 1798711286082907576,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3605363,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798711286082907576,
+        "st_nlink": 1,
+        "st_size": 5083,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/test_worker_subreaper_current_route_v2.py": {
+      "bytes": 14251,
+      "mode": 420,
+      "sha256": "91f660bc17cd73cdd2eee654fae7db6a426df9021031c6d3400cd412deb60fda",
+      "state": {
+        "st_ctime_ns": 1798712306971065564,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3605364,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798712306971065564,
+        "st_nlink": 1,
+        "st_size": 14251,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/test_worker_subreaper_current_v2.py": {
+      "bytes": 9878,
+      "mode": 420,
+      "sha256": "d2a1795a23189dae14e37afdbcc7023a085c54c72a50728d295a3b3d5829a399",
+      "state": {
+        "st_ctime_ns": 1798709151370193151,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448502,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798709151370193151,
+        "st_nlink": 1,
+        "st_size": 9878,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tests/worker_subreaper_consumer_current_scope_v2.py": {
+      "bytes": 3339,
+      "mode": 420,
+      "sha256": "59733a456d6ca13b18e30fa87ec2a53753916e53c921c4e871996290ae548070",
+      "state": {
+        "st_ctime_ns": 1798711286082881216,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3605362,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798711286082881216,
+        "st_nlink": 1,
+        "st_size": 3339,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "mode": 420,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+      "state": {
+        "st_ctime_ns": 1798709123623829116,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3436187,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151186786189,
+        "st_nlink": 1,
+        "st_size": 221,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/component_partition.py": {
+      "bytes": 41354,
+      "mode": 420,
+      "sha256": "5c4a39cc602f9d457136181e10f1d9cefa73f68fe855709ec4dcca648447b549",
+      "state": {
+        "st_ctime_ns": 1798716683949695639,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 4186563,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798716618449147496,
+        "st_nlink": 1,
+        "st_size": 41354,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/ml_dsa_original.py": {
+      "bytes": 16262,
+      "mode": 420,
+      "sha256": "431f2db8c40a43e9fc66f2910438aba1e013d87f5ba0662ef680838f0571b992",
+      "state": {
+        "st_ctime_ns": 1798709123625829103,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3436217,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151188050688,
+        "st_nlink": 1,
+        "st_size": 16262,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/qualify.py": {
+      "bytes": 63886,
+      "mode": 420,
+      "sha256": "3a3cc1e07f9039431e87e2b1b508ef79219000f72a8b2fb9023368ad38235f4d",
+      "state": {
+        "st_ctime_ns": 1798716172521633018,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3451737,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798716172521633018,
+        "st_nlink": 1,
+        "st_size": 63886,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/qualify_components_ci.py": {
+      "bytes": 22840,
+      "mode": 420,
+      "sha256": "faa5343ff7ceb0502f6593d2322ff626b0a4c2c2247a58ed7a5a55de75aa5a66",
+      "state": {
+        "st_ctime_ns": 1798712306970935030,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3436225,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798712306970935030,
+        "st_nlink": 1,
+        "st_size": 22840,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "mode": 420,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63",
+      "state": {
+        "st_ctime_ns": 1798709123628829084,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3436255,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151191050607,
+        "st_nlink": 1,
+        "st_size": 14370,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/worker_runtime_profile.py": {
+      "bytes": 14825,
+      "mode": 420,
+      "sha256": "503d77b228dc10accb06769e262120bc1217ef00cebd9a5a8aa103e5fc7a1195",
+      "state": {
+        "st_ctime_ns": 1798715902651240009,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3857974,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798715902651240009,
+        "st_nlink": 1,
+        "st_size": 14825,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/worker_subreaper_current_route_v2.py": {
+      "bytes": 6794,
+      "mode": 420,
+      "sha256": "4fdb9e574110b948802171ee56d0bfd9a9062c746b347a65562d19f696969320",
+      "state": {
+        "st_ctime_ns": 1798711286082961216,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3605365,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798711286082961216,
+        "st_nlink": 1,
+        "st_size": 6794,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "hia/tools/worker_suite.py": {
+      "bytes": 17909,
+      "mode": 420,
+      "sha256": "14362d3c7d663b0f4ff406f6a361ab5b73558e1d86da5bae29bfc43382fd81bb",
+      "state": {
+        "st_ctime_ns": 1798716877704687002,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3857972,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798716877704687002,
+        "st_nlink": 1,
+        "st_size": 17909,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "mode": 420,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+      "state": {
+        "st_ctime_ns": 1798709123630829072,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3436259,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151191050607,
+        "st_nlink": 1,
+        "st_size": 86,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "scripts/ci/prepare_worker_subreaper_runtime.sh": {
+      "bytes": 1535,
+      "mode": 493,
+      "sha256": "875cd5b0da41c7882dd150a90aa9724c3eba5deba2a3b5cbad4859083c46f863",
+      "state": {
+        "st_ctime_ns": 1798716172521760817,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3860780,
+        "st_mode": 33261,
+        "st_mtime_ns": 1798716172521760817,
+        "st_nlink": 1,
+        "st_size": 1535,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "mode": 420,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+      "state": {
+        "st_ctime_ns": 1798709123632829059,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3437283,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151240049283,
+        "st_nlink": 1,
+        "st_size": 42774,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2366,
+      "mode": 420,
+      "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d",
+      "state": {
+        "st_ctime_ns": 1798709123634829046,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3437284,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151241138602,
+        "st_nlink": 1,
+        "st_size": 2366,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 2564,
+      "mode": 420,
+      "sha256": "f32d4554ff9603b3ec4d529cdd7835022665b2cc57d405f0cce89a45bc3d017c",
+      "state": {
+        "st_ctime_ns": 1798708711269955001,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439365,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711269955001,
+        "st_nlink": 1,
+        "st_size": 2564,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "bytes": 26398,
+      "mode": 420,
+      "sha256": "9c9fa1177ca047e52ae27fc51b23f0b2637ed78566a4dd82dccb64abfde72a48",
+      "state": {
+        "st_ctime_ns": 1798708711270037344,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439367,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711270037344,
+        "st_nlink": 1,
+        "st_size": 26398,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_pidfd.rs": {
+      "bytes": 4669,
+      "mode": 420,
+      "sha256": "2a87c5ebc1cbed82c167732706a54a8919a6b11598a263af62146898a8615e5a",
+      "state": {
+        "st_ctime_ns": 1798709123637829027,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439374,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151383915895,
+        "st_nlink": 1,
+        "st_size": 4669,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_subreaper.rs": {
+      "bytes": 12613,
+      "mode": 420,
+      "sha256": "e9ae8a0564a042399c1aa09029e5f6894764d7bcee4ed1f2184c4d2e2910fc17",
+      "state": {
+        "st_ctime_ns": 1798708711270099120,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448503,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711270099120,
+        "st_nlink": 1,
+        "st_size": 12613,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_archive.hex": {
+      "bytes": 18181,
+      "mode": 420,
+      "sha256": "b7279f6f8625b9d7105dda8ef800053df09f99b299ca3c991a4e6c1791f798b7",
+      "state": {
+        "st_ctime_ns": 1798709123641829002,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439388,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151384360297,
+        "st_nlink": 1,
+        "st_size": 18181,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_binding.rs": {
+      "bytes": 3257,
+      "mode": 420,
+      "sha256": "e29d3c05f5bac5116ad031f0c63e3d93a397e016fd8a375ae897ae5af58c3bec",
+      "state": {
+        "st_ctime_ns": 1798709123643828989,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439389,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151384360297,
+        "st_nlink": 1,
+        "st_size": 3257,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_manifest.json": {
+      "bytes": 16946,
+      "mode": 420,
+      "sha256": "039c833c12b795e79ae2e9788cabaca6f05dea17edf938c1ca2cf2f9b7532e60",
+      "state": {
+        "st_ctime_ns": 1798709123646828970,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439390,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151384360297,
+        "st_nlink": 1,
+        "st_size": 16946,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "bytes": 37290,
+      "mode": 420,
+      "sha256": "88b819185718b5193553a70439ecb9ac0c92848aad43a2fc89ac63a2078f17f1",
+      "state": {
+        "st_ctime_ns": 1798708711270196852,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439444,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711270196852,
+        "st_nlink": 1,
+        "st_size": 37290,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia.rs": {
+      "bytes": 3051,
+      "mode": 420,
+      "sha256": "1e90fb8fb6aef87cbaf59cb2561844081c15b5c0c2cee41f3cd2b7f9f29cab79",
+      "state": {
+        "st_ctime_ns": 1798709123651828938,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439448,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151386045337,
+        "st_nlink": 1,
+        "st_size": 3051,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia_tests.rs": {
+      "bytes": 9870,
+      "mode": 420,
+      "sha256": "f88262de36fad5c75275d05c7ea766c4deaa1e7a3e08b46e7daf40244520c763",
+      "state": {
+        "st_ctime_ns": 1798709123654828919,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3439449,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708151386045337,
+        "st_nlink": 1,
+        "st_size": 9870,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_subreaper_hia.rs": {
+      "bytes": 3818,
+      "mode": 420,
+      "sha256": "174c917d356b2f65986142d1260cd5be954c78ac12d7642ed32ba3a6d8fa52fc",
+      "state": {
+        "st_ctime_ns": 1798708711270261072,
+        "st_dev": 51,
+        "st_gid": 1000,
+        "st_ino": 3448504,
+        "st_mode": 33188,
+        "st_mtime_ns": 1798708711270261072,
+        "st_nlink": 1,
+        "st_size": 3818,
+        "st_uid": 1000
+      },
+      "xattrs": {}
+    }
+  },
+  "source_interval_unchanged": true,
+  "status": "PASS",
+  "temporary_directory": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/tmp",
+  "tests_run": 8,
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/runners/global-controls.py\"\n    ],\n    \"created_unix_ms\": 1798729336048,\n    \"cwd\": \"/tmp/chain-hia-5708534238ec-validation\",\n    \"env_keys\": [\n      \"HIA_NATIVE_COMPILER\",\n      \"HIA_NATIVE_COMPILER_SHA256\",\n      \"HIA_TOOLCHAIN_ROOT\",\n      \"PATH\",\n      \"PYTHONDONTWRITEBYTECODE\",\n      \"RUSTC\",\n      \"RUSTUP_TOOLCHAIN\",\n      \"TMPDIR\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2cc9f84f0-13a23-4eea\",\n    \"idempotency_key\": \"worker-final-global-controls-H577-home-5708534238ec-01\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cc9f84f0-13a23-4eea\",\n    \"request_digest\": \"1f6c25a877addc6637a85843fe1eecf6347e172d6541dce6b617fb34d95da951\",\n    \"request_fingerprint\": 2264226118153133158,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2cc9f84f0-13a23-4eea\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2cc9f84f0-13a23-4eea\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "structuredContent": null
+}

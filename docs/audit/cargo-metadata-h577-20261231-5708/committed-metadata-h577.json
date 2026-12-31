@@ -1,0 +1,91 @@
+{
+  "caller": "caller15.json",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_seconds": 0.11414689299999736,
+      "error": null,
+      "label": "project-preflight",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "project-preflight.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 155,
+        "path": "project-preflight.stdout",
+        "sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-",
+        "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/v65-cold-h577-v1/current-verified-v3",
+        "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/v65-cold-h577-v1/committed-metadata-h577-v1"
+      ],
+      "elapsed_seconds": 0.4147662410105113,
+      "error": null,
+      "label": "caller15",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "caller15.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 5889,
+        "path": "caller15.stdout",
+        "sha256": "5d930a8e841d9d6d24bdca299adc3aa931b3ae80051601525239fe1a842fb09e"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "scripts/ci/run_current_cargo_metadata_v65.py",
+        "--mode",
+        "local",
+        "--head",
+        "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+        "--root",
+        "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/v65-cold-h577-v1/current-verified-v3",
+        "--historical-root",
+        "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/v65-cold-h577-v1/historical-v3",
+        "--cargo-home",
+        "/home/qian-qi/.cargo",
+        "--output",
+        "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/v65-cold-h577-v1/committed-metadata-h577-v1/gate"
+      ],
+      "elapsed_seconds": 225.44911806701566,
+      "error": null,
+      "label": "formal-gate",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "formal-gate.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 48,
+        "path": "formal-gate.stdout",
+        "sha256": "a469e6b5f819af0990c359ec774c81659341c28c5f4ea2d67adacd804db7d820"
+      }
+    }
+  ],
+  "finite_visibility_supplement": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/v65-cold-h577-v1/retained-support-recovery-v2/report.json",
+  "gate": "gate/gate.json",
+  "head": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+  "hosted_execution": false,
+  "network_cold_download_qualified": false,
+  "original_H_preparer_offline_passed": false,
+  "schema": "trnm.v65.actual-H.committed-metadata.wrapper.v1",
+  "source_acquisition": "Authenticated GitHub complete commit pack plus finite genuine local object cache",
+  "source_edited": false,
+  "status": "PASS_EXACT_H_LOCAL_COMMITTED_METADATA"
+}

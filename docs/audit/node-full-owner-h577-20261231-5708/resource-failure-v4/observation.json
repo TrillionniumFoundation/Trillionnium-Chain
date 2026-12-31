@@ -1,0 +1,30 @@
+{
+  "executed_head": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+  "final_unittest_error_count": null,
+  "job_id": "1a2cc75f3ac-13a23-4cfe",
+  "observed_error_labels": 3,
+  "observed_started_methods": 3,
+  "raw_files": [
+    {
+      "bytes": 0,
+      "path": "/tmp/chain-hia-5708534238ec-node-full-owner-v2-v4.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "bytes": 4096,
+      "path": "/tmp/chain-hia-5708534238ec-node-full-owner-v2-v4.stderr.raw",
+      "sha256": "3ddb941599d5f50e602fdf028c139b14135c2f893b2665dc4aa2be55a0147f49",
+      "text": "test_current_owner_commit_rollback_and_independent_membership (hia.tests.test_node_history_persistent_full_owner_current_v2.NodeHistoryPersistentFullOwnerCurrentV2.test_current_owner_commit_rollback_and_independent_membership) ... ERROR\ntest_actual_current_reorg_lifecycle_rows (hia.tests.test_node_history_reorg_lifecycle_selection_current_v2.NodeHistoryReorgLifecycleSelectionCurrentV2.test_actual_current_reorg_lifecycle_rows) ... ERROR\ntest_current_same_transaction_commit_and_refusals (hia.tests.test_node_history_reorg_lifecycle_live_current_v2.NodeHistoryReorgLifecycleLiveCurrentV2.test_current_same_transaction_commit_and_refusals) ... ERROR\n\n======================================================================\nERROR: test_current_owner_commit_rollback_and_independent_membership (hia.tests.test_node_history_persistent_full_owner_current_v2.NodeHistoryPersistentFullOwnerCurrentV2.test_current_owner_commit_rollback_and_independent_membership)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_persistent_full_owner_current_v2.py\", line 129, in test_current_owner_commit_rollback_and_independent_membership\n    workspace, overlay = make_overlay(directory)\n                         ~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_persistent_full_owner_current_v2.py\", line 55, in make_overlay\n    retained.exact_sources()\n    ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py\", line 916, in exact_sources\n    historical = retain_historical(ROOT)\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py\", line 890, in retain_historical\n    archive.extractall(view, filter=\"data\")\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/tarfile.py\", line 2445, in extractall\n    self._extract_one(tarinfo, path, set_attrs=not tarinfo.isdir(),\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                      numeric_owner=numeric_owner,\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                      filter_function=filter_function)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/tarfile.py\", line 2555, in _extract_one\n    self._handle_fatal_error(e)\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/tarfile.py\", line 2549, in _extract_one\n    self._extract_member(tarinfo, os.path.join(path, tarinfo.name),\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                         set_attrs=set_attrs,\n                         ^^^^^^^^^^^^^^^^^^^^\n                         numeric_owner=numeric_owner,\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                         filter_function=filter_function,\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                         extraction_root=path)\n                         ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/tarfile.py\", line 2638, in _extract_member\n    self.makefile(tarinfo, targetpath)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/tarfile.py\", line 2687, in makefile\n    with bltn_open(targetpath, \"wb\") as target:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^\nOSError: [Errno 122] Disk quota exceeded\n\n======================================================================\nERROR: test_actual_current_reorg_lifecycle_rows (hia.tests.test_node_history_reorg_lifecycle_selection_current_v2.NodeHistoryReorgLifecycleSelectionCurrentV2.test_actual_current_reorg_lifecycle_rows)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_selection_current_v2.py\", line 88, in test_actual_current_reorg_lifecycle_rows\n    workspace, staged = overlay(directory)\n     "
+    }
+  ],
+  "reason": "Retained stderr is exactly 4096 bytes and ends within traceback; no final Ran N or final unittest summary was observed. First complete failure is Errno 122 during authentic historical source archive extraction. Wrapper final JSON write also failed with Errno 122 and left zero bytes.",
+  "rerun_policy": "A later complete native retry requires restored resources, unchanged original three methods/helpers/time limits, and distinct raw/result filenames; never relabel v4.",
+  "result_file": {
+    "bytes": 0,
+    "path": "/tmp/chain-hia-5708534238ec-node-full-owner-v2-v4.result.json"
+  },
+  "schema": "trnm.node-H-v4-quota-failure-observation.v1",
+  "status": "RESOURCE_FAILURE_WITH_INCOMPLETE_RAW_SUMMARY",
+  "testsRun": null
+}

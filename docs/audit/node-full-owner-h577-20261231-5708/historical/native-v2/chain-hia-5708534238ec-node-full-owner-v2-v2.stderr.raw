@@ -1,0 +1,68 @@
+test_current_owner_commit_rollback_and_independent_membership (hia.tests.test_node_history_persistent_full_owner_current_v2.NodeHistoryPersistentFullOwnerCurrentV2.test_current_owner_commit_rollback_and_independent_membership) ... ERROR
+test_actual_current_reorg_lifecycle_rows (hia.tests.test_node_history_reorg_lifecycle_selection_current_v2.NodeHistoryReorgLifecycleSelectionCurrentV2.test_actual_current_reorg_lifecycle_rows) ... ERROR
+test_current_same_transaction_commit_and_refusals (hia.tests.test_node_history_reorg_lifecycle_live_current_v2.NodeHistoryReorgLifecycleLiveCurrentV2.test_current_same_transaction_commit_and_refusals) ... ERROR
+
+======================================================================
+ERROR: test_current_owner_commit_rollback_and_independent_membership (hia.tests.test_node_history_persistent_full_owner_current_v2.NodeHistoryPersistentFullOwnerCurrentV2.test_current_owner_commit_rollback_and_independent_membership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_persistent_full_owner_current_v2.py", line 128, in test_current_owner_commit_rollback_and_independent_membership
+    workspace, overlay = make_overlay(directory)
+                         ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_persistent_full_owner_current_v2.py", line 62, in make_overlay
+    policy = retained.execute([*git, "archive", "--format=tar", head, "config/pon"], timeout=30).stdout
+             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 114, in execute
+    return row.execute(arguments, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_settlement_schema_read.py", line 27, in execute
+    raise ValueError(answer.stderr.decode(errors="replace"))
+ValueError: warning: lazy fetching disabled; some objects may not be available
+fatal: could not fetch 6b1822543306b516e8f2ab82409e2d9b14fd1f46 from promisor remote
+
+
+======================================================================
+ERROR: test_actual_current_reorg_lifecycle_rows (hia.tests.test_node_history_reorg_lifecycle_selection_current_v2.NodeHistoryReorgLifecycleSelectionCurrentV2.test_actual_current_reorg_lifecycle_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_selection_current_v2.py", line 88, in test_actual_current_reorg_lifecycle_rows
+    workspace, staged = overlay(directory)
+                        ~~~~~~~^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_selection_current_v2.py", line 49, in overlay
+    raw = owner.retained.execute([*git, "archive", "--format=tar", revision, *paths], timeout=45).stdout
+          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 114, in execute
+    return row.execute(arguments, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_settlement_schema_read.py", line 27, in execute
+    raise ValueError(answer.stderr.decode(errors="replace"))
+ValueError: warning: lazy fetching disabled; some objects may not be available
+fatal: could not fetch 6b1822543306b516e8f2ab82409e2d9b14fd1f46 from promisor remote
+
+
+======================================================================
+ERROR: test_current_same_transaction_commit_and_refusals (hia.tests.test_node_history_reorg_lifecycle_live_current_v2.NodeHistoryReorgLifecycleLiveCurrentV2.test_current_same_transaction_commit_and_refusals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_live_current_v2.py", line 47, in test_current_same_transaction_commit_and_refusals
+    workspace, pinned = make_overlay(directory)
+                        ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_live_current_v2.py", line 23, in make_overlay
+    workspace, unchanged = prior.overlay(directory)
+                           ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_node_history_reorg_lifecycle_selection_current_v2.py", line 49, in overlay
+    raw = owner.retained.execute([*git, "archive", "--format=tar", revision, *paths], timeout=45).stdout
+          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/node_history_full_owner_current_reference_v2.py", line 114, in execute
+    return row.execute(arguments, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-node-owner-current-v2/hia/tests/test_settlement_schema_read.py", line 27, in execute
+    raise ValueError(answer.stderr.decode(errors="replace"))
+ValueError: warning: lazy fetching disabled; some objects may not be available
+fatal: could not fetch 6b1822543306b516e8f2ab82409e2d9b14fd1f46 from promisor remote
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 7.684s
+
+FAILED (errors=3)

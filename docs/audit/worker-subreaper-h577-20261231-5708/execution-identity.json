@@ -1,0 +1,94 @@
+{
+  "actual_partition_plans": [
+    "legacy-six-v1",
+    "split-bench-v1",
+    "split-general-v1",
+    "split-general-settlement-v1",
+    "split-general-state-import-v1",
+    "split-general-da-v1",
+    "split-general-worker-v1",
+    "split-heavy-components-v1",
+    "split-da-tensor-readback-v1",
+    "split-repeat-timeout-v1",
+    "split-general-release-sqlite-v1",
+    "split-da-settlement-margin-v1",
+    "split-late-settlement-margin-v1",
+    "split-da-cell-content-margin-v1",
+    "split-sqlite-held-node-margin-v1",
+    "split-checkpoint-model-history-margin-v1",
+    "split-release-finality-margin-v1",
+    "split-sqlite-node-cold-margin-v1",
+    "split-pq-root-margin-v1",
+    "split-pq-release-rotation-margin-v1",
+    "split-state-import-snapshot-margin-v1"
+  ],
+  "actual_routed_catalogue_count": 4032,
+  "actual_worker_mount_namespace": 4026533120,
+  "actual_worker_parent_pid": 1395367,
+  "actual_worker_pid": 1395368,
+  "catalogue_is_discovery_not_executed_tests": true,
+  "control_module_counts": {
+    "hia.tests.test_node_history_current_route_lifecycle_v1": 4,
+    "hia.tests.test_worker_runtime_profile": 8,
+    "hia.tests.test_worker_subreaper_consumer_current_v2": 8,
+    "hia.tests.test_worker_subreaper_current_route_v2": 13,
+    "hia.tests.test_worker_subreaper_current_v2": 15
+  },
+  "evidence_commit_is_separate": true,
+  "executed_control_count": 48,
+  "execution_head": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+  "historical_native_and_ordinary_execution_head": "357ab8ad36cc02eefd38143b27a4af49d367ce35",
+  "historical_ordinary_counts": {
+    "default": {
+      "flush_bounded_runtime": 5,
+      "private_submit_stdio": 5,
+      "total": 447,
+      "unit": 437
+    },
+    "selected": {
+      "flush_bounded_runtime": 5,
+      "private_submit_stdio": 5,
+      "total": 449,
+      "unit": 439
+    }
+  },
+  "historical_runs_reexecuted_at_h": false,
+  "jobs": [
+    {
+      "exit_code": 0,
+      "job_id": "1a2cc6093bc-13a23-4bbc",
+      "output_complete": true,
+      "output_durable": true,
+      "role": "committed-readback",
+      "state": "succeeded"
+    },
+    {
+      "exit_code": 0,
+      "job_id": "1a2cc9f84f0-13a23-4eea",
+      "output_complete": true,
+      "output_durable": true,
+      "role": "global-controls",
+      "state": "succeeded"
+    },
+    {
+      "exit_code": 0,
+      "job_id": "1a2cc9f9102-13a23-4eec",
+      "output_complete": true,
+      "output_durable": true,
+      "role": "isolated-worker-eight",
+      "state": "succeeded"
+    }
+  ],
+  "later_evidence_head_must_be_read_back_separately": true,
+  "native_output_count": 2,
+  "parent_mount_namespace": 4026531832,
+  "partition_plan_count": 21,
+  "producer_source_count": 102,
+  "qualification_source_count": 8385,
+  "schema": "trnm.worker-subreaper-final-h-execution-identity.v1",
+  "separately_executed_worker_method_count": 8,
+  "source_execution_reports_relabelled": false,
+  "whole_chain_native": false,
+  "whole_worker_native": false,
+  "worker_methods_overlap_eight_consumer_controls": true
+}

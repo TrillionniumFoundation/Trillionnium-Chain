@@ -1,0 +1,18 @@
+test_actual_original_full_width_and_bounded_constructor (hia.tests.test_mempool_lane_configuration_projection.NativeMempoolLaneConfigurationTests.test_actual_original_full_width_and_bounded_constructor) ... FAIL
+
+======================================================================
+FAIL: test_actual_original_full_width_and_bounded_constructor (hia.tests.test_mempool_lane_configuration_projection.NativeMempoolLaneConfigurationTests.test_actual_original_full_width_and_bounded_constructor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/test_mempool_lane_configuration_projection.py", line 116, in test_actual_original_full_width_and_bounded_constructor
+    expected = reference(rows)
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/test_mempool_lane_configuration_projection.py", line 85, in reference
+    source = original_projection()
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/test_mempool_lane_configuration_projection.py", line 40, in original_projection
+    raise AssertionError("Complete original M05 source identity differs")
+AssertionError: Complete original M05 source identity differs
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

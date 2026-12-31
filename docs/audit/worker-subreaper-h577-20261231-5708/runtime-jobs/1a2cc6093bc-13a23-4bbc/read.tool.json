@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2cc6093bc-13a23-4bbc\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22737461747573223a202250415353222c202268656164223a202235373763623334643037613563346137346534343739366563303138663237656633643933643364222c2022686973746f726963616c5f7175616c696669636174696f6e5f68656164223a202233353761623861643336636330326565666433383134336232376134616634396433363763653335222c2022736f757263655f636f756e74223a203130322c20226e61746976655f6f75747075745f636f756e74223a20322c2022636f6d6d69747465645f736f757263655f7665726966696564223a20747275657d0a\",\n    \"eof\": true,\n    \"next_offset\": 230,\n    \"offset\": 0,\n    \"size\": 230,\n    \"text\": \"{\\\"status\\\": \\\"PASS\\\", \\\"head\\\": \\\"577cb34d07a5c4a74e44796ec018f27ef3d93d3d\\\", \\\"historical_qualification_head\\\": \\\"357ab8ad36cc02eefd38143b27a4af49d367ce35\\\", \\\"source_count\\\": 102, \\\"native_output_count\\\": 2, \\\"committed_source_verified\\\": true}\\n\"\n  }\n}",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "structuredContent": null
+}

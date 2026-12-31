@@ -1,0 +1,1381 @@
+{
+  "all_payload_bytes_verified_after_packaging": true,
+  "archive": {
+    "bytes": 6663443,
+    "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/package-v1/chain-worker-subreaper-H577-final-evidence-5708534238ec-v1.zip",
+    "sha256": "a243a5d6871045bfd251b2212e0ccd51b81aa5b8bed93b0d7dc7997501a1655f"
+  },
+  "central_source_head_unchanged": true,
+  "discovered_catalogue_count": 4032,
+  "executed_controls": 48,
+  "executed_worker_methods": 8,
+  "file_count": 93,
+  "files": [
+    {
+      "bytes": 104810,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/committed-readback/report.json",
+      "retained_source": {
+        "bytes": 104810,
+        "ctime_ns": 1798725212824914945,
+        "device": 51,
+        "inode": 4283237,
+        "mode": "0600",
+        "mtime_ns": 1798725212824914945,
+        "path": "/tmp/chain-subreaper-committed-readback-5708534238ec-01/report.json",
+        "sha256": "c8acd3bbfc8d520238eee8e72a73d41a1bbf9abfc062879cd61e41961382408e"
+      },
+      "sha256": "c8acd3bbfc8d520238eee8e72a73d41a1bbf9abfc062879cd61e41961382408e"
+    },
+    {
+      "bytes": 114754,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/committed-readback/verify-existing.json",
+      "retained_source": {
+        "bytes": 114754,
+        "ctime_ns": 1798725212820577713,
+        "device": 51,
+        "inode": 4283236,
+        "mode": "0600",
+        "mtime_ns": 1798725212820577713,
+        "path": "/tmp/chain-subreaper-committed-readback-5708534238ec-01/verify-existing.json",
+        "sha256": "400fb82724f17614c3bf0266f00918b4a86147188bed67972f1cc176d6214b1d"
+      },
+      "sha256": "400fb82724f17614c3bf0266f00918b4a86147188bed67972f1cc176d6214b1d"
+    },
+    {
+      "bytes": 524730,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/actual-routed-catalogue.json",
+      "retained_source": {
+        "bytes": 524730,
+        "ctime_ns": 1798729343518006538,
+        "device": 66306,
+        "inode": 28707302,
+        "mode": "0600",
+        "mtime_ns": 1798729343518006538,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/actual-routed-catalogue.json",
+        "sha256": "14d056ee806764f93a03d6821604edf66e7c039eb3e28945f5c15be5a2d52f0d"
+      },
+      "sha256": "14d056ee806764f93a03d6821604edf66e7c039eb3e28945f5c15be5a2d52f0d"
+    },
+    {
+      "bytes": 22734989,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/complete-partition-closure.json",
+      "retained_source": {
+        "bytes": 22734989,
+        "ctime_ns": 1798729343567000923,
+        "device": 66306,
+        "inode": 28707303,
+        "mode": "0600",
+        "mtime_ns": 1798729343567000923,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/complete-partition-closure.json",
+        "sha256": "04100b603b9b1a341cced5f3ff47063455f6319e5bb93710574a98babe46b7f5"
+      },
+      "sha256": "04100b603b9b1a341cced5f3ff47063455f6319e5bb93710574a98babe46b7f5"
+    },
+    {
+      "bytes": 1070084,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/complete-source-after.json",
+      "retained_source": {
+        "bytes": 1070084,
+        "ctime_ns": 1798729353017216989,
+        "device": 66306,
+        "inode": 28711171,
+        "mode": "0600",
+        "mtime_ns": 1798729353017216989,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/complete-source-after.json",
+        "sha256": "743f321b6c9414c00179ff06e5e43128ffcd606499d333357783acd290763bd2"
+      },
+      "sha256": "743f321b6c9414c00179ff06e5e43128ffcd606499d333357783acd290763bd2"
+    },
+    {
+      "bytes": 1070084,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/complete-source-before.json",
+      "retained_source": {
+        "bytes": 1070084,
+        "ctime_ns": 1798729338281192694,
+        "device": 66306,
+        "inode": 28707077,
+        "mode": "0600",
+        "mtime_ns": 1798729338281192694,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/complete-source-before.json",
+        "sha256": "743f321b6c9414c00179ff06e5e43128ffcd606499d333357783acd290763bd2"
+      },
+      "sha256": "743f321b6c9414c00179ff06e5e43128ffcd606499d333357783acd290763bd2"
+    },
+    {
+      "bytes": 1391349,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/complete-source-physical-after.json",
+      "retained_source": {
+        "bytes": 1391349,
+        "ctime_ns": 1798729352994650011,
+        "device": 66306,
+        "inode": 28711074,
+        "mode": "0600",
+        "mtime_ns": 1798729352994650011,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/complete-source-physical-after.json",
+        "sha256": "edfa1ab64dd124477e6f2afa539395c444f82122a9a4d67a9f1afebea6ce721e"
+      },
+      "sha256": "edfa1ab64dd124477e6f2afa539395c444f82122a9a4d67a9f1afebea6ce721e"
+    },
+    {
+      "bytes": 1391349,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/complete-source-physical-before.json",
+      "retained_source": {
+        "bytes": 1391349,
+        "ctime_ns": 1798729338285181536,
+        "device": 66306,
+        "inode": 28707078,
+        "mode": "0600",
+        "mtime_ns": 1798729338285181536,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/complete-source-physical-before.json",
+        "sha256": "edfa1ab64dd124477e6f2afa539395c444f82122a9a4d67a9f1afebea6ce721e"
+      },
+      "sha256": "edfa1ab64dd124477e6f2afa539395c444f82122a9a4d67a9f1afebea6ce721e"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/preflight.stderr.raw",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729336834580369,
+        "device": 66306,
+        "inode": 28707074,
+        "mode": "0600",
+        "mtime_ns": 1798729336834580369,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/preflight.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/preflight.stdout.raw",
+      "retained_source": {
+        "bytes": 155,
+        "ctime_ns": 1798729336834580369,
+        "device": 66306,
+        "inode": 28707073,
+        "mode": "0600",
+        "mtime_ns": 1798729336834580369,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/preflight.stdout.raw",
+        "sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16"
+      },
+      "sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16"
+    },
+    {
+      "bytes": 11361,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/report.json",
+      "retained_source": {
+        "bytes": 11361,
+        "ctime_ns": 1798729353024139288,
+        "device": 66306,
+        "inode": 28711174,
+        "mode": "0600",
+        "mtime_ns": 1798729353024139288,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/report.json",
+        "sha256": "0204e6a709b52c8099d0ac72542c98fa6fe4564b201c7abbd5130d5ad15a0753"
+      },
+      "sha256": "0204e6a709b52c8099d0ac72542c98fa6fe4564b201c7abbd5130d5ad15a0753"
+    },
+    {
+      "bytes": 466,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_launcher_exit_race_closes_pidfd_and_preserves_launch_failure/launch-race.json",
+      "retained_source": {
+        "bytes": 466,
+        "ctime_ns": 1798729351505345780,
+        "device": 66306,
+        "inode": 28708386,
+        "mode": "0600",
+        "mtime_ns": 1798729351505345780,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_launcher_exit_race_closes_pidfd_and_preserves_launch_failure/launch-race.json",
+        "sha256": "5100fd49acac28c1420aab9d947a274a55bc4c350c95e3c2e0217dfb92efd9af"
+      },
+      "sha256": "5100fd49acac28c1420aab9d947a274a55bc4c350c95e3c2e0217dfb92efd9af"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_launcher_exit_race_closes_pidfd_and_preserves_launch_failure/runtime-profile/extract.stderr",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351457850611,
+        "device": 66306,
+        "inode": 28707315,
+        "mode": "0600",
+        "mtime_ns": 1798729351457850611,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_launcher_exit_race_closes_pidfd_and_preserves_launch_failure/runtime-profile/extract.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_launcher_exit_race_closes_pidfd_and_preserves_launch_failure/runtime-profile/extract.stdout",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351457850611,
+        "device": 66306,
+        "inode": 28707312,
+        "mode": "0600",
+        "mtime_ns": 1798729351457850611,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_launcher_exit_race_closes_pidfd_and_preserves_launch_failure/runtime-profile/extract.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 266,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/changed-input-refused.json",
+      "retained_source": {
+        "bytes": 266,
+        "ctime_ns": 1798729351629252469,
+        "device": 66306,
+        "inode": 28708782,
+        "mode": "0600",
+        "mtime_ns": 1798729351629252469,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/changed-input-refused.json",
+        "sha256": "f562ecb33e783399b91c8faf48ad1c609d3f0f3fb768d64aa31d4ec15b274926"
+      },
+      "sha256": "f562ecb33e783399b91c8faf48ad1c609d3f0f3fb768d64aa31d4ec15b274926"
+    },
+    {
+      "bytes": 166,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/launch.json",
+      "retained_source": {
+        "bytes": 166,
+        "ctime_ns": 1798729351614401325,
+        "device": 66306,
+        "inode": 28708781,
+        "mode": "0600",
+        "mtime_ns": 1798729351614401325,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/launch.json",
+        "sha256": "f758845b86b4c8d3cd1ce61c441f8feca783875f0bec0feff44829d6d2497ead"
+      },
+      "sha256": "f758845b86b4c8d3cd1ce61c441f8feca783875f0bec0feff44829d6d2497ead"
+    },
+    {
+      "bytes": 2617,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/receipt.json",
+      "retained_source": {
+        "bytes": 2617,
+        "ctime_ns": 1798729351596152461,
+        "device": 66306,
+        "inode": 28708780,
+        "mode": "0600",
+        "mtime_ns": 1798729351596152461,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/receipt.json",
+        "sha256": "e97808f3d819170f542fca60f06d669e2f920da861dcb7824e3358cbaadc1110"
+      },
+      "sha256": "e97808f3d819170f542fca60f06d669e2f920da861dcb7824e3358cbaadc1110"
+    },
+    {
+      "bytes": 7565,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/request.json",
+      "retained_source": {
+        "bytes": 7565,
+        "ctime_ns": 1798729351532677453,
+        "device": 66306,
+        "inode": 28708776,
+        "mode": "0600",
+        "mtime_ns": 1798729351532677453,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/request.json",
+        "sha256": "a75f29ebed957f80f5f078ac6f17ee620081265ee97d4f40a844be43d06cacc3"
+      },
+      "sha256": "a75f29ebed957f80f5f078ac6f17ee620081265ee97d4f40a844be43d06cacc3"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/runtime-profile/extract.stderr",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351506863020,
+        "device": 66306,
+        "inode": 28708396,
+        "mode": "0600",
+        "mtime_ns": 1798729351506863020,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/runtime-profile/extract.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/runtime-profile/extract.stdout",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351506863020,
+        "device": 66306,
+        "inode": 28708395,
+        "mode": "0600",
+        "mtime_ns": 1798729351506863020,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/runtime-profile/extract.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/stderr",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351532677453,
+        "device": 66306,
+        "inode": 28708779,
+        "mode": "0600",
+        "mtime_ns": 1798729351532677453,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/stdout",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351532677453,
+        "device": 66306,
+        "inode": 28708778,
+        "mode": "0600",
+        "mtime_ns": 1798729351532677453,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_modified_mounted_input_cannot_reuse_a_valid_receipt/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_other_worker_modules_keep_their_actual_direct_process/stderr",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351629252469,
+        "device": 66306,
+        "inode": 28708786,
+        "mode": "0600",
+        "mtime_ns": 1798729351629252469,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_other_worker_modules_keep_their_actual_direct_process/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_other_worker_modules_keep_their_actual_direct_process/stdout",
+      "retained_source": {
+        "bytes": 8,
+        "ctime_ns": 1798729351633895183,
+        "device": 66306,
+        "inode": 28708784,
+        "mode": "0600",
+        "mtime_ns": 1798729351633895183,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_other_worker_modules_keep_their_actual_direct_process/stdout",
+        "sha256": "af4f0ae4594253b261e4563f79b95e8c56c2cf623274a469ec26be299af619cc"
+      },
+      "sha256": "af4f0ae4594253b261e4563f79b95e8c56c2cf623274a469ec26be299af619cc"
+    },
+    {
+      "bytes": 21,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_package_and_loader_override_refusals_precede_execution/wrong.deb",
+      "retained_source": {
+        "bytes": 21,
+        "ctime_ns": 1798729351637167132,
+        "device": 66306,
+        "inode": 28708788,
+        "mode": "0600",
+        "mtime_ns": 1798729351637167132,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_package_and_loader_override_refusals_precede_execution/wrong.deb",
+        "sha256": "ba8145f076cd8b5b08114a7abe39e05be6ad9fd9fd0c32d7097191e485302855"
+      },
+      "sha256": "ba8145f076cd8b5b08114a7abe39e05be6ad9fd9fd0c32d7097191e485302855"
+    },
+    {
+      "bytes": 166,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/launch.json",
+      "retained_source": {
+        "bytes": 166,
+        "ctime_ns": 1798729351749122779,
+        "device": 66306,
+        "inode": 28708901,
+        "mode": "0600",
+        "mtime_ns": 1798729351749122779,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/launch.json",
+        "sha256": "88acfc62c2ea1ce8e1c37bfdfff8d3b268732f24ef2c9ad007f20a49cc1671af"
+      },
+      "sha256": "88acfc62c2ea1ce8e1c37bfdfff8d3b268732f24ef2c9ad007f20a49cc1671af"
+    },
+    {
+      "bytes": 2617,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/receipt.json",
+      "retained_source": {
+        "bytes": 2617,
+        "ctime_ns": 1798729351736623770,
+        "device": 66306,
+        "inode": 28708900,
+        "mode": "0600",
+        "mtime_ns": 1798729351736623770,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/receipt.json",
+        "sha256": "ff7488be7f3a039c5b2330f07f6b113dd2fd8bd6043d501bb8031b05210572fa"
+      },
+      "sha256": "ff7488be7f3a039c5b2330f07f6b113dd2fd8bd6043d501bb8031b05210572fa"
+    },
+    {
+      "bytes": 7565,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/request.json",
+      "retained_source": {
+        "bytes": 7565,
+        "ctime_ns": 1798729351665950655,
+        "device": 66306,
+        "inode": 28708897,
+        "mode": "0600",
+        "mtime_ns": 1798729351665950655,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/request.json",
+        "sha256": "b5e765c4ee58e0febbd4f569c354afba59458f43a9298263d95c88e246dc84c6"
+      },
+      "sha256": "b5e765c4ee58e0febbd4f569c354afba59458f43a9298263d95c88e246dc84c6"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/runtime-profile/extract.stderr",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351639896702,
+        "device": 66306,
+        "inode": 28708792,
+        "mode": "0600",
+        "mtime_ns": 1798729351639896702,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/runtime-profile/extract.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/runtime-profile/extract.stdout",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351639896702,
+        "device": 66306,
+        "inode": 28708791,
+        "mode": "0600",
+        "mtime_ns": 1798729351639896702,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/runtime-profile/extract.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/stderr",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351665950655,
+        "device": 66306,
+        "inode": 28708899,
+        "mode": "0600",
+        "mtime_ns": 1798729351665950655,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/stdout",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351665950655,
+        "device": 66306,
+        "inode": 28708898,
+        "mode": "0600",
+        "mtime_ns": 1798729351665950655,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 28064,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/validated.json",
+      "retained_source": {
+        "bytes": 28064,
+        "ctime_ns": 1798729351761256019,
+        "device": 66306,
+        "inode": 28708903,
+        "mode": "0600",
+        "mtime_ns": 1798729351761256019,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_child_identity_and_host_libraries_remain_bound/validated.json",
+        "sha256": "6729df8792759c85d83f0beb5af36bdb4da4e38cb88943ddf3c62d0ffdb21653"
+      },
+      "sha256": "6729df8792759c85d83f0beb5af36bdb4da4e38cb88943ddf3c62d0ffdb21653"
+    },
+    {
+      "bytes": 166,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_nonzero_exit_is_retained/launch.json",
+      "retained_source": {
+        "bytes": 166,
+        "ctime_ns": 1798729351873982225,
+        "device": 66306,
+        "inode": 28709202,
+        "mode": "0600",
+        "mtime_ns": 1798729351873982225,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_nonzero_exit_is_retained/launch.json",
+        "sha256": "9d91033372561c263aa82cec3fdddcb600712e126aae1121fc5a642cd68cd058"
+      },
+      "sha256": "9d91033372561c263aa82cec3fdddcb600712e126aae1121fc5a642cd68cd058"
+    },
+    {
+      "bytes": 2617,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_nonzero_exit_is_retained/receipt.json",
+      "retained_source": {
+        "bytes": 2617,
+        "ctime_ns": 1798729351860688856,
+        "device": 66306,
+        "inode": 28709201,
+        "mode": "0600",
+        "mtime_ns": 1798729351860688856,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_nonzero_exit_is_retained/receipt.json",
+        "sha256": "61bb5540fdaea46535e6d7c049d5505f1011063f31adde1e7e89408974540e87"
+      },
+      "sha256": "61bb5540fdaea46535e6d7c049d5505f1011063f31adde1e7e89408974540e87"
+    },
+    {
+      "bytes": 7565,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_nonzero_exit_is_retained/request.json",
+      "retained_source": {
+        "bytes": 7565,
+        "ctime_ns": 1798729351790627522,
+        "device": 66306,
+        "inode": 28709198,
+        "mode": "0600",
+        "mtime_ns": 1798729351790627522,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_nonzero_exit_is_retained/request.json",
+        "sha256": "05d43315bf5c05d3b752b5d7858669c2f3ca8853eab1beac48be1866b44afbd2"
+      },
+      "sha256": "05d43315bf5c05d3b752b5d7858669c2f3ca8853eab1beac48be1866b44afbd2"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_nonzero_exit_is_retained/runtime-profile/extract.stderr",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351762927852,
+        "device": 66306,
+        "inode": 28708915,
+        "mode": "0600",
+        "mtime_ns": 1798729351762927852,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_nonzero_exit_is_retained/runtime-profile/extract.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_nonzero_exit_is_retained/runtime-profile/extract.stdout",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351762927852,
+        "device": 66306,
+        "inode": 28708914,
+        "mode": "0600",
+        "mtime_ns": 1798729351762927852,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_nonzero_exit_is_retained/runtime-profile/extract.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_nonzero_exit_is_retained/stderr",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351790627522,
+        "device": 66306,
+        "inode": 28709200,
+        "mode": "0600",
+        "mtime_ns": 1798729351790627522,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_nonzero_exit_is_retained/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_real_nonzero_exit_is_retained/stdout",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351790627522,
+        "device": 66306,
+        "inode": 28709199,
+        "mode": "0600",
+        "mtime_ns": 1798729351790627522,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_real_nonzero_exit_is_retained/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 107,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_second_pipe_failure_closes_the_first_real_descriptors/pipe-failure.json",
+      "retained_source": {
+        "bytes": 107,
+        "ctime_ns": 1798729351919318302,
+        "device": 66306,
+        "inode": 28709586,
+        "mode": "0600",
+        "mtime_ns": 1798729351919318302,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_second_pipe_failure_closes_the_first_real_descriptors/pipe-failure.json",
+        "sha256": "bb915b186d4404fd2d70e7520d9345eeab9c53eafe29d6786fc925606d4cdc68"
+      },
+      "sha256": "bb915b186d4404fd2d70e7520d9345eeab9c53eafe29d6786fc925606d4cdc68"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_second_pipe_failure_closes_the_first_real_descriptors/runtime-profile/extract.stderr",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351884958748,
+        "device": 66306,
+        "inode": 28709217,
+        "mode": "0600",
+        "mtime_ns": 1798729351884958748,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_second_pipe_failure_closes_the_first_real_descriptors/runtime-profile/extract.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_second_pipe_failure_closes_the_first_real_descriptors/runtime-profile/extract.stdout",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351884958748,
+        "device": 66306,
+        "inode": 28709215,
+        "mode": "0600",
+        "mtime_ns": 1798729351884958748,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_second_pipe_failure_closes_the_first_real_descriptors/runtime-profile/extract.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 166,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/launch.json",
+      "retained_source": {
+        "bytes": 166,
+        "ctime_ns": 1798729352029225669,
+        "device": 66306,
+        "inode": 28711070,
+        "mode": "0600",
+        "mtime_ns": 1798729352029225669,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/launch.json",
+        "sha256": "9c521d9ec97c9f4f07e23bc259d54c1e7fbdde21d7acd2b85d117ef2da93127d"
+      },
+      "sha256": "9c521d9ec97c9f4f07e23bc259d54c1e7fbdde21d7acd2b85d117ef2da93127d"
+    },
+    {
+      "bytes": 2617,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/receipt.json",
+      "retained_source": {
+        "bytes": 2617,
+        "ctime_ns": 1798729352011666787,
+        "device": 66306,
+        "inode": 28711068,
+        "mode": "0600",
+        "mtime_ns": 1798729352011666787,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/receipt.json",
+        "sha256": "ce3e6ae43106d405a32955c1c6630241e356987f9b60bbc7890fd49f189933fd"
+      },
+      "sha256": "ce3e6ae43106d405a32955c1c6630241e356987f9b60bbc7890fd49f189933fd"
+    },
+    {
+      "bytes": 32,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/refusals.json",
+      "retained_source": {
+        "bytes": 32,
+        "ctime_ns": 1798729352105519540,
+        "device": 66306,
+        "inode": 28711073,
+        "mode": "0600",
+        "mtime_ns": 1798729352105519540,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/refusals.json",
+        "sha256": "fc6bb2fed462d3ad7a4c8a98a69bafd6aa66941e5529a3eaedcad311760ef127"
+      },
+      "sha256": "fc6bb2fed462d3ad7a4c8a98a69bafd6aa66941e5529a3eaedcad311760ef127"
+    },
+    {
+      "bytes": 7565,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/request.json",
+      "retained_source": {
+        "bytes": 7565,
+        "ctime_ns": 1798729351947003317,
+        "device": 66306,
+        "inode": 28710934,
+        "mode": "0600",
+        "mtime_ns": 1798729351947003317,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/request.json",
+        "sha256": "8b56df241b96c5597390873dad129721dee9e9015680290eb2e675afcac9f230"
+      },
+      "sha256": "8b56df241b96c5597390873dad129721dee9e9015680290eb2e675afcac9f230"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/runtime-profile/extract.stderr",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351920967865,
+        "device": 66306,
+        "inode": 28709593,
+        "mode": "0600",
+        "mtime_ns": 1798729351920967865,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/runtime-profile/extract.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/runtime-profile/extract.stdout",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351920967865,
+        "device": 66306,
+        "inode": 28709592,
+        "mode": "0600",
+        "mtime_ns": 1798729351920967865,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/runtime-profile/extract.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/stderr",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351947003317,
+        "device": 66306,
+        "inode": 28710937,
+        "mode": "0600",
+        "mtime_ns": 1798729351947003317,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/stdout",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729351947003317,
+        "device": 66306,
+        "inode": 28710936,
+        "mode": "0600",
+        "mtime_ns": 1798729351947003317,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/runtime-profile-controls/test_wrong_process_namespace_and_runtime_receipts_refused/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 46814,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/source-after.json",
+      "retained_source": {
+        "bytes": 46814,
+        "ctime_ns": 1798729353017831682,
+        "device": 66306,
+        "inode": 28711173,
+        "mode": "0600",
+        "mtime_ns": 1798729353017831682,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/source-after.json",
+        "sha256": "b6e4637c3325857bf14d0536ffa379dd98824c632d75ea54da995105fa9ab86a"
+      },
+      "sha256": "b6e4637c3325857bf14d0536ffa379dd98824c632d75ea54da995105fa9ab86a"
+    },
+    {
+      "bytes": 46814,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/source-before.json",
+      "retained_source": {
+        "bytes": 46814,
+        "ctime_ns": 1798729338285643898,
+        "device": 66306,
+        "inode": 28707079,
+        "mode": "0600",
+        "mtime_ns": 1798729338285643898,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/source-before.json",
+        "sha256": "b6e4637c3325857bf14d0536ffa379dd98824c632d75ea54da995105fa9ab86a"
+      },
+      "sha256": "b6e4637c3325857bf14d0536ffa379dd98824c632d75ea54da995105fa9ab86a"
+    },
+    {
+      "bytes": 9270,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/stderr.raw",
+      "retained_source": {
+        "bytes": 9270,
+        "ctime_ns": 1798729352120018768,
+        "device": 66306,
+        "inode": 28707307,
+        "mode": "0600",
+        "mtime_ns": 1798729352120018768,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/stderr.raw",
+        "sha256": "c4ab3cce82bcdd1b05fd8d5bbeafeda19e75558e9f978c52754596678ed554f5"
+      },
+      "sha256": "c4ab3cce82bcdd1b05fd8d5bbeafeda19e75558e9f978c52754596678ed554f5"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/global-controls/stdout.raw",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729343599007768,
+        "device": 66306,
+        "inode": 28707304,
+        "mode": "0600",
+        "mtime_ns": 1798729343599007768,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/global-controls/stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1070084,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/isolated-worker-eight/complete-source-after.json",
+      "retained_source": {
+        "bytes": 1070084,
+        "ctime_ns": 1798729343202703438,
+        "device": 66306,
+        "inode": 28707239,
+        "mode": "0600",
+        "mtime_ns": 1798729343202703438,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/complete-source-after.json",
+        "sha256": "743f321b6c9414c00179ff06e5e43128ffcd606499d333357783acd290763bd2"
+      },
+      "sha256": "743f321b6c9414c00179ff06e5e43128ffcd606499d333357783acd290763bd2"
+    },
+    {
+      "bytes": 1070084,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/isolated-worker-eight/complete-source-before.json",
+      "retained_source": {
+        "bytes": 1070084,
+        "ctime_ns": 1798729341258977570,
+        "device": 66306,
+        "inode": 28707083,
+        "mode": "0600",
+        "mtime_ns": 1798729341258977570,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/complete-source-before.json",
+        "sha256": "743f321b6c9414c00179ff06e5e43128ffcd606499d333357783acd290763bd2"
+      },
+      "sha256": "743f321b6c9414c00179ff06e5e43128ffcd606499d333357783acd290763bd2"
+    },
+    {
+      "bytes": 152157,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/isolated-worker-eight/report.json",
+      "retained_source": {
+        "bytes": 152157,
+        "ctime_ns": 1798729343210924776,
+        "device": 66306,
+        "inode": 28707253,
+        "mode": "0600",
+        "mtime_ns": 1798729343210924776,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/report.json",
+        "sha256": "a15baf01d8a9534c7d4e8c876a4b564d3c961d2834e089ef510a518405321c55"
+      },
+      "sha256": "a15baf01d8a9534c7d4e8c876a4b564d3c961d2834e089ef510a518405321c55"
+    },
+    {
+      "bytes": 6560,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/receipt.json",
+      "retained_source": {
+        "bytes": 6560,
+        "ctime_ns": 1798729342760237640,
+        "device": 66306,
+        "inode": 28707236,
+        "mode": "0600",
+        "mtime_ns": 1798729342760237640,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/receipt.json",
+        "sha256": "5dc5f8357c1b094e8f6c6f6bd521071a2cae9d08339ced3ba3ffa83ed27f0778"
+      },
+      "sha256": "5dc5f8357c1b094e8f6c6f6bd521071a2cae9d08339ced3ba3ffa83ed27f0778"
+    },
+    {
+      "bytes": 8592,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/request.json",
+      "retained_source": {
+        "bytes": 8592,
+        "ctime_ns": 1798729341329585265,
+        "device": 66306,
+        "inode": 28707232,
+        "mode": "0600",
+        "mtime_ns": 1798729341329585265,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/request.json",
+        "sha256": "f7aa010247d2a512639320e90dbb724260d2b55886dafad9dad9a329d2563d89"
+      },
+      "sha256": "f7aa010247d2a512639320e90dbb724260d2b55886dafad9dad9a329d2563d89"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/extract.stderr",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729341290527916,
+        "device": 66306,
+        "inode": 28707092,
+        "mode": "0600",
+        "mtime_ns": 1798729341290527916,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/extract.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/extract.stdout",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729341290527916,
+        "device": 66306,
+        "inode": 28707091,
+        "mode": "0600",
+        "mtime_ns": 1798729341290527916,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/runtime-profile/extract.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1666,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/stderr.txt",
+      "retained_source": {
+        "bytes": 1666,
+        "ctime_ns": 1798729342361967188,
+        "device": 66306,
+        "inode": 28707235,
+        "mode": "0600",
+        "mtime_ns": 1798729342361967188,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/stderr.txt",
+        "sha256": "caabed40beaf9bfb72e42fd2117da3ba61f18fb183582085a95430d5feff9bd7"
+      },
+      "sha256": "caabed40beaf9bfb72e42fd2117da3ba61f18fb183582085a95430d5feff9bd7"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/stdout.txt",
+      "retained_source": {
+        "bytes": 0,
+        "ctime_ns": 1798729341329585265,
+        "device": 66306,
+        "inode": 28707233,
+        "mode": "0600",
+        "mtime_ns": 1798729341329585265,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/hia_tests_test_worker_subreaper_consumer_current_v2/stdout.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2593,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/isolated-worker-eight/workers/plan.json",
+      "retained_source": {
+        "bytes": 2593,
+        "ctime_ns": 1798729341283233958,
+        "device": 66306,
+        "inode": 28707087,
+        "mode": "0600",
+        "mtime_ns": 1798729341283233958,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/plan.json",
+        "sha256": "597af2ba29e7ed55c4fe761757c37781178e6de1761ee8f159149a7da7a63769"
+      },
+      "sha256": "597af2ba29e7ed55c4fe761757c37781178e6de1761ee8f159149a7da7a63769"
+    },
+    {
+      "bytes": 27979,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/isolated-worker-eight/workers/processes.json",
+      "retained_source": {
+        "bytes": 27979,
+        "ctime_ns": 1798729342812382886,
+        "device": 66306,
+        "inode": 28707237,
+        "mode": "0600",
+        "mtime_ns": 1798729342812382886,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/processes.json",
+        "sha256": "318c2ec75796dc78d3354248c37942fea92b7349ca3be3b22190d50cbaca036d"
+      },
+      "sha256": "318c2ec75796dc78d3354248c37942fea92b7349ca3be3b22190d50cbaca036d"
+    },
+    {
+      "bytes": 1070084,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/isolated-worker-eight/workers/sources.json",
+      "retained_source": {
+        "bytes": 1070084,
+        "ctime_ns": 1798729341278525487,
+        "device": 66306,
+        "inode": 28707086,
+        "mode": "0600",
+        "mtime_ns": 1798729341278525487,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/isolated-worker-eight/workers/sources.json",
+        "sha256": "743f321b6c9414c00179ff06e5e43128ffcd606499d333357783acd290763bd2"
+      },
+      "sha256": "743f321b6c9414c00179ff06e5e43128ffcd606499d333357783acd290763bd2"
+    },
+    {
+      "bytes": 7294,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/observers/executed-or-original/global-controls.py",
+      "retained_source": {
+        "bytes": 7294,
+        "ctime_ns": 1798729237215069232,
+        "device": 66306,
+        "inode": 27002205,
+        "mode": "0644",
+        "mtime_ns": 1798729237215069232,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/runners/global-controls.py",
+        "sha256": "9eab3b9736d7d00d32c7bfa0262a651ef74e6576028c457bdf868d8324ea4bcf"
+      },
+      "sha256": "9eab3b9736d7d00d32c7bfa0262a651ef74e6576028c457bdf868d8324ea4bcf"
+    },
+    {
+      "bytes": 4806,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/observers/executed-or-original/isolated-worker-eight.py",
+      "retained_source": {
+        "bytes": 4806,
+        "ctime_ns": 1798729237215719258,
+        "device": 66306,
+        "inode": 27002206,
+        "mode": "0644",
+        "mtime_ns": 1798729237215719258,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/runners/isolated-worker-eight.py",
+        "sha256": "e7112ca2294c1fd48f214e77b8ebffa6c424bdadffa778c0c0475066f45e6465"
+      },
+      "sha256": "e7112ca2294c1fd48f214e77b8ebffa6c424bdadffa778c0c0475066f45e6465"
+    },
+    {
+      "bytes": 6333,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/observers/executed-or-original/evidence-commit-readback.py",
+      "retained_source": {
+        "bytes": 6333,
+        "ctime_ns": 1798729237217149450,
+        "device": 66306,
+        "inode": 27002209,
+        "mode": "0644",
+        "mtime_ns": 1798729237216763467,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/runners/evidence-commit-readback.py",
+        "sha256": "905717fe6ac54b511110abb3b7ad2fab37b2f7379c78bd8d7479ad71be63698d"
+      },
+      "sha256": "905717fe6ac54b511110abb3b7ad2fab37b2f7379c78bd8d7479ad71be63698d"
+    },
+    {
+      "bytes": 6301,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/observers/evidence-commit-readback-portable.py",
+      "sha256": "61eaafea397929a0135db6be0f5965e110e8dcc097e2cab0f40406052c3c3395"
+    },
+    {
+      "bytes": 17842,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/observers/package-evidence.py",
+      "sha256": "d2c1b87d9248ac468643c93336d2131b720430d907f8d9542d215849701cebde"
+    },
+    {
+      "bytes": 5453,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc6093bc-13a23-4bbc/start.tool.json",
+      "sha256": "bec1064121fbc81a09b949c00202da7a0a0e90649a9d732a1f3bc6ff17fc86f7"
+    },
+    {
+      "bytes": 1252,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc6093bc-13a23-4bbc/read.tool.json",
+      "sha256": "e84c1c5ae2307f9545c97d08e561edbfe38aa0f8b2aaa4b6de0786426315c9e7"
+    },
+    {
+      "bytes": 953,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc6093bc-13a23-4bbc/status.tool.json",
+      "sha256": "625d630128c73f64713c8a5b87d82c3fca19cacfa29c5e9c59751ae3266f7f81"
+    },
+    {
+      "bytes": 230,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc6093bc-13a23-4bbc/stdout.raw",
+      "sha256": "a1a11a7a0824466bbc60098cb3ec5a1dbcbccf51533534a48e41e41aad80b3f9"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc6093bc-13a23-4bbc/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3879,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/observers/executed-or-original/committed-readback.py",
+      "sha256": "ba1915399a0ccde43c50ec8c02bb99c2e991088310c7be909602e539e6b9b838"
+    },
+    {
+      "bytes": 1569,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc9f84f0-13a23-4eea/start.tool.json",
+      "sha256": "ca1fbe0a306f4dca44631491f1826765703e5a0456668d187e5a93b6fa84293d"
+    },
+    {
+      "bytes": 28977,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc9f84f0-13a23-4eea/read.tool.json",
+      "sha256": "9385cd644f55cb2ed763b2b14e3db7cf87c3a68a675b1b92c6ab1f492859d504"
+    },
+    {
+      "bytes": 955,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc9f84f0-13a23-4eea/status.tool.json",
+      "sha256": "052de366250fa0a946cfed0fea4dca05ba8daf9251318acc73cf15ef7c94f50e"
+    },
+    {
+      "bytes": 9437,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc9f84f0-13a23-4eea/stdout.raw",
+      "sha256": "808fd9591189f7777a0f9f5985d0d289bd617cc3ea30df19e916d1c5682be4fa"
+    },
+    {
+      "bytes": 0,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc9f84f0-13a23-4eea/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1574,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc9f9102-13a23-4eec/start.tool.json",
+      "sha256": "eb7799018612dbe4ca39ad73dfb4d280d421a217a78b5a3b198c0ac797cddd2a"
+    },
+    {
+      "bytes": 1631,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc9f9102-13a23-4eec/read.tool.json",
+      "sha256": "285dda7c06a188cf5fbab4b37e945b1a2937f9995425472931989dcf48317224"
+    },
+    {
+      "bytes": 955,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc9f9102-13a23-4eec/status.tool.json",
+      "sha256": "a27ed40fcda0f41381b19b2f899bd4c10b2b2548ec46455e7863fb68a5483491"
+    },
+    {
+      "bytes": 268,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc9f9102-13a23-4eec/stdout.raw",
+      "sha256": "5479ca84570e503c6e2dc71bf429a975700e9e1954901a3c61ebb28de6c8ce55"
+    },
+    {
+      "bytes": 85,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/runtime-jobs/1a2cc9f9102-13a23-4eec/stderr.raw",
+      "sha256": "9310071f0e4720ab17c3902df85ebfedf9bafc66a1767d13459e6d437e60fec5"
+    },
+    {
+      "bytes": 224839,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/retained-runtime-dependencies.json",
+      "sha256": "e2c8769c1e9c075d65ecd1d26510f033913d2acad410fd264a772c8ed784742a"
+    },
+    {
+      "bytes": 1547,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/preparation.json",
+      "retained_source": {
+        "bytes": 1547,
+        "ctime_ns": 1798729237220002274,
+        "device": 66306,
+        "inode": 27002211,
+        "mode": "0600",
+        "mtime_ns": 1798729237220002274,
+        "path": "/home/qian-qi/chain-hia-5708534238ec-runtime-v1/worker-final-h577-v1/preparation.json",
+        "sha256": "d516cc68d4ea90a5dabcdf19562039b20496c33fb09f7aa7c222d8644cfa0da1"
+      },
+      "sha256": "d516cc68d4ea90a5dabcdf19562039b20496c33fb09f7aa7c222d8644cfa0da1"
+    },
+    {
+      "bytes": 3010,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/execution-identity.json",
+      "sha256": "4c578f863360435d913dd9bd45798747458719b6bb923db6a810b729d983a1e6"
+    },
+    {
+      "bytes": 8091,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/README.md",
+      "sha256": "d7813b457455bf5e4a2cec936733e10a1bd7a795f49f3a788b063d51f9ae551c"
+    },
+    {
+      "bytes": 66216,
+      "git_mode": "100644",
+      "install_mode": "0644",
+      "path": "docs/audit/worker-subreaper-h577-20261231-5708/manifest.json",
+      "sha256": "088889379dce66867a1cf3b69520fc11198b4699bacd90adc38671e0e0e49336"
+    }
+  ],
+  "install_prefix": "docs/audit/worker-subreaper-h577-20261231-5708",
+  "partition_plan_count": 21,
+  "schema": "trnm.worker-subreaper-final-h-evidence-install.v1",
+  "source_execution_head": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+  "status": "PASS"
+}
