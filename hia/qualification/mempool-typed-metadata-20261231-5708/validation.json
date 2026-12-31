@@ -1,0 +1,65 @@
+{
+  "actual_native_invocations": {
+    "direct": 1320,
+    "selfhost": 1320
+  },
+  "command": "python3 -B -m unittest hia.tests.test_mempool_typed_metadata_v1 -v",
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "elapsed_seconds": 2.876,
+  "execution_host": "rog",
+  "exit_code": 0,
+  "integration_parent_commit": "aa0295af07bbb4a11aad6821c511ced66327d095",
+  "job_id": "1a2cb615327-13a23-2ea6",
+  "native_abi_cases_per_backend": 338,
+  "native_artifact_sha256": {
+    "direct": "17d8c1e153df5fde2d6f274d68ac3d8e7a5b1fffd4962ef8eec637fabcbc4dba",
+    "selfhost": "b2652384cba461a81d7b174255dcdc10e79a220c7281fb49438c9f61337fae49"
+  },
+  "next_gate": "Preserve original lazy callback ordering through explicit native phases before selecting the ordinary Cargo bridge.",
+  "node_integration_complete": false,
+  "ordinary_cargo_selected": false,
+  "original_executable_sha256": "1db34126f15f2878fbc7fb5041fdecdaba436b91324dd16d492020494b919c3c",
+  "original_public_api_cases": 982,
+  "preflight": "PASS",
+  "production_activation": false,
+  "raw_logs": {
+    "validation.stderr.raw": {
+      "bytes": 756,
+      "sha256": "33a87f6abc1bacff17e1e1677dffa9a7255381b4ae7a8ae3b2ba4340242eb0b7"
+    },
+    "validation.stdout.raw": {
+      "bytes": 426,
+      "sha256": "fb3e49c4f901a3511ff91494b348d45174dc085933cbedd5ddf4b5b2992d9aa3"
+    }
+  },
+  "retirement_accepted": false,
+  "rust_toolchain": "1.95.0",
+  "rustfmt_check": "PASS",
+  "schema": "trnm.hia.mempool-typed-metadata-validation.v1",
+  "source_base_commit": "010f1261d7afa6de31965a71b9ad878f9a0c4060",
+  "sources": {
+    "hia/src/mempool/TYPED_METADATA_V1.md": {
+      "bytes": 5762,
+      "sha256": "2824f482aed0848228d66be0df268a9fb49a78f3ef27063858ea400b9c850266"
+    },
+    "hia/src/mempool/typed_metadata_v1.hepta": {
+      "bytes": 15185,
+      "sha256": "b95686af4a066a50ef95ed11812f1e1fd7e820653742d5e4ab7e170daa3d6c4c"
+    },
+    "hia/src/mempool/typed_metadata_v1_abi.json": {
+      "bytes": 2816,
+      "sha256": "60a36a2285963822069ff40ff89b237c549b39b29987efbd9459d04d6b6feea5"
+    },
+    "hia/tests/rust_mempool_typed_metadata_v1_reference.rs": {
+      "bytes": 10552,
+      "sha256": "4d16235a7da72d10dac4625ae3a169d699c727d886088be567f6c78ffb9801f9"
+    },
+    "hia/tests/test_mempool_typed_metadata_v1.py": {
+      "bytes": 14656,
+      "sha256": "6542e5cfa53cbc47b38fed005800393f5cf44fc96a8da736ab4351386eaa6c69"
+    }
+  },
+  "tests_passed": 4,
+  "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "whole_chain_native": false
+}

@@ -1,3 +1,59 @@
+## 2026-12-31 — Current legacy KV attach/detach comparison
+
+The current legacy KV successor preserves the original complete read/apply
+regions, reference reconstruction and every original differential assertion.
+Both native backends pass 274 framing controls and eight real WAL transactions
+each, including staged refusal, rollback and cold reopen: 30 linked HIA row
+projections share the original trace. The native run passes twelve tests; all
+thirteen source/route controls pass after formal runner integration. See the
+[current legacy KV evidence](../../hia/qualification/current-legacy-kv-20261231-5708/README.md).
+
+The full original owner and reorganization lifecycle remain under their separate
+qualification requirements. No owner package is retired by this comparison.
+
+## 2026-12-31 — Current Node delta-row WAL qualification
+
+The complete V3 current reader gate now passes with the retained V2 native
+method and compiler bodies unchanged. Direct and Selfhost each execute
+66 atomic framing/shape controls and 21 real WAL snapshot/progress cases,
+including the 131,072 retained-row frontier. NULL/empty BLOB separation and
+durable DB/WAL byte preservation pass. The combined run passes 33 tests.
+Formal discovery selects the complete current suite in the original reader
+partition and retains the unchanged binding authority. See the
+[current Node row evidence](../../hia/qualification/current-node-row-20261231-5708/README.md).
+
+Full Node owner and reorganization lifecycle qualification remain open.
+
+## 2026-12-31 — Native M05 typed metadata decisions
+
+The immutable-observation HIA component now evaluates the original typed
+metadata and duplicate checks, including all 21 adapter rejections, error
+ordering and complete unsigned 128-bit fee equality. Both native backends
+passed 982 original public-API cases and 338 private ABI/integrity controls:
+2,640 actual machine invocations across four passing tests. The observer
+links the complete original default M05 crate and preserves its real queued
+record for every duplicate comparison. See the
+[M05 typed metadata evidence](../../hia/qualification/mempool-typed-metadata-20261231-5708/README.md).
+
+Ordinary Cargo selection remains open pending explicit native phases that
+preserve the original lazy mutable-view callbacks and the full combined
+feature profiles. This component does not retire the M05 owner package.
+
+## 2026-12-31 — Current persistent Node WAL comparison
+
+The current serde157 writer/reader comparison executes the complete retained SQL
+and native test bodies against an explicitly reviewed current-source relation.
+Both Direct and Selfhost pass eight transaction histories and six cold readbacks
+per backend: 1,292 linked writer calls and 182 linked reader calls in all, with
+210 head ABI controls per backend. The full run passes eleven tests; sixteen
+source/refusal/routing controls also pass. Historical lock identities and
+original test bodies remain unchanged. The formal collector selects the complete
+current method in the original partition. See the
+[current persistent WAL evidence](../../hia/qualification/current-persistent-wal-20261231-5708/README.md).
+
+Other history owners, complete Node integration and the nine whole-chain gates
+remain open. No retained package is retired by this scoped result.
+
 ## 2026-12-30 — Ordinary Oracle ID and current-source integration (849732)
 
 The ordinary Oracle crate now selects eight existing ID helpers through the

@@ -4826,6 +4826,186 @@
     "unchanged_pinned_blob_count": 3876,
     "whole_chain_native_qualification": false
   },
+  "current_source_transition_20261231_v33": {
+    "added_pinned_blobs": {},
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      "config/hia-migration-additions-v2.json": {
+        "current": {
+          "bytes": 408688,
+          "git_blob": "0dfb64bf18c52a01ee6d01b44ab5f1667adb41a7",
+          "sha256": "ce4359e1a9685c64c157b375ba1eec8a0fb5654b9fab7860f8d3a8d1abb1bc40"
+        },
+        "previous": {
+          "bytes": 408299,
+          "git_blob": "ccbe3273c3dfc98b7028897ee6ba6e32cf5eb2f7",
+          "sha256": "c9dc6775f7e858074eddeda9469ad68c9d574857e24e6a826ff43260656d30f6"
+        }
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "current": {
+          "bytes": 2000536,
+          "git_blob": "68eae8f0dfbd541b1ee5fb29bc872cbe29039041",
+          "sha256": "d3e21cae85ce0f252a05c8d48492166a231e3566767a11b41cc8e355856b8f83"
+        },
+        "previous": {
+          "bytes": 1999620,
+          "git_blob": "1da89191149dc35a017ec993d491b5e876658834",
+          "sha256": "31b181a86952331c996bf1709c30169c8932ef1a0a6f325916c5b4505c481a81"
+        }
+      }
+    },
+    "exact_required_path_relocation": null,
+    "previous_corpus": {
+      "bytes": 996523,
+      "git_blob": "4d951d35db914200b504eb83339a1707854dbbc1",
+      "sha256": "d82f5eda5c40392ad4c89abc7c3dcd9fd54f30c78993665392bbffaa787948a9"
+    },
+    "previous_required_path_count": 3782,
+    "previous_source_commit": "010f1261d7afa6de31965a71b9ad878f9a0c4060",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [],
+    "required_path_count": 3782,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "unchanged_pinned_blob_count": 3876,
+    "whole_chain_native_qualification": false
+  },
+  "current_source_transition_20261231_v34": {
+    "added_pinned_blobs": {},
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      "config/hia-migration-additions-v2.json": {
+        "current": {
+          "bytes": 409624,
+          "git_blob": "76a3a100c9e0288c4fff8b0b88a8d2a7094a4a48",
+          "sha256": "cf885844f436c496b1bdd76dae297e767024769d8c7ead7dec8a6fd45df417e9"
+        },
+        "previous": {
+          "bytes": 408688,
+          "git_blob": "0dfb64bf18c52a01ee6d01b44ab5f1667adb41a7",
+          "sha256": "ce4359e1a9685c64c157b375ba1eec8a0fb5654b9fab7860f8d3a8d1abb1bc40"
+        }
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "current": {
+          "bytes": 2001408,
+          "git_blob": "1233083c99537d5266164e53bd2228be2cdb71eb",
+          "sha256": "aae0f8502848db5938b9136d1779b1815e79ce294bf380bfe25e80cc4ce027a9"
+        },
+        "previous": {
+          "bytes": 2000536,
+          "git_blob": "68eae8f0dfbd541b1ee5fb29bc872cbe29039041",
+          "sha256": "d3e21cae85ce0f252a05c8d48492166a231e3566767a11b41cc8e355856b8f83"
+        }
+      }
+    },
+    "exact_required_path_relocation": null,
+    "previous_corpus": {
+      "bytes": 998350,
+      "git_blob": "25f5e97e01186ebec5b0b48316a9549f71c3f297",
+      "sha256": "43bb100215d39703815433029188950f2868be2a364ddf5f5d59210e72a2f942"
+    },
+    "previous_required_path_count": 3782,
+    "previous_source_commit": "aa0295af07bbb4a11aad6821c511ced66327d095",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [],
+    "required_path_count": 3782,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "unchanged_pinned_blob_count": 3876,
+    "whole_chain_native_qualification": false
+  },
+  "current_source_transition_20261231_v35": {
+    "added_pinned_blobs": {},
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      "config/hia-migration-additions-v2.json": {
+        "current": {
+          "bytes": 410009,
+          "git_blob": "592d0287f5588677a4c42280062428af88532a55",
+          "sha256": "70a3c537bb4e86631c158ad2a687e4be393c83b82226945d369504bab5cee439"
+        },
+        "previous": {
+          "bytes": 409624,
+          "git_blob": "76a3a100c9e0288c4fff8b0b88a8d2a7094a4a48",
+          "sha256": "cf885844f436c496b1bdd76dae297e767024769d8c7ead7dec8a6fd45df417e9"
+        }
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "current": {
+          "bytes": 2002144,
+          "git_blob": "a50c6bd05323c9b9645b2a411f9ad1cd3c9bea57",
+          "sha256": "c57082c856338e9948c4130d9ea7ab630b5dfcb773531ca54d312c4b4d923451"
+        },
+        "previous": {
+          "bytes": 2001408,
+          "git_blob": "1233083c99537d5266164e53bd2228be2cdb71eb",
+          "sha256": "aae0f8502848db5938b9136d1779b1815e79ce294bf380bfe25e80cc4ce027a9"
+        }
+      }
+    },
+    "exact_required_path_relocation": null,
+    "previous_corpus": {
+      "bytes": 1000177,
+      "git_blob": "0346ec8760e9abc98673671aa34e5a739b806f21",
+      "sha256": "af3614e50ebe98b8b1b91e185a6361c12ad77f802e5d76f164d9eb9c83e82a6c"
+    },
+    "previous_required_path_count": 3782,
+    "previous_source_commit": "8d6ca3594c70e68f0a577bfa0e516b121cd1c183",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [],
+    "required_path_count": 3782,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "unchanged_pinned_blob_count": 3876,
+    "whole_chain_native_qualification": false
+  },
+  "current_source_transition_20261231_v36": {
+    "added_pinned_blobs": {},
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      "config/hia-migration-additions-v2.json": {
+        "current": {
+          "bytes": 410392,
+          "git_blob": "21c322c8deec37aedd87668b20d36d0156f471f3",
+          "sha256": "63c988f558be66acd4f0e062d708936af1bd03f4706db35ac2ccbbdb2684c145"
+        },
+        "previous": {
+          "bytes": 410009,
+          "git_blob": "592d0287f5588677a4c42280062428af88532a55",
+          "sha256": "70a3c537bb4e86631c158ad2a687e4be393c83b82226945d369504bab5cee439"
+        }
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "current": {
+          "bytes": 2002924,
+          "git_blob": "434c01817c92ee306b54ce8ee2a37b865d9d64fc",
+          "sha256": "2e87c6dffefbb0e660a5e4193ba8e027025d6952d722288740ea1d20b1e9dc8e"
+        },
+        "previous": {
+          "bytes": 2002144,
+          "git_blob": "a50c6bd05323c9b9645b2a411f9ad1cd3c9bea57",
+          "sha256": "c57082c856338e9948c4130d9ea7ab630b5dfcb773531ca54d312c4b4d923451"
+        }
+      }
+    },
+    "exact_required_path_relocation": null,
+    "previous_corpus": {
+      "bytes": 1002005,
+      "git_blob": "3a67ecb6c23409bef1760bc6e32dd4455e4651fd",
+      "sha256": "ce6c56e2bda0ad58004de9d5b7cda072f334c917fa00fc025ee8e497c1b710ff"
+    },
+    "previous_required_path_count": 3782,
+    "previous_source_commit": "ead73692d5ccbf34400a5ea5b83597f4c9dec2c9",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [],
+    "required_path_count": 3782,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "unchanged_pinned_blob_count": 3876,
+    "whole_chain_native_qualification": false
+  },
   "deadline_native_crypto_refinement": {
     "allow_legacy_fallback": false,
     "default_profile_migrated": false,
@@ -5047,7 +5227,7 @@
     ".github/workflows/worker-current-graph-v11.yml": "6a8a0bb8afafdbb2c259b9bdc55ce268687a84b7",
     ".github/workflows/worker-persisted-v9-qualification.yml": "ac2437befedc72a886e27971afb4e2934a8539bc",
     "config/consensus-mainline.json": "b193c404177350c5e1443104f02bb0ac114f6aeb",
-    "config/hia-migration-additions-v2.json": "ccbe3273c3dfc98b7028897ee6ba6e32cf5eb2f7",
+    "config/hia-migration-additions-v2.json": "21c322c8deec37aedd87668b20d36d0156f471f3",
     "config/pon/applicability-v1.json": "3a4eab9a7693c9e0553d7d43463772005ee061f3",
     "config/pon/binary-diverse60-training-v3.json": "4bad08228c9e85570a67a30f5a546b9cf418bd01",
     "config/pon/cpq1-content-commitments-v1.json": "d4a13b2a15338b3e7ab47bfa2565479c1a3bb969",
@@ -5150,7 +5330,7 @@
     "docs/development/CURRENT_SNAPSHOT_V1.json": "8d763588f239ba41a58e2de4b4fc954109714930",
     "docs/development/INCENTIVE_LIABILITY_BOUNDARIES_20261112.md": "f35458d00efc7e373a395a0daadcd43fbee5394d",
     "docs/development/SOURCE_INCENTIVE_RESEARCH_CONTRACT_20261112.md": "402c845c07991a5111fc714c4491da9211279e50",
-    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "1da89191149dc35a017ec993d491b5e876658834",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "434c01817c92ee306b54ce8ee2a37b865d9d64fc",
     "docs/development/TRNM_PUBLIC_CALLER_GRANTS_R20_20261114.md": "eed255c9a0160788699087c4ddb92c67dd1d55f4",
     "docs/development/specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261217.md": "897ca3bb800c1effe09720111e1d82f3e65a3515",
     "docs/development/specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261218_ZH.md": "6a611ae7e820bc839021570ea08ea38f41b1a5f8",

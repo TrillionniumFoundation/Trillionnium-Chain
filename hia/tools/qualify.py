@@ -941,6 +941,12 @@ def main():
                                                    pattern="test_*.py", top_level_dir=str(ROOT))
         from hia.tools.oracle_current_scope_v2 import route as route_oracle
         suite = route_oracle(suite, ROOT)
+        from hia.tools.node_history_persistent_current_route_v2 import route as route_persistent_writer
+        suite = route_persistent_writer(suite, ROOT)
+        from hia.tools.node_history_binding_current_route_v3 import route as route_current_reader
+        suite = route_current_reader(suite, ROOT)
+        from hia.tools.node_history_legacy_kv_current_route_v2 import route as route_legacy_kv
+        suite = route_legacy_kv(suite, ROOT)
         suite, selected_partition = select_suite(suite, args.shard, plan)
         if args.shard == "general-worker":
             from hia.tools.worker_suite import run_parallel_suite
