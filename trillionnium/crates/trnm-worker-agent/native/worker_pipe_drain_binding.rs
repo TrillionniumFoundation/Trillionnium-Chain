@@ -1,17 +1,17 @@
 // Generated from the source-bound borrowed Worker pipe build.
 pub const ARCHIVE_BYTES: u64 = 19392;
 pub const ARCHIVE_SHA256: &str = "679521c6b48c28f5d5273f1344c8fb23409c90ac09432117964697005a9376b1";
-pub const MANIFEST_BYTES: u64 = 16527;
+pub const MANIFEST_BYTES: u64 = 15295;
 pub const MANIFEST_SHA256: &str =
-    "c2d6e15340143be48b6b38eb8f42b70007ed0298fbed82b16161b1dee6b0bf1b";
+    "6d718079dead16a08f49013f75eb985e50a14a2cbb70a8d83b86ea510fba6d5d";
 pub const HEX_BYTES: u64 = 38785;
 pub const HEX_SHA256: &str = "cb05fad9b3e9cd2afc1c4afd917f8ff34bd8f92a208800952f6ee6d73e11c1ee";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     (
         "hia/components.json",
-        1101333,
+        1101573,
         420,
-        "ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e",
+        "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68",
     ),
     (
         "hia/platform/worker_pipe_borrowed_v1/CONTRACT.md",

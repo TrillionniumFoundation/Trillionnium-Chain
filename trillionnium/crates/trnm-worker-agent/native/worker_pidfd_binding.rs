@@ -1,17 +1,17 @@
 // Generated from the source-bound owned Worker pidfd build.
 pub const ARCHIVE_BYTES: u64 = 9090;
 pub const ARCHIVE_SHA256: &str = "6a97c92ae154050f5fb71cf4519f7150830da09d2a93f4f805459b8d814558b3";
-pub const MANIFEST_BYTES: u64 = 18338;
+pub const MANIFEST_BYTES: u64 = 16946;
 pub const MANIFEST_SHA256: &str =
-    "9e59abe46534f73e0b4cb2097688385b905bcd4cdb0891cd6d3f8fcd9aba6136";
+    "039c833c12b795e79ae2e9788cabaca6f05dea17edf938c1ca2cf2f9b7532e60";
 pub const HEX_BYTES: u64 = 18181;
 pub const HEX_SHA256: &str = "b7279f6f8625b9d7105dda8ef800053df09f99b299ca3c991a4e6c1791f798b7";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     (
         "hia/components.json",
-        1101333,
+        1101573,
         420,
-        "ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e",
+        "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68",
     ),
     (
         "hia/platform/worker_pidfd_v1/CONTRACT.md",

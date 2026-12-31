@@ -1,0 +1,201 @@
+{
+  "schema": "trnm.current-native-revalidation.20261230.v1",
+  "integration_parent": "e563debff5d623dc9bbcb5c0aeb42370702b0d88",
+  "artifacts": {
+    "oracle-four-owners.tar.xz": {
+      "bytes": 107512,
+      "sha256": "adc339531ef6ab0b1b7f20fda5612a6773016e01576b269c2b5809b4c96207c2",
+      "archive_members": 622,
+      "original_file_identities_verified": 620
+    },
+    "m14-confirmation-query.tar.xz": {
+      "bytes": 995856,
+      "sha256": "a066d29f0730510572bcd87b914c53618ddfa3730ffd40d7ada39379996d1f38",
+      "archive_members": 1288,
+      "original_file_identities_verified": 1286
+    },
+    "worker-x64-source-publication.tar.xz": {
+      "bytes": 1508968,
+      "sha256": "25f6d13518f25d97c7797e988c0cc01815af8c665637134aafb447467ee9e6b5",
+      "archive_members": 1310,
+      "original_file_identities_verified": 4389
+    },
+    "v48-source-gate-failure.zip": {
+      "bytes": 54039,
+      "sha256": "b04bcea31ab85297a1d6b26cf68ee81164dbd7d64aee3c748b00217b74b0b7a5",
+      "github_run": 52899442725,
+      "github_artifact": 18303037920
+    }
+  },
+  "oracle": {
+    "executed_source_commit": "8feb37bbe0c6289ccb2db910d33dadef442d11d9",
+    "owners": 4,
+    "rust_test_executions": 4016,
+    "scalar_tests": 24,
+    "strict_clippy_profiles": 32,
+    "cargo_elf_count": 64,
+    "whole_oracle_qualified": false
+  },
+  "m14": {
+    "executed_source_commit": "2565b636c352783d9f23e90856375e1dc4bb6e56",
+    "status": "PASS_M14_CONFIRMATION_QUERY_NATIVE",
+    "rust_tests": 71,
+    "git_regressions": 6,
+    "actual_native_calls": 1924,
+    "strict_clippy_combinations": 4,
+    "cargo_elf_count": 10,
+    "whole_node_qualified": false
+  },
+  "worker_x64": {
+    "aarch64_archives_refreshed": false,
+    "carrier_count": 18,
+    "changed_generated_files": [
+      "trillionnium/crates/trnm-worker-agent/native/worker_collector_binding.rs",
+      "trillionnium/crates/trnm-worker-agent/native/worker_collector_manifest.json",
+      "trillionnium/crates/trnm-worker-agent/native/worker_group_signal_binding.rs",
+      "trillionnium/crates/trnm-worker-agent/native/worker_group_signal_manifest.json",
+      "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_binding.rs",
+      "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_manifest.json",
+      "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_binding.rs",
+      "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_manifest.json",
+      "trillionnium/crates/trnm-worker-agent/native/worker_waitid_binding.rs",
+      "trillionnium/crates/trnm-worker-agent/native/worker_waitid_manifest.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ack_append_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ack_append_source.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ingress_flush_update_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ingress_flush_update_source.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_append_line_break_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_append_line_break_manifest.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_blank_record_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_blank_record_manifest.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_byte_extent_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_byte_extent_manifest.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_record_capacity_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_record_capacity_manifest.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/log_append_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/log_append_source.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/shell_program_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/shell_program_manifest.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/task_lock_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/task_lock_source.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_clock_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_clock_source.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_decisions_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_decisions_source.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/journal_read_framing_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/journal_read_framing_manifest.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/shell_leaf_v1/shell_leaf_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/shell_leaf_v1/shell_leaf_manifest.json"
+    ],
+    "generated_patch": {
+      "bytes": 512414,
+      "sha256": "48458f498e22fc4611cfcb51a045749704affac7dc9862bea46227d31aee9b15"
+    },
+    "installed": true,
+    "native_and_linker_output_bytes_unchanged_count": 20,
+    "native_archives_byte_identical": true,
+    "next_published_head": "e563debff5d623dc9bbcb5c0aeb42370702b0d88",
+    "next_published_paths": [
+      ".github/worker-arm9-hosted-v1/host.py",
+      ".github/worker-arm9-hosted-v1/required-git-blob-recovery-v1.json",
+      ".github/worker-arm9-hosted-v1/route-config.json",
+      ".github/worker-arm9-hosted-v1/test_host.py"
+    ],
+    "next_published_source_overlap": [],
+    "node_archives_refreshed": false,
+    "ordinary_worker_execution_qualified": false,
+    "output_count": 56,
+    "production_activation": false,
+    "production_controls": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_proc_source_publication",
+        "hia.tests.test_worker_proc_children_source_history",
+        "hia.tests.test_worker_proc_arm_source_publication"
+      ],
+      "cwd": "/home/qq/chain-hia-worker-4ad27fd7",
+      "elapsed_seconds": 25.784853190009017,
+      "expected_test_count": 51,
+      "head_after": "2565b636c352783d9f23e90856375e1dc4bb6e56",
+      "head_before": "2565b636c352783d9f23e90856375e1dc4bb6e56",
+      "ordinary_worker_execution_qualified": false,
+      "returncode": 0,
+      "source_and_output_bytes_modes_unchanged": true,
+      "source_and_output_count": 1860,
+      "stderr.raw": {
+        "bytes": 10307,
+        "sha256": "eb01252b0ac10a89247141492c75f2a21d9f6486d6d048cd59c1b996cc56a935"
+      },
+      "stdout.raw": {
+        "bytes": 130,
+        "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
+      },
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "whole_chain_native": false
+    },
+    "publisher_status": "EIGHTEEN_X64_CARRIERS_EMITTED_PROC_CLOSURE_BOUND",
+    "r2_publisher_host_interval": {
+      "elapsed_seconds": 48.716009751020465,
+      "host_gcc13_absent": true,
+      "host_namespace": "mnt:[4026531832]",
+      "host_namespace_after": "mnt:[4026531832]",
+      "host_tools_after": {
+        "/usr/bin/gcc": {
+          "resolved": "/usr/bin/x86_64-linux-gnu-gcc-15",
+          "sha256": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88"
+        },
+        "/usr/bin/x86_64-linux-gnu-gcc-15": {
+          "resolved": "/usr/bin/x86_64-linux-gnu-gcc-15",
+          "sha256": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88"
+        },
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+          "resolved": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "e898b75d98406c52d1297317440c172d435f2f2d8edfe0cc067681a990923343"
+        }
+      },
+      "host_tools_before": {
+        "/usr/bin/gcc": {
+          "resolved": "/usr/bin/x86_64-linux-gnu-gcc-15",
+          "sha256": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88"
+        },
+        "/usr/bin/x86_64-linux-gnu-gcc-15": {
+          "resolved": "/usr/bin/x86_64-linux-gnu-gcc-15",
+          "sha256": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88"
+        },
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+          "resolved": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "e898b75d98406c52d1297317440c172d435f2f2d8edfe0cc067681a990923343"
+        }
+      },
+      "host_tools_unchanged": true,
+      "returncode": 0
+    },
+    "result_json": {
+      "bytes": 46486,
+      "sha256": "2533fbc4d98e942c979ea4ec2a9e0e78a1b7d4b57bb865f5b4e3f4b4c5738b21"
+    },
+    "retained_failed_observations": [
+      "production-attempt-r1: original GCC13 binary absent; no installation",
+      "production-controls-r1: six missing historical Git-object fixture errors; physical bytes/modes unchanged"
+    ],
+    "schema": "trnm.worker-x64-current-source-development-evidence.v1",
+    "source_bytes_and_modes_unchanged": true,
+    "source_count": 1804,
+    "source_head": "2565b636c352783d9f23e90856375e1dc4bb6e56",
+    "whole_chain_native": false
+  },
+  "remaining_blockers": [
+    "Current ARM9 generation and real native execution; historical bac9d run does not qualify current.",
+    "Node six current producers require current ARM bindings.",
+    "Retained V42 profile routes still require historical 29-package graph and lock.",
+    "Full 31-context V48 native execution and independent join."
+  ],
+  "whole_chain_native": false,
+  "production_activation": false,
+  "retired_packages": []
+}
