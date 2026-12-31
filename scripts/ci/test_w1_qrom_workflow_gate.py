@@ -175,6 +175,7 @@ class WorkflowGateTests(unittest.TestCase):
         roster_path = root / ROSTER
         roster_path.parent.mkdir(parents=True)
         roster_path.write_bytes(self.roster_bytes)
+        (root / supplemental.PREVIOUS_ROSTER).write_bytes((ROOT / supplemental.PREVIOUS_ROSTER).read_bytes())
         (root / supplemental.ROSTER).write_bytes(self.supplemental_roster_bytes)
         (out / supplemental.RETAINED_ROSTER).write_bytes(self.supplemental_roster_bytes)
         for name, report in (self.reports if reports is None else reports).items():

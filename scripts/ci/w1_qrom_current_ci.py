@@ -24,8 +24,11 @@ import unittest
 import w1_qrom_supplemental_controls as supplemental
 
 ROOT = Path(__file__).resolve().parents[2]
-ROSTER = 'config/pon/w1-qrom-current-required-tests-v1.json'
-ROSTER_SHA256 = '88a96c11d81b5a5ea7f4d587564b09db0973b95a771068ec02ace8d6c51df363'
+PREVIOUS_ROSTER = 'config/pon/w1-qrom-current-required-tests-v1.json'
+PREVIOUS_ROSTER_SHA256 = '88a96c11d81b5a5ea7f4d587564b09db0973b95a771068ec02ace8d6c51df363'
+ROSTER = 'config/pon/w1-qrom-current-required-tests-v2.json'
+ROSTER_SHA256 = 'e01f2cfe487ebd8319194c53603ad128a6d0ebff5e666c16557ce71d3fa27eed'
+ROSTER_ADDITIONS = frozenset(('test_w1_qrom_current_ci.CurrentCiTests.test_versioned_rosters_preserve_every_original_id_and_historical_suite', 'test_w1_qrom_current_ci.CurrentCiTests.test_versioned_rosters_refuse_prior_tamper_and_unreviewed_additions', 'test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_each_current_continuation_source_refuses_omission_and_mutation', 'test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_finite_lock_continuation_preserves_all_other_reviewed_inputs', 'test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_finite_lock_continuation_rejects_unreviewed_source_changes', 'test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_preceding_current_contract_bytes_and_inventory_remain_exact', 'test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_preceding_current_contract_tamper_refuses', 'test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_prior_source_continuation_bytes_cannot_be_replaced'))
 MODULES = ('test_w1_control_tree_audit', 'test_w1_qrom_conditional_budget',
            'test_w1_qrom_current_implementation_audit', 'test_w1_fri_transcript_audit',
            'test_w1_qrom_current_ci')
@@ -143,18 +146,16 @@ def validate_historical_job(workflow):
     return CURRENT_HISTORICAL_JOB_SHA256
 
 
-def load_roster(root):
-    raw = (root / ROSTER).read_bytes()
-    require(sha(raw) == ROSTER_SHA256, 'current roster differs from reviewed pin')
-    roster = strict_json(raw)
+def validate_roster(roster, schema):
     require(type(roster) is dict and set(roster) == {
         'schema', 'expected_tests', 'suites', 'qualification'}, 'current roster fields')
-    require(roster['schema'] == 'TRNM-W1-QROM-CURRENT-REQUIRED-TESTS1'
+    require(roster['schema'] == schema
             and roster['qualification'] == scope(), 'current roster schema or scope')
     require(type(roster['suites']) is list
             and all(type(row) is dict for row in roster['suites'])
             and tuple(row.get('module') for row in roster['suites']) == MODULES,
             'current roster module order')
+    validate_qualification(roster['qualification'])
     names = []
     for row in roster['suites']:
         require(set(row) == {'module', 'expected_tests', 'tests'}, 'current suite fields')
@@ -169,6 +170,24 @@ def load_roster(root):
     require(type(roster['expected_tests']) is int
             and roster['expected_tests'] == len(names) == len(set(names)),
             'current roster total')
+    return names
+
+
+def verify_roster_continuation(previous, current):
+    before = validate_roster(previous, 'TRNM-W1-QROM-CURRENT-REQUIRED-TESTS1')
+    after = validate_roster(current, 'TRNM-W1-QROM-CURRENT-REQUIRED-TESTS2')
+    require(previous['expected_tests'] == 77 and current['expected_tests'] == 85
+            and set(before) <= set(after) and set(after) - set(before) == ROSTER_ADDITIONS,
+            'unreviewed current roster continuation')
+
+
+def load_roster(root):
+    previous_raw = (root / PREVIOUS_ROSTER).read_bytes()
+    require(sha(previous_raw) == PREVIOUS_ROSTER_SHA256, 'preceding current roster changed')
+    raw = (root / ROSTER).read_bytes()
+    require(sha(raw) == ROSTER_SHA256, 'current roster differs from reviewed pin')
+    roster = strict_json(raw)
+    verify_roster_continuation(strict_json(previous_raw), roster)
     return roster, raw
 
 
@@ -361,6 +380,8 @@ def validate_mapping(report, current, audit, contract, raw, root):
     require(report.get('schema') == 'TRNM-W1-QROM-CURRENT-IMPLEMENTATION-AUDIT2'
             and report.get('result') == 'CURRENT_MAPPING_REPRODUCED_SECURITY_HOLD'
             and report.get('contract_sha256') == sha(raw)
+            and report.get('preceding_source_continuation_contract_sha256')
+                == current.PRIOR_CONTINUATION_CONTRACT_SHA256
             and report.get('source_base_commit') == contract['source_base_commit']
             and report.get('generator_sha256') == sha((root / 'scripts/w1_qrom_current_implementation_audit.py').read_bytes()),
             'current mapping namespace or input identity differs')

@@ -796,6 +796,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "67b1b7a3b5fe4f1376887184045fcf45c69e92af734b7aaddc05fb777b6fbd03"
 
 [[package]]
+name = "socket2"
+version = "0.6.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "17129e116933cf371d018bb80ae557e889637989d8638274fb25622827b03881"
+dependencies = [
+ "libc",
+ "windows-sys",
+]
+
+[[package]]
 name = "spki"
 version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -918,6 +928,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "trnm-checkpoint-store"
+version = "0.1.0"
+dependencies = [
+ "fs2",
+ "libc",
+ "sha2 0.10.9",
+ "socket2",
+ "trnm-checkpoint-types",
+]
+
+[[package]]
+name = "trnm-checkpoint-types"
+version = "0.1.0"
+dependencies = [
+ "sha2 0.10.9",
+]
+
+[[package]]
 name = "trnm-crypto-primitives"
 version = "0.1.0"
 dependencies = [
@@ -996,6 +1024,8 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "tempfile",
+ "trnm-checkpoint-store",
+ "trnm-checkpoint-types",
  "trnm-crypto-primitives",
  "trnm-data-availability",
  "trnm-mempool",

@@ -21,8 +21,12 @@ from types import ModuleType
 ROOT = Path(__file__).resolve().parents[1]
 PREVIOUS_CURRENT_CONTRACT = 'config/pon/w1-qrom-implementation-current-v2.json'
 PREVIOUS_CURRENT_CONTRACT_SHA256 = 'b8249228d4399f12f58cb593599536b2831bb11145af59b74b7217435a68d6c1'
-CONTRACT = 'config/pon/w1-qrom-implementation-current-v2-source-continuation-20261226.json'
-CONTRACT_SHA256 = '904a499f0e0a2a020dfdd1c021ab9d59b29c2a578b9fb6f5d4819c50198d471a'
+PRIOR_CONTINUATION_CONTRACT = 'config/pon/w1-qrom-implementation-current-v2-source-continuation-20261226.json'
+PRIOR_CONTINUATION_CONTRACT_SHA256 = '904a499f0e0a2a020dfdd1c021ab9d59b29c2a578b9fb6f5d4819c50198d471a'
+CONTRACT = 'config/pon/w1-qrom-implementation-current-v2-source-continuation-20261231.json'
+CONTRACT_SHA256 = '93a205d19fa606b2518b57cc943aea3c1434246e7e586749830c53f2331114d6'
+LATEST_SOURCE_PIN = {'path': 'trillionnium/Cargo.lock', 'bytes': 41908, 'sha256': '6827df52a5e8fe2e3ec721f603ec8dbca97ea29310bc9ededb09908688f2adde'}
+LATEST_REVIEW_ADDITION = 'current_source_continuation_20261231'
 CURRENT_SOURCE_ADVANCEMENTS = frozenset((
     'trillionnium/Cargo.lock',
     'trillionnium/Cargo.toml',
@@ -125,6 +129,29 @@ def verify_current_continuation(previous, current):
             'preceding reviewed changes were removed or altered')
 
 
+def verify_latest_continuation(previous, current):
+    """Accept only the independently reviewed one-record dependency pin update."""
+    require(set(previous) == set(current), 'latest continuation fields differ')
+    for key in set(previous) - {'local_path_closure', 'reviewed_changes'}:
+        require(json.dumps(previous[key], sort_keys=True, allow_nan=False)
+                == json.dumps(current[key], sort_keys=True, allow_nan=False),
+                'latest continuation changed section: ' + key)
+    before, after = previous['local_path_closure'], current['local_path_closure']
+    require(set(before) == set(after), 'latest closure fields differ')
+    for key in set(before) - {'files'}:
+        require(before[key] == after[key], 'latest closure metadata differs: ' + key)
+    old, new = ({row['path']: row for row in value['files']} for value in (before, after))
+    require(len(old) == len(before['files']) == len(new) == len(after['files']) == 146
+            and list(old) == list(new)
+            and {name for name in old if old[name] != new[name]} == {LATEST_SOURCE_PIN['path']}
+            and new[LATEST_SOURCE_PIN['path']] == LATEST_SOURCE_PIN,
+            'unreviewed latest local closure continuation')
+    old_review, new_review = previous['reviewed_changes'], current['reviewed_changes']
+    require(set(new_review) == set(old_review) | {LATEST_REVIEW_ADDITION}
+            and all(old_review[key] == new_review[key] for key in old_review),
+            'latest continuation changed a prior review')
+
+
 def load_current(root):
     root = Path(root)
     require(root.absolute() == root.resolve(strict=True), 'source root/ancestor is an alias')
@@ -138,10 +165,15 @@ def load_current(root):
     require(sha(previous_raw) == PREVIOUS_CURRENT_CONTRACT_SHA256,
             'preceding current implementation contract changed')
     previous = audit.strict_json(previous_raw)
+    prior_raw = read_regular(root, PRIOR_CONTINUATION_CONTRACT, 128 * 1024)
+    require(sha(prior_raw) == PRIOR_CONTINUATION_CONTRACT_SHA256,
+            'preceding source continuation contract changed')
+    prior = audit.strict_json(prior_raw)
+    verify_current_continuation(previous, prior)
     raw = read_regular(root, CONTRACT, 128 * 1024)
     require(sha(raw) == CONTRACT_SHA256, 'unreviewed current implementation contract')
     current = audit.strict_json(raw)
-    verify_current_continuation(previous, current)
+    verify_latest_continuation(prior, current)
     require(current['schema'] == 'TRNM-W1-QROM-IMPLEMENTATION-CONTRACT2'
             and current['source_base_commit'] == SOURCE, 'current source namespace differs')
     # Historical fixtures, helpers, proof obligations, parameters and unknown
@@ -321,11 +353,13 @@ def build_report(root):
     require(before == after and graph == after_graph, 'local closure changed during mapping')
     require(read_regular(root, CONTRACT, 128 * 1024) == raw
             and sha(read_regular(root, PREVIOUS_CURRENT_CONTRACT, 128 * 1024)) == PREVIOUS_CURRENT_CONTRACT_SHA256
+            and sha(read_regular(root, PRIOR_CONTINUATION_CONTRACT, 128 * 1024)) == PRIOR_CONTINUATION_CONTRACT_SHA256
             and sha(read_regular(root, LEGACY_READER)) == LEGACY_READER_SHA256,
             'reader or contract changed during mapping')
     report.update({
         'generator_sha256': sha(Path(__file__).read_bytes()),
         'preceding_current_contract_sha256': PREVIOUS_CURRENT_CONTRACT_SHA256,
+        'preceding_source_continuation_contract_sha256': PRIOR_CONTINUATION_CONTRACT_SHA256,
         'local_path_closure': {'scope': contract['local_path_closure']['scope'],
             'files': contract['local_path_closure']['files'], 'path_edges': graph,
             'literal_include_files': contract['local_path_closure']['literal_include_files'],

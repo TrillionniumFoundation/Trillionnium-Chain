@@ -19,13 +19,18 @@ import unittest
 from pq_source_reader import read_regular
 
 ROOT = Path(__file__).resolve().parents[2]
-ROSTER = 'config/pon/w1-qrom-supplemental-tests-v1.json'
-ROSTER_SHA256 = 'fa715038acf5fa4536acc5c1d4fd4186d54af3f8a12ec76a03b5c502a53e1307'
+PREVIOUS_ROSTER = 'config/pon/w1-qrom-supplemental-tests-v1.json'
+PREVIOUS_ROSTER_SHA256 = 'fa715038acf5fa4536acc5c1d4fd4186d54af3f8a12ec76a03b5c502a53e1307'
+ROSTER = 'config/pon/w1-qrom-supplemental-tests-v2.json'
+ROSTER_SHA256 = 'ec096db3a130bad746e40692a4293fbaacccfede12a19181ad4b5c5b98eddf0c'
+ROSTER_ADDITIONS = frozenset(('test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_each_current_continuation_source_refuses_omission_and_mutation', 'test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_finite_lock_continuation_preserves_all_other_reviewed_inputs', 'test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_finite_lock_continuation_rejects_unreviewed_source_changes', 'test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_preceding_current_contract_bytes_and_inventory_remain_exact', 'test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_preceding_current_contract_tamper_refuses', 'test_w1_qrom_current_implementation_audit.CurrentImplementationTests.test_prior_source_continuation_bytes_cannot_be_replaced'))
 RETAINED_ROSTER = 'supplemental-required-tests.json'
 SUITES = (
     ('historical', 'test_w1_qrom_historical_fixture', 8),
-    ('current', 'test_w1_qrom_current_implementation_audit', 16),
+    ('current', 'test_w1_qrom_current_implementation_audit', 22),
 )
+PREVIOUS_SUITES = (('historical', 'test_w1_qrom_historical_fixture', 8),
+                   ('current', 'test_w1_qrom_current_implementation_audit', 16))
 OUTPUTS = {'historical': 'historical-controls.json', 'current': 'current-controls.json'}
 QUALIFICATION = {
     'post_quantum_soundness_qualified': False, 'complete_w1_soundness_qualified': False,
@@ -65,19 +70,15 @@ def unqualified(value):
             and all(value[key] is expected for key, expected in QUALIFICATION.items()))
 
 
-def load_roster(root):
-    raw = read_regular(Path(root), ROSTER, 65536)
-    require(hashlib.sha256(raw).hexdigest() == ROSTER_SHA256,
-            'supplemental roster differs from its reviewed pin')
-    manifest = strict_json(raw)
+def validate_roster(manifest, schema, suites):
     require(type(manifest) is dict and set(manifest) == {
                 'schema', 'scope', 'expected_tests', 'suites', 'qualification'}
-            and manifest['schema'] == 'TRNM-W1-QROM-SUPPLEMENTAL-TESTS1'
-            and type(manifest['expected_tests']) is int and manifest['expected_tests'] == 24
-            and type(manifest['suites']) is list and len(manifest['suites']) == len(SUITES)
+            and manifest['schema'] == schema
+            and type(manifest['expected_tests']) is int and manifest['expected_tests'] == sum(row[2] for row in suites)
+            and type(manifest['suites']) is list and len(manifest['suites']) == len(suites)
             and unqualified(manifest['qualification']), 'supplemental roster schema or scope')
     all_names = []
-    for row, (suite, module, count) in zip(manifest['suites'], SUITES):
+    for row, (suite, module, count) in zip(manifest['suites'], suites):
         require(type(row) is dict and set(row) == {'suite', 'module', 'expected_tests', 'tests'}
                 and row['suite'] == suite and row['module'] == module
                 and type(row['expected_tests']) is int and row['expected_tests'] == count
@@ -91,6 +92,27 @@ def load_roster(root):
                 'supplemental names are missing, duplicated or invalid')
         all_names.extend(names)
     require(len(set(all_names)) == manifest['expected_tests'], 'supplemental total differs')
+    return all_names
+
+
+def verify_roster_continuation(previous, current):
+    before = validate_roster(previous, 'TRNM-W1-QROM-SUPPLEMENTAL-TESTS1', PREVIOUS_SUITES)
+    after = validate_roster(current, 'TRNM-W1-QROM-SUPPLEMENTAL-TESTS2', SUITES)
+    require(previous['scope'] == current['scope']
+            and previous['suites'][0] == current['suites'][0]
+            and set(before) <= set(after) and set(after) - set(before) == ROSTER_ADDITIONS,
+            'unreviewed supplemental roster continuation')
+
+
+def load_roster(root):
+    previous_raw = read_regular(Path(root), PREVIOUS_ROSTER, 65536)
+    require(hashlib.sha256(previous_raw).hexdigest() == PREVIOUS_ROSTER_SHA256,
+            'preceding supplemental roster changed')
+    raw = read_regular(Path(root), ROSTER, 65536)
+    require(hashlib.sha256(raw).hexdigest() == ROSTER_SHA256,
+            'supplemental roster differs from its reviewed pin')
+    manifest = strict_json(raw)
+    verify_roster_continuation(strict_json(previous_raw), manifest)
     return manifest, raw
 
 

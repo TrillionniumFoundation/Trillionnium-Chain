@@ -2,6 +2,7 @@
 """Current mapping/source consistency controls; no native security qualification."""
 from __future__ import annotations
 
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -64,7 +65,7 @@ class CurrentImplementationTests(unittest.TestCase):
         rows += self.contract['saved_v2_files'] + self.contract['local_path_closure']['files']
         rows += [self.contract['upstream_snapshot'], self.contract['historical_contract'],
                  self.contract['historical_reader']]
-        for name in {row['path'] for row in rows} | {current.CONTRACT, current.PREVIOUS_CURRENT_CONTRACT}:
+        for name in {row['path'] for row in rows} | {current.CONTRACT, current.PREVIOUS_CURRENT_CONTRACT, current.PRIOR_CONTINUATION_CONTRACT}:
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(current.ROOT / name, target)
@@ -220,7 +221,9 @@ class CurrentImplementationTests(unittest.TestCase):
         self.assertEqual((old_work['bytes'], old_work['sha256']),
                          (106066, '7af17da8488782bf403275b5fd401ad469dd460fd0ecda38a0edb4e714c5494e'))
         self.assertEqual(self.report['preceding_current_contract_sha256'], current.PREVIOUS_CURRENT_CONTRACT_SHA256)
-        rows = {row['path']: row for row in self.contract['local_path_closure']['files']}
+        frozen = json.loads((current.ROOT / current.PRIOR_CONTINUATION_CONTRACT).read_bytes())
+        current.verify_current_continuation(prior, frozen)
+        rows = {row['path']: row for row in frozen['local_path_closure']['files']}
         for path, expected in CURRENT_CONTINUATION_SOURCE_PINS.items():
             self.assertEqual((rows[path]['bytes'], rows[path]['sha256']), expected)
         self.assertEqual(current.CURRENT_SOURCE_ADDITIONS,
@@ -268,6 +271,57 @@ class CurrentImplementationTests(unittest.TestCase):
                         path.write_bytes(path.read_bytes() + b"\n")
                     with self.assertRaises((current.AuditError, OSError)):
                         current.build_report(self.root)
+
+    def test_finite_lock_continuation_preserves_all_other_reviewed_inputs(self):
+        raw = (current.ROOT / current.PRIOR_CONTINUATION_CONTRACT).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         '904a499f0e0a2a020dfdd1c021ab9d59b29c2a578b9fb6f5d4819c50198d471a')
+        prior = json.loads(raw)
+        current.verify_latest_continuation(prior, self.contract)
+        old = {row['path']: row for row in prior['local_path_closure']['files']}
+        new = {row['path']: row for row in self.contract['local_path_closure']['files']}
+        self.assertEqual([name for name in old if old[name] != new[name]], ['trillionnium/Cargo.lock'])
+        self.assertEqual((new['trillionnium/Cargo.lock']['bytes'], new['trillionnium/Cargo.lock']['sha256']),
+                         (41908, '6827df52a5e8fe2e3ec721f603ec8dbca97ea29310bc9ededb09908688f2adde'))
+        self.assertEqual(self.report['preceding_source_continuation_contract_sha256'],
+                         current.PRIOR_CONTINUATION_CONTRACT_SHA256)
+        with self.assertRaisesRegex(current.AuditError, 'nonregular or oversized current source'):
+            current.local_closure(current.ROOT, prior)
+
+    def test_prior_source_continuation_bytes_cannot_be_replaced(self):
+        self.copy_inputs()
+        path = self.root / current.PRIOR_CONTINUATION_CONTRACT
+        path.write_bytes(path.read_bytes() + b'\n')
+        with self.assertRaisesRegex(current.AuditError, 'preceding source continuation contract changed'):
+            current.build_report(self.root)
+
+    def test_finite_lock_continuation_rejects_unreviewed_source_changes(self):
+        prior = json.loads((current.ROOT / current.PRIOR_CONTINUATION_CONTRACT).read_bytes())
+        for mode in ('wrong_lock', 'other_input', 'missing', 'duplicate', 'reordered',
+                     'crate_root', 'project', 'qualification', 'qualification_zero', 'prior_review'):
+            with self.subTest(mode=mode):
+                changed = deepcopy(self.contract)
+                rows = changed['local_path_closure']['files']
+                if mode == 'wrong_lock':
+                    next(row for row in rows if row['path'] == 'trillionnium/Cargo.lock')['sha256'] = '0' * 64
+                elif mode == 'other_input':
+                    rows[0]['sha256'] = '0' * 64
+                elif mode == 'missing':
+                    rows.pop()
+                elif mode == 'duplicate':
+                    rows.append(deepcopy(rows[0]))
+                elif mode == 'reordered':
+                    rows.reverse()
+                elif mode == 'crate_root':
+                    changed['local_path_closure']['crate_roots'].pop()
+                elif mode == 'project':
+                    changed['project_files'][0]['sha256'] = '0' * 64
+                elif mode in ('qualification', 'qualification_zero'):
+                    changed['qualification']['production_qualified'] = True if mode == 'qualification' else 0
+                else:
+                    changed['reviewed_changes'][current.CURRENT_REVIEW_ADDITION] += ' changed'
+                with self.assertRaises(current.AuditError):
+                    current.verify_latest_continuation(prior, changed)
 
     def test_cli_report_is_created_once_and_never_replaces_prior_evidence(self):
         target = self.root / 'report.json'
