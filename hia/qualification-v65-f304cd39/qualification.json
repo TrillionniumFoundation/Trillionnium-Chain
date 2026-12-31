@@ -1,0 +1,52 @@
+{
+  "cache_scope": "finite required objects; complete commit ancestry, not every historical tree or blob",
+  "cargo_metadata_commands": 16,
+  "checkpoint": {
+    "bytes": 2741794,
+    "path": "chain-v65-f304cd39-formal-checkpoint-5708534238ec.zip",
+    "sha256": "1a0894b4d19bf2f7e93445fb78b4e6832c95c4937f47798ea1d3061aa900b614"
+  },
+  "checkpoint_manifest": {
+    "path": "checkpoint-manifest.json",
+    "sha256": "118d49c59437e4c6375f2f0404dc7200dc5be06574de79326560680403596118"
+  },
+  "complete_observations": 2,
+  "earlier_failure_relabelled": false,
+  "evidence_only": true,
+  "execution_scope": {
+    "fuzz_execution_qualified": false,
+    "hosted_execution": false,
+    "mode": "local",
+    "native_execution_qualified": false,
+    "network_cold_download_qualified": false,
+    "physical_arm64_qualified": false,
+    "production_activation": false,
+    "whole_chain_native": false
+  },
+  "formal_report": {
+    "bytes": 3178,
+    "path": "formal/report.json",
+    "sha256": "1481d885997c05e406cb249c350c35eec0f211fcdd132b0cffb43f4f953af57e"
+  },
+  "frozen_reader_support": 119,
+  "genuine_commit_ancestry_count": 13059,
+  "later_commit_execution_claimed": false,
+  "orchestration_report": {
+    "bytes": 2775,
+    "sha256": "6022e87b13666758e84bacdbaf93c624f2e716f209f7ce885fc9d784724d7be5"
+  },
+  "original_files": 77,
+  "prior_output_preserved": true,
+  "prior_terminal": "UNKNOWN_NO_SUPERVISOR_TERMINAL_RECEIPT",
+  "qualified_commit": "304cd39bde4eca670f2c906be1253cc6b55e14f5",
+  "raw_original_bytes": 22189524,
+  "schema": "trnm.v65.actual-F.committed-qualification-publication.v1",
+  "source_authority_bindings": 841,
+  "test_methods": {
+    "caller": 16,
+    "errors": 0,
+    "failures": 0,
+    "graph_and_physical": 26,
+    "skipped": 0
+  }
+}
