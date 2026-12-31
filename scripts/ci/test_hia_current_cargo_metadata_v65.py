@@ -362,6 +362,45 @@ class EntryAndPreparationControls(unittest.TestCase):
                 os.umask(previous_umask)
 
 
+    def test_declared_support_materializes_every_frozen_v63_v62_reader(self):
+        root = Path(__file__).resolve().parents[2]
+        source64 = gate.observed.source64
+        reader64 = gate.observed.reader64
+        relation = source64.load_relation(root)
+        frozen = {**relation["retained_readers"], **reader64.FROZEN_V62_CURRENT_READERS}
+        self.assertEqual(len(frozen), 9)
+        declared = (set(preparation.source_maps(preparation.document(root))["current"])
+                    | set(preparation.SUPPORT) | {preparation.SELF})
+        self.assertLessEqual(set(frozen) | {source64.RELATION}, declared)
+        with tempfile.TemporaryDirectory() as name:
+            fixture = Path(name)
+            for path in sorted((set(frozen) | {source64.RELATION}) & declared):
+                raw, mode = preparation.regular(root, path)
+                target = fixture / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(raw)
+                target.chmod(mode)
+            # Replay the unchanged physical reader guard, independent of the
+            # preparer's path list. A warm source tree must not hide an omission.
+            reader64.verify_retained_current_readers(fixture)
+            for path in sorted(frozen):
+                target = fixture / path
+                original = target.read_bytes()
+                with self.subTest(missing=path):
+                    target.unlink()
+                    with self.assertRaises((OSError, ValueError)):
+                        reader64.verify_retained_current_readers(fixture)
+                    target.write_bytes(original)
+                    target.chmod(0o644)
+                    reader64.verify_retained_current_readers(fixture)
+                with self.subTest(changed=path):
+                    target.write_bytes(original + b"\n")
+                    with self.assertRaises(ValueError):
+                        reader64.verify_retained_current_readers(fixture)
+                    target.write_bytes(original)
+                    target.chmod(0o644)
+                    reader64.verify_retained_current_readers(fixture)
+
     def test_offline_verification_refuses_missing_no_lazy_fetch_contract(self):
         with mock.patch.dict(os.environ, {"GIT_NO_LAZY_FETCH": "0"}):
             with self.assertRaisesRegex(ValueError, "offline Git readback must be explicit"):

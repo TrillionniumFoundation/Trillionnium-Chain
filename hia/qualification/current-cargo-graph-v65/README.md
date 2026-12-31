@@ -54,7 +54,7 @@ methods. It then runs two independent complete eight-command observations. Raw
 stdout and stderr, exit status, tool identities, registry archive identities,
 source identities and physical before/after intervals are retained. Both
 observations must belong to the same complete source, reader, tool and graph
-interval. Fifteen caller and preparation controls check role, head, event, workflow,
+interval. Sixteen caller and preparation controls check role, head, event, workflow,
 interval, physical inputs and qualification-scope refusals. The actual current
 entry rejects an invalid hosted context before controls or metadata can start.
 
@@ -76,7 +76,7 @@ retains failures as well as successful observations.
 The checkout keeps complete commit ancestry with the blob:none filter. Its
 bootstrap checks out only the preparer and the reviewed V65 authority. Before
 the metadata gate, the preparer materializes exact positive sparse paths for
-the 841 current inputs and their complete reader/preflight support, the 780
+the 841 current inputs and 119 declared reader/preflight support paths, the 780
 genuinely present historical inputs, all 69 retained historical Git bindings,
 and the two V64 predecessor blobs. The Worker current guard also reads two
 exact historical commits: BASE `010f1261d7afa6de31965a71b9ad878f9a0c4060`
@@ -94,6 +94,13 @@ refusals. A real local partial-clone control exercises a divergent donor,
 checks those three missing-object refusals before preparation, and confirms
 unselected donor objects remain absent afterward. Git commands clear credential
 helpers and HTTP authentication headers and disable prompting.
+
+The support roster includes all three V63 readers frozen by the V64 source
+relation and all six retained V48/V62 readers checked by the unchanged V64
+reader. A minimal physical-tree control invokes that original reader guard,
+then independently removes and mutates each of these nine inputs. This covers
+the fresh sparse-checkout failure that a populated working tree can conceal;
+the frozen identities and refusal behavior remain unchanged.
 
 It verifies all required blobs locally, including genuine Git modes and the
 61 historical absences. A separate step
