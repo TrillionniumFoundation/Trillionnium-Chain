@@ -7,7 +7,9 @@ import base64
 import copy
 import hashlib
 import json
+import shlex
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -319,6 +321,36 @@ class RecoveryTests(unittest.TestCase):
                           data=("\n".join(oids) + "\n").encode()).stdout
         self.assertEqual(actual, b"".join(b" ".join(row.split()) + b"\n" for row in rows))
         self.assertEqual(self.git(source, "status", "--porcelain").stdout, b"")
+
+    def test_image_pythonpath_is_limited_to_the_tool_setup_process(self):
+        dockerfile = Path(__file__).with_name("Dockerfile").read_text()
+        image_environment = {}
+        setup = []
+        for line in dockerfile.splitlines():
+            if line.startswith("ENV "):
+                for assignment in shlex.split(line[4:]):
+                    key, value = assignment.split("=", 1)
+                    image_environment[key] = value
+            if line.startswith("RUN ") and "/opt/trnm-hosted-tools/guest.py tools" in line:
+                setup.append(shlex.split(line[4:]))
+        self.assertNotIn("PYTHONPATH", image_environment)
+        self.assertNotIn("PYTHONHOME", image_environment)
+        self.assertEqual(len(setup), 1)
+        self.assertEqual(setup[0][0], "PYTHONPATH=/opt/trnm/hepta-62649")
+        self.assertEqual(setup[0][1:],
+                         ["python3", "-B", "/opt/trnm-hosted-tools/guest.py", "tools"])
+        probe = "import json,os;print(json.dumps(os.environ.get('PYTHONPATH')))"
+        child = shlex.quote(sys.executable) + " -c " + shlex.quote(probe)
+        key, value = setup[0][0].split("=", 1)
+        script = key + "=" + shlex.quote(value) + " " + child + "\n" + child
+        environment = host.clean_environment()
+        environment.update(image_environment)
+        observed = subprocess.run(["/bin/sh", "-c", script], env=environment,
+                                  capture_output=True, text=True, check=True, timeout=10)
+        self.assertEqual([json.loads(row) for row in observed.stdout.splitlines()],
+                         ["/opt/trnm/hepta-62649", None])
+        self.assertEqual(observed.stderr, "")
+
 
 
 if __name__ == "__main__":

@@ -30,3 +30,9 @@ Current ARM9 generation and real native execution precede Node's six current pro
 Some retained V42 controls and native loaders still require the historical 29-package Cargo graph and lock, while the actual source has the current 30-package graph. v48-source-gate-failure.zip is the original GitHub artifact with the unchanged Witness error. The old graph refusal remains enforced. Current profile migration and complete ordinary execution remain required.
 
 All nine whole-chain gates remain open. No retained package is retired and no production activation is performed. This batch does not qualify the whole Oracle, Node, Worker, or chain.
+
+## Hosted ARM environment repair
+
+The real hosted ARM run 52903368821 completed source recovery and eleven of twelve observed native commands. Its journal-matrix command refused the Docker image's inherited PYTHONPATH in 0.514 seconds under its original 1,800-second budget. The original failure, command records and stderr are retained in arm9-hosted-environment-failure.tar.xz; its complete source and artifact identities are recorded in arm9-environment-repair.json.
+
+The image now scopes PYTHONPATH to the tool-setup RUN command. Runtime processes retain the original clean-environment requirement. All sixteen helper controls passed on the integration worktree, including two real subprocesses that verify the setup process receives the path and the subsequent process does not. The original native driver, environment guard, twenty-two commands and budgets are unchanged. The failed run executed historical bac9d source; fresh complete ARM execution and current publication remain required.
