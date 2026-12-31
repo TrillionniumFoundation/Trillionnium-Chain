@@ -1,3 +1,18 @@
+## 2026-12-31 — Current persistent Node WAL comparison
+
+The current serde157 writer/reader comparison executes the complete retained SQL
+and native test bodies against an explicitly reviewed current-source relation.
+Both Direct and Selfhost pass eight transaction histories and six cold readbacks
+per backend: 1,292 linked writer calls and 182 linked reader calls in all, with
+210 head ABI controls per backend. The full run passes eleven tests; sixteen
+source/refusal/routing controls also pass. Historical lock identities and
+original test bodies remain unchanged. The formal collector selects the complete
+current method in the original partition. See the
+[current persistent WAL evidence](../../hia/qualification/current-persistent-wal-20261231-5708/README.md).
+
+Other history owners, complete Node integration and the nine whole-chain gates
+remain open. No retained package is retired by this scoped result.
+
 ## 2026-12-30 — Ordinary Oracle ID and current-source integration (849732)
 
 The ordinary Oracle crate now selects eight existing ID helpers through the

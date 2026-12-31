@@ -116,6 +116,13 @@
       "hia/tools/node_history_binding_current_route_v2.py",
       "hia/qualification/m15-public-binding-current-serde157-dot/observation.json"
     ],
+    "node/persistent-state-merge-head": [
+      "hia/tests/node_history_persistent_current_scope_v2.py",
+      "hia/tests/test_node_history_persistent_current_scope_v2.py",
+      "hia/tests/test_node_history_persistent_state_merge_head_current_v2.py",
+      "hia/tests/test_node_history_persistent_current_route_v2.py",
+      "hia/tools/node_history_persistent_current_route_v2.py"
+    ],
     "node/resource-snapshot-projection": [
       "hia/tests/node_resource_snapshot_live_pair_current_v2.py",
       "hia/tests/test_node_resource_snapshot_fold_live_pair_current_v2.py",
