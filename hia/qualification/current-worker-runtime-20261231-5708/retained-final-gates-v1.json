@@ -1,0 +1,173 @@
+{
+  "schema": "trnm.hia.retained-runtime-source-gates.v1",
+  "records": [
+    {
+      "job": "1a2cbd2b5c9-13a23-3e2c",
+      "label": "source-script-download-timeout",
+      "file": "logs/source-script-download-timeout.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "job": "1a2cbd2b5c9-13a23-3e2c",
+      "label": "source-script-download-timeout",
+      "file": "logs/source-script-download-timeout.stderr.txt",
+      "bytes": 4819,
+      "sha256": "d07d0bd57ef164c860a003b1cd9a5e8d3412f531cb7c9676d835440e88c48ecf"
+    },
+    {
+      "job": "1a2cbd2b5c9-13a23-3e2c",
+      "label": "source-script-download-timeout",
+      "file": "logs/source-script-download-timeout.exit.json",
+      "bytes": 501,
+      "sha256": "4123735392a1eabd4b388bbb369ccd7cdcb73103a69d988b068c58efc90edaf6"
+    },
+    {
+      "job": "1a2cbd70be1-13a23-3ecf",
+      "label": "source-script-final",
+      "file": "logs/source-script-final.stdout.txt",
+      "bytes": 878,
+      "sha256": "245238a565ecc24a1d158924c7fd1a0039a9e2c8a534c6c4fde0c680b500715f"
+    },
+    {
+      "job": "1a2cbd70be1-13a23-3ecf",
+      "label": "source-script-final",
+      "file": "logs/source-script-final.stderr.txt",
+      "bytes": 6709,
+      "sha256": "a3cbb851c51e0fe5bada469855933cbf085f5052ec2fc991ab42b2efe248abe1"
+    },
+    {
+      "job": "1a2cbd70be1-13a23-3ecf",
+      "label": "source-script-final",
+      "file": "logs/source-script-final.exit.json",
+      "bytes": 505,
+      "sha256": "a085eb083fed896fc76c8f81881df594024bb51249e3cc4d45ba01581dfbe764"
+    },
+    {
+      "job": "1a2cbc57d6e-13a23-3c4f",
+      "label": "ci-bootstrap-final-30",
+      "file": "logs/ci-bootstrap-final-30.stdout.txt",
+      "bytes": 320,
+      "sha256": "a36dc32382bce477576850369b81ffed7c4a686a09734c414d7934fa3a8c4725"
+    },
+    {
+      "job": "1a2cbc57d6e-13a23-3c4f",
+      "label": "ci-bootstrap-final-30",
+      "file": "logs/ci-bootstrap-final-30.stderr.txt",
+      "bytes": 5816,
+      "sha256": "701a4eeb0fbd5b23e62ca34dc630aef2ae0224c664c8635e93692139c5542893"
+    },
+    {
+      "job": "1a2cbc57d6e-13a23-3c4f",
+      "label": "ci-bootstrap-final-30",
+      "file": "logs/ci-bootstrap-final-30.exit.json",
+      "bytes": 505,
+      "sha256": "3acd91b35097d70bd8cca607cf9da734272203044a5c170406c3d2fa65a63b09"
+    },
+    {
+      "job": "1a2cbc4b01d-13a23-3c2d",
+      "label": "workspace-format-complete",
+      "file": "logs/workspace-format-complete.stdout.txt",
+      "bytes": 239,
+      "sha256": "02c6648c935ed68e508ff211db6adce4df5f488023fcb709dceb69c0d2454ab6"
+    },
+    {
+      "job": "1a2cbc4b01d-13a23-3c2d",
+      "label": "workspace-format-complete",
+      "file": "logs/workspace-format-complete.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "job": "1a2cbc4b01d-13a23-3c2d",
+      "label": "workspace-format-complete",
+      "file": "logs/workspace-format-complete.exit.json",
+      "bytes": 499,
+      "sha256": "e2a53a9b271bc5f9a44253f51ffd59b4fb4a7eac82d1d382faabbf8bdc539a23"
+    },
+    {
+      "job": "1a2cbbd379b-13a23-3af8",
+      "label": "workspace-format-missing-input",
+      "file": "logs/workspace-format-missing-input.stdout.txt",
+      "bytes": 155,
+      "sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16"
+    },
+    {
+      "job": "1a2cbbd379b-13a23-3af8",
+      "label": "workspace-format-missing-input",
+      "file": "logs/workspace-format-missing-input.stderr.txt",
+      "bytes": 565,
+      "sha256": "83c79546835ef9d12a201fdcd6d28fa87735f16f9912b87a5a421ecbd8113ef0"
+    },
+    {
+      "job": "1a2cbbd379b-13a23-3af8",
+      "label": "workspace-format-missing-input",
+      "file": "logs/workspace-format-missing-input.exit.json",
+      "bytes": 503,
+      "sha256": "c5b0b1ee7bad5058169493354e29dd61418b070cd39bc203c2aa7d6f2d676de2"
+    },
+    {
+      "job": "1a2cbd8c3aa-13a23-3f18",
+      "label": "registered-source-missing-input",
+      "file": "logs/registered-source-missing-input.stdout.txt",
+      "bytes": 621,
+      "sha256": "7a6f73ef4e8dd4b1327c04e2b8d37a2f19a282ccd2838b5a07a64b70614ae2ba"
+    },
+    {
+      "job": "1a2cbd8c3aa-13a23-3f18",
+      "label": "registered-source-missing-input",
+      "file": "logs/registered-source-missing-input.stderr.txt",
+      "bytes": 366,
+      "sha256": "2b9db80afdb0b664e550f84f6720a6b21cbeeaa8581c0997512862bf7d348d22"
+    },
+    {
+      "job": "1a2cbd8c3aa-13a23-3f18",
+      "label": "registered-source-missing-input",
+      "file": "logs/registered-source-missing-input.exit.json",
+      "bytes": 503,
+      "sha256": "d4bc4477ede702764dbac0c38c74280edf6941dd891e638637e5b95c3370273e"
+    },
+    {
+      "job": "1a2cbd9559f-13a23-3f31",
+      "label": "registered-source-complete",
+      "file": "logs/registered-source-complete.stdout.txt",
+      "bytes": 179,
+      "sha256": "022a2d3d579bfa550d7aca5c30071054cde22ff14c32d9495a9f3c120bfd2e2a"
+    },
+    {
+      "job": "1a2cbd9559f-13a23-3f31",
+      "label": "registered-source-complete",
+      "file": "logs/registered-source-complete.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "job": "1a2cbd9559f-13a23-3f31",
+      "label": "registered-source-complete",
+      "file": "logs/registered-source-complete.exit.json",
+      "bytes": 499,
+      "sha256": "2130104466410d049348492318e127af89b93ad0e93ca0b540ab38c71d0add3e"
+    },
+    {
+      "job": "1a2cbdb45e6-13a23-3f68",
+      "label": "ownership-missing-history-index",
+      "file": "logs/ownership-missing-history-index.stdout.txt",
+      "bytes": 1110,
+      "sha256": "cc92983ff096382da88de5e86bfc11cdf5b753f578ce9565f987c206a3102f51"
+    },
+    {
+      "job": "1a2cbdb45e6-13a23-3f68",
+      "label": "ownership-missing-history-index",
+      "file": "logs/ownership-missing-history-index.stderr.txt",
+      "bytes": 39,
+      "sha256": "d652a6e2679dc9735816dd25092e5eeda9540e29906b6434ae5fc7e3f24ef15a"
+    },
+    {
+      "job": "1a2cbdb45e6-13a23-3f68",
+      "label": "ownership-missing-history-index",
+      "file": "logs/ownership-missing-history-index.exit.json",
+      "bytes": 503,
+      "sha256": "f6f3eab7cde13cbe8839c75a7ff060389b798473f35c7744ece0a39474afde21"
+    }
+  ]
+}

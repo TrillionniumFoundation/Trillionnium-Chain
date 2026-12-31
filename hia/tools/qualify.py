@@ -191,6 +191,7 @@ def sources():
     paths += [ROOT / ".github/workflows/hia-native-migration.yml",
               ROOT / "scripts/ci/bootstrap_native_hia_pool_compiler.sh",
               ROOT / "scripts/ci/install_original_linux_rust_1_95.sh",
+              ROOT / "scripts/ci/prepare_worker_subreaper_runtime.sh",
               ROOT / "scripts/ci/bind_native_component_source.sh",
               ROOT / "scripts/ci/current_rust_policy_dependency_v2.py",
               ROOT / "scripts/ci/build_original_rust_component_policies.sh",
@@ -907,6 +908,25 @@ def observe_suite(before, action):
     return result, builds, calls, linked_builds
 
 
+def route_current_suite(suite, ROOT):
+    """Apply one complete source-epoch route before execution or collection."""
+    from hia.tools.oracle_current_scope_v2 import route as route_oracle
+    suite = route_oracle(suite, ROOT)
+    from hia.tools.node_history_persistent_current_route_v2 import route as route_persistent_writer
+    suite = route_persistent_writer(suite, ROOT)
+    from hia.tools.node_history_binding_current_route_v3 import route as route_current_reader
+    suite = route_current_reader(suite, ROOT)
+    from hia.tools.node_history_legacy_kv_current_route_v2 import route as route_legacy_kv
+    suite = route_legacy_kv(suite, ROOT)
+    from hia.tools.node_history_full_owner_current_route_v2 import route as route_full_owner
+    suite = route_full_owner(suite, ROOT)
+    from hia.tools.worker_subreaper_current_route_v2 import route as route_subreaper
+    suite = route_subreaper(suite, ROOT)
+    from hia.tools.mempool_typed_phases_current_route_v2 import route as route_typed_mempool
+    suite = route_typed_mempool(suite, ROOT)
+    return suite
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -939,14 +959,7 @@ def main():
     def execute():
         suite = unittest.defaultTestLoader.discover(str(ROOT / "hia/tests"),
                                                    pattern="test_*.py", top_level_dir=str(ROOT))
-        from hia.tools.oracle_current_scope_v2 import route as route_oracle
-        suite = route_oracle(suite, ROOT)
-        from hia.tools.node_history_persistent_current_route_v2 import route as route_persistent_writer
-        suite = route_persistent_writer(suite, ROOT)
-        from hia.tools.node_history_binding_current_route_v3 import route as route_current_reader
-        suite = route_current_reader(suite, ROOT)
-        from hia.tools.node_history_legacy_kv_current_route_v2 import route as route_legacy_kv
-        suite = route_legacy_kv(suite, ROOT)
+        suite = route_current_suite(suite, ROOT)
         suite, selected_partition = select_suite(suite, args.shard, plan)
         if args.shard == "general-worker":
             from hia.tools.worker_suite import run_parallel_suite

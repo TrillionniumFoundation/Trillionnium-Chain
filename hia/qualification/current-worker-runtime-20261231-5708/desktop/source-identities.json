@@ -1,0 +1,42 @@
+{
+  "extracted_library_bytes_not_duplicated": true,
+  "official_package_sha256": "7da449937f888e93ff88cdd94a0025b6093a635fe0ff3627a16cf76c1e907754",
+  "retained_runs": [
+    "chain-hia-runtime-profile-evidence-5708-attempt1",
+    "chain-hia-runtime-profile-evidence-5708-attempt2",
+    "chain-hia-runtime-profile-evidence-5708-final",
+    "chain-hia-runtime-profile-evidence-5708-exact"
+  ],
+  "sources": [
+    {
+      "bytes": 3416,
+      "mode": "0o600",
+      "path": "hia/platform/worker_subreaper_consumer_v1/libc_profile.py",
+      "sha256": "1b21bace15e11ea0382ef1b1c3e1cdd2181551a3d6998d36b59ca4675f571250"
+    },
+    {
+      "bytes": 2625,
+      "mode": "0o600",
+      "path": "hia/platform/worker_subreaper_consumer_v1/provenance.py",
+      "sha256": "1bf91f3a47bca5395385456d7f4dd8341c4d26fb53862f86e8f13104d797e961"
+    },
+    {
+      "bytes": 7103,
+      "mode": "0o600",
+      "path": "hia/tests/test_worker_runtime_profile.py",
+      "sha256": "b58dd9fe4c3408767cd90186b0e1fd68bea6d29b89c34450737b41d8321fae40"
+    },
+    {
+      "bytes": 13737,
+      "mode": "0o600",
+      "path": "hia/tools/worker_runtime_profile.py",
+      "sha256": "3e027976d8ab9242507b3db40dc5b797c4b9147536bbb9d4eac1f27aefc1d9fc"
+    },
+    {
+      "bytes": 17910,
+      "mode": "0o600",
+      "path": "hia/tools/worker_suite.py",
+      "sha256": "dfeb40a08bc6e02577cad7a8787e8dd664cbec9be6fc15ef0bc976851b173cd5"
+    }
+  ]
+}

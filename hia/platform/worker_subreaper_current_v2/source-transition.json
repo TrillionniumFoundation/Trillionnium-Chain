@@ -1,0 +1,205 @@
+{
+  "baseline": {
+    "commit": "010f1261d7afa6de31965a71b9ad878f9a0c4060",
+    "tree": "d23fc83d2cd33a07500fec7100e0ae99324e5d53"
+  },
+  "donor": {
+    "commit": "41bc9f68e072c5fd1ecb4b5a31c00e1caf5dff23",
+    "tree": "cab5ffae100405478f5e5528cdd75dfe9bce281c"
+  },
+  "imported": {
+    "hia/platform/worker_proc_children_consumer_v1/coexist.py": {
+      "bytes": 23175,
+      "git_blob": "0c4a8d5eff88eeb08d5a72c965c559f5574b1ddb",
+      "mode": 420,
+      "sha256": "a5c31f36e2ecd07c15d550e321e8431d23384cec57bfc84a6a586a9b51317c96"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/CONTRACT.md": {
+      "bytes": 4407,
+      "git_blob": "0ac90360ca641417b130369bc6e2bc46917ec513",
+      "mode": 420,
+      "sha256": "39f9cb62dbe8221636509ea68b5598ac37a53fded29f02b000839ad9f8add986"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/authoring.py": {
+      "bytes": 8806,
+      "git_blob": "b5ecef5e64d959cdb69dc376c0f96c216383c7cb",
+      "mode": 420,
+      "sha256": "8fc32b316c36a2db54ec1106a98011d57aff735f8b4229b7656c516da5da91fc"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/binding.rs": {
+      "bytes": 20749,
+      "git_blob": "3995ecddc67d962324e0fd9739b4a9c8c50736d9",
+      "mode": 420,
+      "sha256": "9c9c3213dd92eb5d8cf4b176ed0bc19a29ec36dd724bc229921a6571e6e9758d"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/constructor.py": {
+      "bytes": 14705,
+      "git_blob": "fd0d0fe60da64f2cbaf2f4d80e1bc5af6bf3c514",
+      "mode": 420,
+      "sha256": "6f340fbb5891350f5a2f82e95f2d63a53986cc29c9bca9ef4434707c1fe4d5a3"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/controls.py": {
+      "bytes": 8185,
+      "git_blob": "a3fbe5bf619d04cec0f745f4414246a32d33791a",
+      "mode": 420,
+      "sha256": "c698080c40ad7f9c854726ae297ecd77162079e8f6c64c80db004a6bf2060936"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/emitter.hepta": {
+      "bytes": 77446,
+      "git_blob": "a2b9f98ec9769c4b9b8da6a5b8e4c1c4393f5fba",
+      "mode": 420,
+      "sha256": "28724ed2797a23dd2196b0bddae7df43806ae87a5637465b8a4843186cdc746a"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/libc_profile.py": {
+      "bytes": 3416,
+      "git_blob": "ee9413d9c12afb2d132803d49b752649ec633bb4",
+      "mode": 420,
+      "sha256": "1b21bace15e11ea0382ef1b1c3e1cdd2181551a3d6998d36b59ca4675f571250"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/oracle.py": {
+      "bytes": 5304,
+      "git_blob": "f493e69ae4aadf15344186ffdd57b7cb8b577df7",
+      "mode": 420,
+      "sha256": "7ea4c6ecc722c9b05ec3cba1b7e81e99ecf128d44edc1c185324f320ef58bc19"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/pidfd_callback_linux_x64.S": {
+      "bytes": 989,
+      "git_blob": "96836ebd937af443b2e8c129590702edcbc8a46d",
+      "mode": 420,
+      "sha256": "34c22abe71653c2e6620a6db6009d24cb4234ba021f6bd009915d7ff1faf0c70"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/provenance.py": {
+      "bytes": 2625,
+      "git_blob": "da958c851a536c0ee1e1a6d1e741571eb1152fc3",
+      "mode": 420,
+      "sha256": "1bf91f3a47bca5395385456d7f4dd8341c4d26fb53862f86e8f13104d797e961"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/publish.py": {
+      "bytes": 7853,
+      "git_blob": "b790ce3877e5f81e284e7afbacf302de98c6fe93",
+      "mode": 420,
+      "sha256": "3c808e4ac37edd5f24a90eaef70d55e4abe7a16329b98fe22fbbf1ecbb865887"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/qualify.py": {
+      "bytes": 21465,
+      "git_blob": "fa8cc2e7cf38e18e3ff8047b945cc8fca1372252",
+      "mode": 420,
+      "sha256": "4ea8e6390e81c0b9705baf4d27dbab50dff40ae57ea80fb8c1128cf749a3509e"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/qualify_ordinary.py": {
+      "bytes": 11542,
+      "git_blob": "c5b93b93ac280aa5af4df5c6249a3add28861c56",
+      "mode": 420,
+      "sha256": "8af159eb739e0f08fb2b2910a853056f90f0af292fd5b765c0b4c702275a1f00"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/rust_boundary.rs": {
+      "bytes": 16613,
+      "git_blob": "3d86362e9e7b1722f6eeed136e76e5a5cebd0c91",
+      "mode": 420,
+      "sha256": "756562315ec2d4139918248bb3f4e0a9fc08761aec47fd1a309cb6ab32b1c4c5"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/source_contract.py": {
+      "bytes": 11314,
+      "git_blob": "f1bd5abacb69d9cb8aa832ffdb42dfdd632324eb",
+      "mode": 420,
+      "sha256": "b9f87d10920a8dffe6a2e2daa704da5f79d2cc3ee3589b83867c8839f64e5395"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/unwind_return_linux_x64.S": {
+      "bytes": 460,
+      "git_blob": "4516de240bf6f27f7137099645ed8ec3b8cd48f1",
+      "mode": 420,
+      "sha256": "e20836b31362a06f458ab5f809d688de27386552f80e3b4667cbaa6ed6ba86ae"
+    },
+    "hia/platform/worker_subreaper_consumer_v1/verification.py": {
+      "bytes": 9982,
+      "git_blob": "8b593e7a65eff694067ae950a088c948eed5ea1a",
+      "mode": 420,
+      "sha256": "eb7d7b194666b09bc6fe763061b8bf3ce9254f8523289c4ac722a2e94de8746b"
+    },
+    "hia/tests/test_worker_subreaper_consumer.py": {
+      "bytes": 4932,
+      "git_blob": "7797285ad2ae6bab09ca1ca605081da38aba27d5",
+      "mode": 420,
+      "sha256": "ddcb37d663e8b94c1579043379dc2a0b94d88b71a7514e7f16bc75e9236207a5"
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_subreaper.rs": {
+      "bytes": 12613,
+      "git_blob": "2bc06b114e1405d3940f39641e287eda67985bce",
+      "mode": 420,
+      "sha256": "e9ae8a0564a042399c1aa09029e5f6894764d7bcee4ed1f2184c4d2e2910fc17"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_subreaper_hia.rs": {
+      "bytes": 3818,
+      "git_blob": "f85c6328d10bccac0fc09fd09f5aaeaefe1efb5b",
+      "mode": 420,
+      "sha256": "174c917d356b2f65986142d1260cd5be954c78ac12d7642ed32ba3a6d8fa52fc"
+    }
+  },
+  "native_image_sha256": "e50758cddb89b92be9123ad4a1b31255f6befc583d571efda43695e449e49cea",
+  "schema": "trnm.worker-subreaper-current-source-transition.v2",
+  "scope": {
+    "historical_source_guards_changed": false,
+    "ordinary_runtime_qualified": false,
+    "production_activation": false,
+    "whole_chain_native": false
+  },
+  "transitions": {
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "current_sha256": "f32d4554ff9603b3ec4d529cdd7835022665b2cc57d405f0cce89a45bc3d017c",
+      "patches": [
+        [
+          "worker-proc-children-candidate = []\n",
+          "worker-proc-children-candidate = []\nworker-subreaper-candidate = []\n"
+        ]
+      ],
+      "prior_git_blob": "ddcbfc52a7ae20d2c64e1a3e24c717827ca101fa",
+      "prior_sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "current_sha256": "9c9fa1177ca047e52ae27fc51b23f0b2637ed78566a4dd82dccb64abfde72a48",
+      "patches": [
+        [
+          "#[path = \"build_worker_proc_children.rs\"]\n",
+          "#[path = \"build_worker_subreaper.rs\"]\nmod worker_subreaper;\n\n#[path = \"build_worker_proc_children.rs\"]\n"
+        ],
+        [
+          "    worker_proc_identity::configure();\n",
+          "    worker_proc_identity::configure();\n    worker_subreaper::configure();\n"
+        ]
+      ],
+      "prior_git_blob": "c9a3d3b5c1fa1a0839c55b48cb03032bd11f31ef",
+      "prior_sha256": "d2de58a3bd14688b22bedc3afa82febd2e6c111a90a1cf5308a3747a0ab5c436"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "current_sha256": "88b819185718b5193553a70439ecb9ac0c92848aad43a2fc89ac63a2078f17f1",
+      "patches": [
+        [
+          "#[cfg(all(feature = \"worker-proc-children-candidate\", worker_proc_children_hia))]\n#[path = \"command_runtime_proc_children_hia.rs\"]\nmod native_proc_children;\n",
+          "#[cfg(all(feature = \"worker-subreaper-candidate\", worker_subreaper_hia))]\n#[path = \"command_runtime_subreaper_hia.rs\"]\nmod native_subreaper;\n\n#[cfg(all(feature = \"worker-proc-children-candidate\", worker_proc_children_hia))]\n#[path = \"command_runtime_proc_children_hia.rs\"]\nmod native_proc_children;\n"
+        ],
+        [
+          "        use rustix::process::{\n            child_subreaper, getpid, set_child_subreaper, waitid, Pid, WaitId, WaitIdOptions,\n        };\n",
+          "        #[cfg(not(all(feature = \"worker-subreaper-candidate\", worker_subreaper_hia)))]\n        use rustix::process::{\n            child_subreaper, set_child_subreaper, waitid, WaitId, WaitIdOptions,\n        };\n        use rustix::process::{getpid, Pid};\n"
+        ],
+        [
+          "        use std::{\n            collections::BTreeSet,\n",
+          "        #[cfg(not(all(feature = \"worker-subreaper-candidate\", worker_subreaper_hia)))]\n        use std::sync::OnceLock;\n        use std::{\n            collections::BTreeSet,\n"
+        ],
+        [
+          "            sync::OnceLock,\n",
+          ""
+        ],
+        [
+          "        static INSTALLED: OnceLock<std::result::Result<(), String>> = OnceLock::new();\n",
+          "        #[cfg(not(all(feature = \"worker-subreaper-candidate\", worker_subreaper_hia)))]\n        static INSTALLED: OnceLock<std::result::Result<(), String>> = OnceLock::new();\n"
+        ],
+        [
+          "        pub(super) fn install() -> Result<()> {\n",
+          "        #[cfg(all(feature = \"worker-subreaper-candidate\", worker_subreaper_hia))]\n        pub(super) fn install() -> Result<()> {\n            super::super::native_subreaper::install()\n        }\n\n        #[cfg(not(all(feature = \"worker-subreaper-candidate\", worker_subreaper_hia)))]\n        pub(super) fn install() -> Result<()> {\n"
+        ]
+      ],
+      "prior_git_blob": "4f60457259b4eea9a8df5271ae36f468b8180df0",
+      "prior_sha256": "3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a"
+    }
+  }
+}

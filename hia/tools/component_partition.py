@@ -429,6 +429,10 @@ def group_for(identifier, plan=LEGACY_PLAN):
     prior = legacy_kv_identity(identifier)
     if prior is not None:
         return group_for(prior, plan)
+    from hia.tools.node_history_full_owner_current_route_v2 import historical_partition_identity as full_owner_identity
+    prior = full_owner_identity(identifier)
+    if prior is not None:
+        return group_for(prior, plan)
     if identifier.startswith("hia.tests.m05_local_pool_policy_current_v2."):
         # Keep the exact successor in the old M05 policy's partition only.
         # The discovered/executed test identity itself remains current.
@@ -651,6 +655,42 @@ def select_cases(suite, identifiers):
     selected = unittest.TestSuite(chosen)
     need([case.id() for case in flatten(selected)] == identifiers,
          "Selected component order would detach a suite lifecycle")
+    return selected
+
+
+def replace_cases(suite, replacements):
+    """Replace exact ordinary cases while retaining every guarded run boundary."""
+    cases = list(flatten(suite))
+    known = [case.id() for case in cases]
+    need(len(known) == len(set(known)), "Duplicate discovered component test")
+    need(type(replacements) is dict
+         and all(type(name) is str for name in replacements)
+         and set(replacements) <= set(known)
+         and all(isinstance(case, unittest.TestCase) for case in replacements.values()),
+         "Replacement component roster differs")
+    replacement_cases = list(flatten(unittest.TestSuite(replacements.values())))
+    need(len(replacement_cases) == len(replacements),
+         "Replacement component cases differ")
+    expected = [replacements.get(case.id(), case) for case in cases]
+    identifiers = [case.id() for case in expected]
+    need(len(identifiers) == len(set(identifiers)),
+         "Duplicate replacement component test")
+    if not replacements:
+        return suite
+
+    def visit(node):
+        if not isinstance(node, unittest.TestSuite):
+            return replacements.get(node.id(), node)
+        if type(node).run is not unittest.TestSuite.run:
+            names = {case.id() for case in flatten(node)}
+            need(not names.intersection(replacements),
+                 "Cannot replace tests inside a guarded component suite")
+            return node
+        return unittest.TestSuite(visit(item) for item in node)
+
+    selected = visit(suite)
+    need(list(flatten(selected)) == expected,
+         "Replacement component order would detach a suite lifecycle")
     return selected
 
 

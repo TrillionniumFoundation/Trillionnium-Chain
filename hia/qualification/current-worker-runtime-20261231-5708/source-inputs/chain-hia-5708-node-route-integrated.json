@@ -1,0 +1,72 @@
+{
+  "schema": "trnm.current-node-route-integrated.v1",
+  "sources": [
+    {
+      "path": "hia/tests/node_history_full_owner_current_reference_v2.py",
+      "bytes": 54985,
+      "sha256": "1f9e37984fd147e17bfedf5ff3a861dba4f4de5e0a83c16daa0683afe4326969",
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tests/node_history_full_owner_current_rust_v2.json",
+      "bytes": 10596,
+      "sha256": "18b650560955ba9e1bc24fbd0d1e6dd0a15de893773aa16a08cdd5b6d6c5a345",
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tests/test_node_history_persistent_full_owner_current_v2.py",
+      "bytes": 13486,
+      "sha256": "46fe840c364548519c42a93a501ab8459088a663e590bbf78971af2b5d4988c1",
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tests/test_node_history_reorg_lifecycle_selection_current_v2.py",
+      "bytes": 7244,
+      "sha256": "fcca49df002f99a5c9b53e47adf80d221ac6917573b7a89525f625211db54bf6",
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tests/test_node_history_reorg_lifecycle_live_current_v2.py",
+      "bytes": 4115,
+      "sha256": "24e9d208c43d655db0ad788992ae6ce840165ec7fe4b836c53196ed6009f6c08",
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tests/test_node_history_full_owner_current_scope_v2.py",
+      "bytes": 16492,
+      "sha256": "066b5cf129ba634553bab6256c407e6df016b1a8ab7808e205aa4a14c1263166",
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tools/node_history_full_owner_current_route_v2.py",
+      "bytes": 4798,
+      "sha256": "0c848b0e2af398a4c60c13bd53b8518572fc271e7bac586d8e7e176dfa1febfe",
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tests/test_node_history_full_owner_current_route_v2.py",
+      "bytes": 10018,
+      "sha256": "c944e5d9dc61a4556aa69dfd53808f62c1bef3b716246d6432b14c2b814fb9ee",
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tools/qualify.py",
+      "bytes": 63886,
+      "sha256": "3a3cc1e07f9039431e87e2b1b508ef79219000f72a8b2fb9023368ad38235f4d",
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tools/component_partition.py",
+      "bytes": 39720,
+      "sha256": "896d1a59c429c1aae30c375aed6d90fd1d44255513b7e32aacbd62bea7610804",
+      "mode": "0o644"
+    },
+    {
+      "path": "scripts/ci/prepare_worker_subreaper_runtime.sh",
+      "bytes": 1535,
+      "sha256": "875cd5b0da41c7882dd150a90aa9724c3eba5deba2a3b5cbad4859083c46f863",
+      "mode": "0o755"
+    }
+  ],
+  "native_qualified": false
+}

@@ -1889,6 +1889,7 @@ jobs:
           HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes
         run: |
           set -euo pipefail
+          source scripts/ci/prepare_worker_subreaper_runtime.sh
           python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-worker --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
       - name: Compare ordinary Worker CLI command previews against the frozen original
         run: bash scripts/ci/qualify_original_worker_display_cli.sh

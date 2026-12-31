@@ -23,6 +23,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from hia.tools.component_partition import ObservedResult, flatten, select_cases
+from hia.tools import worker_runtime_profile
 
 SCHEMA = "trnm.hia.worker-suite-process.v1"
 MAX_PROCESSES = 2
@@ -103,6 +104,11 @@ def run_child(request_path):
         need(not sys.flags.optimize and os.environ.get("PYTHONOPTIMIZE") in (None, "", "0"),
              "Worker qualification refuses optimized Python")
         need(request["schema"] == SCHEMA, "Unexpected worker request schema")
+        runtime_request = request.get("runtime_profile")
+        if runtime_request is not None:
+            need(request["module"] == worker_runtime_profile.MODULE,
+                 "Isolated runtime requested for an unrelated Worker module")
+            receipt["runtime_profile"] = {"before": worker_runtime_profile.observe_child(runtime_request)}
         source_raw = Path(request["source_map"]).read_bytes()
         need(checksum(source_raw) == request["source_set_sha256"], "Worker source-map bytes differ")
         before = json.loads(source_raw)
@@ -121,6 +127,8 @@ def run_child(request_path):
 
         result, builds, calls, linked = qualify.observe_suite(before, action)
         record = result_record(result)
+        if runtime_request is not None:
+            receipt["runtime_profile"]["after"] = worker_runtime_profile.observe_child(runtime_request)
         stable = qualify.sources() == before and head() == request["git_head"]
         receipt.update({"execution_completed": True, "result": record,
                         "source_unchanged": stable, "all_selected_completed": complete(record, request["selected"]),
@@ -274,31 +282,34 @@ def run_parallel_suite(suite, sources, git_head, output, *, environ=None):
                 request = {"schema": SCHEMA, "nonce": nonce, "module": module,
                            "selected": grouped[module], "git_head": git_head,
                            "source_map": str(source_path), "source_set_sha256": source_hash}
+                runtime = worker_runtime_profile.prepare(module, child_env, directory)
+                if runtime is not None:
+                    request["runtime_profile"] = runtime["child_request"]
                 request_path = directory / "request.json"
                 write_new(request_path, request)
                 stdout = (directory / "stdout.txt").open("xb")
                 stderr = (directory / "stderr.txt").open("xb")
                 try:
-                    process = subprocess.Popen([sys.executable, "-B", str(Path(__file__).resolve()),
-                                                "--worker", str(request_path)], cwd=ROOT,
-                                               env=child_env, stdout=stdout, stderr=stderr,
-                                               start_new_session=True)
+                    binding = worker_runtime_profile.launch(
+                        [sys.executable, "-B", str(Path(__file__).resolve()), "--worker", str(request_path)],
+                        cwd=ROOT, environment=child_env, stdout=stdout, stderr=stderr, runtime=runtime)
+                    process = binding.process
                 except BaseException:
                     stdout.close()
                     stderr.close()
                     raise
-                active.append((process, stdout, stderr, request, request_path))
+                active.append((process, stdout, stderr, request, request_path, binding))
             finished = [item for item in active if item[0].poll() is not None]
             if not finished:
                 time.sleep(0.05)
                 continue
             for item in finished:
                 active.remove(item)
-                process, stdout, stderr, request, request_path = item
+                process, stdout, stderr, request, request_path, binding = item
                 stdout.close()
                 stderr.close()
                 receipt_path = request_path.parent / "receipt.json"
-                summary = {"module": request["module"], "pid": process.pid,
+                summary = {"module": request["module"], "pid": binding.pid,
                            "returncode": process.returncode,
                            "request": str(request_path.relative_to(output)),
                            "stdout": str((request_path.parent / "stdout.txt").relative_to(output)),
@@ -306,8 +317,13 @@ def run_parallel_suite(suite, sources, git_head, output, *, environ=None):
                            "receipt": str(receipt_path.relative_to(output))}
                 try:
                     raw = receipt_path.read_bytes()
-                    observed = validate_receipt(json.loads(raw), request,
-                        checksum(request_path.read_bytes()), process.pid, process.returncode, sources)
+                    receipt = json.loads(raw)
+                    runtime_observation = binding.validate(receipt)
+                    if runtime_observation is not None:
+                        summary["runtime_profile"] = runtime_observation
+                        summary["launcher_pid"] = process.pid
+                    observed = validate_receipt(receipt, request,
+                        checksum(request_path.read_bytes()), binding.pid, process.returncode, sources)
                     merge_result(result, observed["result"])
                     builds.extend(observed["builds"])
                     for build in observed["linked_builds"]:
@@ -321,6 +337,8 @@ def run_parallel_suite(suite, sources, git_head, output, *, environ=None):
                     detail = traceback.format_exc()
                     result.errors.append((StoredTest("worker-process:" + request["module"]), detail))
                     summary.update({"validated": False, "error": detail})
+                finally:
+                    binding.close()
                 summaries.append(summary)
                 sys.stderr.write("Worker process " + request["module"] + ": "
                     + ("observed" if summary["validated"] else "FAILED")
@@ -328,9 +346,10 @@ def run_parallel_suite(suite, sources, git_head, output, *, environ=None):
                 sys.stderr.flush()
     finally:
         stop_owned([item[0] for item in active])
-        for _, stdout, stderr, _, _ in active:
+        for _, stdout, stderr, _, _, binding in active:
             stdout.close()
             stderr.close()
+            binding.close()
     observation = {"schema": SCHEMA, "nonce": nonce, "max_processes": MAX_PROCESSES,
                    "selected": identities, "source_set_sha256": source_hash,
                    "git_head": git_head, "modules": summaries,

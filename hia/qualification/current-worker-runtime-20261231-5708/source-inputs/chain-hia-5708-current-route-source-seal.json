@@ -1,0 +1,95 @@
+{
+  "schema": "trnm.current-route-source-seal.v1",
+  "files": [
+    {
+      "path": "hia/tools/node_history_persistent_current_route_v2.py",
+      "sha256": "777db581823c863564d094c099a2cdd40f86a862af6df0ce28ce97acaf03b38d",
+      "bytes": 4361,
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tools/node_history_binding_current_route_v3.py",
+      "sha256": "157fd58cdf475e769737fe06994a12493e3ad8cefe75b310003f010a053012ac",
+      "bytes": 3888,
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tools/node_history_legacy_kv_current_route_v2.py",
+      "sha256": "ee0ffeda4c71ad6499a2b204cf997e7e36feb5959c3b7f2b19540337907b6a3e",
+      "bytes": 3491,
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tools/node_history_binding_current_route_v2.py",
+      "sha256": "114b332f7d24d902ee3afe30f964ec6813e75d06be08dc950833f7844c1e477d",
+      "bytes": 2688,
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tools/oracle_current_scope_v2.py",
+      "sha256": "21512182eeb8fd7557b9ed0b9d218284f3bf3ad4da7d33b5430318e7564165e0",
+      "bytes": 8015,
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tests/test_node_history_current_route_lifecycle_v1.py",
+      "sha256": "8bee23c5f68613dc5eebf398d5f1a1142bc49397bf1d04ae08af1c0b66d431ed",
+      "bytes": 11490,
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tools/component_partition.py",
+      "sha256": "5c4a39cc602f9d457136181e10f1d9cefa73f68fe855709ec4dcca648447b549",
+      "bytes": 41354,
+      "mode": "0o600"
+    },
+    {
+      "path": "hia/tools/qualify.py",
+      "sha256": "3a3cc1e07f9039431e87e2b1b508ef79219000f72a8b2fb9023368ad38235f4d",
+      "bytes": 63886,
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tools/qualify_components_ci.py",
+      "sha256": "faa5343ff7ceb0502f6593d2322ff626b0a4c2c2247a58ed7a5a55de75aa5a66",
+      "bytes": 22840,
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tools/worker_suite.py",
+      "sha256": "dfeb40a08bc6e02577cad7a8787e8dd664cbec9be6fc15ef0bc976851b173cd5",
+      "bytes": 17910,
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tools/worker_runtime_profile.py",
+      "sha256": "503d77b228dc10accb06769e262120bc1217ef00cebd9a5a8aa103e5fc7a1195",
+      "bytes": 14825,
+      "mode": "0o644"
+    },
+    {
+      "path": "hia/tests/test_worker_runtime_profile.py",
+      "sha256": "7f8afd3b231f493b5c50861630118c4176500e337da930ebac068cb5bde73a61",
+      "bytes": 13096,
+      "mode": "0o644"
+    },
+    {
+      "path": "scripts/ci/prepare_worker_subreaper_runtime.sh",
+      "sha256": "875cd5b0da41c7882dd150a90aa9724c3eba5deba2a3b5cbad4859083c46f863",
+      "bytes": 1535,
+      "mode": "0o755"
+    },
+    {
+      "path": ".github/workflows/hia-native-migration.yml",
+      "sha256": "e0da58212197d29ae4b856b42fe4ac2d9e4c6f9a132cf4e1fa929a6f1c44593a",
+      "bytes": 489878,
+      "mode": "0o644"
+    },
+    {
+      "path": "config/hia-migration-additions-v2.json",
+      "sha256": "18c16fd6a07e431ebd730c8d2a35e5f9485b0343c9c094ffdc36d1317265b624",
+      "bytes": 415622,
+      "mode": "0o644"
+    }
+  ]
+}

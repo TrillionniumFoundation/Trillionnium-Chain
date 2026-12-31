@@ -1,6 +1,9 @@
 #[path = "build_worker_proc_identity.rs"]
 mod worker_proc_identity;
 
+#[path = "build_worker_subreaper.rs"]
+mod worker_subreaper;
+
 #[path = "build_worker_proc_children.rs"]
 mod worker_proc_children;
 
@@ -126,6 +129,7 @@ fn configure_direct_decisions() -> bool {
 
 fn main() {
     worker_proc_identity::configure();
+    worker_subreaper::configure();
     worker_proc_children::configure();
     #[cfg(unix)]
     worker_collector::configure();

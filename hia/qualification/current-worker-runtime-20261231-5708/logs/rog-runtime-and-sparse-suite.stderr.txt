@@ -1,0 +1,33 @@
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0           00:01              0  1  2.00M   1  36918   0      0  16765      0   02:05   00:02   02:03  16773  4  2.00M   4  99323   0      0  31014      0   01:07   00:03   01:04  31019 10  2.00M  10 212.6k   0      0  51433      0   00:40   00:04   00:36  51435 28  2.00M  28 595.6k   0      0 113.8k      0   00:18   00:05   00:13 113.8k100  2.00M 100  2.00M   0      0 330.3k      0   00:06   00:06         113.8k100  2.00M 100  2.00M   0      0 330.3k      0   00:06   00:06         113.8k100  2.00M 100  2.00M   0      0 330.3k      0   00:06   00:06         113.8k
+test_modified_mounted_input_cannot_reuse_a_valid_receipt (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_modified_mounted_input_cannot_reuse_a_valid_receipt) ... ok
+test_other_worker_modules_keep_their_actual_direct_process (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_other_worker_modules_keep_their_actual_direct_process) ... ok
+test_package_and_loader_override_refusals_precede_execution (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_package_and_loader_override_refusals_precede_execution) ... ok
+test_real_child_identity_and_host_libraries_remain_bound (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_real_child_identity_and_host_libraries_remain_bound) ... ok
+test_real_nonzero_exit_is_retained (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_real_nonzero_exit_is_retained) ... ok
+test_wrong_process_namespace_and_runtime_receipts_refused (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_wrong_process_namespace_and_runtime_receipts_refused) ... ok
+setUpClass (hia.tests.test_worker_suite.WorkerSuiteProcesses) ... ERROR
+
+======================================================================
+ERROR: setUpClass (hia.tests.test_worker_suite.WorkerSuiteProcesses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/test_worker_suite.py", line 26, in setUpClass
+    cls.before = qualify.sources()
+                 ~~~~~~~~~~~~~~~^^
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tools/qualify.py", line 495, in sources
+    return {p.relative_to(ROOT).as_posix(): digest(p.read_bytes()) for p in sorted(paths)}
+                                                   ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 778, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chain-hia-5708534238ec-validation/formal/pon-nakamoto-v1/bounded_process.py'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.700s
+
+FAILED (errors=1)

@@ -8,6 +8,8 @@ authors.workspace = true
 
 [features]
 default = []
+# Phased native validation preserving lazy SignedEnvelopeView callbacks.
+hia-mempool-typed-metadata-native = ["dep:sha2"]
 hia-mempool-qos-native = ["dep:sha2"]
 # Explicit ordinary Node ordered batch and terminal-cache decisions.
 hia-mempool-durable-native = ["dep:sha2"]

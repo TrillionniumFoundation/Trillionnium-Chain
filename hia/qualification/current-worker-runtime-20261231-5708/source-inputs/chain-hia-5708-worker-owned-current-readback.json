@@ -1,0 +1,259 @@
+{
+  "schema": "trnm.hia.worker-owned-source-current-readback.v1",
+  "files": [
+    {
+      "path": "hia/platform/worker_proc_children_consumer_v1/coexist.py",
+      "bytes": 23175,
+      "sha256": "a5c31f36e2ecd07c15d550e321e8431d23384cec57bfc84a6a586a9b51317c96",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/CONTRACT.md",
+      "bytes": 4407,
+      "sha256": "39f9cb62dbe8221636509ea68b5598ac37a53fded29f02b000839ad9f8add986",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/authoring.py",
+      "bytes": 8806,
+      "sha256": "8fc32b316c36a2db54ec1106a98011d57aff735f8b4229b7656c516da5da91fc",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/binding.rs",
+      "bytes": 20749,
+      "sha256": "9c9c3213dd92eb5d8cf4b176ed0bc19a29ec36dd724bc229921a6571e6e9758d",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/constructor.py",
+      "bytes": 14705,
+      "sha256": "6f340fbb5891350f5a2f82e95f2d63a53986cc29c9bca9ef4434707c1fe4d5a3",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/controls.py",
+      "bytes": 8185,
+      "sha256": "c698080c40ad7f9c854726ae297ecd77162079e8f6c64c80db004a6bf2060936",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/emitter.hepta",
+      "bytes": 77446,
+      "sha256": "28724ed2797a23dd2196b0bddae7df43806ae87a5637465b8a4843186cdc746a",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/libc_profile.py",
+      "bytes": 3416,
+      "sha256": "1b21bace15e11ea0382ef1b1c3e1cdd2181551a3d6998d36b59ca4675f571250",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/oracle.py",
+      "bytes": 5304,
+      "sha256": "7ea4c6ecc722c9b05ec3cba1b7e81e99ecf128d44edc1c185324f320ef58bc19",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/pidfd_callback_linux_x64.S",
+      "bytes": 989,
+      "sha256": "34c22abe71653c2e6620a6db6009d24cb4234ba021f6bd009915d7ff1faf0c70",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/provenance.py",
+      "bytes": 2625,
+      "sha256": "1bf91f3a47bca5395385456d7f4dd8341c4d26fb53862f86e8f13104d797e961",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/publish.py",
+      "bytes": 7853,
+      "sha256": "3c808e4ac37edd5f24a90eaef70d55e4abe7a16329b98fe22fbbf1ecbb865887",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/qualify.py",
+      "bytes": 21465,
+      "sha256": "4ea8e6390e81c0b9705baf4d27dbab50dff40ae57ea80fb8c1128cf749a3509e",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/qualify_ordinary.py",
+      "bytes": 11542,
+      "sha256": "8af159eb739e0f08fb2b2910a853056f90f0af292fd5b765c0b4c702275a1f00",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/rust_boundary.rs",
+      "bytes": 16613,
+      "sha256": "756562315ec2d4139918248bb3f4e0a9fc08761aec47fd1a309cb6ab32b1c4c5",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/source_contract.py",
+      "bytes": 11314,
+      "sha256": "b9f87d10920a8dffe6a2e2daa704da5f79d2cc3ee3589b83867c8839f64e5395",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/unwind_return_linux_x64.S",
+      "bytes": 460,
+      "sha256": "e20836b31362a06f458ab5f809d688de27386552f80e3b4667cbaa6ed6ba86ae",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_consumer_v1/verification.py",
+      "bytes": 9982,
+      "sha256": "eb7d7b194666b09bc6fe763061b8bf3ce9254f8523289c4ac722a2e94de8746b",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_current_v2/README.md",
+      "bytes": 5430,
+      "sha256": "4562e7716c7c6ede005b34b4d4c516f2dd5cabdf87e7d55b373e06c5326f087d",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_current_v2/__init__.py",
+      "bytes": 81,
+      "sha256": "e57424712e3005989457722b591f1860a4e64d92a61935c582a96480e9bc6110",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_current_v2/oracle.py",
+      "bytes": 4621,
+      "sha256": "4ac2661a20747b90ffa9fe9b7fd271131bd3690ff764e7ddf08261efc773201b",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_current_v2/pidfd.py",
+      "bytes": 5339,
+      "sha256": "1c8ba5de1106513c353911261294f0f3ba9b181102b632fed782a41681256410",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_current_v2/publish.py",
+      "bytes": 6344,
+      "sha256": "74e18fb34dc16cdb646f1897ed8ee3d66baa7eb4a6858d30573956ddf0963b41",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_current_v2/qualify.py",
+      "bytes": 22083,
+      "sha256": "c13f638b9c679f8ef85d3441a5425b6291ec8809645715f40b642c2967fcdb8a",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_current_v2/source-transition.json",
+      "bytes": 9738,
+      "sha256": "eb2d0922a685b9acd347370d0f7117917a6f650486d084e4a579995aea8bc5d5",
+      "mode": 420
+    },
+    {
+      "path": "hia/platform/worker_subreaper_current_v2/source_contract.py",
+      "bytes": 10330,
+      "sha256": "c076fdbf683472a6a4df436dd4c2eebfc92124a92c3f2403a138f9da9add5e7f",
+      "mode": 420
+    },
+    {
+      "path": "hia/tests/test_worker_runtime_profile.py",
+      "bytes": 13096,
+      "sha256": "7f8afd3b231f493b5c50861630118c4176500e337da930ebac068cb5bde73a61",
+      "mode": 420
+    },
+    {
+      "path": "hia/tests/test_worker_subreaper_consumer.py",
+      "bytes": 4932,
+      "sha256": "ddcb37d663e8b94c1579043379dc2a0b94d88b71a7514e7f16bc75e9236207a5",
+      "mode": 420
+    },
+    {
+      "path": "hia/tests/test_worker_subreaper_consumer_current_v2.py",
+      "bytes": 5083,
+      "sha256": "f75fe2e016a4db8c2cfecf29e645207de968813fee8b843467e885de3e907d48",
+      "mode": 420
+    },
+    {
+      "path": "hia/tests/test_worker_subreaper_current_route_v2.py",
+      "bytes": 14251,
+      "sha256": "91f660bc17cd73cdd2eee654fae7db6a426df9021031c6d3400cd412deb60fda",
+      "mode": 420
+    },
+    {
+      "path": "hia/tests/test_worker_subreaper_current_v2.py",
+      "bytes": 9878,
+      "sha256": "d2a1795a23189dae14e37afdbcc7023a085c54c72a50728d295a3b3d5829a399",
+      "mode": 420
+    },
+    {
+      "path": "hia/tests/worker_subreaper_consumer_current_scope_v2.py",
+      "bytes": 3339,
+      "sha256": "59733a456d6ca13b18e30fa87ec2a53753916e53c921c4e871996290ae548070",
+      "mode": 420
+    },
+    {
+      "path": "hia/tools/qualify_components_ci.py",
+      "bytes": 22840,
+      "sha256": "faa5343ff7ceb0502f6593d2322ff626b0a4c2c2247a58ed7a5a55de75aa5a66",
+      "mode": 420
+    },
+    {
+      "path": "hia/tools/worker_runtime_profile.py",
+      "bytes": 14825,
+      "sha256": "503d77b228dc10accb06769e262120bc1217ef00cebd9a5a8aa103e5fc7a1195",
+      "mode": 420
+    },
+    {
+      "path": "hia/tools/worker_subreaper_current_route_v2.py",
+      "bytes": 6794,
+      "sha256": "4fdb9e574110b948802171ee56d0bfd9a9062c746b347a65562d19f696969320",
+      "mode": 420
+    },
+    {
+      "path": "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+      "bytes": 2564,
+      "sha256": "f32d4554ff9603b3ec4d529cdd7835022665b2cc57d405f0cce89a45bc3d017c",
+      "mode": 420
+    },
+    {
+      "path": "trillionnium/crates/trnm-worker-agent/build.rs",
+      "bytes": 26398,
+      "sha256": "9c9fa1177ca047e52ae27fc51b23f0b2637ed78566a4dd82dccb64abfde72a48",
+      "mode": 420
+    },
+    {
+      "path": "trillionnium/crates/trnm-worker-agent/build_worker_subreaper.rs",
+      "bytes": 12613,
+      "sha256": "e9ae8a0564a042399c1aa09029e5f6894764d7bcee4ed1f2184c4d2e2910fc17",
+      "mode": 420
+    },
+    {
+      "path": "trillionnium/crates/trnm-worker-agent/native/worker_subreaper_selfhost.hex",
+      "bytes": 81921,
+      "sha256": "c9e8b6bbc78437b1fee24c8848c147c557205507897948420cd7eb6954adb47e",
+      "mode": 420
+    },
+    {
+      "path": "trillionnium/crates/trnm-worker-agent/native/worker_subreaper_selfhost.manifest",
+      "bytes": 10718,
+      "sha256": "3a5a03451febcd203bcaf90ae676b42f0fb051cdcbdc51b547f9627f667da939",
+      "mode": 420
+    },
+    {
+      "path": "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+      "bytes": 37290,
+      "sha256": "88b819185718b5193553a70439ecb9ac0c92848aad43a2fc89ac63a2078f17f1",
+      "mode": 420
+    },
+    {
+      "path": "trillionnium/crates/trnm-worker-agent/src/command_runtime_subreaper_hia.rs",
+      "bytes": 3818,
+      "sha256": "174c917d356b2f65986142d1260cd5be954c78ac12d7642ed32ba3a6d8fa52fc",
+      "mode": 420
+    }
+  ],
+  "count": 42,
+  "qualified_scope_unchanged": true
+}

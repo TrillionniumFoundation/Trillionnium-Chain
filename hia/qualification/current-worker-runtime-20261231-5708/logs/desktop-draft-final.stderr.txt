@@ -1,0 +1,11 @@
+test_modified_mounted_input_cannot_reuse_a_valid_receipt (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_modified_mounted_input_cannot_reuse_a_valid_receipt) ... ok
+test_other_worker_modules_keep_their_actual_direct_process (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_other_worker_modules_keep_their_actual_direct_process) ... ok
+test_package_and_loader_override_refusals_precede_execution (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_package_and_loader_override_refusals_precede_execution) ... ok
+test_real_child_identity_and_host_libraries_remain_bound (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_real_child_identity_and_host_libraries_remain_bound) ... ok
+test_real_nonzero_exit_is_retained (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_real_nonzero_exit_is_retained) ... ok
+test_wrong_process_namespace_and_runtime_receipts_refused (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_wrong_process_namespace_and_runtime_receipts_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.732s
+
+OK

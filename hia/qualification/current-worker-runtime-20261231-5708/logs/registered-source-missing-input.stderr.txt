@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 40, in <module>
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tools/check_migration.py", line 346, in source_inventory
+    raise ValueError("Missing migration source/test: " + name)
+ValueError: Missing migration source/test: hia/qualification/m06-m09-current-oracle-provisioning-v9-dot/observation.json

@@ -1,0 +1,85 @@
+test_modified_mounted_input_cannot_reuse_a_valid_receipt (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_modified_mounted_input_cannot_reuse_a_valid_receipt) ... ERROR
+test_other_worker_modules_keep_their_actual_direct_process (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_other_worker_modules_keep_their_actual_direct_process) ... ok
+test_package_and_loader_override_refusals_precede_execution (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_package_and_loader_override_refusals_precede_execution) ... ok
+test_real_child_identity_and_host_libraries_remain_bound (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_real_child_identity_and_host_libraries_remain_bound) ... ERROR
+test_real_nonzero_exit_is_retained (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_real_nonzero_exit_is_retained) ... ERROR
+test_wrong_process_namespace_and_runtime_receipts_refused (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_wrong_process_namespace_and_runtime_receipts_refused) ... ERROR
+
+======================================================================
+ERROR: test_modified_mounted_input_cannot_reuse_a_valid_receipt (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_modified_mounted_input_cannot_reuse_a_valid_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-runtime-draft-5708/hia/tests/test_worker_runtime_profile.py", line 104, in test_modified_mounted_input_cannot_reuse_a_valid_receipt
+    binding, receipt, directory = self.execute()
+                                  ^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-runtime-draft-5708/hia/tests/test_worker_runtime_profile.py", line 43, in execute
+    selected = runtime.prepare(runtime.MODULE, os.environ, directory)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-runtime-draft-5708/hia/tools/worker_runtime_profile.py", line 82, in prepare
+    host_libraries = provenance.capture(target for _, target in mounts)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-runtime-draft-5708/hia/platform/worker_subreaper_consumer_v1/provenance.py", line 53, in capture
+    return {str(Path(path).absolute()):pin(path) for path in sorted(set(paths),key=str)}
+                                       ^^^^^^^^^
+  File "/tmp/chain-hia-runtime-draft-5708/hia/platform/worker_subreaper_consumer_v1/provenance.py", line 28, in pin
+    raise ValueError("Bounded single regular consumer input required: "+str(path))
+ValueError: Bounded single regular consumer input required: /usr/lib/x86_64-linux-gnu/libc.so.6
+
+======================================================================
+ERROR: test_real_child_identity_and_host_libraries_remain_bound (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_real_child_identity_and_host_libraries_remain_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-runtime-draft-5708/hia/tests/test_worker_runtime_profile.py", line 62, in test_real_child_identity_and_host_libraries_remain_bound
+    before = runtime.provenance.capture((runtime.LIBDIR / "libc.so.6",
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-runtime-draft-5708/hia/platform/worker_subreaper_consumer_v1/provenance.py", line 53, in capture
+    return {str(Path(path).absolute()):pin(path) for path in sorted(set(paths),key=str)}
+                                       ^^^^^^^^^
+  File "/tmp/chain-hia-runtime-draft-5708/hia/platform/worker_subreaper_consumer_v1/provenance.py", line 28, in pin
+    raise ValueError("Bounded single regular consumer input required: "+str(path))
+ValueError: Bounded single regular consumer input required: /usr/lib/x86_64-linux-gnu/libc.so.6
+
+======================================================================
+ERROR: test_real_nonzero_exit_is_retained (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_real_nonzero_exit_is_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-runtime-draft-5708/hia/tests/test_worker_runtime_profile.py", line 77, in test_real_nonzero_exit_is_retained
+    binding, receipt, _ = self.execute(exit_code=23)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-runtime-draft-5708/hia/tests/test_worker_runtime_profile.py", line 43, in execute
+    selected = runtime.prepare(runtime.MODULE, os.environ, directory)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-runtime-draft-5708/hia/tools/worker_runtime_profile.py", line 82, in prepare
+    host_libraries = provenance.capture(target for _, target in mounts)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-runtime-draft-5708/hia/platform/worker_subreaper_consumer_v1/provenance.py", line 53, in capture
+    return {str(Path(path).absolute()):pin(path) for path in sorted(set(paths),key=str)}
+                                       ^^^^^^^^^
+  File "/tmp/chain-hia-runtime-draft-5708/hia/platform/worker_subreaper_consumer_v1/provenance.py", line 28, in pin
+    raise ValueError("Bounded single regular consumer input required: "+str(path))
+ValueError: Bounded single regular consumer input required: /usr/lib/x86_64-linux-gnu/libc.so.6
+
+======================================================================
+ERROR: test_wrong_process_namespace_and_runtime_receipts_refused (hia.tests.test_worker_runtime_profile.WorkerRuntimeProfile.test_wrong_process_namespace_and_runtime_receipts_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-runtime-draft-5708/hia/tests/test_worker_runtime_profile.py", line 82, in test_wrong_process_namespace_and_runtime_receipts_refused
+    binding, receipt, directory = self.execute()
+                                  ^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-runtime-draft-5708/hia/tests/test_worker_runtime_profile.py", line 43, in execute
+    selected = runtime.prepare(runtime.MODULE, os.environ, directory)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-runtime-draft-5708/hia/tools/worker_runtime_profile.py", line 82, in prepare
+    host_libraries = provenance.capture(target for _, target in mounts)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-runtime-draft-5708/hia/platform/worker_subreaper_consumer_v1/provenance.py", line 53, in capture
+    return {str(Path(path).absolute()):pin(path) for path in sorted(set(paths),key=str)}
+                                       ^^^^^^^^^
+  File "/tmp/chain-hia-runtime-draft-5708/hia/platform/worker_subreaper_consumer_v1/provenance.py", line 28, in pin
+    raise ValueError("Bounded single regular consumer input required: "+str(path))
+ValueError: Bounded single regular consumer input required: /usr/lib/x86_64-linux-gnu/libc.so.6
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.530s
+
+FAILED (errors=4)

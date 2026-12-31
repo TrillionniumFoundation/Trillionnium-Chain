@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import unittest
 from pathlib import Path
-from hia.tools.component_partition import flatten
+from hia.tools.component_partition import flatten, replace_cases, select_cases
 
 OLD_LOCK="1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
 CURRENT_LOCK="7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
@@ -72,12 +72,14 @@ def route(suite,root):
     if len(cases)-len(selected)!=len(METHODS):raise ValueError("Oracle route removed unrelated tests")
     if ids.count(M05_OLD)!=1 or M05_CURRENT in ids:
         raise ValueError("Historical M05 original policy method roster differs")
+    replacements={}
     if digest==CURRENT_LOCK:
         # The new standalone M05 module is deliberately not auto-discovered.
         # Replace exactly one corresponding old role using its actual current ID.
         current=list(flatten(unittest.defaultTestLoader.loadTestsFromName(M05_CURRENT)))
         if [x.id() for x in current]!=[M05_CURRENT]:
             raise ValueError("Current M05 policy method roster differs")
+        replacements[M05_OLD]=current[0]
         selected=[current[0] if x.id()==M05_OLD else x for x in selected]
     old_snapshot={x for x in ids if x.startswith(SNAPSHOT_OLD)}
     admission={x for x in ids if x.startswith(SNAPSHOT_ADMISSION)}
@@ -86,7 +88,6 @@ def route(suite,root):
     if any(x.startswith(SNAPSHOT_CURRENT) for x in ids):
         raise ValueError("Versioned historical projection unexpectedly auto-discovered")
     if digest==CURRENT_LOCK:
-        replacements={}
         for name in SNAPSHOT_METHODS:
             current_cases=list(flatten(unittest.defaultTestLoader.loadTestsFromName(SNAPSHOT_CURRENT+name)))
             if [x.id() for x in current_cases]!=[SNAPSHOT_CURRENT+name]:
@@ -115,4 +116,7 @@ def route(suite,root):
     if old_count-len(selected)!=expected_removed:
         raise ValueError("Current Worker Value route removed unrelated tests")
     from hia.tools.node_history_binding_current_route_v2 import route as route_current_reference
-    return route_current_reference(unittest.TestSuite(selected), root)
+    prior_ids={replacement.id(): original for original,replacement in replacements.items()}
+    original_ids=[prior_ids.get(case.id(),case.id()) for case in selected]
+    preserved=select_cases(suite,original_ids)
+    return route_current_reference(replace_cases(preserved,replacements), root)

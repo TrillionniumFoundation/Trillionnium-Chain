@@ -1,0 +1,15 @@
+{"result": "PASS", "mode": "--dev", "project": "trillionnium-chain", "packages": 30, "branch": "feature/chain-hia-native", "remote_policy_mutated": false}
+M05_MANIFEST_SHAPE list
+{
+  "path": "config/hia-migration-additions-v2.json",
+  "previous_sha256": "63c988f558be66acd4f0e062d708936af1bd03f4706db35ac2ccbbdb2684c145",
+  "sha256": "093a7a30806ec23ed29828c9c773d03ad94d31cbf6b5edd9e755794d018971a6",
+  "bytes": 415555,
+  "new_foundations": [
+    "mempool/typed-phases-v2",
+    "platform/worker-subreaper-consumer-v1"
+  ],
+  "additive_foundations": 148,
+  "whole_chain_native": false,
+  "production_activation": false
+}

@@ -1,0 +1,244 @@
+test_changed_receipts_cannot_claim_completion (hia.tests.test_worker_suite.WorkerSuiteProcesses.test_changed_receipts_cannot_claim_completion) ... Worker process hia.tests.worker_suite_fixture_a: observed, exit=0
+ok
+test_failure_and_setup_failure_remain_incomplete (hia.tests.test_worker_suite.WorkerSuiteProcesses.test_failure_and_setup_failure_remain_incomplete) ... Worker process hia.tests.worker_suite_fixture_a: observed, exit=1
+ok
+test_missing_receipt_is_failure_without_invented_test_starts (hia.tests.test_worker_suite.WorkerSuiteProcesses.test_missing_receipt_is_failure_without_invented_test_starts) ... Worker process hia.tests.worker_suite_fixture_a: FAILED, exit=23
+ok
+test_skip_and_unittest_failure_categories_preserved (hia.tests.test_worker_suite.WorkerSuiteProcesses.test_skip_and_unittest_failure_categories_preserved) ... Worker process hia.tests.worker_suite_fixture_a: observed, exit=1
+ok
+test_two_processes_complete_and_capture_actual_native (hia.tests.test_worker_suite.WorkerSuiteProcesses.test_two_processes_complete_and_capture_actual_native) ... Worker process hia.tests.worker_suite_fixture_b: observed, exit=0
+Worker process hia.tests.worker_suite_fixture_a: observed, exit=0
+ok
+test_actual_complete_three_method_successor (hia.tests.test_mempool_typed_phases_current_scope_v2.CurrentTypedPhasesScopeTests.test_actual_complete_three_method_successor) ... ok
+test_exact_finite_source_epoch_reconstruction (hia.tests.test_mempool_typed_phases_current_scope_v2.CurrentTypedPhasesScopeTests.test_exact_finite_source_epoch_reconstruction) ... ok
+test_exact_publication_and_original_guard_bodies_hold (hia.tests.test_mempool_typed_phases_current_scope_v2.CurrentTypedPhasesScopeTests.test_exact_publication_and_original_guard_bodies_hold) ... ERROR
+test_missing_assertions_methods_and_skip_injection_refuse (hia.tests.test_mempool_typed_phases_current_scope_v2.CurrentTypedPhasesScopeTests.test_missing_assertions_methods_and_skip_injection_refuse) ... ok
+test_original_or_observer_or_machine_mutation_refuses (hia.tests.test_mempool_typed_phases_current_scope_v2.CurrentTypedPhasesScopeTests.test_original_or_observer_or_machine_mutation_refuses) ... ok
+test_publication_source_roster_and_archive_mutations_refuse (hia.tests.test_mempool_typed_phases_current_scope_v2.CurrentTypedPhasesScopeTests.test_publication_source_roster_and_archive_mutations_refuse) ... ERROR
+test_actual_current_roster_preserves_every_unrelated_case (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_actual_current_roster_preserves_every_unrelated_case) ... ERROR
+test_actual_full_discovery_matches_collector_denominator (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_actual_full_discovery_matches_collector_denominator) ... ERROR
+test_collector_and_runner_use_same_current_pipeline (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_collector_and_runner_use_same_current_pipeline) ... ERROR
+test_collector_refuses_duplicate_or_fabricated_real_ids (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_collector_refuses_duplicate_or_fabricated_real_ids) ... ok
+test_current_cases_preserve_mempool_partition_for_every_plan (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_current_cases_preserve_mempool_partition_for_every_plan) ... ok
+test_current_successor_preserves_all_original_methods_and_assertions (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_current_successor_preserves_all_original_methods_and_assertions) ... ok
+test_full_current_sources_select_without_native_or_cargo_probe (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_full_current_sources_select_without_native_or_cargo_probe) ... ERROR
+test_guarded_suite_lifecycle_survives_routing (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_guarded_suite_lifecycle_survives_routing) ... ERROR
+test_historical_selector_and_publication_restore_genuine_epoch (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_historical_selector_and_publication_restore_genuine_epoch) ... ERROR
+test_linked_hardlinked_and_mode_changed_sources_refuse (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_linked_hardlinked_and_mode_changed_sources_refuse) ... ok
+test_missing_duplicate_extra_and_masquerading_cases_refuse (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_missing_duplicate_extra_and_masquerading_cases_refuse) ... ok
+test_source_interval_change_refuses (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_source_interval_change_refuses) ... ok
+test_unknown_mixed_and_incomplete_source_epochs_refuse (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_unknown_mixed_and_incomplete_source_epochs_refuse) ... ok
+
+======================================================================
+ERROR: test_exact_publication_and_original_guard_bodies_hold (hia.tests.test_mempool_typed_phases_current_scope_v2.CurrentTypedPhasesScopeTests.test_exact_publication_and_original_guard_bodies_hold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/test_mempool_typed_phases_current_scope_v2.py", line 90, in test_exact_publication_and_original_guard_bodies_hold
+    publication = scope.publication()
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/mempool_typed_phases_current_scope_v2.py", line 173, in publication
+    expected = module.verify_sources()
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 79, in verify_sources
+    if p.read(NATIVE / "current_source_v2_delta.manifest") != delta_bytes():
+                                                              ~~~~~~~~~~~^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 67, in delta_bytes
+    now = p.identity(p.read(ROOT / name))
+                     ~~~~~~^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/typed_metadata_v2_publish.py", line 30, in read
+    if not path.is_absolute() or path.resolve(strict=True) != path:
+                                 ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 939, in resolve
+    return self.with_segments(os.path.realpath(self, strict=strict))
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 457, in realpath
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chain-hia-5708534238ec-validation/hia/platform/mempool_qos_consumer_v1/CONTRACT.md'
+
+======================================================================
+ERROR: test_publication_source_roster_and_archive_mutations_refuse (hia.tests.test_mempool_typed_phases_current_scope_v2.CurrentTypedPhasesScopeTests.test_publication_source_roster_and_archive_mutations_refuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/test_mempool_typed_phases_current_scope_v2.py", line 112, in test_publication_source_roster_and_archive_mutations_refuse
+    fixture(root, full=True)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/test_mempool_typed_phases_current_scope_v2.py", line 11, in fixture
+    names = set(scope.publication(scope.ROOT)) if full else {*scope.ORIGINALS, scope.CURRENT}
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/mempool_typed_phases_current_scope_v2.py", line 173, in publication
+    expected = module.verify_sources()
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 79, in verify_sources
+    if p.read(NATIVE / "current_source_v2_delta.manifest") != delta_bytes():
+                                                              ~~~~~~~~~~~^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 67, in delta_bytes
+    now = p.identity(p.read(ROOT / name))
+                     ~~~~~~^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/typed_metadata_v2_publish.py", line 30, in read
+    if not path.is_absolute() or path.resolve(strict=True) != path:
+                                 ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 939, in resolve
+    return self.with_segments(os.path.realpath(self, strict=strict))
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 457, in realpath
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chain-hia-5708534238ec-validation/hia/platform/mempool_qos_consumer_v1/CONTRACT.md'
+
+======================================================================
+ERROR: test_actual_current_roster_preserves_every_unrelated_case (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_actual_current_roster_preserves_every_unrelated_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/test_mempool_typed_phases_current_route_v2.py", line 46, in test_actual_current_roster_preserves_every_unrelated_case
+    chosen = routing.route(suite, scope.ROOT)
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tools/mempool_typed_phases_current_route_v2.py", line 93, in route
+    scope.publication(root)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/mempool_typed_phases_current_scope_v2.py", line 173, in publication
+    expected = module.verify_sources()
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 79, in verify_sources
+    if p.read(NATIVE / "current_source_v2_delta.manifest") != delta_bytes():
+                                                              ~~~~~~~~~~~^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 67, in delta_bytes
+    now = p.identity(p.read(ROOT / name))
+                     ~~~~~~^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/typed_metadata_v2_publish.py", line 30, in read
+    if not path.is_absolute() or path.resolve(strict=True) != path:
+                                 ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 939, in resolve
+    return self.with_segments(os.path.realpath(self, strict=strict))
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 457, in realpath
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chain-hia-5708534238ec-validation/hia/platform/mempool_qos_consumer_v1/CONTRACT.md'
+
+======================================================================
+ERROR: test_actual_full_discovery_matches_collector_denominator (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_actual_full_discovery_matches_collector_denominator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/test_mempool_typed_phases_current_route_v2.py", line 221, in test_actual_full_discovery_matches_collector_denominator
+    chosen = qualify.route_current_suite(suite, scope.ROOT)
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tools/qualify.py", line 924, in route_current_suite
+    suite = route_typed_mempool(suite, ROOT)
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tools/mempool_typed_phases_current_route_v2.py", line 93, in route
+    scope.publication(root)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/mempool_typed_phases_current_scope_v2.py", line 173, in publication
+    expected = module.verify_sources()
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 79, in verify_sources
+    if p.read(NATIVE / "current_source_v2_delta.manifest") != delta_bytes():
+                                                              ~~~~~~~~~~~^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 67, in delta_bytes
+    now = p.identity(p.read(ROOT / name))
+                     ~~~~~~^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/typed_metadata_v2_publish.py", line 30, in read
+    if not path.is_absolute() or path.resolve(strict=True) != path:
+                                 ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 939, in resolve
+    return self.with_segments(os.path.realpath(self, strict=strict))
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 457, in realpath
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chain-hia-5708534238ec-validation/hia/platform/mempool_qos_consumer_v1/CONTRACT.md'
+
+======================================================================
+ERROR: test_collector_and_runner_use_same_current_pipeline (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_collector_and_runner_use_same_current_pipeline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/test_mempool_typed_phases_current_route_v2.py", line 198, in test_collector_and_runner_use_same_current_pipeline
+    selected = routing.route(owned_suite(), scope.ROOT)
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tools/mempool_typed_phases_current_route_v2.py", line 93, in route
+    scope.publication(root)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/mempool_typed_phases_current_scope_v2.py", line 173, in publication
+    expected = module.verify_sources()
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 79, in verify_sources
+    if p.read(NATIVE / "current_source_v2_delta.manifest") != delta_bytes():
+                                                              ~~~~~~~~~~~^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 67, in delta_bytes
+    now = p.identity(p.read(ROOT / name))
+                     ~~~~~~^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/typed_metadata_v2_publish.py", line 30, in read
+    if not path.is_absolute() or path.resolve(strict=True) != path:
+                                 ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 939, in resolve
+    return self.with_segments(os.path.realpath(self, strict=strict))
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 457, in realpath
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chain-hia-5708534238ec-validation/hia/platform/mempool_qos_consumer_v1/CONTRACT.md'
+
+======================================================================
+ERROR: test_full_current_sources_select_without_native_or_cargo_probe (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_full_current_sources_select_without_native_or_cargo_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/test_mempool_typed_phases_current_route_v2.py", line 70, in test_full_current_sources_select_without_native_or_cargo_probe
+    chosen = routing.route(owned_suite(), scope.ROOT)
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tools/mempool_typed_phases_current_route_v2.py", line 93, in route
+    scope.publication(root)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/mempool_typed_phases_current_scope_v2.py", line 173, in publication
+    expected = module.verify_sources()
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 79, in verify_sources
+    if p.read(NATIVE / "current_source_v2_delta.manifest") != delta_bytes():
+                                                              ~~~~~~~~~~~^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 67, in delta_bytes
+    now = p.identity(p.read(ROOT / name))
+                     ~~~~~~^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/typed_metadata_v2_publish.py", line 30, in read
+    if not path.is_absolute() or path.resolve(strict=True) != path:
+                                 ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 939, in resolve
+    return self.with_segments(os.path.realpath(self, strict=strict))
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 457, in realpath
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chain-hia-5708534238ec-validation/hia/platform/mempool_qos_consumer_v1/CONTRACT.md'
+
+======================================================================
+ERROR: test_guarded_suite_lifecycle_survives_routing (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_guarded_suite_lifecycle_survives_routing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/test_mempool_typed_phases_current_route_v2.py", line 179, in test_guarded_suite_lifecycle_survives_routing
+    chosen = routing.route(suite, scope.ROOT)
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tools/mempool_typed_phases_current_route_v2.py", line 93, in route
+    scope.publication(root)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/mempool_typed_phases_current_scope_v2.py", line 173, in publication
+    expected = module.verify_sources()
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 79, in verify_sources
+    if p.read(NATIVE / "current_source_v2_delta.manifest") != delta_bytes():
+                                                              ~~~~~~~~~~~^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 67, in delta_bytes
+    now = p.identity(p.read(ROOT / name))
+                     ~~~~~~^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/typed_metadata_v2_publish.py", line 30, in read
+    if not path.is_absolute() or path.resolve(strict=True) != path:
+                                 ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 939, in resolve
+    return self.with_segments(os.path.realpath(self, strict=strict))
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 457, in realpath
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chain-hia-5708534238ec-validation/hia/platform/mempool_qos_consumer_v1/CONTRACT.md'
+
+======================================================================
+ERROR: test_historical_selector_and_publication_restore_genuine_epoch (hia.tests.test_mempool_typed_phases_current_route_v2.CurrentTypedPhasesRouteTests.test_historical_selector_and_publication_restore_genuine_epoch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/test_mempool_typed_phases_current_route_v2.py", line 76, in test_historical_selector_and_publication_restore_genuine_epoch
+    integrity.fixture(root, full=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/test_mempool_typed_phases_current_scope_v2.py", line 11, in fixture
+    names = set(scope.publication(scope.ROOT)) if full else {*scope.ORIGINALS, scope.CURRENT}
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/hia/tests/mempool_typed_phases_current_scope_v2.py", line 173, in publication
+    expected = module.verify_sources()
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 79, in verify_sources
+    if p.read(NATIVE / "current_source_v2_delta.manifest") != delta_bytes():
+                                                              ~~~~~~~~~~~^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py", line 67, in delta_bytes
+    now = p.identity(p.read(ROOT / name))
+                     ~~~~~~^^^^^^^^^^^^^
+  File "/tmp/chain-hia-5708534238ec-validation/trillionnium/crates/trnm-mempool/native/typed_metadata_v2_publish.py", line 30, in read
+    if not path.is_absolute() or path.resolve(strict=True) != path:
+                                 ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 939, in resolve
+    return self.with_segments(os.path.realpath(self, strict=strict))
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 457, in realpath
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chain-hia-5708534238ec-validation/hia/platform/mempool_qos_consumer_v1/CONTRACT.md'
+
+----------------------------------------------------------------------
+Ran 24 tests in 9.948s
+
+FAILED (errors=8)

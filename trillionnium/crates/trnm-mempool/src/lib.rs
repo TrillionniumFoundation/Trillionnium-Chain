@@ -1,3 +1,11 @@
+#[cfg(all(
+    feature = "hia-mempool-typed-metadata-native",
+    not(mempool_typed_metadata_hia)
+))]
+compile_error!("M05 typed metadata HIA requires the source-qualified selfhost profile");
+#[cfg(feature = "hia-mempool-typed-metadata-native")]
+mod typed_metadata_native;
+
 use std::collections::{HashSet, VecDeque};
 
 #[cfg(all(feature = "hia-mempool-durable-native", not(mempool_durable_hia)))]

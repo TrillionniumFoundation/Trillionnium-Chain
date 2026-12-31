@@ -37,17 +37,23 @@ ROUTE_METHODS = (
     "test_missing_linked_and_unknown_lock_refuse",
 )
 ROUTE_CONTROLS = frozenset(ROUTE_PREFIX + name for name in ROUTE_METHODS)
+SUITE_GUARD_CONTROLS = frozenset((
+    "hia.tests.test_node_history_current_route_lifecycle_v1.NodeHistoryCurrentRouteLifecycleV1.test_node_routes_preserve_before_case_after_and_refuse_split",
+    "hia.tests.test_node_history_current_route_lifecycle_v1.NodeHistoryCurrentRouteLifecycleV1.test_oracle_chain_preserves_guarded_events_and_exact_successor_ids",
+    "hia.tests.test_node_history_current_route_lifecycle_v1.NodeHistoryCurrentRouteLifecycleV1.test_oracle_chain_refuses_guarded_selection_or_replacement",
+    "hia.tests.test_node_history_current_route_lifecycle_v1.NodeHistoryCurrentRouteLifecycleV1.test_replacement_helper_refuses_unknown_repeated_or_failed_cases",
+))
 PREFIXES = tuple(name.rsplit(".", 2)[0] + "." for name in (HISTORICAL, CURRENT, SOURCE_PREFIX + SOURCE_METHODS[0]))
 
 
 def historical_partition_identity(identifier):
-    if identifier in {CURRENT} | SOURCE_CONTROLS | ROUTE_CONTROLS:
+    if identifier in {CURRENT} | SOURCE_CONTROLS | ROUTE_CONTROLS | SUITE_GUARD_CONTROLS:
         return HISTORICAL
     return None
 
 
 def route(suite, root):
-    from hia.tools.component_partition import flatten
+    from hia.tools.component_partition import flatten, select_cases
 
     lock = Path(root) / "trillionnium/Cargo.lock"
     if lock.is_symlink() or not lock.is_file():
@@ -67,4 +73,4 @@ def route(suite, root):
     selected = [case for case in cases if case.id() not in omitted]
     if len(cases) - len(selected) != len(omitted):
         raise ValueError("Persistent writer route removed unrelated methods")
-    return unittest.TestSuite(selected)
+    return select_cases(suite, [case.id() for case in selected])

@@ -77,6 +77,7 @@ pub struct ResourceLimits {
 }
 
 impl ResourceLimits {
+    #[cfg(not(feature = "hia-mempool-typed-metadata-native"))]
     const fn validate(
         self,
         body_len: u64,
@@ -722,6 +723,7 @@ impl TypedAdmissionGate {
         Some((metadata, lease))
     }
 
+    #[cfg(not(feature = "hia-mempool-typed-metadata-native"))]
     fn metadata_from<E: SignedEnvelopeView + ?Sized>(
         &self,
         envelope: &E,
@@ -766,6 +768,7 @@ impl TypedAdmissionGate {
     /// cloning a second body.  A digest hit is not permission to skip the
     /// canonical adapter boundary: mutable or forged views must not turn a
     /// queued digest into a blanket acceptance path.
+    #[cfg(not(feature = "hia-mempool-typed-metadata-native"))]
     fn validate_duplicate<E: SignedEnvelopeView + ?Sized>(
         &self,
         envelope: &E,
@@ -809,6 +812,69 @@ impl TypedAdmissionGate {
             return Err(AdmissionReject::CanonicalValidationFailed);
         }
         Ok(())
+    }
+
+    #[cfg(feature = "hia-mempool-typed-metadata-native")]
+    fn metadata_from<E: SignedEnvelopeView + ?Sized>(
+        &self,
+        envelope: &E,
+        probed_digest: CanonicalTxDigest,
+    ) -> Result<SignedEnvelopeMetadata, AdmissionReject> {
+        use crate::typed_metadata_native as native;
+        envelope.validate_canonical()?;
+        let digest = envelope.canonical_digest();
+        native::digest(digest, probed_digest)?;
+        let signer_id = envelope.canonical_signer_id()?;
+        let body = envelope.canonical_body();
+        let body_len = u64::try_from(body.len()).map_err(|_| AdmissionReject::BodyTooLarge)?;
+        native::body_policy(body_len, self.max_body_bytes)?;
+        let nonce = envelope.nonce();
+        native::nonce(nonce)?;
+        let resource_limits = envelope.resource_limits();
+        native::resources(resource_limits, body_len, self.max_body_bytes)?;
+        Ok(SignedEnvelopeMetadata {
+            digest,
+            signer_id,
+            body: body.to_vec(),
+            nonce,
+            fee_limit: envelope.fee_limit(),
+            resource_limits,
+        })
+    }
+
+    #[cfg(feature = "hia-mempool-typed-metadata-native")]
+    fn validate_duplicate<E: SignedEnvelopeView + ?Sized>(
+        &self,
+        envelope: &E,
+        probed_digest: CanonicalTxDigest,
+        slot: u64,
+    ) -> Result<(), AdmissionReject> {
+        use crate::typed_metadata_native as native;
+        envelope.validate_canonical()?;
+        let digest = envelope.canonical_digest();
+        native::digest(digest, probed_digest)?;
+        let signer_id = envelope.canonical_signer_id()?;
+        let queued = self
+            .by_slot
+            .get(&slot)
+            .ok_or(AdmissionReject::InconsistentState)?;
+        native::queued_identity(digest, signer_id, queued.digest, queued.signer_id)?;
+        let body = envelope.canonical_body();
+        let body_len = u64::try_from(body.len()).map_err(|_| AdmissionReject::BodyTooLarge)?;
+        native::body_policy(body_len, self.max_body_bytes)?;
+        let nonce = envelope.nonce();
+        native::nonce(nonce)?;
+        let resource_limits = envelope.resource_limits();
+        native::resources(resource_limits, body_len, self.max_body_bytes)?;
+        // The original short circuit only requests fee after exact body and
+        // nonce equality. Keep both callbacks and body allocation lazy.
+        native::duplicate_body_nonce(body, nonce, &queued.body, queued.nonce)?;
+        native::duplicate_fee_resources(
+            envelope.fee_limit(),
+            resource_limits,
+            queued.fee_limit,
+            queued.resource_limits,
+        )
     }
 
     fn allocate_slot(&mut self) -> Result<u64, AdmissionReject> {

@@ -1,0 +1,273 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_mempool_typed_phases_v2
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  length:usize = buffer.len(input)
+  minimum:usize = const() {"value":16}
+  enough:bool = compare.ge(length,minimum)
+  branch enough header(input) malformed()
+block header(h_i:readbuf)
+  h_p0:usize = const() {"value":0}
+  h_p8:usize = const() {"value":8}
+  h_magic:u64 = call(h_i,h_p0) {"function":"phase_read64"}
+  h_expected:u64 = const() {"value":3616443484708293972}
+  h_good:bool = compare.eq(h_magic,h_expected)
+  h_op:u64 = call(h_i,h_p8) {"function":"phase_read64"}
+  branch h_good dispatch1(h_i,h_op) malformed()
+block dispatch1(d1_i:readbuf,d1_op:u64)
+  d1_expected:u64 = const() {"value":1}
+  d1_match:bool = compare.eq(d1_op,d1_expected)
+  branch d1_match size1(d1_i) dispatch2(d1_i,d1_op)
+block dispatch2(d2_i:readbuf,d2_op:u64)
+  d2_expected:u64 = const() {"value":2}
+  d2_match:bool = compare.eq(d2_op,d2_expected)
+  branch d2_match size2(d2_i) dispatch3(d2_i,d2_op)
+block dispatch3(d3_i:readbuf,d3_op:u64)
+  d3_expected:u64 = const() {"value":3}
+  d3_match:bool = compare.eq(d3_op,d3_expected)
+  branch d3_match size3(d3_i) dispatch4(d3_i,d3_op)
+block dispatch4(d4_i:readbuf,d4_op:u64)
+  d4_expected:u64 = const() {"value":4}
+  d4_match:bool = compare.eq(d4_op,d4_expected)
+  branch d4_match size4(d4_i) dispatch5(d4_i,d4_op)
+block dispatch5(d5_i:readbuf,d5_op:u64)
+  d5_expected:u64 = const() {"value":5}
+  d5_match:bool = compare.eq(d5_op,d5_expected)
+  branch d5_match size5(d5_i) dispatch6(d5_i,d5_op)
+block dispatch6(d6_i:readbuf,d6_op:u64)
+  d6_expected:u64 = const() {"value":6}
+  d6_match:bool = compare.eq(d6_op,d6_expected)
+  branch d6_match size6(d6_i) dispatch7(d6_i,d6_op)
+block dispatch7(d7_i:readbuf,d7_op:u64)
+  d7_expected:u64 = const() {"value":7}
+  d7_match:bool = compare.eq(d7_op,d7_expected)
+  branch d7_match size7(d7_i) dispatch8(d7_i,d7_op)
+block dispatch8(d8_i:readbuf,d8_op:u64)
+  d8_expected:u64 = const() {"value":8}
+  d8_match:bool = compare.eq(d8_op,d8_expected)
+  branch d8_match size8(d8_i) malformed()
+block size1(s1_i:readbuf)
+  s1_length:usize = buffer.len(s1_i)
+  s1_expected:usize = const() {"value":80}
+  s1_good:bool = compare.eq(s1_length,s1_expected)
+  branch s1_good phase1(s1_i) malformed()
+block size2(s2_i:readbuf)
+  s2_length:usize = buffer.len(s2_i)
+  s2_expected:usize = const() {"value":144}
+  s2_good:bool = compare.eq(s2_length,s2_expected)
+  branch s2_good phase2(s2_i) malformed()
+block size3(s3_i:readbuf)
+  s3_length:usize = buffer.len(s3_i)
+  s3_expected:usize = const() {"value":32}
+  s3_good:bool = compare.eq(s3_length,s3_expected)
+  branch s3_good phase3(s3_i) malformed()
+block size4(s4_i:readbuf)
+  s4_length:usize = buffer.len(s4_i)
+  s4_expected:usize = const() {"value":24}
+  s4_good:bool = compare.eq(s4_length,s4_expected)
+  branch s4_good phase4(s4_i) malformed()
+block size5(s5_i:readbuf)
+  s5_length:usize = buffer.len(s5_i)
+  s5_expected:usize = const() {"value":48}
+  s5_good:bool = compare.eq(s5_length,s5_expected)
+  branch s5_good phase5(s5_i) malformed()
+block size6(s6_i:readbuf)
+  s6_length:usize = buffer.len(s6_i)
+  s6_expected:usize = const() {"value":32}
+  s6_good:bool = compare.eq(s6_length,s6_expected)
+  branch s6_good phase6(s6_i) malformed()
+block size7(s7_i:readbuf)
+  s7_length:usize = buffer.len(s7_i)
+  s7_expected:usize = const() {"value":24}
+  s7_good:bool = compare.ge(s7_length,s7_expected)
+  branch s7_good phase7(s7_i) malformed()
+block size8(s8_i:readbuf)
+  s8_length:usize = buffer.len(s8_i)
+  s8_expected:usize = const() {"value":80}
+  s8_good:bool = compare.eq(s8_length,s8_expected)
+  branch s8_good phase8(s8_i) malformed()
+block phase1(p1_i:readbuf)
+  p1_left:usize = const() {"value":16}
+  p1_right:usize = const() {"value":48}
+  p1_count:usize = const() {"value":32}
+  p1_equal:bool = call(p1_i,p1_left,p1_right,p1_count) {"function":"phase_equal"}
+  branch p1_equal digest_zero(p1_i) changed()
+block digest_zero(z_i:readbuf)
+  z_pos:usize = const() {"value":16}
+  z_count:usize = const() {"value":32}
+  z_empty:bool = call(z_i,z_pos,z_count) {"function":"phase_zero"}
+  branch z_empty zero_digest() success()
+block phase2(p2_i:readbuf)
+  p2_left:usize = const() {"value":16}
+  p2_right:usize = const() {"value":80}
+  p2_count:usize = const() {"value":64}
+  p2_equal:bool = call(p2_i,p2_left,p2_right,p2_count) {"function":"phase_equal"}
+  branch p2_equal success() inconsistent()
+block phase6(p6_i:readbuf)
+  p6_left:usize = const() {"value":16}
+  p6_right:usize = const() {"value":24}
+  p6_count:usize = const() {"value":8}
+  p6_equal:bool = call(p6_i,p6_left,p6_right,p6_count) {"function":"phase_equal"}
+  branch p6_equal success() inconsistent()
+block phase8(p8_i:readbuf)
+  p8_left:usize = const() {"value":16}
+  p8_right:usize = const() {"value":48}
+  p8_count:usize = const() {"value":32}
+  p8_equal:bool = call(p8_i,p8_left,p8_right,p8_count) {"function":"phase_equal"}
+  branch p8_equal success() inconsistent()
+block phase3(p3_i:readbuf)
+  p3_pos:usize = const() {"value":16}
+  p3_len:u64 = call(p3_i,p3_pos) {"function":"phase_read64"}
+  p3_zero:u64 = const() {"value":0}
+  p3_empty:bool = compare.eq(p3_len,p3_zero)
+  branch p3_empty empty_body() body_limit(p3_i,p3_len)
+block body_limit(bl_i:readbuf,bl_len:u64)
+  bl_pos:usize = const() {"value":24}
+  bl_max:u64 = call(bl_i,bl_pos) {"function":"phase_read64"}
+  bl_exceeded:bool = compare.gt(bl_len,bl_max)
+  branch bl_exceeded large_body() success()
+block phase4(p4_i:readbuf)
+  p4_pos:usize = const() {"value":16}
+  p4_nonce:u64 = call(p4_i,p4_pos) {"function":"phase_read64"}
+  p4_zero:u64 = const() {"value":0}
+  p4_bad:bool = compare.eq(p4_nonce,p4_zero)
+  branch p4_bad invalid_nonce() success()
+block phase5(p5_i:readbuf)
+  p5_len_pos:usize = const() {"value":16}
+  p5_len:u64 = call(p5_i,p5_len_pos) {"function":"phase_read64"}
+  p5_maximum_pos:usize = const() {"value":24}
+  p5_maximum:u64 = call(p5_i,p5_maximum_pos) {"function":"phase_read64"}
+  p5_gas_pos:usize = const() {"value":32}
+  p5_gas:u64 = call(p5_i,p5_gas_pos) {"function":"phase_read64"}
+  p5_bytes_pos:usize = const() {"value":40}
+  p5_bytes:u64 = call(p5_i,p5_bytes_pos) {"function":"phase_read64"}
+  p5_zero:u64 = const() {"value":0}
+  p5_zero_gas:bool = compare.eq(p5_gas,p5_zero)
+  p5_zero_bytes:bool = compare.eq(p5_bytes,p5_zero)
+  p5_invalid:bool = bool.or(p5_zero_gas,p5_zero_bytes)
+  branch p5_invalid invalid_resources() resource_bound(p5_len,p5_maximum,p5_bytes)
+block resource_bound(rb_len:u64,rb_maximum:u64,rb_bytes:u64)
+  rb_body:bool = compare.gt(rb_len,rb_maximum)
+  rb_claim:bool = compare.gt(rb_len,rb_bytes)
+  rb_bad:bool = bool.or(rb_body,rb_claim)
+  branch rb_bad resource_exceeded() success()
+block phase7(p7_i:readbuf)
+  p7_pos:usize = const() {"value":16}
+  p7_len:u64 = call(p7_i,p7_pos) {"function":"phase_read64"}
+  p7_max:u64 = const() {"value":256}
+  p7_fit:bool = compare.le(p7_len,p7_max)
+  branch p7_fit chunk_size(p7_i,p7_len) malformed()
+block chunk_size(cs_i:readbuf,cs_len:u64)
+  cs_header:u64 = const() {"value":24}
+  cs_two:u64 = const() {"value":2}
+  cs_bodies:u64 = int.mul.checked(cs_len,cs_two)
+  cs_expected:u64 = int.add.checked(cs_header,cs_bodies)
+  cs_size:usize = buffer.len(cs_i)
+  cs_actual:u64 = int.cast(cs_size) {"mode":"wrap"}
+  cs_good:bool = compare.eq(cs_actual,cs_expected)
+  branch cs_good chunk_compare(cs_i,cs_len) malformed()
+block chunk_compare(cc_i:readbuf,cc_len:u64)
+  cc_count:usize = int.cast(cc_len) {"mode":"wrap"}
+  cc_left:usize = const() {"value":24}
+  cc_right:usize = int.add.checked(cc_left,cc_count)
+  cc_equal:bool = call(cc_i,cc_left,cc_right,cc_count) {"function":"phase_equal"}
+  branch cc_equal success() inconsistent()
+block success()
+  success_result:u32 = const() {"value":0}
+  ret(success_result)
+block malformed()
+  malformed_result:u32 = const() {"value":1}
+  ret(malformed_result)
+block inconsistent()
+  inconsistent_result:u32 = const() {"value":4}
+  ret(inconsistent_result)
+block changed()
+  changed_result:u32 = const() {"value":5}
+  ret(changed_result)
+block zero_digest()
+  zero_digest_result:u32 = const() {"value":6}
+  ret(zero_digest_result)
+block empty_body()
+  empty_body_result:u32 = const() {"value":9}
+  ret(empty_body_result)
+block large_body()
+  large_body_result:u32 = const() {"value":10}
+  ret(large_body_result)
+block invalid_nonce()
+  invalid_nonce_result:u32 = const() {"value":11}
+  ret(invalid_nonce_result)
+block invalid_resources()
+  invalid_resources_result:u32 = const() {"value":12}
+  ret(invalid_resources_result)
+block resource_exceeded()
+  resource_exceeded_result:u32 = const() {"value":13}
+  ret(resource_exceeded_result)
+end
+fn phase_read64(input:readbuf,position:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(input:readbuf,position:usize)
+  zero_index:usize = const() {"value":0}
+  zero_value:u64 = const() {"value":0}
+  jump loop(input,position,zero_index,zero_value)
+block loop(l_i:readbuf,l_p:usize,l_index:usize,l_value:u64)
+  limit:usize = const() {"value":8}
+  more:bool = compare.lt(l_index,limit)
+  branch more byte(l_i,l_p,l_index,l_value) done(l_value)
+block byte(b_i:readbuf,b_p:usize,b_index:usize,b_value:u64)
+  pos:usize = int.add.checked(b_p,b_index)
+  octet:u8 = buffer.load(b_i,pos)
+  wide:u64 = int.cast(octet) {"mode":"wrap"}
+  index64:u64 = int.cast(b_index) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  shift:u64 = int.mul.checked(index64,eight)
+  shifted:u64 = int.shl.checked(wide,shift)
+  value:u64 = bit.or(b_value,shifted)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(b_index,one)
+  jump loop(b_i,b_p,next,value)
+block done(result:u64)
+  ret(result)
+end
+fn phase_zero(input:readbuf,position:usize,size:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(input:readbuf,position:usize,size:usize)
+  zero:usize = const() {"value":0}
+  jump loop(input,position,size,zero)
+block loop(l_i:readbuf,l_p:usize,l_size:usize,l_index:usize)
+  more:bool = compare.lt(l_index,l_size)
+  branch more byte(l_i,l_p,l_size,l_index) yes()
+block byte(b_i:readbuf,b_p:usize,b_size:usize,b_index:usize)
+  pos:usize = int.add.checked(b_p,b_index)
+  octet:u8 = buffer.load(b_i,pos)
+  empty:u8 = const() {"value":0}
+  equal:bool = compare.eq(octet,empty)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(b_index,one)
+  branch equal loop(b_i,b_p,b_size,next) no()
+block yes()
+  valid:bool = const() {"value":true}
+  ret(valid)
+block no()
+  invalid:bool = const() {"value":false}
+  ret(invalid)
+end
+fn phase_equal(input:readbuf,left:usize,right:usize,size:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(input:readbuf,left:usize,right:usize,size:usize)
+  zero:usize = const() {"value":0}
+  jump loop(input,left,right,size,zero)
+block loop(l_i:readbuf,l_left:usize,l_right:usize,l_size:usize,l_index:usize)
+  more:bool = compare.lt(l_index,l_size)
+  branch more byte(l_i,l_left,l_right,l_size,l_index) yes()
+block byte(b_i:readbuf,b_left:usize,b_right:usize,b_size:usize,b_index:usize)
+  lp:usize = int.add.checked(b_left,b_index)
+  rp:usize = int.add.checked(b_right,b_index)
+  lb:u8 = buffer.load(b_i,lp)
+  rb:u8 = buffer.load(b_i,rp)
+  equal:bool = compare.eq(lb,rb)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(b_index,one)
+  branch equal loop(b_i,b_left,b_right,b_size,next) no()
+block yes()
+  valid:bool = const() {"value":true}
+  ret(valid)
+block no()
+  invalid:bool = const() {"value":false}
+  ret(invalid)
+end

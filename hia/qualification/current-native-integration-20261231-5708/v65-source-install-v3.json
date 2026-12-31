@@ -1,0 +1,53 @@
+{
+  "anonymous_github_transport_qualification": false,
+  "archive_sha256": "ecf316ef941e6347712e4cc9c12a3c375c2c74f5f301481a51d38a7ab4d6089b",
+  "authority_841_changed": false,
+  "committed_metadata_qualification": false,
+  "controls": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/ci",
+      "-p",
+      "test_hia_current_cargo_metadata_v65.py",
+      "-v"
+    ],
+    "executed_head": "bd3a1291f3d4d6e5f1f3aee744b8be69fe25b798",
+    "exit_code": 0,
+    "has_skipped": false,
+    "source_state": "reviewed_uncommitted_v3_successor",
+    "stderr_sha256": "dfda289f5ca3f59bef49502b0ccb35a0ccc196e8b41bb6a395444278abb3e5e1",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_count_match": true
+  },
+  "files": [
+    {
+      "bytes": 61795,
+      "mode": 420,
+      "path": "scripts/ci/prepare_current_cargo_metadata_v65.py",
+      "replaces_v2_sha256": "ab779ff6bce5734fe14bc4d225baf38a5607d5f37115062e89a3f6a603311467",
+      "sha256": "1fb523c4f178367ae804598924a51dec64dd46f8dfccff7792315e863666021c"
+    },
+    {
+      "bytes": 21342,
+      "mode": 420,
+      "path": "scripts/ci/test_hia_current_cargo_metadata_v65.py",
+      "replaces_v2_sha256": "a06e0f7453ea8240bc4887c32529d65d150aea879b6de723c6d1f2fbbb38d0f2",
+      "sha256": "c03753f18caa7f40cd409652991d3563a1784148f987ace039a69c15e8aeaaef"
+    },
+    {
+      "bytes": 7293,
+      "mode": 420,
+      "path": "hia/qualification/current-cargo-graph-v65/README.md",
+      "replaces_v2_sha256": "26268d56225213123f8cb613b1d97e08ab76137d8842e04e8e1e2be628c79965",
+      "sha256": "5a5b9f21a51171ccde9011d4f17f43354bc2478870f0fcdd31d81a1946926b47"
+    }
+  ],
+  "head_before_source_commit": "bd3a1291f3d4d6e5f1f3aee744b8be69fe25b798",
+  "schema": "chain-hia-v65-history-successor-installed-v3",
+  "worker_102_changed": false
+}

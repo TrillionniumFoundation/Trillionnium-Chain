@@ -1,0 +1,30 @@
+[
+  {
+    "blob": "1d3d422dd4bfaa722526ff46e8decd9e61574ec5",
+    "bytes": 21937,
+    "mode": "100644",
+    "path": "tests/fuzz/fuzz_targets/authenticated_state.rs",
+    "sha256": "8c4dd6f38247fbff5e38c7605fb2907e75cb33d0787a1469d92d8ce97037e2c4"
+  },
+  {
+    "blob": "172b5ff576f25cda590d87bc63e8f0d6164198af",
+    "bytes": 903,
+    "mode": "100644",
+    "path": "tests/fuzz/fuzz_targets/canonical_wire.rs",
+    "sha256": "18eff08678c0f6f4f25a8be3c20936159cc3318e9fa0723b3909e26f8db5939b"
+  },
+  {
+    "blob": "a6f8add4f4cf1a45874dcb061b96475709934fb1",
+    "bytes": 5559,
+    "mode": "100644",
+    "path": "tests/fuzz/fuzz_targets/support/work_certificate.rs",
+    "sha256": "2aa0c14985dbadcfd341da9d6a9a1658fad6bad48d6334ee8a49db0c22a85a60"
+  },
+  {
+    "blob": "29cee39d8d8ebce2c1711efb7056f021e64944d0",
+    "bytes": 381,
+    "mode": "100644",
+    "path": "tests/fuzz/fuzz_targets/work_certificate.rs",
+    "sha256": "c4c6ef07993ec1d91a42628149293541948f3e65710e431f34e6efe94bcc8905"
+  }
+]

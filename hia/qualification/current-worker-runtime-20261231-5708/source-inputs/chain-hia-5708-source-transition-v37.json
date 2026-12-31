@@ -1,0 +1,21 @@
+{
+  "schema": "trnm.hia.source-transition-update.v1",
+  "path": "config/pon/pq-cross-branch-corpus-v1.json",
+  "source_parent": "357ab8ad36cc02eefd38143b27a4af49d367ce35",
+  "transition_key": "current_source_transition_20261231_v37",
+  "corpus": {
+    "bytes": 1005661,
+    "git_blob": "a00d7f44e49a145fcc332e6b5f5277e79b28dae6",
+    "sha256": "65e9a97f1be96b9dd530b919f53cd6351c82bed4b3c54abb378a598880024987"
+  },
+  "changed_pin_count": 2,
+  "changed_paths": [
+    "config/hia-migration-additions-v2.json",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+  ],
+  "unchanged_pins": 3876,
+  "required_path_count": 3782,
+  "historical_transition_count": 36,
+  "prior_records_preserved": true,
+  "cryptographic_acceptance": false
+}

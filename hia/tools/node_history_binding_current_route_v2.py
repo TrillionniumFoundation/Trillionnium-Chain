@@ -23,7 +23,7 @@ def historical_partition_identity(identifier):
 
 def route(suite, root):
     # Import locally to avoid a dependency cycle with component_partition.
-    from hia.tools.component_partition import flatten
+    from hia.tools.component_partition import flatten, select_cases
     lock = Path(root)/"trillionnium/Cargo.lock"
     if lock.is_symlink() or not lock.is_file():
         raise ValueError("Missing current reference route lock")
@@ -39,4 +39,4 @@ def route(suite, root):
     out = [case for case in cases if case.id() not in omitted]
     if len(cases)-len(out) != len(omitted):
         raise ValueError("Current reference route removed unrelated methods")
-    return unittest.TestSuite(out)
+    return select_cases(suite, [case.id() for case in out])

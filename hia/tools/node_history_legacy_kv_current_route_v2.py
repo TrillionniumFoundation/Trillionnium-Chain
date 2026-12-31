@@ -43,7 +43,7 @@ def historical_partition_identity(identifier):
 
 
 def route(suite, root):
-    from hia.tools.component_partition import flatten
+    from hia.tools.component_partition import flatten, select_cases
 
     lock = Path(root).resolve(strict=True) / "trillionnium/Cargo.lock"
     if (any(path.is_symlink() for path in (lock, *lock.parents))
@@ -64,4 +64,4 @@ def route(suite, root):
     selected = [case for case in cases if case.id() not in omitted]
     if len(cases) - len(selected) != len(omitted):
         raise ValueError("Legacy KV route removed unrelated methods")
-    return unittest.TestSuite(selected)
+    return select_cases(suite, [case.id() for case in selected])

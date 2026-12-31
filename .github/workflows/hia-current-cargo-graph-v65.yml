@@ -1,0 +1,134 @@
+name: Current Cargo metadata V65
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/chain-hia-native]
+permissions:
+  contents: read
+concurrency:
+  group: current-cargo-metadata-v65-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  current-metadata-v65:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+      RUSTUP_TOOLCHAIN: "1.95.0"
+    steps:
+      - name: Reserve external evidence paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/current-cargo-v65-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -m 700 "$evidence"
+          printf 'V65_EVIDENCE=%s\n' "$evidence" >> "$GITHUB_ENV"
+          printf 'V65_HISTORICAL_ROOT=%s/v65-historical-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+          printf 'CARGO_HOME=%s/v65-cargo-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+          printf 'HIA_TOOLCHAIN_ROOT=%s/v65-hepta-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      - name: Checkout exact current source and historical Git objects
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/ci/prepare_current_cargo_metadata_v65.py
+            /config/pon/hia-current-cargo-graph-v65.json
+          persist-credentials: false
+      - name: Materialize the finite current and genuine historical inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 022
+          python3 -B scripts/ci/prepare_current_cargo_metadata_v65.py \
+            --phase materialize --head "$EXPECTED_HEAD" \
+            --root "$GITHUB_WORKSPACE" --historical-root "$V65_HISTORICAL_ROOT" \
+            --output "$V65_EVIDENCE/preparation"
+      - name: Bind source roots and pinned compiler source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          git switch --create feature/chain-hia-native "$EXPECTED_HEAD"
+          bash scripts/project-preflight.sh --audit
+          old=2565b636c352783d9f23e90856375e1dc4bb6e56
+          test "$(git rev-parse "$old^{tree}")" = 4f88f122302772f7401f05f9ded3e34c984dfe53
+          git merge-base --is-ancestor "$old" "$EXPECTED_HEAD"
+          test "$(git -C "$V65_HISTORICAL_ROOT" rev-parse HEAD)" = "$old"
+          test -z "$(git -C "$V65_HISTORICAL_ROOT" status --porcelain)"
+          revision="$(python3 -B - <<'PY'
+          import json
+          with open("hia/toolchain.lock.json", encoding="utf-8") as stream:
+              pin = json.load(stream)
+          assert pin == {
+              "repository": "TrillionniumFoundation/Hepta",
+              "revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+              "language_schema": "hepta.hia.program.v8",
+              "assembly_schema": "hia-asm.v1",
+              "target": "x86_64-linux-gnu",
+          }
+          print(pin["revision"])
+          PY
+          )"
+          git init "$HIA_TOOLCHAIN_ROOT"
+          git -C "$HIA_TOOLCHAIN_ROOT" remote add origin https://github.com/TrillionniumFoundation/Hepta.git
+          git -C "$HIA_TOOLCHAIN_ROOT" -c credential.helper= -c http.extraHeader= fetch --depth=1 --filter=blob:none origin "$revision"
+          git -C "$HIA_TOOLCHAIN_ROOT" sparse-checkout init --cone
+          git -C "$HIA_TOOLCHAIN_ROOT" sparse-checkout set hepta
+          git -C "$HIA_TOOLCHAIN_ROOT" -c credential.helper= -c http.extraHeader= checkout --detach "$revision"
+          test "$(git -C "$HIA_TOOLCHAIN_ROOT" rev-parse HEAD)" = "$revision"
+          test -z "$(git -C "$HIA_TOOLCHAIN_ROOT" status --porcelain)"
+          rustup toolchain install 1.95.0 --profile minimal
+          metadata_bin="$(dirname "$(rustup which --toolchain 1.95.0 cargo)")"
+          test -x "$metadata_bin/cargo"
+          test -x "$metadata_bin/rustc"
+          printf '%s\n' "$metadata_bin" >> "$GITHUB_PATH"
+      - name: Prepare the exact locked Cargo archive set
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$CARGO_HOME"
+          cargo fetch --locked --manifest-path "$GITHUB_WORKSPACE/trillionnium/Cargo.toml"
+          cargo fetch --locked --manifest-path "$GITHUB_WORKSPACE/tests/fuzz/Cargo.toml"
+          cargo fetch --locked --manifest-path "$V65_HISTORICAL_ROOT/trillionnium/Cargo.toml"
+          cargo fetch --locked --manifest-path "$V65_HISTORICAL_ROOT/tests/fuzz/Cargo.toml"
+      - name: Replay all frozen and current source guards without fetching
+        shell: bash
+        env:
+          GIT_NO_LAZY_FETCH: "1"
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE/scripts/ci:$GITHUB_WORKSPACE"
+          python3 -B scripts/ci/prepare_current_cargo_metadata_v65.py \
+            --phase verify --head "$EXPECTED_HEAD" \
+            --root "$GITHUB_WORKSPACE" --historical-root "$V65_HISTORICAL_ROOT" \
+            --output "$V65_EVIDENCE/preparation"
+      - name: Execute current gate controls and two complete committed observations
+        shell: bash
+        env:
+          GIT_NO_LAZY_FETCH: "1"
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE/scripts/ci:$GITHUB_WORKSPACE"
+          python3 -B -m unittest -v test_hia_current_cargo_metadata_v65 \
+            > "$V65_EVIDENCE/gate-controls.stdout.raw" 2> "$V65_EVIDENCE/gate-controls.stderr.raw"
+          python3 -B scripts/ci/run_current_cargo_metadata_v65.py \
+            --mode hosted --head "$EXPECTED_HEAD" \
+            --root "$GITHUB_WORKSPACE" --historical-root "$V65_HISTORICAL_ROOT" \
+            --cargo-home "$CARGO_HOME" --output "$V65_EVIDENCE/gate" \
+            > "$V65_EVIDENCE/gate.stdout.raw" 2> "$V65_EVIDENCE/gate.stderr.raw"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+      - name: Retain observations, source bindings and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: current-cargo-metadata-v65-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.V65_EVIDENCE }}
+          if-no-files-found: error
+          retention-days: 14

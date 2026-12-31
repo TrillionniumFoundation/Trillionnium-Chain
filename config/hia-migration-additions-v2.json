@@ -134,7 +134,18 @@
       "hia/tests/test_node_history_persistent_current_scope_v2.py",
       "hia/tests/test_node_history_persistent_state_merge_head_current_v2.py",
       "hia/tests/test_node_history_persistent_current_route_v2.py",
-      "hia/tools/node_history_persistent_current_route_v2.py"
+      "hia/tools/node_history_persistent_current_route_v2.py",
+      "hia/tests/node_history_full_owner_current_reference_v2.py",
+      "hia/tests/node_history_full_owner_current_rust_v2.json",
+      "hia/tests/test_node_history_persistent_full_owner_current_v2.py",
+      "hia/tests/test_node_history_full_owner_current_scope_v2.py",
+      "hia/tools/node_history_full_owner_current_route_v2.py",
+      "hia/tests/test_node_history_full_owner_current_route_v2.py",
+      "hia/tests/test_node_history_current_route_lifecycle_v1.py"
+    ],
+    "node/reorg-lifecycle-selection": [
+      "hia/tests/test_node_history_reorg_lifecycle_selection_current_v2.py",
+      "hia/tests/test_node_history_reorg_lifecycle_live_current_v2.py"
     ],
     "node/resource-snapshot-projection": [
       "hia/tests/node_resource_snapshot_live_pair_current_v2.py",
@@ -877,7 +888,8 @@
       "hia/platform/worker_proc_children_source_v1/source_history.py",
       "hia/platform/worker_proc_children_source_v1/source-transition.json",
       "hia/platform/worker_proc_children_source_v1/arm-source-additions.json",
-      "hia/tests/test_worker_proc_children_source_history.py"
+      "hia/tests/test_worker_proc_children_source_history.py",
+      "hia/platform/worker_proc_children_consumer_v1/coexist.py"
     ],
     "worker-agent/proc-identity": [
       "hia/platform/worker_proc_identity_callable_v1/CONTRACT.md",
@@ -5301,6 +5313,70 @@
         "hia/src/mempool/TYPED_METADATA_V1.md",
         "hia/tests/test_mempool_typed_metadata_v1.py",
         "hia/tests/rust_mempool_typed_metadata_v1_reference.rs"
+      ]
+    },
+    {
+      "id": "mempool/typed-phases-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Native typed-admission observation phases preserve lazy mutable callback order, exact early-error precedence, 256-byte body chunks, digest and signer identity, duplicate decisions and full u128 fee equality. The ordinary M05 selected consumer uses the explicit typed-v2 current-source profile and hia-mempool-typed-metadata-native feature, with complete original default methods and retained native archive identities. Current-source qualification binds immutable metadata and mutable getter traces to the same actual ordinary Cargo inputs. Durable selected composition retains its separate original transaction tests.",
+      "sources": [
+        "hia/src/mempool/typed_phases_v2.hepta"
+      ],
+      "tests": [
+        "hia/src/mempool/TYPED_CURRENT_V2.md",
+        "hia/src/mempool/TYPED_PHASES_V2.md",
+        "hia/tests/mempool_typed_phases_current_scope_v2.py",
+        "hia/tests/rust_mempool_typed_phases_v2_reference.rs",
+        "hia/tests/test_mempool_current_source_v2.py",
+        "hia/tests/test_mempool_typed_phases_current_route_v2.py",
+        "hia/tests/test_mempool_typed_phases_current_scope_v2.py",
+        "hia/tests/test_mempool_typed_phases_current_v2.py",
+        "hia/tests/test_mempool_typed_phases_v2.py",
+        "hia/tools/mempool_typed_phases_current_route_v2.py"
+      ]
+    },
+    {
+      "id": "platform/worker-subreaper-consumer-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Explicit ordinary Worker selected consumer for the HIA shared subreaper installation state machine and Linux x86-64 pidfd callback. The fixed 40960-byte native image preserves the original Once success and error cache, actual queued callers and fork inheritance. The current successor binds the complete source interval and libc 2.43 ABI; a private mount namespace carries the exact runtime package while retaining actual worker PID, parent, process group, pidfd and unchanged receipt validation. Qualification includes complete original and selected Cargo methods, actual installation histories, pidfd behavior, typed boundaries, source refusals and both cleanup failure regressions.",
+      "sources": [
+        "hia/platform/worker_subreaper_consumer_v1/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_subreaper_consumer_v1/CONTRACT.md",
+        "hia/platform/worker_subreaper_consumer_v1/authoring.py",
+        "hia/platform/worker_subreaper_consumer_v1/binding.rs",
+        "hia/platform/worker_subreaper_consumer_v1/constructor.py",
+        "hia/platform/worker_subreaper_consumer_v1/controls.py",
+        "hia/platform/worker_subreaper_consumer_v1/libc_profile.py",
+        "hia/platform/worker_subreaper_consumer_v1/oracle.py",
+        "hia/platform/worker_subreaper_consumer_v1/pidfd_callback_linux_x64.S",
+        "hia/platform/worker_subreaper_consumer_v1/provenance.py",
+        "hia/platform/worker_subreaper_consumer_v1/publish.py",
+        "hia/platform/worker_subreaper_consumer_v1/qualify.py",
+        "hia/platform/worker_subreaper_consumer_v1/qualify_ordinary.py",
+        "hia/platform/worker_subreaper_consumer_v1/rust_boundary.rs",
+        "hia/platform/worker_subreaper_consumer_v1/source_contract.py",
+        "hia/platform/worker_subreaper_consumer_v1/unwind_return_linux_x64.S",
+        "hia/platform/worker_subreaper_consumer_v1/verification.py",
+        "hia/platform/worker_subreaper_current_v2/README.md",
+        "hia/platform/worker_subreaper_current_v2/__init__.py",
+        "hia/platform/worker_subreaper_current_v2/oracle.py",
+        "hia/platform/worker_subreaper_current_v2/pidfd.py",
+        "hia/platform/worker_subreaper_current_v2/publish.py",
+        "hia/platform/worker_subreaper_current_v2/qualify.py",
+        "hia/platform/worker_subreaper_current_v2/source-transition.json",
+        "hia/platform/worker_subreaper_current_v2/source_contract.py",
+        "hia/tests/test_worker_runtime_profile.py",
+        "hia/tests/test_worker_subreaper_consumer.py",
+        "hia/tests/test_worker_subreaper_consumer_current_v2.py",
+        "hia/tests/test_worker_subreaper_current_route_v2.py",
+        "hia/tests/test_worker_subreaper_current_v2.py",
+        "hia/tests/worker_subreaper_consumer_current_scope_v2.py",
+        "hia/tools/worker_runtime_profile.py",
+        "hia/tools/worker_subreaper_current_route_v2.py"
       ]
     }
   ],

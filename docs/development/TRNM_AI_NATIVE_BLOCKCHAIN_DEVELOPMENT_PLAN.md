@@ -22600,3 +22600,59 @@ original committed Cargo and source controls, and all thirty-one native
 contexts with their independent join. The nine whole-chain gates,
 Rust-package retirement conditions and production activation retain their
 existing acceptance requirements.
+
+
+### 2026-12-31 ordinary typed admission, Worker installation and current Node owners
+
+The M05 current consumer selects HIA typed-admission phases through the explicit
+`typed-v2` source profile and `hia-mempool-typed-metadata-native` Cargo feature.
+It preserves lazy mutable getter order, early-error precedence, digest and
+signer identity, 256-byte body chunks, exact duplicate decisions and full
+`u128` fee comparisons. Original default method bodies and the four retained
+native archive identities remain the comparison authority. The
+[M05 source and execution package](../../hia/qualification/mempool-typed-phases-current-20261231-5708/INTEGRATION.md)
+records the eight ordinary profiles, actual getter observations and durable
+composition, together with each source interval and the original failures.
+
+The ordinary Worker candidate adds a dedicated HIA consumer emitter over the
+existing shared process-lifetime Once owner. Its finite native transformation
+introduces the ordinary namespace, directory-unwind bridge and fixed pidfd
+callback while preserving the original private state page. The producer binds
+its complete 102 declared inputs and actual compiler invocations. Ordinary
+feature/build/dispatch integration keeps the original Worker comparison
+methods and selected consumer methods in separate execution records.
+
+The selected consumer's libc 2.43 requirement is supplied to its isolated
+qualification process from an exactly checked distribution package. The
+runtime adapter retains the actual worker PID, parent, process group, pidfd,
+mount namespace and original receipt validation. It leaves the host runtime
+installed in place. Cleanup covers partial pipe construction and a launcher
+exit race; independent regression controls reproduce both earlier failures
+and exercise their repairs on the actual supported host profiles. The
+[runtime evidence](../../hia/qualification/current-worker-runtime-20261231-5708/README.md)
+keeps package acquisition, source observations, failures and successful
+executions distinct.
+
+The current full Node owner and reorganization successor retains all three
+original method bodies, complete helper inputs, original deadlines and both
+native backends. Its finite source epoch binds the complete current Rust tree
+and the reviewed ordinary M05/Worker changes to the historical owner. Commit,
+rollback, membership, lifecycle selection and same-transaction refusal remain
+actual original operations. Each final current-source execution must bind the
+published Worker manifest used by that epoch.
+
+Execution and collection now use the same complete current-source route.
+Selection preserves each custom suite's real before/after boundary; attempts
+to split a guarded suite or replace one of its cases are rejected. Current
+and historical test identities keep their original partition assignments.
+The V65 Cargo graph is a separate current-source successor to the retained
+V63/V64 records, with actual locked/offline metadata and independent replay.
+Its source set records the additional M05 and Worker features without changing
+package or target membership.
+
+The [combined delivery record](../../hia/qualification/current-native-integration-20261231-5708/README.md)
+contains the source identities and complete command outcomes for this
+integration. Additive ownership accounts for 558 component kernels, 336 native
+foundations and 1,201 HIA files. All 26 original packages remain accounted for;
+the nine whole-chain gates and their original retirement requirements stay
+open until their complete acceptance evidence exists.

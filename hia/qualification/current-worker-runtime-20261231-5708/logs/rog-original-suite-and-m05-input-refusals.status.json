@@ -1,0 +1,37 @@
+{
+  "at_unix_ms": 1798713716861,
+  "audit_recorded": true,
+  "automatic_retry": false,
+  "cancelled": false,
+  "exit_code": 1,
+  "job_id": "1a2cbb105b0-13a23-3905",
+  "launch_nonce": "8012a4f9a2e7d06a1b0e0b8ba31c6bf1",
+  "log_bytes": {
+    "stderr": {
+      "seen": 22435,
+      "stored": 22435
+    },
+    "stdout": {
+      "seen": 155,
+      "stored": 155
+    }
+  },
+  "log_errors": {
+    "stderr": null,
+    "stdout": null
+  },
+  "log_synced": {
+    "stderr": true,
+    "stdout": true
+  },
+  "log_truncated": {
+    "stderr": false,
+    "stdout": false
+  },
+  "output_complete": true,
+  "output_durable": true,
+  "state": "failed",
+  "terminal_publication_confirmed": true,
+  "terminal_publication_protocol": 1,
+  "timed_out": false
+}

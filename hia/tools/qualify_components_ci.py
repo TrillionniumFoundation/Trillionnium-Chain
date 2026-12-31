@@ -324,6 +324,42 @@ def validate_job_results(environ, plan=LEGACY_PLAN):
              "All actual prerequisite CI jobs must succeed: " + group)
 
 
+def actual_identifiers(suite):
+    """Count the exact discovered TestCase identities without relabeling them."""
+    cases = list(flatten(suite))
+    identifiers = []
+    for case in cases:
+        method = getattr(case, "_testMethodName", None)
+        need(type(method) is str and method.isidentifier()
+             and callable(getattr(case, method, None)), "Invalid actual component test method")
+        identifier = case.id()
+        # Historical capsule cases intentionally implement id() at class level.
+        # Keep that executed identity; refuse instance-only relabeling and a
+        # receipt pretending to belong to another imported test module.
+        need(type(identifier) is str and identifier == type(case).id(case)
+             and identifier.startswith(type(case).__module__ + "."),
+             "Component identifier differs from actual TestCase")
+        identifiers.append(identifier)
+    need(identifiers and len(identifiers) == len(set(identifiers))
+         and suite.countTestCases() == len(identifiers),
+         "Actual component discovery denominator differs")
+    return identifiers
+
+
+def collect_identifiers(suite, root=ROOT):
+    # Validate imports/identities before routing as well as after it. Some exact
+    # successors are loaded by the shared route, so the current roster need not
+    # be a subset of raw discovery; its actual TestCase identities remain intact.
+    actual_identifiers(suite)
+    return actual_identifiers(qualify.route_current_suite(suite, root))
+
+
+def discover_identifiers(root=ROOT):
+    suite = unittest.TestLoader().discover(str(Path(root) / "hia/tests"),
+                                           pattern="test_*.py", top_level_dir=str(root))
+    return collect_identifiers(suite, root)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     possible_groups = tuple(dict.fromkeys(group for plan in PLANS for group in groups_for(plan)))
@@ -351,9 +387,7 @@ def main(argv=None):
         need(set(supplied) == set(groups), "Exact source requires its complete artifact set")
         validate_job_results(os.environ, plan)
         sources = qualify.sources()
-        suite = unittest.defaultTestLoader.discover(str(ROOT / "hia/tests"),
-                                                    pattern="test_*.py", top_level_dir=str(ROOT))
-        identifiers = [case.id() for case in flatten(suite)]
+        identifiers = discover_identifiers(ROOT)
         descriptor(identifiers, "all", plan)
         binding_path = ROOT / "hia/qualification/compiler-binding.json"
         binding = read(binding_path)

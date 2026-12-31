@@ -1,0 +1,59 @@
+{
+  "schema": "trnm.hia.retained-runtime-source-gates.v1",
+  "records": [
+    {
+      "job": "1a2cbdd1cb6-13a23-3fa5",
+      "file": "logs/ownership-final.stdout.txt",
+      "bytes": 888,
+      "sha256": "381034a2a665054882d2a1c7591d20784f041779d91a111b77dfd23a4a9cabff"
+    },
+    {
+      "job": "1a2cbdd1cb6-13a23-3fa5",
+      "file": "logs/ownership-final.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "job": "1a2cbdd1cb6-13a23-3fa5",
+      "file": "logs/ownership-final.exit.json",
+      "bytes": 499,
+      "sha256": "7c9fb80d4705a154ff323ac5b4c9c1d30a94d7ca6521841bbcebf89f49620577"
+    },
+    {
+      "job": "1a2cbde71c5-13a23-3fc1",
+      "file": "logs/route-controls-40-and-diagnostic-import-error.stdout.txt",
+      "bytes": 185,
+      "sha256": "ed99e1bb478a88c47b2eb65e326f44c61446b618175d8a46477c1de41120184f"
+    },
+    {
+      "job": "1a2cbde71c5-13a23-3fc1",
+      "file": "logs/route-controls-40-and-diagnostic-import-error.stderr.txt",
+      "bytes": 9106,
+      "sha256": "e6889e7f3dccf34071f6733d01a91bba9ecce314326908568b55fefe3eb7bb19"
+    },
+    {
+      "job": "1a2cbde71c5-13a23-3fc1",
+      "file": "logs/route-controls-40-and-diagnostic-import-error.exit.json",
+      "bytes": 505,
+      "sha256": "39cb5ef5b5ce732666ab5c76777b9bcd949e83825b733e2cbb64132031967747"
+    },
+    {
+      "job": "1a2cbe169a1-13a23-3ff3",
+      "file": "logs/redundant-partition-diagnostic-cancelled.stdout.txt",
+      "bytes": 387,
+      "sha256": "44c86f72bb2bb5d464d10e4a89e2af20b02debd8e1a61a2858953d2b98f748e0"
+    },
+    {
+      "job": "1a2cbe169a1-13a23-3ff3",
+      "file": "logs/redundant-partition-diagnostic-cancelled.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "job": "1a2cbe169a1-13a23-3ff3",
+      "file": "logs/redundant-partition-diagnostic-cancelled.exit.json",
+      "bytes": 500,
+      "sha256": "ae8c39c06d5e258005856772fa8dd00c594862118ac5a43ae9fbe93cfc2f1314"
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "baseline_parent": "357ab8ad36cc02eefd38143b27a4af49d367ce35",
+  "baseline_tree": "b301025b5a1dd4a3bd218331737dac5a7a5623c8",
+  "changes": [
+    {
+      "after": {
+        "bytes": 523,
+        "git_blob": "7d7d982eaf20ff198c600539576be5e3ac1bb3dd",
+        "mode": 420,
+        "sha256": "ac69e15745578d5e579dce994b1b7b348a67dedb02b751c32d3a31044ad80126"
+      },
+      "before": {
+        "git_blob": "eee8f39b4154a865951645bff2ebd4f0a0adc4f5",
+        "mode": 420
+      },
+      "path": "crates/trnm-mempool/Cargo.toml"
+    },
+    {
+      "after": {
+        "bytes": 5130,
+        "git_blob": "de7730264686cf49ae95b749f44992762e9b498e",
+        "mode": 420,
+        "sha256": "7f457b0ffd67867ab72eb95830b34af1233fc87f667ddc6e126a71e6429839a2"
+      },
+      "before": {
+        "git_blob": "8456ddfbe6f362c7d10dab5954f14c0732bd6a53",
+        "mode": 420
+      },
+      "path": "crates/trnm-mempool/build.rs"
+    },
+    {
+      "after": {
+        "bytes": 18883,
+        "git_blob": "86ebb8ea83c1fca15771d4a1e73be3bc9755ba58",
+        "mode": 420,
+        "sha256": "6ca4184567b5adc85fdd334a95ba3d37b8bc47d5820333d0106d09e7a8b6fc94"
+      },
+      "before": null,
+      "path": "crates/trnm-mempool/current_source_build.rs"
+    },
+    {
+      "after": {
+        "bytes": 11066,
+        "git_blob": "2668d114461d6befbae3f7acffe85e1ec8ab94a8",
+        "mode": 420,
+        "sha256": "c3da241fd7bced110690bd9277652182758d83325d5f719ddc2ae15a1193a69c"
+      },
+      "before": {
+        "git_blob": "d9a23518c54aec5ff71b4d5be8cdb72334bd80f5",
+        "mode": 420
+      },
+      "path": "crates/trnm-mempool/durable_build.rs"
+    },
+    {
+      "after": {
+        "bytes": 11996,
+        "git_blob": "35286b0fd22e1f8a1011489de3562a9aeb11291e",
+        "mode": 420,
+        "sha256": "103c51a9d03110c70552509f95247aab8c9eda7527c3e94c57768f274f58b80e"
+      },
+      "before": null,
+      "path": "crates/trnm-mempool/native/current_source_v2.manifest"
+    },
+    {
+      "after": {
+        "bytes": 2193,
+        "git_blob": "7397f4e1c610a946b4c9491be8c4ae25d48b2d3b",
+        "mode": 420,
+        "sha256": "13bfe3e1bff17381aa278ffda78ce0dac28b822c5ccf36d26dfcc7e8bbf0ddc5"
+      },
+      "before": null,
+      "path": "crates/trnm-mempool/native/current_source_v2_delta.manifest"
+    },
+    {
+      "after": {
+        "bytes": 10934,
+        "git_blob": "398033f252eeb368a21bad850ae934d094a08500",
+        "mode": 420,
+        "sha256": "ef19c2f1a500be37485237f1fed903edae9fc98b08e27d1589d2088a65a9b26e"
+      },
+      "before": null,
+      "path": "crates/trnm-mempool/native/current_source_v2_publish.py"
+    },
+    {
+      "after": {
+        "bytes": 6489,
+        "git_blob": "710c97ab0891b27a348dedd3c0c4349ae3c983a4",
+        "mode": 420,
+        "sha256": "999ecb7a06123bf32cdae94b1671df4c0ae7d6730f76644aabc85d5895212ec4"
+      },
+      "before": null,
+      "path": "crates/trnm-mempool/native/typed_metadata_v2_publish.py"
+    },
+    {
+      "after": {
+        "bytes": 20604,
+        "git_blob": "7a94cb18c052a49a1238cd8e5d0335acfb808907",
+        "mode": 420,
+        "sha256": "bc49035bd4c6ae082d08d1f271ef999d8ca43075622f7feed82485909dc2e862"
+      },
+      "before": null,
+      "path": "crates/trnm-mempool/native/typed_metadata_v2_selfhost.hex"
+    },
+    {
+      "after": {
+        "bytes": 2543,
+        "git_blob": "e38830d792afae97e2601f0bd825c62be01c54a0",
+        "mode": 420,
+        "sha256": "ee2c4f32475613842b0c4178349d0fab463ad66b4eeb4d0085df7bbbc4267312"
+      },
+      "before": null,
+      "path": "crates/trnm-mempool/native/typed_metadata_v2_selfhost.manifest"
+    },
+    {
+      "after": {
+        "bytes": 191609,
+        "git_blob": "b68188bffa46f72afc99f6163a826ef0dbc62719",
+        "mode": 420,
+        "sha256": "fbedebcceda67c951c052bf30cd144d6ce1cb21e58f8fa29e380941a17682d38"
+      },
+      "before": {
+        "git_blob": "6e0771761146acc448eb2a1f0b0ba958baaf324a",
+        "mode": 420
+      },
+      "path": "crates/trnm-mempool/src/lib.rs"
+    },
+    {
+      "after": {
+        "bytes": 66417,
+        "git_blob": "b0e4b73ff2eaa116f5fbc91e1293aa8ecbb265dc",
+        "mode": 420,
+        "sha256": "4c3b08a59bf5c7ef2a4cae0b239c0aacef544920e9fd4be89b58f775b2a399f6"
+      },
+      "before": {
+        "git_blob": "06bde6dabfa5767de0fd3afb1035a67b974a2ba3",
+        "mode": 420
+      },
+      "path": "crates/trnm-mempool/src/typed_admission.rs"
+    },
+    {
+      "after": {
+        "bytes": 7088,
+        "git_blob": "3ad65d8ddc1decac305e297a98f0620c51dfd900",
+        "mode": 420,
+        "sha256": "ea7843d8755775f60259eb59db40aa9bfc5b792038499300c9f12b162ee9c48f"
+      },
+      "before": null,
+      "path": "crates/trnm-mempool/src/typed_metadata_native.rs"
+    },
+    {
+      "after": {
+        "bytes": 7637,
+        "git_blob": "1ffb55de40a92316aaddf96f7e65c7e0dddb09f4",
+        "mode": 420,
+        "sha256": "5c92044d5a969ff851de12ed617f5ead573438abc12c1eabdc7fa702add46e3c"
+      },
+      "before": null,
+      "path": "crates/trnm-mempool/typed_metadata_build.rs"
+    },
+    {
+      "after": {
+        "bytes": 2564,
+        "git_blob": "72af148f44f2662a9a9a070f5317193a61395c79",
+        "mode": 420,
+        "sha256": "f32d4554ff9603b3ec4d529cdd7835022665b2cc57d405f0cce89a45bc3d017c"
+      },
+      "before": {
+        "git_blob": "ddcbfc52a7ae20d2c64e1a3e24c717827ca101fa",
+        "mode": 420
+      },
+      "path": "crates/trnm-worker-agent/Cargo.toml"
+    },
+    {
+      "after": {
+        "bytes": 26398,
+        "git_blob": "6a6b3677ddd8fa16b5ca5fca1d3352ec87c87f8b",
+        "mode": 420,
+        "sha256": "9c9fa1177ca047e52ae27fc51b23f0b2637ed78566a4dd82dccb64abfde72a48"
+      },
+      "before": {
+        "git_blob": "c9a3d3b5c1fa1a0839c55b48cb03032bd11f31ef",
+        "mode": 420
+      },
+      "path": "crates/trnm-worker-agent/build.rs"
+    },
+    {
+      "after": {
+        "bytes": 12613,
+        "git_blob": "2bc06b114e1405d3940f39641e287eda67985bce",
+        "mode": 420,
+        "sha256": "e9ae8a0564a042399c1aa09029e5f6894764d7bcee4ed1f2184c4d2e2910fc17"
+      },
+      "before": null,
+      "path": "crates/trnm-worker-agent/build_worker_subreaper.rs"
+    },
+    {
+      "after": {
+        "bytes": 81921,
+        "git_blob": "5e187fb3f1592b4bcaf32a51a65929603653f5a0",
+        "mode": 420,
+        "sha256": "c9e8b6bbc78437b1fee24c8848c147c557205507897948420cd7eb6954adb47e"
+      },
+      "before": null,
+      "path": "crates/trnm-worker-agent/native/worker_subreaper_selfhost.hex"
+    },
+    {
+      "after": {
+        "bytes": 10718,
+        "git_blob": "bc873b87f05cbdf2a2e5989537b0afb7eef8ba06",
+        "mode": 420,
+        "sha256": "3a5a03451febcd203bcaf90ae676b42f0fb051cdcbdc51b547f9627f667da939"
+      },
+      "before": null,
+      "path": "crates/trnm-worker-agent/native/worker_subreaper_selfhost.manifest"
+    },
+    {
+      "after": {
+        "bytes": 37290,
+        "git_blob": "22271d40309e13c708e7c8ea7b0f2748ea0a0f8f",
+        "mode": 420,
+        "sha256": "88b819185718b5193553a70439ecb9ac0c92848aad43a2fc89ac63a2078f17f1"
+      },
+      "before": {
+        "git_blob": "4f60457259b4eea9a8df5271ae36f468b8180df0",
+        "mode": 420
+      },
+      "path": "crates/trnm-worker-agent/src/command_runtime_exec.rs"
+    },
+    {
+      "after": {
+        "bytes": 3818,
+        "git_blob": "f85c6328d10bccac0fc09fd09f5aaeaefe1efb5b",
+        "mode": 420,
+        "sha256": "174c917d356b2f65986142d1260cd5be954c78ac12d7642ed32ba3a6d8fa52fc"
+      },
+      "before": null,
+      "path": "crates/trnm-worker-agent/src/command_runtime_subreaper_hia.rs"
+    }
+  ],
+  "companion_sources": [
+    {
+      "bytes": 5178,
+      "git_blob": "4303fda39f63770602323c43be432c25cf382807",
+      "mode": 420,
+      "path": "hia/src/mempool/TYPED_CURRENT_V2.md",
+      "sha256": "5fe2100e57c804f987a14a66735ad7341600fb28cea46340476d25ee88685611"
+    },
+    {
+      "bytes": 5642,
+      "git_blob": "bb9bb8ffc5cd45339ebff27318b431be87e7abaa",
+      "mode": 420,
+      "path": "hia/src/mempool/TYPED_PHASES_V2.md",
+      "sha256": "8d35ae0e6418cb3a6b433481a6afc3173971f328db179b40c480e35cd0f39269"
+    },
+    {
+      "bytes": 11519,
+      "git_blob": "ae09364695c71f3311c892f7e1ac8d36060685bb",
+      "mode": 420,
+      "path": "hia/src/mempool/typed_phases_v2.hepta",
+      "sha256": "db73be0ddde78c338db5b4830c3f28e3e5b9d47121a9ae213a886cf38e8c4024"
+    },
+    {
+      "bytes": 10492,
+      "git_blob": "1b357c27724c169a9ec93b3f43eb7497095e0dae",
+      "mode": 420,
+      "path": "hia/tests/mempool_typed_phases_current_scope_v2.py",
+      "sha256": "95467c3f29421432d94e89259992d4e0adcec64839eb5639b6a957367641dc42"
+    },
+    {
+      "bytes": 11088,
+      "git_blob": "636dfd9185fe06ddcc5decabb26b7c83d54f9558",
+      "mode": 420,
+      "path": "hia/tests/rust_mempool_typed_phases_v2_reference.rs",
+      "sha256": "5459536f1fb0be40508524e0dfc16eec1f1aa6a14c1ea764575c94b2b39ff63f"
+    },
+    {
+      "bytes": 12477,
+      "git_blob": "5fbeeb08fdd8cce6ce139624ae433f3ea8b118e6",
+      "mode": 420,
+      "path": "hia/tests/test_mempool_current_source_v2.py",
+      "sha256": "8b5d175a70dee15664c90395d440a5d63f54945231134b210c79574631bf1da9"
+    },
+    {
+      "bytes": 12544,
+      "git_blob": "eac4cebe671b861506ea5bd4bc543cc6f773d692",
+      "mode": 420,
+      "path": "hia/tests/test_mempool_typed_phases_current_route_v2.py",
+      "sha256": "549cdb76abe320a8305c0c6475d86027fa39ff0039c431435c3147192757b66d"
+    },
+    {
+      "bytes": 6604,
+      "git_blob": "185ddc38320197d9bb21c2f8f5c44a83275ce378",
+      "mode": 420,
+      "path": "hia/tests/test_mempool_typed_phases_current_scope_v2.py",
+      "sha256": "4a58fe3b5a9b13d570b985bb996351d1a39be560835c17978f3f476bfe04c70d"
+    },
+    {
+      "bytes": 10742,
+      "git_blob": "92dd93e862089c82b27b6723076b50447d50cd6a",
+      "mode": 420,
+      "path": "hia/tests/test_mempool_typed_phases_current_v2.py",
+      "sha256": "7fc53940dc1ffbcfec8e710c60b7888b1bf43937cca75ef095da4c53dc54d852"
+    },
+    {
+      "bytes": 10501,
+      "git_blob": "00bb41d4f4c99b3cb365ae62dfe01b24996e744a",
+      "mode": 420,
+      "path": "hia/tests/test_mempool_typed_phases_v2.py",
+      "sha256": "93f378b925d7eedd93d78b56b5c797d1994b9943eebf1960de02dffbd954df57"
+    },
+    {
+      "bytes": 5217,
+      "git_blob": "6e674c08247d01f2c3525bb69927af2942b2370c",
+      "mode": 420,
+      "path": "hia/tools/mempool_typed_phases_current_route_v2.py",
+      "sha256": "254819fc45a42b016a8bfadf001947b07652b965e91ee8ed60895efe77d90fc3"
+    }
+  ],
+  "current_tree": "690fbfe81829dce169b1c11b4d17076cee68a361",
+  "schema": "trnm.node-full-owner-current-rust-epoch.v2"
+}

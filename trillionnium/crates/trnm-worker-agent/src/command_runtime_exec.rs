@@ -6,6 +6,10 @@ use std::{process::Output, time::Duration};
 #[path = "command_runtime_proc_identity_hia.rs"]
 mod native_proc_identity;
 
+#[cfg(all(feature = "worker-subreaper-candidate", worker_subreaper_hia))]
+#[path = "command_runtime_subreaper_hia.rs"]
+mod native_subreaper;
+
 #[cfg(all(feature = "worker-proc-children-candidate", worker_proc_children_hia))]
 #[path = "command_runtime_proc_children_hia.rs"]
 mod native_proc_children;
@@ -97,17 +101,20 @@ mod unix {
         #[cfg(all(feature = "worker-pidfd-candidate", worker_pidfd_hia))]
         use super::super::native_pidfd::open_owned as open_pidfd;
         use anyhow::{Context, Result};
+        #[cfg(not(all(feature = "worker-subreaper-candidate", worker_subreaper_hia)))]
         use rustix::process::{
-            child_subreaper, getpid, set_child_subreaper, waitid, Pid, WaitId, WaitIdOptions,
+            child_subreaper, set_child_subreaper, waitid, WaitId, WaitIdOptions,
         };
+        use rustix::process::{getpid, Pid};
         #[cfg(not(all(feature = "worker-pidfd-candidate", worker_pidfd_hia)))]
         use rustix::process::{pidfd_open, PidfdFlags};
+        #[cfg(not(all(feature = "worker-subreaper-candidate", worker_subreaper_hia)))]
+        use std::sync::OnceLock;
         use std::{
             collections::BTreeSet,
             fs::{self, File},
             io::{ErrorKind, Read},
             path::Path,
-            sync::OnceLock,
             thread,
             time::{Duration, Instant},
         };
@@ -118,6 +125,7 @@ mod unix {
         }
 
         const MAX_PROC_BYTES: u64 = 1024 * 1024;
+        #[cfg(not(all(feature = "worker-subreaper-candidate", worker_subreaper_hia)))]
         static INSTALLED: OnceLock<std::result::Result<(), String>> = OnceLock::new();
 
         #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -204,6 +212,12 @@ mod unix {
 
         // Linux adoption is process-wide. Install once, never temporarily toggle
         // it around a threaded call, and never consume another owner's wait.
+        #[cfg(all(feature = "worker-subreaper-candidate", worker_subreaper_hia))]
+        pub(super) fn install() -> Result<()> {
+            super::super::native_subreaper::install()
+        }
+
+        #[cfg(not(all(feature = "worker-subreaper-candidate", worker_subreaper_hia)))]
         pub(super) fn install() -> Result<()> {
             let result = INSTALLED.get_or_init(|| {
                 set_child_subreaper(Some(getpid())).map_err(|error| error.to_string())

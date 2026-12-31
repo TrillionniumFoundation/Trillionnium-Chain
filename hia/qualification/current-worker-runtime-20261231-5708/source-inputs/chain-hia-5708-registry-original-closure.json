@@ -1,0 +1,1670 @@
+{
+  "schema": "trnm.registered-original-closure.v1",
+  "head": "357ab8ad36cc02eefd38143b27a4af49d367ce35",
+  "restored": [
+    {
+      "path": "hia/artifacts/bench-profile-three-cost-v1/cost.json",
+      "git_blob": "00aba94672749cc07dfc94abe8a05d3a2ade8af2",
+      "mode": "100644",
+      "bytes": 197554,
+      "sha256": "1b7092a4be146900486f97c38e3d3a7fa313abc25783e86aaf268b16763e538f"
+    },
+    {
+      "path": "hia/artifacts/bench-profile-three-cost-v1/observation.json",
+      "git_blob": "599aaa7ad6917b442dc7dfb50bc11d01ed6d3188",
+      "mode": "100644",
+      "bytes": 27139,
+      "sha256": "9780e2d0236d426642f30974bef05ea3acbd2000a5d4588f06c716c324f649e3"
+    },
+    {
+      "path": "hia/artifacts/m09-tensor-header-serde157-v1/native-current-parity.json",
+      "git_blob": "f101216fd2ede1eb442db778a49e0bd97e160adb",
+      "mode": "100644",
+      "bytes": 106148,
+      "sha256": "f79a5a35fd21c117c9f00aac10e39d5de4b73158080b7ad9b75af3108df930b7"
+    },
+    {
+      "path": "hia/artifacts/m09-tensor-header-serde157-v1/observation.json",
+      "git_blob": "65ebb46a6ae18e7518b3f9a624b5d098023e160d",
+      "mode": "100644",
+      "bytes": 1949,
+      "sha256": "7a55c02ca63b3ade136a284350a5beceec3636b913486df711de9fadc81416eb"
+    },
+    {
+      "path": "hia/artifacts/m09-tensor-header-serde157-v1/ordinary-registry-oracle.json",
+      "git_blob": "cda55b2e82da7e1270f51d279be41af3e3cf1ecb",
+      "mode": "100644",
+      "bytes": 13990,
+      "sha256": "05d6b0838701f701c30b5d9d52a9d6d2820c20728ebb0c8bd348a9e3a58b41d6"
+    },
+    {
+      "path": "hia/platform/confirmation_query_v1/CONTRACT.md",
+      "git_blob": "27f71d04468bba713e2f2e505a8425a9fa4a9a84",
+      "mode": "100644",
+      "bytes": 2523,
+      "sha256": "0f54bc4f8da274f5f6de49f0477f326a6a131127cabdfdfbc7d175f140c32c6f"
+    },
+    {
+      "path": "hia/platform/generation_owned_mutation_v22/CHECKPOINT.md",
+      "git_blob": "1d83d0b6600135ee94ca119729efa9301e0dc25b",
+      "mode": "100644",
+      "bytes": 4265,
+      "sha256": "df7a33985a8db7abed6f5dc27187d0827a71f7afc82a6193d174c74e39e81af9"
+    },
+    {
+      "path": "hia/platform/generation_owned_mutation_v22/fixtures/checkpoint-cancelled.raw",
+      "git_blob": "9d09b950c127739a6b6c284d469250ac6b115d92",
+      "mode": "100644",
+      "bytes": 3027,
+      "sha256": "94c8ea57d57b62dec43400b5b3607d886d9e4dceba565ef51b20a03dbbbbf0f3"
+    },
+    {
+      "path": "hia/platform/generation_owned_mutation_v22/fixtures/checkpoint-empty.raw",
+      "git_blob": "33df2097cf736fa4b55462c25f51f31f6abd462f",
+      "mode": "100644",
+      "bytes": 172,
+      "sha256": "9b7910c0da6d76391c2612fedfa4a811c4fa7af643323472397cef9829922a9e"
+    },
+    {
+      "path": "hia/platform/generation_owned_mutation_v22/fixtures/checkpoint-prepared.raw",
+      "git_blob": "3faf498908c86fbcb5cf9127497533bd6361a2da",
+      "mode": "100644",
+      "bytes": 1086,
+      "sha256": "33f92c2caa293e41b8cd1dbe9c4571b89378e1740fb42d98af18c714e0843946"
+    },
+    {
+      "path": "hia/platform/generation_owned_mutation_v22/fixtures/checkpoint-two_records.raw",
+      "git_blob": "e46cb1c14794e8ca6b1feb1bec1fc5963c9c5905",
+      "mode": "100644",
+      "bytes": 2000,
+      "sha256": "815d666cbbe587ccd76b8ba6b06811f043464bff9903a3600b8e9b97fae19f59"
+    },
+    {
+      "path": "hia/platform/generation_sqlite_fenced_prepare_v21/observer-review.md",
+      "git_blob": "9783631febb5d6200a2291d3322b1d4553241e3d",
+      "mode": "100644",
+      "bytes": 4984,
+      "sha256": "cd9787f1e5dd44a5e7ec6230030588a94fb6e0ab7267b044ab518fa6247132ac"
+    },
+    {
+      "path": "hia/platform/generation_streaming_local_mutation_v33/local-fixtures.jsonl",
+      "git_blob": "4fe5c1fa4876bd6c643b74d3eafe4f9de00db6cb",
+      "mode": "100644",
+      "bytes": 4232141,
+      "sha256": "0ee213b62eb70c76f4c79acc23567aa8ebb435b4cca5861d951291244626041d"
+    },
+    {
+      "path": "hia/platform/market_reputation_selected_v1/CONTRACT.md",
+      "git_blob": "56c644129e8902d7f25255014178b52f7f44a4c3",
+      "mode": "100644",
+      "bytes": 819,
+      "sha256": "1f4513a70adbe7ed1f62ba8fccda7753b8993ef83fe17805d9af7de12e64b866"
+    },
+    {
+      "path": "hia/platform/node_canonicalize_suffix_v1/CONTRACT.md",
+      "git_blob": "94a42c159203e7b8bd6759dc12cc066389627207",
+      "mode": "100644",
+      "bytes": 2942,
+      "sha256": "f90b7f0d9ea376456a24b6122de61ebb695c59791f96e801ca9a87861d68c8a2"
+    },
+    {
+      "path": "hia/platform/node_canonicalize_v1/CONTRACT.md",
+      "git_blob": "c7a258be9c35e26b9df3d30626c1f3a4057d5981",
+      "mode": "100644",
+      "bytes": 4920,
+      "sha256": "8fb3eae69fc7ae0189b34af26aa5011c386fe7f81ce7d131cb25d735cc0b5860"
+    },
+    {
+      "path": "hia/platform/node_db_metadata_statx_v1/CONTRACT.md",
+      "git_blob": "a9b2c114918acdfaeab5f42a06412db1a060dfbe",
+      "mode": "100644",
+      "bytes": 4432,
+      "sha256": "501639e7dee34679d75d25b4e4a308b6ae99b739197ed1b9cc66cb49563f8bd3"
+    },
+    {
+      "path": "hia/platform/node_directory_create_all_v1/CONTRACT.md",
+      "git_blob": "fb1d9ccd8a417c90016ca182049f8b45b129cc19",
+      "mode": "100644",
+      "bytes": 15224,
+      "sha256": "69c185a3db242ecffa1d51698eaa2f81286bd630ec41b27979ec6c3380146ded"
+    },
+    {
+      "path": "hia/platform/node_directory_create_all_v1/INHERITANCE.md",
+      "git_blob": "f139f86fd567de20399f42cca0909f716227248c",
+      "mode": "100644",
+      "bytes": 4642,
+      "sha256": "986ed2956b13ae43a8f91280683139707c0a57497a188f0bad1d4557a3ea8edf"
+    },
+    {
+      "path": "hia/platform/node_directory_metadata_statx_v1/CONTRACT.md",
+      "git_blob": "15058107a61572067238565b87a1d4a4658eba3c",
+      "mode": "100644",
+      "bytes": 14473,
+      "sha256": "306c2971b6fc4a11c77ab90e104b2c106e6aa6113cfff75d6af183eeff082f03"
+    },
+    {
+      "path": "hia/platform/node_directory_names_v1/CONTRACT.md",
+      "git_blob": "ec3ff87de7d9ac807f944a34753a58e71728a7c9",
+      "mode": "100644",
+      "bytes": 1739,
+      "sha256": "604776f13df788bf4bbf79c2719731b5923b1e3e512eb3c1c0ebc110070d4e5b"
+    },
+    {
+      "path": "hia/platform/node_directory_names_v1/INHERITANCE.md",
+      "git_blob": "feec874f758c8c14b314ff97d462d117ee672ca1",
+      "mode": "100644",
+      "bytes": 1293,
+      "sha256": "ff31dc8e906e997002bfccd08b091cf56fd4b6c7ce7a926d3abe8f41b9560355"
+    },
+    {
+      "path": "hia/platform/node_directory_permissions_v1/CONTRACT.md",
+      "git_blob": "31dab5ce6f9436e8765270e96362b5c9287f35fb",
+      "mode": "100644",
+      "bytes": 9450,
+      "sha256": "b138045558b4c61ed82325b563c83c04e3dc92c41000e3d0eb1b7ef8241d1f88"
+    },
+    {
+      "path": "hia/platform/node_directory_permissions_v1/INHERITANCE.md",
+      "git_blob": "17aa9aa9494bd3e943987821ff1feca4dc3a5b94",
+      "mode": "100644",
+      "bytes": 4238,
+      "sha256": "c7e5526c593576f40e66fffe3420513961ff6efe92520ad6dfbd8d1e578d5728"
+    },
+    {
+      "path": "hia/platform/node_directory_sync_v1/CONTRACT.md",
+      "git_blob": "8c62c1f8d826cb284496ccd2ec5af78b051b777b",
+      "mode": "100644",
+      "bytes": 6481,
+      "sha256": "8bce58e97f59eeda9648905a9603137568e64dbfce7d4275221203464e9c8293"
+    },
+    {
+      "path": "hia/platform/node_effective_access_v1/CONTRACT.md",
+      "git_blob": "37e437e20fef3f2a1e07e1954e97ead64b56b92c",
+      "mode": "100644",
+      "bytes": 4089,
+      "sha256": "db37a2b739812fb2d0072fe84fa6426cc77747940fbd7de1cd219319f5b2ae81"
+    },
+    {
+      "path": "hia/platform/node_existing_owner_lock_v1/CONTRACT.md",
+      "git_blob": "af801968bff269b265218f9fa2324e2ec8b2edab",
+      "mode": "100644",
+      "bytes": 2997,
+      "sha256": "7e535f292a0ec2546b708b044f44a83fab1986c2c6e11228328388faa550a0a5"
+    },
+    {
+      "path": "hia/platform/node_getcwd_fallback_v1/CONTRACT.md",
+      "git_blob": "149b78af53c174a90c91c906d53bb7a75cfe4574",
+      "mode": "100644",
+      "bytes": 5266,
+      "sha256": "6814b8be23cff99e53b6d62f626998b40ad42a9b68cbc0a7d6c5a3df93d6364f"
+    },
+    {
+      "path": "hia/platform/node_getcwd_v1/CONTRACT.md",
+      "git_blob": "0142defce42f4523b8b8ea956358dfb0a61168d6",
+      "mode": "100644",
+      "bytes": 4827,
+      "sha256": "faeb130adb5b096e03e31159cc4f90784d14dbb7c0e9341da511cb6e095f8f9c"
+    },
+    {
+      "path": "hia/platform/node_init_cleanup_v1/CONTRACT.md",
+      "git_blob": "4d6f8786970aac2d063e457644e2d52890a1d860",
+      "mode": "100644",
+      "bytes": 6686,
+      "sha256": "f5a5377a518e6e2e53e23ff87eda6f444c6fb53982f5d6369e5eec00846c38c8"
+    },
+    {
+      "path": "hia/platform/node_init_cleanup_v1/PUBLICATION.md",
+      "git_blob": "1be06f79943ac8eb554b6a8307cca065dcf9ec8c",
+      "mode": "100644",
+      "bytes": 7180,
+      "sha256": "c6d4b5ea172faea3eb9719bb66a862ae1770c5a9f8f3421d5db0c49570c3a840"
+    },
+    {
+      "path": "hia/platform/node_init_cleanup_v1/QUALIFICATION.md",
+      "git_blob": "50bd213d59b364b92ce18be248c40ca1186f63c7",
+      "mode": "100644",
+      "bytes": 12131,
+      "sha256": "d125af0306b24330dae1a0f59602885df75c85df0d74f9b35274ff78a693d45d"
+    },
+    {
+      "path": "hia/platform/node_init_guard_validation_v1/CONTRACT.md",
+      "git_blob": "70fbf2de4c794adde29a5097b6d56a8c3928fa7f",
+      "mode": "100644",
+      "bytes": 4424,
+      "sha256": "be8c14824e41aa19a70faedc3d327e5d676a28e3126213056ce8a4b79ca8b8de"
+    },
+    {
+      "path": "hia/platform/node_init_guard_validation_v1/PUBLICATION.md",
+      "git_blob": "337210721d358308e38ca6411e4ecf6f8373a50a",
+      "mode": "100644",
+      "bytes": 6216,
+      "sha256": "60dce67ab1995d5011d7921f4371282ecd0668fa9f214208b0c18ba26b35c593"
+    },
+    {
+      "path": "hia/platform/node_init_guard_validation_v1/QUALIFICATION.md",
+      "git_blob": "38b93e3b01a30f2fd515bca92bc9a81e136d15ae",
+      "mode": "100644",
+      "bytes": 14656,
+      "sha256": "8a5b0907ce3c60617d9ba46159fb725bd1707427462ac3b0a065117f1aafebc7"
+    },
+    {
+      "path": "hia/platform/node_init_io_v1/CONTRACT.md",
+      "git_blob": "0251d1c2bcb1528d481e7f348080d8c062ecdc17",
+      "mode": "100644",
+      "bytes": 7805,
+      "sha256": "ab17540be6d169b9016c11e7d6696e53244301f6846132276884e44e8744f6e5"
+    },
+    {
+      "path": "hia/platform/node_init_io_v1/PUBLICATION.md",
+      "git_blob": "e7ca16311473e1f35e9bfe5c7d45a7b42b1e6b02",
+      "mode": "100644",
+      "bytes": 7051,
+      "sha256": "6286dd4ce37afd79453d5bb00eeea95b0fb31fcad5b5312323339dc8debf3194"
+    },
+    {
+      "path": "hia/platform/node_init_io_v1/QUALIFICATION.md",
+      "git_blob": "aaffdce5513b8feb615f98f48a92fb2a81c0adb4",
+      "mode": "100644",
+      "bytes": 10597,
+      "sha256": "6a2c28be8011d61a09e34858a9d0114fc19bac74cc1efc552bc888ce57c87a1e"
+    },
+    {
+      "path": "hia/platform/node_init_marker_validation_v1/CONTRACT.md",
+      "git_blob": "cb8b9ee0c6ac49fd3838093b2ea5a013ea68bb12",
+      "mode": "100644",
+      "bytes": 8982,
+      "sha256": "f756770267280414adfe1bbf1671bc9b0f33cfe945740432558112862f57c948"
+    },
+    {
+      "path": "hia/platform/node_init_marker_validation_v1/PUBLICATION.md",
+      "git_blob": "8e028803c152f437a36548180e1e9de485a6139a",
+      "mode": "100644",
+      "bytes": 7870,
+      "sha256": "5245728e8b1f6ac73870671a8184805d5064ffd8350fa9f39ed5f5d496a26377"
+    },
+    {
+      "path": "hia/platform/node_init_marker_validation_v1/QUALIFICATION.md",
+      "git_blob": "088b9a75fe7e428398cc00e57732f85be6f6f505",
+      "mode": "100644",
+      "bytes": 18781,
+      "sha256": "a1d908cb3578b620a55ec7e81f42b65634b28ef19a75eaa0fee3cc7ffd5a1785"
+    },
+    {
+      "path": "hia/platform/node_init_path_validation_v1/CONTRACT.md",
+      "git_blob": "c32cee08ce68bbcf8c424921bcaf4e3080c27728",
+      "mode": "100644",
+      "bytes": 8584,
+      "sha256": "ff478f3efa94eb92d6c06b966e27026f15d715a621ce1a5cd89eb2bfef7bcccf"
+    },
+    {
+      "path": "hia/platform/node_init_path_validation_v1/PUBLICATION.md",
+      "git_blob": "2f7ce90bcb5e5857f6edd592c1d06183f6b5656c",
+      "mode": "100644",
+      "bytes": 9597,
+      "sha256": "05ff95f416cb37fa307f65966ae56aa367dc1160ebf394f13520a7b5c10d80d8"
+    },
+    {
+      "path": "hia/platform/node_init_path_validation_v1/QUALIFICATION.md",
+      "git_blob": "d017554ad4847f18b6a9e4715c4870a81bb51dae",
+      "mode": "100644",
+      "bytes": 12526,
+      "sha256": "ec0714edeb34896edce589aeaadfbd2cd7ecae78ca04697f694edab8227f600e"
+    },
+    {
+      "path": "hia/platform/node_init_schema_validation_v1/CONTRACT.md",
+      "git_blob": "8bbdb4a7b4379a0ced3be82034d9bfa4e63682ef",
+      "mode": "100644",
+      "bytes": 7499,
+      "sha256": "14947d8508e48992d7efcf0f531d6227b35869e7bea681b11a8fe3b4005cffee"
+    },
+    {
+      "path": "hia/platform/node_init_schema_validation_v1/PUBLICATION.md",
+      "git_blob": "0f827eb3453ca29b9abeb3c556eb6c4740c4fe01",
+      "mode": "100644",
+      "bytes": 5424,
+      "sha256": "46980763702bb336c02b4f014cce7670e53a3857db35569cc5174b96db76ca9c"
+    },
+    {
+      "path": "hia/platform/node_init_schema_validation_v1/QUALIFICATION.md",
+      "git_blob": "f685f3766bf720430be53c9bb220e2cf7c150a9a",
+      "mode": "100644",
+      "bytes": 13512,
+      "sha256": "5f1a7ea12f8e79cad58b90b7a1b3f3ecf7075e74f148c31951af6f82b265ea20"
+    },
+    {
+      "path": "hia/platform/node_initialization_current_v1/DIRECTORY_NAMES29.md",
+      "git_blob": "40742f01e0fcc243b12b780806b0a93365a56420",
+      "mode": "100644",
+      "bytes": 2016,
+      "sha256": "1925c38216a6bc051d8526276fc03e969a25333971947c3edecf993b53bdac88"
+    },
+    {
+      "path": "hia/platform/node_initialization_current_v1/PUBLICATION.md",
+      "git_blob": "bd30ee79c6be4faf9741dcb867e65d5f63c6d171",
+      "mode": "100644",
+      "bytes": 19421,
+      "sha256": "e640552688435dbbcce0e871163ee3f730ba7ef67ed117041116c3bd86f7f358"
+    },
+    {
+      "path": "hia/platform/node_initialization_current_v1/QUALIFICATION.md",
+      "git_blob": "166fc590f883dfccd828d3b42d554151d7b411d9",
+      "mode": "100644",
+      "bytes": 26359,
+      "sha256": "c820277992f7fb03bbe75bc0d782bf9d177e7c0832ae0885891022fb3a8ec77e"
+    },
+    {
+      "path": "hia/platform/node_marker_create_v1/CONTRACT.md",
+      "git_blob": "ab7af5703099ac1472e796a84ce6b0b1a21fa7c7",
+      "mode": "100644",
+      "bytes": 9308,
+      "sha256": "4430e30eaa209add1fd4ace505455a8346edea2fc24a61c96710d9e8df719dea"
+    },
+    {
+      "path": "hia/platform/node_marker_metadata_statx_v1/CONTRACT.md",
+      "git_blob": "f18db8dc9b88af1a4ea459f0bcf020a3e3ed0042",
+      "mode": "100644",
+      "bytes": 5726,
+      "sha256": "7f6be6a4e57932589b63e0d56f2358b200424be51bf6872702353a761a76bb22"
+    },
+    {
+      "path": "hia/platform/node_marker_open_v1/CONTRACT.md",
+      "git_blob": "a4fcb5e23167afe7919fe2e4f7c0c280e8994eef",
+      "mode": "100644",
+      "bytes": 7961,
+      "sha256": "e7a0a79b1ad7f7ab77cbf35b34a249a9bd5d134d4834bd39dd547d043c120c34"
+    },
+    {
+      "path": "hia/platform/node_owner_lock_v1/CONTRACT.md",
+      "git_blob": "937e40432ef9b54afdc89c1cd40a2df645939c3f",
+      "mode": "100644",
+      "bytes": 13778,
+      "sha256": "eac65915893c6f16a40963620545ccc6fe440d70181e768bf37bdf4cef871d35"
+    },
+    {
+      "path": "hia/platform/node_owner_metadata_statx_v1/CONTRACT.md",
+      "git_blob": "5ae1ad2cb7e4f0e9cec98b6ab77f7524fc4188f1",
+      "mode": "100644",
+      "bytes": 2866,
+      "sha256": "a3c83ee9f6e04e4d650f5bb1eef0387f0441f66228e73a76be1dfeb676918829"
+    },
+    {
+      "path": "hia/platform/node_path_exists_v1/CONTRACT.md",
+      "git_blob": "fb5de34ddff43e539c9aa567cd2d56a0cbea6ec1",
+      "mode": "100644",
+      "bytes": 9946,
+      "sha256": "e07dca4cf90b5815d9bb061dcc7d64288b4780f723924b0d2b3a18c0b432d836"
+    },
+    {
+      "path": "hia/platform/node_path_metadata_statx_v1/CONTRACT.md",
+      "git_blob": "7e17b31811bbb4bec641abe7c98b27a4200f55e0",
+      "mode": "100644",
+      "bytes": 6127,
+      "sha256": "c8c3db609d870be6c6b2bc54c8b0eaab395db84ea2c11bde0831d13c8fff0171"
+    },
+    {
+      "path": "hia/platform/node_path_primitives_v1/CONTRACT.md",
+      "git_blob": "b3c395db1643564733e24cec3afb20e599748eb2",
+      "mode": "100644",
+      "bytes": 4259,
+      "sha256": "a40b14b6c62e060b1f7f7f1f7f3e8a5a8155a1151c4044f8b6757d915f1bb56c"
+    },
+    {
+      "path": "hia/platform/node_readlink_v1/CONTRACT.md",
+      "git_blob": "fa4ad28fa00ae5a001a36cfe71148154ff5416d5",
+      "mode": "100644",
+      "bytes": 3852,
+      "sha256": "e7df8ab1129a9832197fb5755d9324a4ab05fb5baedc28ca4e19f3dcd54aeb1a"
+    },
+    {
+      "path": "hia/platform/oracle_deviation_callable_v1/CONTRACT.md",
+      "git_blob": "3bb367e8670f29741ca63b3506fc3b3efc4a539d",
+      "mode": "100644",
+      "bytes": 3446,
+      "sha256": "79d5e6997c60bd84153b146e53214ace848d940a19ffc3e0c38529127b9be623"
+    },
+    {
+      "path": "hia/platform/oracle_deviation_consumer_v1/CONTRACT.md",
+      "git_blob": "39c8a157e6922c5bb89f82d435ad43d072b528b5",
+      "mode": "100644",
+      "bytes": 3378,
+      "sha256": "9b995acd8326f0f186a7b8a60f2f3adbba5a1980e1e90c3271d5d15b07f07adb"
+    },
+    {
+      "path": "hia/platform/oracle_id_callable_v1/CONTRACT.md",
+      "git_blob": "7686d0c27f24478da4f4ca2276a0b10f3fcb1534",
+      "mode": "100644",
+      "bytes": 2557,
+      "sha256": "49a4e15189b4d33d2313e5c1bb5ec47f1870c2dc10f50bcfc50e32b47289e928"
+    },
+    {
+      "path": "hia/platform/oracle_id_consumer_v1/CONTRACT.md",
+      "git_blob": "d53f68414b7f6a1d6ebc79d02f022573c79d08d9",
+      "mode": "100644",
+      "bytes": 4073,
+      "sha256": "b80aa34fff568f839ccee9f000df44087d94eb479498e8a3f357eebbf8994f8b"
+    },
+    {
+      "path": "hia/platform/oracle_policy_callable_v1/CONTRACT.md",
+      "git_blob": "b0cf69bebce072b63077ee9594dd10596e5470aa",
+      "mode": "100644",
+      "bytes": 1247,
+      "sha256": "006de37af57c079fe913ac64f0a30b7cacd5f7e4b699334b26f565b4b2923465"
+    },
+    {
+      "path": "hia/platform/oracle_policy_consumer_v1/CONTRACT.md",
+      "git_blob": "11d7b89b3c4bbcdb9cafa6573d2d0d0135f3ba0c",
+      "mode": "100644",
+      "bytes": 1564,
+      "sha256": "429852e9baddd157055a406c52908726a6cc8f01bc1e62b8d751b98834756361"
+    },
+    {
+      "path": "hia/platform/oracle_snapshot_guards_callable_v1/CONTRACT.md",
+      "git_blob": "67233e23d4421dd13f6e8a7e9d8b7fbaa7652d95",
+      "mode": "100644",
+      "bytes": 2552,
+      "sha256": "d33d9fa840949b4f1398754516dae3cfc543daa76fb4b3e49bd8a75a4fa061d1"
+    },
+    {
+      "path": "hia/platform/oracle_snapshot_guards_consumer_v1/CONTRACT.md",
+      "git_blob": "52ee069d8bb552fca92fc43836546ae3d923086a",
+      "mode": "100644",
+      "bytes": 2484,
+      "sha256": "c6c99974cee760ef1b54cb75cbfe4ed5c57df7f9e03870da060063282b12d52e"
+    },
+    {
+      "path": "hia/platform/pq_sign_matrix_cache_v24/requests.jsonl",
+      "git_blob": "ed154fe15fe927a317be98fdd118b132dd67aa8c",
+      "mode": "100644",
+      "bytes": 34460,
+      "sha256": "5c1ee7501184cd33cfcad6711a8a05df104bd57d726cb36909d0a44590bbf883"
+    },
+    {
+      "path": "hia/platform/request_status_selected_v1/CONTRACT.md",
+      "git_blob": "c9e2a7137026ef7746db4e42a769df9ec344c6d6",
+      "mode": "100644",
+      "bytes": 1636,
+      "sha256": "f0aa92d2c95678daad3f0f602d6e5117098f2ab15907c90e82f2b05eb986d5ed"
+    },
+    {
+      "path": "hia/platform/socket_nodelay_v1/CONSUMER.md",
+      "git_blob": "a301a42e0a5e017155a5fd204c4e3cb1501e5498",
+      "mode": "100644",
+      "bytes": 1605,
+      "sha256": "0141308f7b6a8fdd51813c5e39e9e99ca7b840a4a6659d052a61c11019796ff6"
+    },
+    {
+      "path": "hia/platform/socket_nodelay_v1/CONTRACT.md",
+      "git_blob": "fb52e0f10f20d05cdb9eb4f27b9d4bb3728ef4cb",
+      "mode": "100644",
+      "bytes": 3042,
+      "sha256": "49f2053a6e8c2636b2f12f604f3d92e4e8ccfcafe6ad30e73a3fda32b0e8a870"
+    },
+    {
+      "path": "hia/platform/socket_nodelay_v1/ingress-callers-original.txt",
+      "git_blob": "d18fd9469ec6077d21c01db9e2089364bcf3d391",
+      "mode": "100644",
+      "bytes": 1933,
+      "sha256": "850e83f605ca8e32c6af0cb0429f9d1540d75ce9e5ec7216ff3bb4d17e7d989f"
+    },
+    {
+      "path": "hia/platform/socket_nonblocking_v1/CONSUMER.md",
+      "git_blob": "50683dc3d92f4488c1f748106b419a139dd4d888",
+      "mode": "100644",
+      "bytes": 2377,
+      "sha256": "b1e122dca94676aa8b68048f8426ba1389bf91caf259cf52b577359de55f148f"
+    },
+    {
+      "path": "hia/platform/socket_nonblocking_v1/CONTRACT.md",
+      "git_blob": "3f44879dac1e5fc76083d9dda682c06951aa8a01",
+      "mode": "100644",
+      "bytes": 2851,
+      "sha256": "041f9043d1d50c859bd2648d634eae0d7edf1c41b1be04e8046595dfff88ac51"
+    },
+    {
+      "path": "hia/platform/socket_nonblocking_v1/ingress-callers-original.txt",
+      "git_blob": "b52697d815d46582c8d34e2b47911139f9729d1a",
+      "mode": "100644",
+      "bytes": 650,
+      "sha256": "558560b21de14d6c23782601c4c258a740feb17a94377b540b81d22d080f145c"
+    },
+    {
+      "path": "hia/platform/socket_peer_addr_v1/CONSUMER.md",
+      "git_blob": "2e24813f65f0227e6fd0d2473eeafda0f784a6a4",
+      "mode": "100644",
+      "bytes": 2137,
+      "sha256": "3697b79016a766dfd9fedfe146e022071efd2fd473e91ee9908a61358f152996"
+    },
+    {
+      "path": "hia/platform/socket_peer_addr_v1/CONTRACT.md",
+      "git_blob": "2cf1c300dd71341b3eb7a34d1acee27b2e0c2e43",
+      "mode": "100644",
+      "bytes": 3685,
+      "sha256": "80c4afb4c91e5805b4d1f550cfee4d5c032079837e1313c8ac3a0fec5a8a96fa"
+    },
+    {
+      "path": "hia/platform/socket_peer_addr_v1/ingress-caller-original.txt",
+      "git_blob": "fbf0c554101aa3ea0ac1fadbb0b03d031585908e",
+      "mode": "100644",
+      "bytes": 446,
+      "sha256": "2c2353bc8e98de3476924a2dd369e73b1380a8d5e406c06d7d21a4f7686572ee"
+    },
+    {
+      "path": "hia/platform/socket_timeout_v1/CONSUMER.md",
+      "git_blob": "abdb4faae600c87f3461f939a101acb9a797363c",
+      "mode": "100644",
+      "bytes": 1578,
+      "sha256": "d339fcef3efdbe621b94b0d14bbf73c7dabfc61d298d83813a786f65ca5353e3"
+    },
+    {
+      "path": "hia/platform/socket_timeout_v1/CONTRACT.md",
+      "git_blob": "e81801bb66c376a7affb5d5e2f838906bc351a82",
+      "mode": "100644",
+      "bytes": 3211,
+      "sha256": "d269fff9b16ee950cc9a996660ff3c7e002615195e5dfe4db50879c86c5fe0cd"
+    },
+    {
+      "path": "hia/platform/socket_timeout_v1/ingress-callers-original.txt",
+      "git_blob": "3245fa79956feeb1249e95d2fbf484749d379d51",
+      "mode": "100644",
+      "bytes": 4216,
+      "sha256": "7474c76a8970fa37e3e5da777fb41dd664a6fcbebbcb78e627635481ba85978b"
+    },
+    {
+      "path": "hia/platform/sqlite_reserve_growth_v1/CONTRACT.md",
+      "git_blob": "e4fd3c6ac2e4c4e690c12d63d505bb3e7d779527",
+      "mode": "100644",
+      "bytes": 2422,
+      "sha256": "fb08c5d98bdd66cb6ae2c25c6c9f94191ea539e391a3ce54586e30d40f5f3006"
+    },
+    {
+      "path": "hia/platform/state_root_partition_projection_v1/CONTRACT.md",
+      "git_blob": "01efd591e0ad4bc828a8e81d4cdfa235b1574fac",
+      "mode": "100644",
+      "bytes": 1499,
+      "sha256": "de0d8e6a6cfc47b3a0972ac9810003041158e9c102df5db1244616da583ba15a"
+    },
+    {
+      "path": "hia/platform/tcp_frame_io_v1/CONTRACT.md",
+      "git_blob": "e1c5d284fff407098afdb0cf9d79d7d24ef01dcd",
+      "mode": "100644",
+      "bytes": 3844,
+      "sha256": "da52eb5568b723ede8a5e2f2c859e38fdd3e70df09012c5287101eb1c6d739aa"
+    },
+    {
+      "path": "hia/platform/tcp_frame_io_v1/PUBLIC_CLIENT_WRITE.md",
+      "git_blob": "3df5061458ce08148f2c74a5f0617bdcfe0854e4",
+      "mode": "100644",
+      "bytes": 2929,
+      "sha256": "e0c7d81b07b330903b27ae0d9ef12ec9e55b1c502a7de621e6765b3b074bf6d5"
+    },
+    {
+      "path": "hia/platform/worker_clock/ORDINARY_CONSUMER.md",
+      "git_blob": "bf92d47a49500c2b512f15a42e78ac3723cddced",
+      "mode": "100644",
+      "bytes": 6226,
+      "sha256": "d84a45c4e73b2697f12547798cb9aad6e790131ec96b771e8b419e050f8bb032"
+    },
+    {
+      "path": "hia/platform/worker_collector_v1/CONTRACT.md",
+      "git_blob": "ed81bce6ff0eeb36ce2c666e8fddbdf23eddcb39",
+      "mode": "100644",
+      "bytes": 4182,
+      "sha256": "956013a33b158cefebd0349415e0899bb32894805811cb262c806364f6cf3710"
+    },
+    {
+      "path": "hia/platform/worker_decisions/ACK_FLUSH_VERDICT.md",
+      "git_blob": "37742702db6a18617bd7c21dfe6852402e6b22eb",
+      "mode": "100644",
+      "bytes": 5422,
+      "sha256": "9b282aa3ff89d1c212447343780a4b6b19ca5e99fd308c41dc7fdbd2508c697c"
+    },
+    {
+      "path": "hia/platform/worker_decisions/CLOCK_COMPOSITION.md",
+      "git_blob": "2398284940358772497157b058c862ac47da4b11",
+      "mode": "100644",
+      "bytes": 9552,
+      "sha256": "86b759c903e7134703c7429f5ecdc06e60168cf0efbfaf8a5279dbb5cc001c65"
+    },
+    {
+      "path": "hia/platform/worker_decisions/COMPOSITION.md",
+      "git_blob": "65a78bbf5df43004f9339fd73b35462087f5ceb4",
+      "mode": "100644",
+      "bytes": 7606,
+      "sha256": "4f8dbcc826a8067d764d0b723e5ecb796ccb62f3db63d315a9a4d86ddcded9ca"
+    },
+    {
+      "path": "hia/platform/worker_decisions/ERROR_TRUNCATION.md",
+      "git_blob": "ec2f0298dc97c1e1b5426668ea387dc74fbde92d",
+      "mode": "100644",
+      "bytes": 3349,
+      "sha256": "82783adf520fc999fa5facecfd10221d4b48339962c987c7f6258f7db13a8d5f"
+    },
+    {
+      "path": "hia/platform/worker_decisions/NUMERIC_CLOCK_COMPOSITION.md",
+      "git_blob": "382848816ccf3b448ed7d3daedacbfb3e72ebbc7",
+      "mode": "100644",
+      "bytes": 10889,
+      "sha256": "ea962c19a58c6e0805de557de9e0ee48586ddc9bd2e8a5ebe4261004f7534108"
+    },
+    {
+      "path": "hia/platform/worker_decisions/WORKFLOW_TEMPLATES.md",
+      "git_blob": "a48bca49d3a6c797fc43c1f04ae3e98f7069a771",
+      "mode": "100644",
+      "bytes": 3439,
+      "sha256": "a12d46a3bb79ab1514b0aefccc3d5f5674c1e6f55e2386297ca92e98dae60d8f"
+    },
+    {
+      "path": "hia/platform/worker_decisions_aarch64_v2/CONTRACT.md",
+      "git_blob": "4ff914fd3407c5f202b2050b7dbbd502119274cc",
+      "mode": "100644",
+      "bytes": 1612,
+      "sha256": "7dae2b15812d9cd76674d781e574c63cc4e7fa1e82bdc1a6540b99238c85e2cd"
+    },
+    {
+      "path": "hia/platform/worker_group_signal_v1/CONTRACT.md",
+      "git_blob": "056758f9b9a283fbe6b386cf17f2fcc4acfe3504",
+      "mode": "100644",
+      "bytes": 3325,
+      "sha256": "4cb2470eaa896eac167c41df3aa7a49dacd56d702d9524e9ff43be9a32daa7ab"
+    },
+    {
+      "path": "hia/platform/worker_journal_ack_append_aarch64_v1/CONTRACT.md",
+      "git_blob": "f265cb2dc0d9b36bc491c80f981346767f3628d5",
+      "mode": "100644",
+      "bytes": 3169,
+      "sha256": "dd9e8aa2b17a5507ce9862474b2bfecafa5d86f0f0282b11adab086f14557fc3"
+    },
+    {
+      "path": "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/entry_guards.c.in",
+      "git_blob": "b198fd652a29250755f6f0fc6f64b52c5e4198e8",
+      "mode": "100644",
+      "bytes": 6441,
+      "sha256": "fd90dcdcfd16ea677cfe2a8eaaa19807b3442d86092b0e7a0c7e328457d7df29"
+    },
+    {
+      "path": "hia/platform/worker_journal_log_append_aarch64_v1/CONTRACT.md",
+      "git_blob": "6d5e94c1822efdab81518279c56b126d1afe3d42",
+      "mode": "100644",
+      "bytes": 3422,
+      "sha256": "de2750aa0e799b5e1531940dabdd7be5034b7eb5cad0bfa6d3e57403fa783cc3"
+    },
+    {
+      "path": "hia/platform/worker_pipe_borrowed_v1/CONTRACT.md",
+      "git_blob": "9a9f6369d2db1b832dd36c6669e5c619a908d574",
+      "mode": "100644",
+      "bytes": 2569,
+      "sha256": "afc55b155adcb6e37a8871f737adfc5344321f35db6e41dc8ca7ef7cf1c23a5c"
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/CONTRACT.md",
+      "git_blob": "360ce2a680fa93f8a5491ad23cd108fb3b9114ee",
+      "mode": "100644",
+      "bytes": 12878,
+      "sha256": "e715a7539cebd3ca9653c415e454a34592538aea551c464fe736bd092881ae3f"
+    },
+    {
+      "path": "hia/platform/worker_proc_children_callable_v1/CONTRACT.md",
+      "git_blob": "ec31c8032130aaffdf20240cede2b497a12e8792",
+      "mode": "100644",
+      "bytes": 5594,
+      "sha256": "5825a48e7001c5f7350dca9ae80d8de0cc5e9ed134b00bd9d0edd3f98a8ed4bb"
+    },
+    {
+      "path": "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md",
+      "git_blob": "6b58a719305e388a91cf9d45810ebbb11478b742",
+      "mode": "100644",
+      "bytes": 7076,
+      "sha256": "9573f6411c99a42a39a91d6287fc43c6b90e90d9f66cba6f62f39f2c2741a8be"
+    },
+    {
+      "path": "hia/platform/worker_proc_children_source_v1/CONTRACT.md",
+      "git_blob": "bb21e4d9ba580ea0a5801e296729a383ac52c06d",
+      "mode": "100644",
+      "bytes": 4577,
+      "sha256": "63adb5900ce7a6968630311307cdf79320176ac57cde8b165857a3e21ee53c1b"
+    },
+    {
+      "path": "hia/platform/worker_proc_identity_callable_v1/CONTRACT.md",
+      "git_blob": "ebdd34f0fd34ceca03d7301eb0d88ee03481395b",
+      "mode": "100644",
+      "bytes": 5309,
+      "sha256": "adebc50cbce6aef293fd48ef9ecba8f3390330f3eddf819c49af651922f29202"
+    },
+    {
+      "path": "hia/platform/worker_proc_identity_consumer_v1/CONTRACT.md",
+      "git_blob": "5c7f3970199178c0274de3eb3c2cd5b667ebd9dd",
+      "mode": "100644",
+      "bytes": 6263,
+      "sha256": "374e3097f6a2a2503dd500999bf22a72d0bfddfb8ef66e0c333be82b6c0d8f8d"
+    },
+    {
+      "path": "hia/platform/worker_shell_leaf_aarch64_v1/CONTRACT.md",
+      "git_blob": "37e23457a3d5e51926a82a8533a47a67d62c2bbb",
+      "mode": "100644",
+      "bytes": 1908,
+      "sha256": "d0e809becd557b98852ce00196132d8c09a437c94bdd28771e4f52e52e447056"
+    },
+    {
+      "path": "hia/platform/worker_waitid_v1/CONTRACT.md",
+      "git_blob": "6cdfe4ff4665227d3552f14435620e83d1df2451",
+      "mode": "100644",
+      "bytes": 2707,
+      "sha256": "37fa9f7864b9a504c106a8a05bf11cd123cca2b4b1a9d1d9658a562b923dd7ab"
+    },
+    {
+      "path": "hia/qualification/cell-historical-current-context-v9-dot/observation.json",
+      "git_blob": "8ba8373847cae88564acefb78ed3b218e8cc6bc8",
+      "mode": "100644",
+      "bytes": 21927,
+      "sha256": "61aa568538585121cac200a2f2db4e7acbbc36fec8284a0612b7685c723ed931"
+    },
+    {
+      "path": "hia/qualification/cell-integer-training-backward-historical-cross-target-20261224/README.md",
+      "git_blob": "22f6b00d9d6464fa7586fc58692c69a29edd48d5",
+      "mode": "100644",
+      "bytes": 1696,
+      "sha256": "3391c3bd9411fbf1637a65c0be04c2da0226ead8760221f876c4199a8ed55f19"
+    },
+    {
+      "path": "hia/qualification/cell-integer-training-backward-historical-cross-target-20261224/artifacts.tar.xz",
+      "git_blob": "1a55d713577f86349ff2786225f00e5163d90bb0",
+      "mode": "100644",
+      "bytes": 326956,
+      "sha256": "26f6dad1f34eba97e35bdd93df1776919fd1a4bd7f50e42e4ccb587340f4d67b"
+    },
+    {
+      "path": "hia/qualification/cell-integer-training-backward-historical-cross-target-20261224/observation.json",
+      "git_blob": "c3de4705348b575d5d1334a651d09ed4bedbe733",
+      "mode": "100644",
+      "bytes": 29374,
+      "sha256": "a9fe7921d93affa3367b0ea7d26689137747405324e40f401807f760788354bc"
+    },
+    {
+      "path": "hia/qualification/chain-m00-market-reputation-cross-target-20261224/README.md",
+      "git_blob": "ff839303e07063901f5b736a4410bf383f157a21",
+      "mode": "100644",
+      "bytes": 2615,
+      "sha256": "610e3c2900f03378e3a706c8e54adbfdc241dea6790ae4823ff623057be66bcc"
+    },
+    {
+      "path": "hia/qualification/chain-m00-market-reputation-cross-target-20261224/observation.json",
+      "git_blob": "9a57c4b1b77365ea3459872dbaadd1aa058ce5c7",
+      "mode": "100644",
+      "bytes": 14907,
+      "sha256": "9a132d4bd5151fe641617db16e0beea55b8f2c8a8eaf60d4878dfde2f765f46a"
+    },
+    {
+      "path": "hia/qualification/chain-m00-request-status-experimental-mixed-cross-target-20261224/README.md",
+      "git_blob": "68ca845359608992d37bfbbb4ad723717e305ca8",
+      "mode": "100644",
+      "bytes": 2455,
+      "sha256": "7fc0d70698f8cbfb54f3d7c1db0f8851593a3fc435f49cc73682780144f606b5"
+    },
+    {
+      "path": "hia/qualification/chain-m00-request-status-experimental-mixed-cross-target-20261224/artifacts.tar.xz",
+      "git_blob": "f24cf9e4ec9c7563a2599d22860ae7d30bd220ad",
+      "mode": "100644",
+      "bytes": 127372,
+      "sha256": "ad887dddc41e9f39a3ef4deba96a2d39f14ff4a952f78fcc333214950718660c"
+    },
+    {
+      "path": "hia/qualification/chain-m00-request-status-experimental-mixed-cross-target-20261224/observation.json",
+      "git_blob": "bd8be79e05a89da5c46ec2440bb0ffebdac58b56",
+      "mode": "100644",
+      "bytes": 72065,
+      "sha256": "c29b0d5ed8bc7dafc9b66445f81f460b4b98a4d68a735a7d1c54237449bc2468"
+    },
+    {
+      "path": "hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/README.md",
+      "git_blob": "d879ce00a4db6af040c58e599772736a8669f275",
+      "mode": "100644",
+      "bytes": 1933,
+      "sha256": "d53d6997480a99c32166826ec549d0224939651cce3178d65fb146f46ec1ed94"
+    },
+    {
+      "path": "hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/artifacts.tar.xz",
+      "git_blob": "0ecd3e7f475c08c711db0418d2ffe101144c2971",
+      "mode": "100644",
+      "bytes": 38908,
+      "sha256": "4a74e77de4d2428f977e53711f614013a3144d473865e6ff07b2d40678eb9407"
+    },
+    {
+      "path": "hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/observation.json",
+      "git_blob": "4803a5c9e9ac54fd196a8a0d46ba3c286a9b5aa4",
+      "mode": "100644",
+      "bytes": 47138,
+      "sha256": "66f32a006a7ec299f69fc359f2db7f5eb8a83b7ea072fa28e979ca6ee115fe0b"
+    },
+    {
+      "path": "hia/qualification/chain-m00-request-status-selected-20261224/README.md",
+      "git_blob": "041e7dc1fb4283f4fa03a7af1d86b847af08d4f4",
+      "mode": "100644",
+      "bytes": 2182,
+      "sha256": "c5a453fe8173d7e01d1ba7d328976fcaabb73d7f72f8aa43755561bc01e4d107"
+    },
+    {
+      "path": "hia/qualification/chain-m05-qos-cross-target-20261224/README.md",
+      "git_blob": "0c2e5169c6fb3c2d7f458c7b59e42d713c7c3088",
+      "mode": "100644",
+      "bytes": 2617,
+      "sha256": "a7ee93ec553893ee4cc32a07f27fe016f7da84838d1f19be1e11438322360cf4"
+    },
+    {
+      "path": "hia/qualification/chain-m05-qos-cross-target-20261224/observation.json",
+      "git_blob": "c538095311d6d60469d425436d442948553d5607",
+      "mode": "100644",
+      "bytes": 16081,
+      "sha256": "4e4c81f7439a53a7a9464fed2e18cc3aa172b583dc6319030f2363691e9168a0"
+    },
+    {
+      "path": "hia/qualification/chain-m09-tensor-stream-batched-v1-484ebf/observation.json",
+      "git_blob": "b5fd2ac5299951ddc63fc00b13226c65f03c433a",
+      "mode": "100644",
+      "bytes": 8107,
+      "sha256": "3faea49eee68bc81579c7fe4135e835391610279406d59177b8fbb87f44edc71"
+    },
+    {
+      "path": "hia/qualification/chain-m09-tensor-stream-bulk-v2-484ebf/observation.json",
+      "git_blob": "acae3787f35440704c36920a8188ad5b6b0a8959",
+      "mode": "100644",
+      "bytes": 10265,
+      "sha256": "791bd0c8c69bbcde60b956a1d31cf3a188d178188e74168d6b8a0cd68a812831"
+    },
+    {
+      "path": "hia/qualification/chain-socket-fixed-timeout-cross-target-20261224/observation.json",
+      "git_blob": "b18511c356fc0543071d43ed2f92cc60b5980308",
+      "mode": "100644",
+      "bytes": 24757,
+      "sha256": "2a35bc975a57ebfbc5dd223c1dbe7e0b74bd788d57706799fbccab931c4d82d0"
+    },
+    {
+      "path": "hia/qualification/chain-socket-nodelay-cross-target-20261224/README.md",
+      "git_blob": "ecc41ea28b2adb5a57ba8c7214f6cd318b0c1702",
+      "mode": "100644",
+      "bytes": 5562,
+      "sha256": "eb76e98d8eeaf4215e19668adda40b9094697c5eb03922996a2ee5157bb51403"
+    },
+    {
+      "path": "hia/qualification/chain-socket-nodelay-cross-target-20261224/observation.json",
+      "git_blob": "3e680362d599fefdfdbac18abca636a894c1aa10",
+      "mode": "100644",
+      "bytes": 21053,
+      "sha256": "ac423d34b2099885cfcd1c0789672d1c26b9014ef5d5f975825cafdaa5ffcbc3"
+    },
+    {
+      "path": "hia/qualification/chain-socket-nonblocking-cross-target-20261224/observation.json",
+      "git_blob": "f093f985b0579c6ac5b9b06e6d587ad76383b067",
+      "mode": "100644",
+      "bytes": 15007,
+      "sha256": "d307fee0faf6d5cbd969bbf3db7d06c1e2aa9ac9284f9e979d7c4f8487ad3298"
+    },
+    {
+      "path": "hia/qualification/chain-socket-nonblocking-cross-target-20261224/root-replay-observation.json",
+      "git_blob": "8eab5553fc03d84f593a7590191dbc7137936c82",
+      "mode": "100644",
+      "bytes": 2343,
+      "sha256": "935442f6d33e1dcec1da22a6e6a107f6dcab3d398e1551754357270ef6f64e65"
+    },
+    {
+      "path": "hia/qualification/chain-socket-peer-addr-consumer-20261224/observation.json",
+      "git_blob": "7d2e73f835e1f8828d38dfe4c6917ef98686b3a3",
+      "mode": "100644",
+      "bytes": 23771,
+      "sha256": "7169aa1c041b5268d3e3cd9b50ea71edef595ae9ea1ed6d924562457e6375045"
+    },
+    {
+      "path": "hia/qualification/chain-socket-peer-addr-cross-target-20261224/observation.json",
+      "git_blob": "cb5153791ad1cf3f11b7980ba5fa5b5fd9ee5872",
+      "mode": "100644",
+      "bytes": 19561,
+      "sha256": "852657e011bae1310e82a3a421687f9fa0b378da0df801f20800c96fe6c247ea"
+    },
+    {
+      "path": "hia/qualification/chain-socket-peer-addr-native-20261224/README.md",
+      "git_blob": "963e24220452af19b36ebc81bf9936aef8317c1e",
+      "mode": "100644",
+      "bytes": 4144,
+      "sha256": "10df870caf15b8452d665de0b4cdb560400be351355e379d2f09bff868b022f4"
+    },
+    {
+      "path": "hia/qualification/chain-socket-peer-addr-native-20261224/observation.json",
+      "git_blob": "76785783c186e126cc86c19842796ebe378f6502",
+      "mode": "100644",
+      "bytes": 14493,
+      "sha256": "a6c1afab15db923f968dd843a45ef9b92670c8aa940869f06440198d04dcb63f"
+    },
+    {
+      "path": "hia/qualification/chain-socket-peer-addr-selected-fd-lifetime-wave11/observation.json",
+      "git_blob": "f859508dccf97c0398ca3880f454620eefb53023",
+      "mode": "100644",
+      "bytes": 4235,
+      "sha256": "61b72f1a2f3f268268f1b32815976fa2d1bf63f6a980bb7baf4bfdcb385f246c"
+    },
+    {
+      "path": "hia/qualification/chain-sqlite-reserve-growth-cross-target-20261224/README.md",
+      "git_blob": "e4c3062201944926c8dede74068e4edc35181d75",
+      "mode": "100644",
+      "bytes": 3387,
+      "sha256": "f0dcdbd0d1186cbb5d90b8dded337017bf389fb3097982aa8ac3664d9d49da4e"
+    },
+    {
+      "path": "hia/qualification/chain-sqlite-reserve-growth-cross-target-20261224/observation.json",
+      "git_blob": "2b1ab7a671af830b5fc9d99dead0dffaf9c0099a",
+      "mode": "100644",
+      "bytes": 19261,
+      "sha256": "f78eb787375b4c95a509dc8ed3930dbf07787418c605153108bc77cdcc34581b"
+    },
+    {
+      "path": "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/CONTRACT.md",
+      "git_blob": "c790f4a9a262fe8c6fbd2e4ffbe6c563c9a00fc6",
+      "mode": "100644",
+      "bytes": 2075,
+      "sha256": "44c99c0b10c2d7bfddc4526e2683d79a1bc009e15cbca52dd630a9d85cd7f6b9"
+    },
+    {
+      "path": "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-cost.json",
+      "git_blob": "53b9dcb3de79124e7e3c1352f4a512841fbe6a51",
+      "mode": "100644",
+      "bytes": 4468,
+      "sha256": "b32a62c63ecea302e30b558b01590561bf249c26fa59f9afbb5bd0e03da09dad"
+    },
+    {
+      "path": "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-reference.json",
+      "git_blob": "03fb9ee45fd546b7f1eb2d77f61289bfce794c89",
+      "mode": "100644",
+      "bytes": 5546,
+      "sha256": "23059aa46235eb6dc79e0a15b708a92fcede048940303ec4733e9b297dfe0938"
+    },
+    {
+      "path": "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/observation.json",
+      "git_blob": "5771877f691b2ef8c5ec8f592de3f2694f6b4785",
+      "mode": "100644",
+      "bytes": 8838,
+      "sha256": "512cec6399910a9475efa1f38862531d453dadcfdaffb0880371566bd0c93c98"
+    },
+    {
+      "path": "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/original-copy-scope-roster.json",
+      "git_blob": "ab173cd02dc63e2ec0e93e815768ac0ba9c4bcfe",
+      "mode": "100644",
+      "bytes": 686696,
+      "sha256": "2e5d3a6c6078afd4602f044337f167501acc604429c9839df3c84174659e9362"
+    },
+    {
+      "path": "hia/qualification/chain-v3-native-root-partition-projection-standalone-20261224/normalized-observation.json",
+      "git_blob": "c764f18952a77558bb0509472f10d7ba981de5b2",
+      "mode": "100644",
+      "bytes": 8422,
+      "sha256": "c9db4b3856c8bf841200a0f6eb46f8bb81f4a19dba59a5119ad81cec838e1696"
+    },
+    {
+      "path": "hia/qualification/chain-v3-native-root-partition-projection-standalone-20261224/observation.json",
+      "git_blob": "6eeec5e19d51d9fcc340a1db3060a2a69718ef0d",
+      "mode": "100644",
+      "bytes": 7643,
+      "sha256": "9a8e3b0d56166d49a5978ab5ff789c8a10be83fd86a198bbfe6394dc3eb2071b"
+    },
+    {
+      "path": "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/CONTRACT.md",
+      "git_blob": "3ef18a95e67b18052a2e76dfd375daccbc5de915",
+      "mode": "100644",
+      "bytes": 1815,
+      "sha256": "3a736a183174a2feee13d0f95ad767a4935c7b3aedadc6cd0b21c0f6046694af"
+    },
+    {
+      "path": "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/observation.json",
+      "git_blob": "adfa225ff64318c623afdb2521c32b19666a8a80",
+      "mode": "100644",
+      "bytes": 5492,
+      "sha256": "31a198a59a81552fd25205a7088217d2910bfbbad1f1d433dfe8df7f899755c6"
+    },
+    {
+      "path": "hia/qualification/checkpoint-tile-assemble-cross-target-20261224/README.md",
+      "git_blob": "a62a745e35ba7e92ef1688ec1023050d4eb9b3b6",
+      "mode": "100644",
+      "bytes": 1544,
+      "sha256": "7719f40fe998f5fc534920e43bf4d8db9060ee7ad2c210a726e4893786ed6477"
+    },
+    {
+      "path": "hia/qualification/checkpoint-tile-assemble-cross-target-20261224/artifacts.tar.xz",
+      "git_blob": "2b127559cf048313afe784aed7023f42fdc6bf23",
+      "mode": "100644",
+      "bytes": 33524,
+      "sha256": "88391d5c462dbb039a4abda0249c602da2d2bd1cfa9503858f6942909d7a9411"
+    },
+    {
+      "path": "hia/qualification/checkpoint-tile-assemble-cross-target-20261224/observation.json",
+      "git_blob": "19441b0fab28f71ddba8320c7c1e004dee53de4f",
+      "mode": "100644",
+      "bytes": 14528,
+      "sha256": "e197328f77277f9e0a177e0653558672928b8b42fe1422ba06351de30dd018b1"
+    },
+    {
+      "path": "hia/qualification/checkpoint-tile-quantize-cross-target-20261224/README.md",
+      "git_blob": "a1c9282759703ebc39a4189e9a06e684eab3ed9d",
+      "mode": "100644",
+      "bytes": 1599,
+      "sha256": "58802c2b2e9e3eb44e3f883bda875fe49941c7645d9422de335896ce59fe27b5"
+    },
+    {
+      "path": "hia/qualification/checkpoint-tile-quantize-cross-target-20261224/artifacts.tar.xz",
+      "git_blob": "6e1b50eedf61bf2739caf1794b90e2ab284583b2",
+      "mode": "100644",
+      "bytes": 46472,
+      "sha256": "518817607d657a9157e458e2a9a4236b50103e3808dd0a30341981be28fc4093"
+    },
+    {
+      "path": "hia/qualification/checkpoint-tile-quantize-cross-target-20261224/observation.json",
+      "git_blob": "0fd39419216fd39915d6d3d20559d53792b6ea93",
+      "mode": "100644",
+      "bytes": 13763,
+      "sha256": "25d914d36c7eabcea77c802cdfa780af68a545d8730d4b29124553f0b130f660"
+    },
+    {
+      "path": "hia/qualification/da-pq-wave12-combined-c6cc-dot/report.json",
+      "git_blob": "6cda17c84f04a2937f5e8e9c10768cf9740ce26c",
+      "mode": "100644",
+      "bytes": 53517,
+      "sha256": "288fc109ddc27679135e2029300a11ce41f4a807a36986728470b0199dbbcf03"
+    },
+    {
+      "path": "hia/qualification/da-public-crypto-current-serde157-v9-dot/observation.json",
+      "git_blob": "428a02efaba2f4f0280570a3a47e4b26ac2b443c",
+      "mode": "100644",
+      "bytes": 35592,
+      "sha256": "827c3499f4cf3f2de1ca01498461f8096dfb0533fc0b1ad5fb978669b5e8d614"
+    },
+    {
+      "path": "hia/qualification/execution-batch-node-pool-serde-lock-routing-20261224/observation.json",
+      "git_blob": "732ce1635f720450c8d0263bfdf2e5bf461575e8",
+      "mode": "100644",
+      "bytes": 3140,
+      "sha256": "b258421f4cb7404ecf3624dcb68ec3fde5e8751c74b6c0139ed7318a99f0cdb5"
+    },
+    {
+      "path": "hia/qualification/experimental-bench-ln2-exact-recurrence-v1/README.md",
+      "git_blob": "d2ead5fca6919e897a34c08868a909c26d2ea221",
+      "mode": "100644",
+      "bytes": 3398,
+      "sha256": "89ec30946383b720ae85eda855e5f51d1dc548d4509dbf1a9691859e6f633c4c"
+    },
+    {
+      "path": "hia/qualification/experimental-bench-ln2-exact-recurrence-v1/observation.json",
+      "git_blob": "8a434b007174d033bd7c7f626d7563d4b2be8278",
+      "mode": "100644",
+      "bytes": 1648,
+      "sha256": "917f3c20e89096a126cdaa551ab2f9314c03198db30b4030331e2f1d0b2b6919"
+    },
+    {
+      "path": "hia/qualification/experimental-bench-ln2-radix256-combined-v1/README.md",
+      "git_blob": "65c8feb5da4c398352356ce1e78c2522500444e2",
+      "mode": "100644",
+      "bytes": 3383,
+      "sha256": "b4dfbbb0b3306d5be528d4e5c7602eadb63017d8c375681eeb185564eada9d8f"
+    },
+    {
+      "path": "hia/qualification/experimental-bench-ln2-radix256-combined-v1/observation.json",
+      "git_blob": "fa69365e5fcb38772085f965f8d34edf9d5582ca",
+      "mode": "100644",
+      "bytes": 1849,
+      "sha256": "532f8600686053111fa915d1ad11c49041da67719c38dfe6eb19fbae8d6acdce"
+    },
+    {
+      "path": "hia/qualification/experimental-bench-radix256-exact-fraction-v1/README.md",
+      "git_blob": "da2118f772cba92c90f1fe2869e73a34a53466c8",
+      "mode": "100644",
+      "bytes": 2808,
+      "sha256": "0d0cdb192b963b08cf311e5698cbfa44871ea3e887ffb676283160d8841ae655"
+    },
+    {
+      "path": "hia/qualification/experimental-bench-radix256-exact-fraction-v1/observation.json",
+      "git_blob": "7f385df8823388ac76c267e937fe8bffe7ff0b41",
+      "mode": "100644",
+      "bytes": 1748,
+      "sha256": "b9b7d938ebcf0266f8914d891ed457f283da9065fbe80e6b529734989c6a02fc"
+    },
+    {
+      "path": "hia/qualification/experimental-generic-single-result-mixed-abi-20261224/README.md",
+      "git_blob": "0e848477a4f60099df4ec77342c005e8e73d55fe",
+      "mode": "100644",
+      "bytes": 2304,
+      "sha256": "e8b8eeba2522392dfdce9a71ef538aa744e25ab1e6c8a34d1c74ef8e977e3c2d"
+    },
+    {
+      "path": "hia/qualification/experimental-generic-single-result-mixed-abi-20261224/observation.json",
+      "git_blob": "6881be0eafb80bf262ab7295664583cc6c7b8aca",
+      "mode": "100644",
+      "bytes": 21838,
+      "sha256": "b6f2470d1dab68e56943479b3839cc449a65e7972bfe4bacf83f10f3b0ae42f9"
+    },
+    {
+      "path": "hia/qualification/experimental-generic-single-result-mixed-abi-20261224/source/oracle.rs",
+      "git_blob": "10cfc3e4ba34287e3d373f12db2d608204dea4c2",
+      "mode": "100644",
+      "bytes": 508,
+      "sha256": "8a61d0b738656831f8966ede646d9653c8196de774ca560df675d224f17f39d8"
+    },
+    {
+      "path": "hia/qualification/experimental-generic-single-result-mixed-abi-20261224/source/test_mixed_probe.py",
+      "git_blob": "5a9c3a4b0f0ab93721cbb25bba550a297af9a6fa",
+      "mode": "100644",
+      "bytes": 6381,
+      "sha256": "e0a78ca65dd95893b68733d32e2a2f1b34bb63d9762f22e3c7a785d15fd9e434"
+    },
+    {
+      "path": "hia/qualification/fixed-hash32-text-20261224-dot/report.json",
+      "git_blob": "2a8ece931836a5f11698be235db24456fd3c8e5d",
+      "mode": "100644",
+      "bytes": 3075,
+      "sha256": "894b470dd0806033ce33e7a238f94dd98f018d9566cc707780e16d362c7ae0ce"
+    },
+    {
+      "path": "hia/qualification/fixed-hash32-text-20261224-dot/rust-original-extract.rs.txt",
+      "git_blob": "05c5cc38192afa5ca26832f1fa3ccf9c1469c203",
+      "mode": "100644",
+      "bytes": 737,
+      "sha256": "3cff8d20728b4d069bd3f40c0ac10b3a97f3504fe041e69a722c3c8fa052feee"
+    },
+    {
+      "path": "hia/qualification/fixed-hash32-text-combined-consumer-20261224-dot/report.json",
+      "git_blob": "63d8c395fac0ef90dd2887b6d045f5489a42d9ae",
+      "mode": "100644",
+      "bytes": 76562,
+      "sha256": "3592f6897724eaa601841e3f0a3faa581f82153e10985877b720aa75f811cead"
+    },
+    {
+      "path": "hia/qualification/genesis-typed-continuity-transport-serde-lock-routing-20261224/observation.json",
+      "git_blob": "7d2fa2e27004c560521f8725de264c9f796d9318",
+      "mode": "100644",
+      "bytes": 2668,
+      "sha256": "b8108bf58590e8fe8971cbc5a4ae2408484e604f684293f1d6f07cbedefc1adb"
+    },
+    {
+      "path": "hia/qualification/growth-mandatory-capacity-development-status-current-v1-20261224/observation.json",
+      "git_blob": "faf16509fcb5e38852d85b7245d90add845a145d",
+      "mode": "100644",
+      "bytes": 4177,
+      "sha256": "5fb84f5dff45c545117fae52ae37c744f8fdc5770e0c742f81821510a5a854b0"
+    },
+    {
+      "path": "hia/qualification/growth-mandatory-capacity-report-current-v1-20261224/observation.json",
+      "git_blob": "ac9a82c085368274d2bb77782eff2053c9c41749",
+      "mode": "100644",
+      "bytes": 6508,
+      "sha256": "2758d67e1ba330e2290d00657967ba8e9acd8977a3f030556d64e28641ff9210"
+    },
+    {
+      "path": "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/report.json",
+      "git_blob": "f05f25c277d561f5c3eeb640cc15b965373b6090",
+      "mode": "100644",
+      "bytes": 7930,
+      "sha256": "797df1d2de5b62b3348b8aba4a6948c802ce3e659844eaa28a9b75ebbaae2157"
+    },
+    {
+      "path": "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/source-continuity.json",
+      "git_blob": "557717fb2fbf76020e5b7046be42cad81ea9c60b",
+      "mode": "100644",
+      "bytes": 13994,
+      "sha256": "aa7724c1cb2253695305abf4aba18042dda205cdc83b9fb632d1755e33bffe1a"
+    },
+    {
+      "path": "hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/report.json",
+      "git_blob": "eab98dff10bedc769d5b5a208f5425a04b880e6e",
+      "mode": "100644",
+      "bytes": 5667,
+      "sha256": "68321263ec5efd92833449ea3163f40a2fb820d2cf70f98cac29ff16990d5dba"
+    },
+    {
+      "path": "hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/source-continuity.json",
+      "git_blob": "1ba6f0bccbf11f025b7807d0f5bd31067e5f1b57",
+      "mode": "100644",
+      "bytes": 72348,
+      "sha256": "2312b8b7acae983eba0fd9ccea24c7469f156f14f86decf888eb8a05f7c2d577"
+    },
+    {
+      "path": "hia/qualification/m00-market-reputation-selected-3c6d-20261224-dot/observation.json",
+      "git_blob": "0dcbc09714aa2434fe2c9dd23da555639baa4e06",
+      "mode": "100644",
+      "bytes": 10681,
+      "sha256": "2aedfd297dde12fb8fbecb3216271a9816988d852ae60ebf73d19ed3e7f63782"
+    },
+    {
+      "path": "hia/qualification/m00-task-metadata-compatibility-report-current-v1-20261224/observation.json",
+      "git_blob": "b0a59bff4c5bf3c222954c3a6a7da6abc38532b3",
+      "mode": "100644",
+      "bytes": 4790,
+      "sha256": "cc423e42cd78ada7fa14d397981eeb10f2c4219a9d6c72b98313f89dcfe1cd12"
+    },
+    {
+      "path": "hia/qualification/m03-checkpoint-cli-explicit-development-selector-v10-20261224/observation.json",
+      "git_blob": "6347cc2c685d57d24410b4117692e54b8d3199bc",
+      "mode": "100644",
+      "bytes": 2236,
+      "sha256": "23627c0c1a04e17d47262989931da76665cbd40929caa5510faa704e1078eb89"
+    },
+    {
+      "path": "hia/qualification/m03-checkpoint-store-current-serde157-v10-20261224/observation.json",
+      "git_blob": "b33cabb786b40898b724b0f028e0f97ea3c93f9c",
+      "mode": "100644",
+      "bytes": 22141,
+      "sha256": "a3b977f4ca36b28d8535cf24de064c86bf2a191d6258df1b0487e78bb1fea115"
+    },
+    {
+      "path": "hia/qualification/m04-peer-lease-recovery-projection-encoder-current-selfcontained-v2-20261224/observation.json",
+      "git_blob": "8896a9f26d341629ff52232a7bc6b71413aef622",
+      "mode": "100644",
+      "bytes": 5566,
+      "sha256": "9d0ddf94cd80c43960c0b7e4e68dbed2fa3ec72ba858860d275d6f7e45b8dac8"
+    },
+    {
+      "path": "hia/qualification/m05-lane-configuration-projection-current-20261224-dot/observation.json",
+      "git_blob": "7c94f4eebd5d44aed37efb704c466faefea23a83",
+      "mode": "100644",
+      "bytes": 2355,
+      "sha256": "02c7b69ae17a4f135d0e68cd1549f562276c3827fb7dac697b9442a2389c5eaa"
+    },
+    {
+      "path": "hia/qualification/m05-local-policy-current-serde157-v9-dot/observation.json",
+      "git_blob": "b1026967d1aaa6c1bfcb673ca9398bc11545c0a9",
+      "mode": "100644",
+      "bytes": 10743,
+      "sha256": "e7daf65827c708653b5024ec2f2a4d2922bcac364ad0e2655e8b83c4e1af1b43"
+    },
+    {
+      "path": "hia/qualification/m05-m00-combined-c6cc-v7-dot/report.json",
+      "git_blob": "79d7cf162daa2d24e3fef844088b02b2f3af7e80",
+      "mode": "100644",
+      "bytes": 32175,
+      "sha256": "7df127276d1682ba82bd3c37551c0b2cbd4b57b3d5ddbdb66dbcba20fb7b6c13"
+    },
+    {
+      "path": "hia/qualification/m05-m00-combined-preflight-20261224-dot/observation.json",
+      "git_blob": "9c0c12080f1f1aad31da9028a9e455724dd6b501",
+      "mode": "100644",
+      "bytes": 8650,
+      "sha256": "6bb57d9d8b4110229ea44d937b23199371ba44be77ad70db0a68ca45ff528264"
+    },
+    {
+      "path": "hia/qualification/m06-m09-current-oracle-provisioning-v9-dot/observation.json",
+      "git_blob": "aa5087333296a044b88ebd42a478b3ce842daba5",
+      "mode": "100644",
+      "bytes": 19728,
+      "sha256": "17f2c005488243c5fea4ac2c2122f05ffafc79efad4887df8ef79264d0d4aba5"
+    },
+    {
+      "path": "hia/qualification/m06-model-current-serde157-v9-dot/observation.json",
+      "git_blob": "8e4894eeeb2553ea39edf201e7d16323b77614cc",
+      "mode": "100644",
+      "bytes": 47183,
+      "sha256": "fefade7b73462756c4167358001eb9a2b1a99a163b27a737326d64f3f3746d78"
+    },
+    {
+      "path": "hia/qualification/m12-development-payment-report-consumer-v1-20261224/observation.json",
+      "git_blob": "8fde7e7a3c88b0d3656a36ddc67b009f528a5b25",
+      "mode": "100644",
+      "bytes": 4683,
+      "sha256": "f04adaac669c0a36ec9f3cbd28938a842d6c3371933d1ced1ceee797540c4ba1"
+    },
+    {
+      "path": "hia/qualification/m12-native-budget-payment-report-current-v1-20261224/observation.json",
+      "git_blob": "2935c0b348b0b22485d834561cab3e7e24a3b899",
+      "mode": "100644",
+      "bytes": 5081,
+      "sha256": "11247d07d391e7ddb170b9c7b5c09ad4e8325708e82f61ee6a85afdf01201db3"
+    },
+    {
+      "path": "hia/qualification/m12-node-development-payment-report-facade-current-v1-20261224/observation.json",
+      "git_blob": "dba62faec28676ab2d784d874d783dc5c5e046d5",
+      "mode": "100644",
+      "bytes": 5077,
+      "sha256": "9d713f488260fe79fe2b628e8fc988b9695f7f8f00ca91b2740f69b129754981"
+    },
+    {
+      "path": "hia/qualification/m15-public-binding-current-serde157-dot/observation.json",
+      "git_blob": "50a8e6f1c4c4d2b775dd80c74b03000d85573631",
+      "mode": "100644",
+      "bytes": 4313,
+      "sha256": "54d26fa0c3ad5229b253278c3435382c4fbdcd066d167aab47c7da49a358034b"
+    },
+    {
+      "path": "hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/observation.json",
+      "git_blob": "ae48dde17801273e0a5f14ec05e51405bb0a5a16",
+      "mode": "100644",
+      "bytes": 15402,
+      "sha256": "d8bc739c4f40e5d8cfe8d45a94684138a58b04f70d8cc02ab0b1d2e8dab935d6"
+    },
+    {
+      "path": "hia/qualification/m17-bprof-ln3-standalone-current80-dot/observation.json",
+      "git_blob": "ed0105e4d61a4d30206933795513a225d1bd3cf3",
+      "mode": "100644",
+      "bytes": 14833,
+      "sha256": "3daf89ff0331252158c8d12d7369e9bedb35105fc152e2b48872e4b4357e6325"
+    },
+    {
+      "path": "hia/qualification/m17-fixed4-fast-scalar-v11-dot/observation.json",
+      "git_blob": "be4c37cfe5416c06485771d7fb62d0a33713da95",
+      "mode": "100644",
+      "bytes": 16247,
+      "sha256": "7ef7649af5543bc38e08501eeb10d5d26a96ce781f153465f02680749b304ba7"
+    },
+    {
+      "path": "hia/qualification/m17-report-bridge-copy-elision-r2-dot/observation.json",
+      "git_blob": "750c7e3b3d77d50ddd8bb3693f2a45035b136c4a",
+      "mode": "100644",
+      "bytes": 8575,
+      "sha256": "fd8a4641bce45ffca7e4389ab72686a4085d4f89eaf22dc72769c7dea0a9cb2a"
+    },
+    {
+      "path": "hia/qualification/m17-report-copy-loop-r3-direct-matched-dot/observation.json",
+      "git_blob": "4ffdb7b23059bde6ebc54653e39813101ac8bac2",
+      "mode": "100644",
+      "bytes": 22353,
+      "sha256": "9207913f44759b8b60f2b10c84432fe3dcffe7ca04db103339f29cb3c8754364"
+    },
+    {
+      "path": "hia/qualification/m17-report-structural-lf-standalone-current97-dot/observation.json",
+      "git_blob": "8be00e84131acbc48b6c2cab7a9858c82ee20cec",
+      "mode": "100644",
+      "bytes": 15865,
+      "sha256": "8605f0c7c87739a874544f3ed2f39c6e7012ec25ddd23c8cc2d0b4799785f779"
+    },
+    {
+      "path": "hia/qualification/node-owner-spawn-fence-wave11-dot/first-fence-controlled-intervention.json",
+      "git_blob": "0570612bea7cdf02df837f3aab2fca956d9fe92e",
+      "mode": "100644",
+      "bytes": 4709,
+      "sha256": "90d53bcec4f832c3edbbb942293783f961cde0f81c00597f1800299c21564c59"
+    },
+    {
+      "path": "hia/qualification/node-owner-spawn-fence-wave11-dot/prior-causal-diagnosis.json",
+      "git_blob": "ca0dbb8303698aa27460a8306884be46780041b5",
+      "mode": "100644",
+      "bytes": 3405,
+      "sha256": "fe7b0f0f512c50e54e5f129766baee1d0087683630c56dd85c2523ce2c07cb28"
+    },
+    {
+      "path": "hia/qualification/node-resource-snapshot-live-pair-current-v9-dot/historical-projection-observation.json",
+      "git_blob": "e80eb9fa817d71ae23b56a895f78c7d27f7f7f73",
+      "mode": "100644",
+      "bytes": 10028,
+      "sha256": "49bbe95b04b07bd2539f8bb1300ed63179727d773dc4e2e6f4e345d08ea4304d"
+    },
+    {
+      "path": "hia/qualification/node-resource-snapshot-live-pair-current-v9-dot/observation.json",
+      "git_blob": "e2f11bd78222360da7ba17f05f33da26fc918a36",
+      "mode": "100644",
+      "bytes": 4242,
+      "sha256": "cba8a1dc87a5f053f7196460a9c79d5d1acb42b714cb7c40f9ae7c6fac708d65"
+    },
+    {
+      "path": "hia/qualification/oracle-current-serde157-v9-dot/observation.json",
+      "git_blob": "f6d978c7023b77af478a0446d38849e151f1e86e",
+      "mode": "100644",
+      "bytes": 17013,
+      "sha256": "91d5d95cb5773229d1f848d9523e659e202bd41fc6ba08ab821ffa374161c5bb"
+    },
+    {
+      "path": "hia/qualification/public-client-write-native-20261224-dot/observation.json",
+      "git_blob": "5a965683896d365ce9118e0e46a27c0a4683dee1",
+      "mode": "100644",
+      "bytes": 3007,
+      "sha256": "bf2e513a5f49427ba5deaa0174b5b77a9fa437654b5ed40f2b5b243e5d2b99d2"
+    },
+    {
+      "path": "hia/qualification/public-client-write-node-route-20261224-dot/observation.json",
+      "git_blob": "2dd5cce5b478c78a4151000f236194b2bdacc439",
+      "mode": "100644",
+      "bytes": 2463,
+      "sha256": "08b9b6c713633e58274e34293c423536014187efa1345e500152b15d0a212d92"
+    },
+    {
+      "path": "hia/qualification/research-schedule-wave10-combined-a148-dot/report.json",
+      "git_blob": "8a87c909b132c752621f2087cfa7a904f3191102",
+      "mode": "100644",
+      "bytes": 15064,
+      "sha256": "6ea641598f46e63b2c0b81348de09d6281bba146c5de712d5f4901340f462797"
+    },
+    {
+      "path": "hia/qualification/research-schedule-wave11-combined-3c6d-dot/report.json",
+      "git_blob": "656f1da94b6d8193249d81ee0be3d8a96fa70eb4",
+      "mode": "100644",
+      "bytes": 47777,
+      "sha256": "6402c8ec0f362dc313f469653cd11930d79bd4625627b0d463b8a09cb4acb312"
+    },
+    {
+      "path": "hia/qualification/research-schedule-wave12-combined-c6cc-dot/report.json",
+      "git_blob": "9d4b6d0c4bdeb377b50f72a2c95d665c47000fa8",
+      "mode": "100644",
+      "bytes": 13326,
+      "sha256": "8484346bfd0079ca666ea70b8cf9333ae46313b0cca4833fccd44d04ddbbd662"
+    },
+    {
+      "path": "hia/qualification/research-work-schedule-precheck-consumer-0d688-20261224-dot/observation.json",
+      "git_blob": "93f43fb14146b0bb656147c00cb5ca31ae97723f",
+      "mode": "100644",
+      "bytes": 8016,
+      "sha256": "e0fbed3e4d5a4a3bcc7470ce9c85cfac0477b05bc5da2f23860be3223b44d408"
+    },
+    {
+      "path": "hia/qualification/schedule-auth-current-serde157-v9-dot/observation.json",
+      "git_blob": "ae14443986aee8782274ca0cc62e4a1b59603d56",
+      "mode": "100644",
+      "bytes": 24569,
+      "sha256": "6f69257518e59e8e9032bad971f98316fb16ae86684ec0343a78fac62dfa6b0a"
+    },
+    {
+      "path": "hia/qualification/socket-nonblocking-combined-231b-20261224-dot/report.json",
+      "git_blob": "cf370e55211252ff44c5c71bfae1387ef88e3444",
+      "mode": "100644",
+      "bytes": 3715,
+      "sha256": "53d5373a81e045cca5e8cff46086b64a2deabb921f3661176566285712983602"
+    },
+    {
+      "path": "hia/qualification/socket-nonblocking-native-20261224-dot/observation.json",
+      "git_blob": "2149f7f8161102e7ebf0dc31618504298c51205c",
+      "mode": "100644",
+      "bytes": 3285,
+      "sha256": "a65fb0b9ef76e5cd1a3d43b157e4a7aaf72e81f42b3ad2d2f3fbbaa3f1654f1c"
+    },
+    {
+      "path": "hia/qualification/socket-platform-wave11-combined-3c6d-dot/report.json",
+      "git_blob": "7346464cebe1d26c228d7ac6b59dc5b815dce108",
+      "mode": "100644",
+      "bytes": 101270,
+      "sha256": "a62c97e9ed2514ed6f2f3480d8aec6bff59eae2f03b28f22db1355259d5771ca"
+    },
+    {
+      "path": "hia/qualification/socket-platform-wave12-combined-c6cc-dot/report.json",
+      "git_blob": "c8829e5f820a61bbe2d04a0fe2d5c9df3159106a",
+      "mode": "100644",
+      "bytes": 99788,
+      "sha256": "53b21f863463050df76b0271d7fda6997470afacb611504b60c37fc40a880f6b"
+    },
+    {
+      "path": "hia/qualification/sqlite-reserve-growth-wave11-37a-dot/report.json",
+      "git_blob": "681033a9c3ae367135ddd4ccce01f48c085a6580",
+      "mode": "100644",
+      "bytes": 24860,
+      "sha256": "a1ba19ee22cc802ea885e0fde0a6ead17215dcd68d66d2ae5a67a81f900929a7"
+    },
+    {
+      "path": "hia/qualification/sqlite-reserve-growth-wave11-combined-3c6d-dot/report.json",
+      "git_blob": "df36881d8a1413f41b686780dd36f363478a8a9b",
+      "mode": "100644",
+      "bytes": 14483,
+      "sha256": "d32604c19444f69dcd58f456203e6ac12e3f89d9c9da8c8486109a877cb1a1c3"
+    },
+    {
+      "path": "hia/qualification/sqlite-reserve-growth-wave12-combined-c6cc-dot/report.json",
+      "git_blob": "c6d11436cbf49a1654a233cbdeed5391ef1490b6",
+      "mode": "100644",
+      "bytes": 14120,
+      "sha256": "3de4fdf69b455ed523d2e0cd7bbe5ffaeead804af4bf1c6f5a1d5262cdc222c2"
+    },
+    {
+      "path": "hia/qualification/tcp-frame-combined-consumer-20261224-dot/report.json",
+      "git_blob": "2f5fe9af7e95c4ac8a459e376b00d1d15e4c1793",
+      "mode": "100644",
+      "bytes": 6506,
+      "sha256": "c94189d8f33480a0de5770f3da23cb6a7de3d1260d400f031ac48364a36e3290"
+    },
+    {
+      "path": "hia/qualification/tcp-frame-public-write-combined-231b-20261224-dot/report.json",
+      "git_blob": "fdca93293a8ee01a0c72932921b63532df2e3d63",
+      "mode": "100644",
+      "bytes": 13635,
+      "sha256": "ec0c08ab3448886b12526859b8daa37e0a0e18cd9b41fdc463d99a3958796171"
+    },
+    {
+      "path": "hia/qualification/tcp-frame-standalone-20261224-dot/report.json",
+      "git_blob": "fd363477e367c459d70d22a262494e92eebf90d0",
+      "mode": "100644",
+      "bytes": 3241,
+      "sha256": "dec2e186b19930de1d21338d32c408aa905ddde70ee48616bdd196e990a4aca8"
+    },
+    {
+      "path": "hia/qualification/tcp-socket-wave10-combined-a148-dot/report.json",
+      "git_blob": "e18f551d7433c474bd2b19428c5df72e5fd074f6",
+      "mode": "100644",
+      "bytes": 27561,
+      "sha256": "792282674a091cdd5a7db86f8f6a9496624878f77b7990b3036dffdafb6716a3"
+    },
+    {
+      "path": "hia/qualification/typed-value-encode-bench-buffers-v1-20261224/observation.json",
+      "git_blob": "b8cec5cdfc3df6bc21aedafc3c481e0459a0e083",
+      "mode": "100644",
+      "bytes": 8805,
+      "sha256": "d21cc8e38986b77027ff5f395fb05e3eb1d8c53a7cfb60ed5ffeb269ab6119bc"
+    },
+    {
+      "path": "hia/qualification/work-schedule-anchor-append-wave11-dot/report.json",
+      "git_blob": "781aaa609bd9a8724482d01fcb2f8186eca381df",
+      "mode": "100644",
+      "bytes": 6020,
+      "sha256": "f849ff7ddd5c881c63ec4c648ef0d58bbe734d268c21ba4d252a4c3f686e1d01"
+    },
+    {
+      "path": "hia/qualification/work-schedule-history-precheck-20261224-dot/report.json",
+      "git_blob": "c66e2e463928c5660df2001ea58f1f07288cf16c",
+      "mode": "100644",
+      "bytes": 8744,
+      "sha256": "3a53ab6346aacfe8a5a29b10fefe3081915df7460c37a783a627f213da82f1e6"
+    },
+    {
+      "path": "hia/qualification/work-schedule-target-route-20261224-dot/report.json",
+      "git_blob": "c116ec41540719e923e4a5f4667c7a3acc65b0ff",
+      "mode": "100644",
+      "bytes": 6203,
+      "sha256": "cc277a90532068e5f41bbb5e1173c3f6d245186ac582996ae4f1febbed269af4"
+    },
+    {
+      "path": "hia/qualification/work-schedule-window-append-20261224-dot/report.json",
+      "git_blob": "0723c9fdea5317fb20e27ecc0b8943c65c117fb2",
+      "mode": "100644",
+      "bytes": 6448,
+      "sha256": "a9e06f935ed315aeeb7dc5fe02cb997ecbc4a9833736c921352825786534613f"
+    },
+    {
+      "path": "hia/qualification/worker-audit-shell-current-combined-0d688-20261224-dot/report.json",
+      "git_blob": "b3cae96286e7847a21862e98ae798e1cc252bb5f",
+      "mode": "100644",
+      "bytes": 2964,
+      "sha256": "07f75fe6599806b1121370b0ef4daf4d761e8dc55298b0c81b52b7005aae585c"
+    },
+    {
+      "path": "hia/qualification/worker-journal-append-line-break-20261224-dot/observation.json",
+      "git_blob": "d82c59c985af336156c8539bdf3d1ecbc0da6195",
+      "mode": "100644",
+      "bytes": 9853,
+      "sha256": "b5ee49c42c8e72a4d80d98a6525591605e5d7151f73dae6ff47aa492f6108c93"
+    },
+    {
+      "path": "hia/qualification/worker-journal-blank-record-joint-20261224-dot/observation.json",
+      "git_blob": "0c4131845c11b2b5d660e78bc735f7bdc8ed9518",
+      "mode": "100644",
+      "bytes": 13673,
+      "sha256": "c0b0a665ea3028c15bf599c1b04a7c64c81caf698cfb6f6e49d629d05fa51dcc"
+    },
+    {
+      "path": "hia/qualification/worker-journal-byte-extent-37a69-20261224-dot/observation.json",
+      "git_blob": "29449696d357892aaadc325dbef96c1caf38d239",
+      "mode": "100644",
+      "bytes": 9200,
+      "sha256": "47acd63edd6dc14cffb0e49361fe215158b89e203def261282ae8cf05a45373e"
+    },
+    {
+      "path": "hia/qualification/worker-journal-read-framing-20261224-dot/observation.json",
+      "git_blob": "2873334076b648c842ce80abe451fbed86db1ac8",
+      "mode": "100644",
+      "bytes": 8920,
+      "sha256": "f78a009ec77407c91d4d9e8658a1e2ca2135c52c75b74aecf9f2346e44fa284f"
+    },
+    {
+      "path": "hia/qualification/worker-journal-stream-current-serde157-v9-dot/observation.json",
+      "git_blob": "106531a225212bf6807eea569b37cf19c1465f63",
+      "mode": "100644",
+      "bytes": 1426,
+      "sha256": "5525b141c8e6945a1c22aee2a7ac20fcf38090d00d2c5243325de62453a3dfae"
+    },
+    {
+      "path": "hia/qualification/worker-journal-value-serde157-current-v2/observation.json",
+      "git_blob": "44ce5997b9b3233801f4b55b0073bad8e4c3d560",
+      "mode": "100644",
+      "bytes": 5081,
+      "sha256": "2104a2588a6697a61d24d558b5767a5c0e64f154026f9e2e2d3a4fec8d5cf641"
+    },
+    {
+      "path": "hia/qualification/worker-journal-wave10-combined-a148-dot/report.json",
+      "git_blob": "5a6e5362e88b1161b4c110554e97579ef14bb6c1",
+      "mode": "100644",
+      "bytes": 38326,
+      "sha256": "946586dc81b149c9b71cdc6c9d281d4add86d11d9538beb1581d74d391b6160a"
+    },
+    {
+      "path": "hia/qualification/worker-journal-wave11-combined-3c6d-dot/report.json",
+      "git_blob": "04593191c73f462b8d25eb12f5ec629637ce7fd5",
+      "mode": "100644",
+      "bytes": 46933,
+      "sha256": "cba3ab8f7f6caabe76e79a81047f82f9f76c3a3e08d40b33914b4ef2db209158"
+    },
+    {
+      "path": "hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json",
+      "git_blob": "1f8ed65ea6905e5c1f4f817cbc9edcbd7bf3502c",
+      "mode": "100644",
+      "bytes": 66831,
+      "sha256": "483e9df31e10afd9021cba2bea1938cd674552903029f80697e9af731c7ba637"
+    },
+    {
+      "path": "hia/qualification/worker-journal-wave14-combined-b4d12-dot/report.json",
+      "git_blob": "ef91f7ac8dc5193e3e8241847ac0ca67647883c8",
+      "mode": "100644",
+      "bytes": 75687,
+      "sha256": "e9e683cd62263cb03e2e3d35a22f67645274ccdfc591e2e3c368fc6a1724a94c"
+    },
+    {
+      "path": "hia/qualification/worker-owner-value-current-pure-role-v10-dot/observation.json",
+      "git_blob": "e58c6092aefd02b7badf3e1b0747581a64b50a83",
+      "mode": "100644",
+      "bytes": 10729,
+      "sha256": "955c5d7a01ac2a0ed9458b8a36e7d068f7043f50bd009743a449ae41f1e46bd9"
+    },
+    {
+      "path": "hia/qualification/worker-shell-program-20261224-dot/report.json",
+      "git_blob": "ff6a56cb96f257251d5a401537dcaa43181f8247",
+      "mode": "100644",
+      "bytes": 2316,
+      "sha256": "be6272da608e4b892f742e7a91b491e2a4d2decca9a16ab25ccef3345d69883c"
+    },
+    {
+      "path": "hia/qualification/worker-six-profile-successor-20261224-dot/report.json",
+      "git_blob": "1e9b4825bb72f3a83340349d0be4f241afa55fe0",
+      "mode": "100644",
+      "bytes": 46102,
+      "sha256": "f84e495d1bbe18d63cf70a316b38bc2504efed7e8268fb168e3cad2b808d0edf"
+    }
+  ],
+  "source_inventory": [
+    558,
+    336,
+    1201
+  ]
+}

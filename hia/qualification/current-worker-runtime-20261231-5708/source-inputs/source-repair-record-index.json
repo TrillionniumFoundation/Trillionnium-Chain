@@ -1,0 +1,84 @@
+{
+  "records": [
+    {
+      "bytes": 732,
+      "path": "hia/qualification/current-worker-runtime-20261231-5708/source-inputs/chain-hia-5708-concurrent-source-integration.json",
+      "sha256": "023a1aeca61953d2d82020893552cfab53e905a73fc2df472f16b26eec7c0a96",
+      "source": "/tmp/chain-hia-5708-concurrent-source-integration.json"
+    },
+    {
+      "bytes": 750,
+      "path": "hia/qualification/current-worker-runtime-20261231-5708/source-inputs/chain-hia-5708-source-transition-v37.json",
+      "sha256": "02c8799c49d63c95326bf2b5a0a7caa70ebb039c6fccafb78e85501141f38dac",
+      "source": "/tmp/chain-hia-5708-source-transition-v37.json"
+    },
+    {
+      "bytes": 268,
+      "path": "hia/qualification/current-worker-runtime-20261231-5708/source-inputs/chain-hia-5708-plan-current-integration.json",
+      "sha256": "fce4953cc228e53ebeb3f6604c5a156cfda9464d3636187a6d59bddf724e490f",
+      "source": "/tmp/chain-hia-5708-plan-current-integration.json"
+    },
+    {
+      "bytes": 8913,
+      "path": "hia/qualification/current-worker-runtime-20261231-5708/source-inputs/chain-hia-5708-worker-owned-current-readback.json",
+      "sha256": "beff48e9b135bf5202b3df260c2a27544c70cc0cb3effb68fc23ce378bd6324b",
+      "source": "/tmp/chain-hia-5708-worker-owned-current-readback.json"
+    },
+    {
+      "bytes": 746,
+      "path": "hia/qualification/current-worker-runtime-20261231-5708/source-inputs/source-cache-quarantine.json",
+      "sha256": "da67d1ef894785cb5ddf1ef018b4d3fd1846d6faeba4c5211de590f81abe00fb",
+      "source": "/tmp/chain-hia-5708-source-cache-quarantine/record.json"
+    },
+    {
+      "bytes": 730,
+      "path": "hia/qualification/current-worker-runtime-20261231-5708/source-inputs/chain-v65-central-original-input-recovery-v1.json",
+      "sha256": "dc3113deaf53684e907b08ec8e8b5c2398c1521f41881bdc7c8b9f20a4c7c422",
+      "source": "/tmp/chain-v65-central-original-input-recovery-v1.json"
+    },
+    {
+      "bytes": 240554,
+      "path": "hia/qualification/current-worker-runtime-20261231-5708/source-inputs/chain-v65-central-source-mode-recovery-v1.json",
+      "sha256": "404a14f68bd086aec47eb6a872d1539362e1a4aa4c4bc85d9f8a387476ce869d",
+      "source": "/tmp/chain-v65-central-source-mode-recovery-v1.json"
+    },
+    {
+      "bytes": 34616,
+      "path": "hia/qualification/current-worker-runtime-20261231-5708/source-inputs/chain-v65-central-bd3-original-input-recovery-v1.json",
+      "sha256": "457b523b54d19f221c0c5b8ba01fe74c76d17e78228e77f4b8a6365500dcfa51",
+      "source": "/tmp/chain-v65-central-bd3-original-input-recovery-v1.json"
+    },
+    {
+      "bytes": 85039,
+      "path": "hia/qualification/current-worker-runtime-20261231-5708/source-inputs/chain-m05-central-96-readback-final-source-v1.json",
+      "sha256": "4d060ac683d2837e169d24ef7668b98a73c2a19262fee3f30618f6ee06537455",
+      "source": "/tmp/chain-m05-central-96-readback-final-source-v1.json"
+    },
+    {
+      "bytes": 33547,
+      "path": "hia/qualification/current-worker-runtime-20261231-5708/source-inputs/chain-m05-central-96-readback-final-source-v2.json",
+      "sha256": "8a2710a13f29b87da8a92531e78d1e7d867a59969e976edaebe5dcbdfd6a2ffc",
+      "source": "/tmp/chain-m05-central-96-readback-final-source-v2.json"
+    },
+    {
+      "bytes": 85310,
+      "path": "hia/qualification/current-worker-runtime-20261231-5708/source-inputs/chain-m05-central-96-readback-bd3-v1.json",
+      "sha256": "9f63e31f4c4946947bdb88560febfef908c57a4e0cf9b6ae4ffbcafc7c1f0e3e",
+      "source": "/tmp/chain-m05-central-96-readback-bd3-v1.json"
+    },
+    {
+      "bytes": 1258660,
+      "path": "hia/qualification/current-worker-runtime-20261231-5708/source-inputs/chain-hia-5708534238ec-node-central-rust-mode-repair-v1.json",
+      "sha256": "0f7e4842634782ccd83b72704ac27843de704e9038e48e712b96592f6f784354",
+      "source": "/tmp/chain-hia-5708534238ec-node-central-rust-mode-repair-v1.json"
+    },
+    {
+      "bytes": 1039997,
+      "path": "hia/qualification/current-worker-runtime-20261231-5708/source-inputs/chain-hia-5708534238ec-node-central-rust-complete-capture-v1.json",
+      "sha256": "4da8bb63845fcf7909092db3c3260cc09faa198eb59e845aef3a43982cb2324b",
+      "source": "/tmp/chain-hia-5708534238ec-node-central-rust-complete-capture-v1.json"
+    }
+  ],
+  "schema": "chain-hia-source-repair-records-v1",
+  "scope": "Original source hydration, metadata repair and byte identity; these records do not claim fresh native execution."
+}

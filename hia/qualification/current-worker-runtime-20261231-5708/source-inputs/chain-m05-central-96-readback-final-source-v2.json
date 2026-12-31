@@ -1,0 +1,1357 @@
+{
+  "cargo_matrix_rerun": false,
+  "entries": 96,
+  "head": "357ab8ad36cc02eefd38143b27a4af49d367ce35",
+  "native_execution_rerun": false,
+  "new_manifest_generated": false,
+  "producer_sources": 91,
+  "publication": {
+    "config/systemd/trnmponpublic.slice": {
+      "bytes": 325,
+      "mode": 420,
+      "physical": [
+        51,
+        3432848,
+        33188,
+        1,
+        325,
+        1798708151044054580,
+        1798718010581263898
+      ],
+      "sha256": "74eb36a63559bf8603c15ddd3753a1db143684a2cefd84cce5aff10a76bbd622"
+    },
+    "hia/components.json": {
+      "bytes": 1101573,
+      "mode": 420,
+      "physical": [
+        51,
+        3433083,
+        33188,
+        1,
+        1101573,
+        1798708151061054121,
+        1798709123595829294
+      ],
+      "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"
+    },
+    "hia/platform/mempool_durable_batch_v1/README.md": {
+      "bytes": 6160,
+      "mode": 420,
+      "physical": [
+        51,
+        3903223,
+        33188,
+        1,
+        6160,
+        1798713225661247899,
+        1798713225661247899
+      ],
+      "sha256": "653f4eaf9c39ef7a086f80315402349382b8ab24476b8608122e90a27a32ef68"
+    },
+    "hia/platform/mempool_durable_batch_v1/abi.h": {
+      "bytes": 800,
+      "mode": 420,
+      "physical": [
+        51,
+        3903224,
+        33188,
+        1,
+        800,
+        1798713225663103674,
+        1798713225663103674
+      ],
+      "sha256": "4f106c207f92a4fa7a9802384520746cfbc6ce6e3b3dc407d8ebcb17e45e6938"
+    },
+    "hia/platform/mempool_durable_batch_v1/batch.hepta": {
+      "bytes": 21390,
+      "mode": 420,
+      "physical": [
+        51,
+        3903225,
+        33188,
+        1,
+        21390,
+        1798713225665022746,
+        1798713225665022746
+      ],
+      "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+    },
+    "hia/platform/mempool_durable_batch_v1/build.py": {
+      "bytes": 3225,
+      "mode": 420,
+      "physical": [
+        51,
+        3726689,
+        33188,
+        1,
+        3225,
+        1798711709166214655,
+        1798711709166214655
+      ],
+      "sha256": "a5f3ef46b1b60f07367717db57c115e5de9af1a12405b038f05e769e1074f99a"
+    },
+    "hia/platform/mempool_durable_batch_v1/c_abi.c": {
+      "bytes": 2227,
+      "mode": 420,
+      "physical": [
+        51,
+        3903226,
+        33188,
+        1,
+        2227,
+        1798713225667211143,
+        1798713225667211143
+      ],
+      "sha256": "598a434cd6acf83b5dc4efd90867c039bc1aa199fd624942a0ca79881757e0cd"
+    },
+    "hia/platform/mempool_durable_batch_v1/consumer.rs": {
+      "bytes": 7971,
+      "mode": 420,
+      "physical": [
+        51,
+        3903227,
+        33188,
+        1,
+        7971,
+        1798713225669578055,
+        1798713225669578055
+      ],
+      "sha256": "250c99a2b3425ec43beda41e6630447ff188553ced55342aad68a17b1a4dc014"
+    },
+    "hia/platform/mempool_durable_batch_v1/consumer_tests.rs": {
+      "bytes": 4903,
+      "mode": 420,
+      "physical": [
+        51,
+        3903228,
+        33188,
+        1,
+        4903,
+        1798713225671683026,
+        1798713225671683026
+      ],
+      "sha256": "c729ed27076f76baab86b1f0060efb415566175e4c89259fa38268ef383aabf3"
+    },
+    "hia/platform/mempool_durable_batch_v1/corpus.py": {
+      "bytes": 4886,
+      "mode": 420,
+      "physical": [
+        51,
+        3726690,
+        33188,
+        1,
+        4886,
+        1798711709166227158,
+        1798711709166227158
+      ],
+      "sha256": "11ac14134a37a901a8bcd3c564b8f3650b56100cd5f73e7b672c29a1701e1328"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-binding.json": {
+      "bytes": 719,
+      "mode": 420,
+      "physical": [
+        51,
+        3903229,
+        33188,
+        1,
+        719,
+        1798713225673439574,
+        1798713225673439574
+      ],
+      "sha256": "1378a5a7434715d92597463bb6fa13e938cea03ccd35f66815261be9fc74cf92"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-binding.rs": {
+      "bytes": 607,
+      "mode": 420,
+      "physical": [
+        51,
+        3903230,
+        33188,
+        1,
+        607,
+        1798713225675635596,
+        1798713225675635596
+      ],
+      "sha256": "fa2b10236074255864f3bf6510c623beba90c3744f071d81a849dff15a8cc195"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-limits.rs": {
+      "bytes": 151,
+      "mode": 420,
+      "physical": [
+        51,
+        3903231,
+        33188,
+        1,
+        151,
+        1798713225677483846,
+        1798713225677483846
+      ],
+      "sha256": "844cc8d9b721fcaeb83af9b67fac5fca31bdff8be754bf3bde3937370af32fd7"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-selection.rs": {
+      "bytes": 515,
+      "mode": 420,
+      "physical": [
+        51,
+        3903232,
+        33188,
+        1,
+        515,
+        1798713225679643309,
+        1798713225679643309
+      ],
+      "sha256": "202206e37aaf16f65783dfa2eb6430f7bc57ea6b1e79b6aca69d9fd30a764415"
+    },
+    "hia/platform/mempool_durable_batch_v1/qualify.py": {
+      "bytes": 2585,
+      "mode": 420,
+      "physical": [
+        51,
+        3726691,
+        33188,
+        1,
+        2585,
+        1798711709166240183,
+        1798711709166240183
+      ],
+      "sha256": "3dabb4c4a893094e240d14edfb847d8f660f42b7b0006e846a310e0dafb877c6"
+    },
+    "hia/platform/mempool_durable_batch_v1/reference.py": {
+      "bytes": 7400,
+      "mode": 420,
+      "physical": [
+        51,
+        3726692,
+        33188,
+        1,
+        7400,
+        1798711709166252816,
+        1798711709166252816
+      ],
+      "sha256": "66a6964a467522fa52522bbf0f2c9d3a8324031be42d2887aa3d82de8fd064e3"
+    },
+    "hia/platform/mempool_durable_node_v1/README.md": {
+      "bytes": 8718,
+      "mode": 420,
+      "physical": [
+        51,
+        3903243,
+        33188,
+        1,
+        8718,
+        1798713225700889756,
+        1798713225700889756
+      ],
+      "sha256": "460c107579b085ace00c263549ff2d597be72b64584b7bcf04c812d1840f9227"
+    },
+    "hia/platform/mempool_durable_node_v1/publish.py": {
+      "bytes": 15663,
+      "mode": 420,
+      "physical": [
+        51,
+        3726694,
+        33188,
+        1,
+        15663,
+        1798711709166266873,
+        1798711709166266873
+      ],
+      "sha256": "3dacd9699632ba2d34b6b20dab2be6f5d906a6a53d7909d2d18933e196c4c3fb"
+    },
+    "hia/platform/mempool_durable_node_v1/qualify.py": {
+      "bytes": 33729,
+      "mode": 420,
+      "physical": [
+        51,
+        3726695,
+        33188,
+        1,
+        33729,
+        1798711709166283233,
+        1798711709166283233
+      ],
+      "sha256": "ecce4d35f672239d18c436c67f443035c9181711fadc3b2ee4245140f5e3d856"
+    },
+    "hia/platform/mempool_durable_node_v1/test_runner.py": {
+      "bytes": 27482,
+      "mode": 420,
+      "physical": [
+        51,
+        3726696,
+        33188,
+        1,
+        27482,
+        1798711709166316536,
+        1798711709166316536
+      ],
+      "sha256": "b369ad7e0eeef7d8ccc6bdd3a45e0939c1215b30f308e601d1c2ded30d99bef0"
+    },
+    "hia/platform/mempool_qos_consumer_v1/CONTRACT.md": {
+      "bytes": 2072,
+      "mode": 420,
+      "physical": [
+        51,
+        3963893,
+        33188,
+        1,
+        2072,
+        1798713928671659332,
+        1798713928671659332
+      ],
+      "sha256": "0d37aa5e18ca626b570423b4381ab93fe252d3dccdfa1ab8949ca093754812b6"
+    },
+    "hia/platform/mempool_qos_consumer_v1/consumer_publish.py": {
+      "bytes": 4007,
+      "mode": 420,
+      "physical": [
+        51,
+        3726717,
+        33188,
+        1,
+        4007,
+        1798711709166766188,
+        1798711709166766188
+      ],
+      "sha256": "45922c1994121bf3e030b0bce1394fd7e7c2c107bf7ef05002fb6fe161430de8"
+    },
+    "hia/platform/mempool_terminal_gc_v1/README.md": {
+      "bytes": 6930,
+      "mode": 420,
+      "physical": [
+        51,
+        3903244,
+        33188,
+        1,
+        6930,
+        1798713225703163142,
+        1798713225703163142
+      ],
+      "sha256": "4a954876b7e14aab6df8e36b1defd9781a377beaf5310020ff0dd80ac591dc3e"
+    },
+    "hia/platform/mempool_terminal_gc_v1/bridge.h": {
+      "bytes": 5646,
+      "mode": 420,
+      "physical": [
+        51,
+        3903245,
+        33188,
+        1,
+        5646,
+        1798713225705370274,
+        1798713225705370274
+      ],
+      "sha256": "ec8c534855a8ac9fa81d935c7ce0f87aee8e3d93beb9aaf71c6c15ce02548233"
+    },
+    "hia/platform/mempool_terminal_gc_v1/bridge.rs": {
+      "bytes": 5656,
+      "mode": 420,
+      "physical": [
+        51,
+        3903246,
+        33188,
+        1,
+        5656,
+        1798713225707556878,
+        1798713225707556878
+      ],
+      "sha256": "7fe5e1e3763a89bf57c75887af1c3c436a8e7854448be752ddbe016e90ecf0de"
+    },
+    "hia/platform/mempool_terminal_gc_v1/c_consumer.c": {
+      "bytes": 1689,
+      "mode": 420,
+      "physical": [
+        51,
+        3903247,
+        33188,
+        1,
+        1689,
+        1798713225709672719,
+        1798713225709672719
+      ],
+      "sha256": "efc72dc7cbd7b0e50904357438d23a6258f985d2fbcb0991230d5973b7a358bc"
+    },
+    "hia/platform/mempool_terminal_gc_v1/c_fault_consumer.c": {
+      "bytes": 1540,
+      "mode": 420,
+      "physical": [
+        51,
+        3903248,
+        33188,
+        1,
+        1540,
+        1798713225711714331,
+        1798713225711714331
+      ],
+      "sha256": "582015c8e06eae9906aa3bf4816fbbcab576f37b828843e295b7b021b8e2ca7d"
+    },
+    "hia/platform/mempool_terminal_gc_v1/decision.hepta": {
+      "bytes": 16652,
+      "mode": 420,
+      "physical": [
+        51,
+        3903249,
+        33188,
+        1,
+        16652,
+        1798713225712869444,
+        1798713225712869444
+      ],
+      "sha256": "49fceb2b4d59b0db16cf080f4f5360960d7e324c625ac34bd7ab317e095bd70e"
+    },
+    "hia/platform/mempool_terminal_gc_v1/fault_provider.c": {
+      "bytes": 1145,
+      "mode": 420,
+      "physical": [
+        51,
+        3903250,
+        33188,
+        1,
+        1145,
+        1798713225714815186,
+        1798713225714815186
+      ],
+      "sha256": "50341ebe912822a421477b1386c539b53a93ec57eb70924d50b2baa867bffa7b"
+    },
+    "hia/platform/mempool_terminal_gc_v1/original_oracle.py": {
+      "bytes": 8929,
+      "mode": 420,
+      "physical": [
+        51,
+        3726719,
+        33188,
+        1,
+        8929,
+        1798711709166778421,
+        1798711709166778421
+      ],
+      "sha256": "21b1ba07ec831404990fb94e520d3fe4a0d41fe382c85fa62961dbab2e17621c"
+    },
+    "hia/platform/mempool_terminal_gc_v1/rust_consumer.rs": {
+      "bytes": 2770,
+      "mode": 420,
+      "physical": [
+        51,
+        3903251,
+        33188,
+        1,
+        2770,
+        1798713225716639963,
+        1798713225716639963
+      ],
+      "sha256": "dbc92ba0c4bec716ec5e10298f128f8b2d3b2e76672af38ae12143e114e5b585"
+    },
+    "hia/platform/mempool_terminal_gc_v1/rust_fault_consumer.rs": {
+      "bytes": 2398,
+      "mode": 420,
+      "physical": [
+        51,
+        3903252,
+        33188,
+        1,
+        2398,
+        1798713225718782694,
+        1798713225718782694
+      ],
+      "sha256": "9b49bcccaf17751bf01b170c6b81b9410f96e26f88e9ce617a4db3321eddd19b"
+    },
+    "hia/platform/mempool_terminal_gc_v1/static_build.py": {
+      "bytes": 6560,
+      "mode": 420,
+      "physical": [
+        51,
+        3726720,
+        33188,
+        1,
+        6560,
+        1798711709166795443,
+        1798711709166795443
+      ],
+      "sha256": "8541779f5a047d210f4b15c6aae1d7a77a2805fbbb183ea5558bc7db0c60f107"
+    },
+    "hia/src/mempool/TYPED_CURRENT_V2.md": {
+      "bytes": 5178,
+      "mode": 420,
+      "physical": [
+        51,
+        3940369,
+        33188,
+        1,
+        5178,
+        1798713652281796277,
+        1798713652281796277
+      ],
+      "sha256": "5fe2100e57c804f987a14a66735ad7341600fb28cea46340476d25ee88685611"
+    },
+    "hia/src/mempool/TYPED_PHASES_V2.md": {
+      "bytes": 5642,
+      "mode": 420,
+      "physical": [
+        51,
+        3940370,
+        33188,
+        1,
+        5642,
+        1798713652281841502,
+        1798713652281841502
+      ],
+      "sha256": "8d35ae0e6418cb3a6b433481a6afc3173971f328db179b40c480e35cd0f39269"
+    },
+    "hia/src/mempool/lane_quota.hepta": {
+      "bytes": 19850,
+      "mode": 420,
+      "physical": [
+        51,
+        3433640,
+        33188,
+        1,
+        19850,
+        1798708151087633289,
+        1798718010585263886
+      ],
+      "sha256": "8f53ea9a7799568382372fa70fd0b4ad89485204866ff7668e42be923919de6a"
+    },
+    "hia/src/mempool/typed_phases_v2.hepta": {
+      "bytes": 11519,
+      "mode": 420,
+      "physical": [
+        51,
+        3940371,
+        33188,
+        1,
+        11519,
+        1798713652281860247,
+        1798713652281860247
+      ],
+      "sha256": "db73be0ddde78c338db5b4830c3f28e3e5b9d47121a9ae213a886cf38e8c4024"
+    },
+    "hia/tests/mempool_typed_phases_current_scope_v2.py": {
+      "bytes": 10492,
+      "mode": 420,
+      "physical": [
+        51,
+        3940372,
+        33188,
+        1,
+        10492,
+        1798713652281878321,
+        1798713652281878321
+      ],
+      "sha256": "95467c3f29421432d94e89259992d4e0adcec64839eb5639b6a957367641dc42"
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "mode": 420,
+      "physical": [
+        51,
+        3434415,
+        33188,
+        1,
+        11826,
+        1798708151125227957,
+        1798709123615829167
+      ],
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "hia/tests/rust_mempool_pop_reference.rs": {
+      "bytes": 3159,
+      "mode": 420,
+      "physical": [
+        51,
+        3434723,
+        33188,
+        1,
+        3159,
+        1798708151134052148,
+        1798718010586120461
+      ],
+      "sha256": "2464bf658e846dd2d9b8323d8606fd7359f32f511476e042c06e66f472c6a2cd"
+    },
+    "hia/tests/rust_mempool_quota_reference.rs": {
+      "bytes": 5891,
+      "mode": 420,
+      "physical": [
+        51,
+        3434724,
+        33188,
+        1,
+        5891,
+        1798708151134052148,
+        1798718010586120461
+      ],
+      "sha256": "0df287fa2992bf44f67b967b25ca32f8bfa1e54c499f4ecae7d0e66bfdb65548"
+    },
+    "hia/tests/rust_mempool_snapshot_reference.rs": {
+      "bytes": 1778,
+      "mode": 420,
+      "physical": [
+        51,
+        3434725,
+        33188,
+        1,
+        1778,
+        1798708151134052148,
+        1798718010586120461
+      ],
+      "sha256": "2aba249e9efe69849207a7c147b860a47d9f67c569b08f059908b7c5999d4455"
+    },
+    "hia/tests/rust_mempool_typed_metadata_v1_reference.rs": {
+      "bytes": 10552,
+      "mode": 420,
+      "physical": [
+        51,
+        3446515,
+        33188,
+        1,
+        10552,
+        1798711183104283734,
+        1798711183104283734
+      ],
+      "sha256": "4d16235a7da72d10dac4625ae3a169d699c727d886088be567f6c78ffb9801f9"
+    },
+    "hia/tests/rust_mempool_typed_phases_v2_reference.rs": {
+      "bytes": 11088,
+      "mode": 420,
+      "physical": [
+        51,
+        3940373,
+        33188,
+        1,
+        11088,
+        1798713652281893359,
+        1798713652281893359
+      ],
+      "sha256": "5459536f1fb0be40508524e0dfc16eec1f1aa6a14c1ea764575c94b2b39ff63f"
+    },
+    "hia/tests/test_mempool_current_source_v2.py": {
+      "bytes": 12477,
+      "mode": 420,
+      "physical": [
+        51,
+        3940374,
+        33188,
+        1,
+        12477,
+        1798713652281907375,
+        1798713652281907375
+      ],
+      "sha256": "8b5d175a70dee15664c90395d440a5d63f54945231134b210c79574631bf1da9"
+    },
+    "hia/tests/test_mempool_durable_batch.py": {
+      "bytes": 11834,
+      "mode": 420,
+      "physical": [
+        51,
+        3435368,
+        33188,
+        1,
+        11834,
+        1798708151154051607,
+        1798718010586263883
+      ],
+      "sha256": "a16ce0bd245db4dff6070c9c4e33b5883501d3fb2bbab4fc749c89dd524fb2d7"
+    },
+    "hia/tests/test_mempool_durable_node_publication.py": {
+      "bytes": 5613,
+      "mode": 420,
+      "physical": [
+        51,
+        3435370,
+        33188,
+        1,
+        5613,
+        1798708151154051607,
+        1798718010586263883
+      ],
+      "sha256": "755b50eafd4f33c3d19d7b4f66b1d68dee46d60a1015078e9f8ae4f03712ba0c"
+    },
+    "hia/tests/test_mempool_quota.py": {
+      "bytes": 23267,
+      "mode": 420,
+      "physical": [
+        51,
+        3435373,
+        33188,
+        1,
+        23267,
+        1798708151154051607,
+        1798718010586263883
+      ],
+      "sha256": "02c70693e5d770f77e985284ed0388fd0f03bcea5826838c4e3d30100c57ed82"
+    },
+    "hia/tests/test_mempool_terminal_gc.py": {
+      "bytes": 17375,
+      "mode": 420,
+      "physical": [
+        51,
+        3435374,
+        33188,
+        1,
+        17375,
+        1798708151154051607,
+        1798718010586263883
+      ],
+      "sha256": "32063ad825c13b7a021367b296a6c6c0bb15a826066f8cc70a3eab441dbc578d"
+    },
+    "hia/tests/test_mempool_typed_metadata_v1.py": {
+      "bytes": 14656,
+      "mode": 420,
+      "physical": [
+        51,
+        3446514,
+        33188,
+        1,
+        14656,
+        1798711183106420188,
+        1798711183106420188
+      ],
+      "sha256": "6542e5cfa53cbc47b38fed005800393f5cf44fc96a8da736ab4351386eaa6c69"
+    },
+    "hia/tests/test_mempool_typed_phases_current_route_v2.py": {
+      "bytes": 12544,
+      "mode": 420,
+      "physical": [
+        51,
+        3940375,
+        33188,
+        1,
+        12544,
+        1798713652281922013,
+        1798713652281922013
+      ],
+      "sha256": "549cdb76abe320a8305c0c6475d86027fa39ff0039c431435c3147192757b66d"
+    },
+    "hia/tests/test_mempool_typed_phases_current_scope_v2.py": {
+      "bytes": 6604,
+      "mode": 420,
+      "physical": [
+        51,
+        3940376,
+        33188,
+        1,
+        6604,
+        1798713652281939435,
+        1798713652281939435
+      ],
+      "sha256": "4a58fe3b5a9b13d570b985bb996351d1a39be560835c17978f3f476bfe04c70d"
+    },
+    "hia/tests/test_mempool_typed_phases_current_v2.py": {
+      "bytes": 10742,
+      "mode": 420,
+      "physical": [
+        51,
+        3940377,
+        33188,
+        1,
+        10742,
+        1798713652281952490,
+        1798713652281952490
+      ],
+      "sha256": "7fc53940dc1ffbcfec8e710c60b7888b1bf43937cca75ef095da4c53dc54d852"
+    },
+    "hia/tests/test_mempool_typed_phases_v2.py": {
+      "bytes": 10501,
+      "mode": 420,
+      "physical": [
+        51,
+        3940378,
+        33188,
+        1,
+        10501,
+        1798713652281968139,
+        1798713652281968139
+      ],
+      "sha256": "93f378b925d7eedd93d78b56b5c797d1994b9943eebf1960de02dffbd954df57"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "mode": 420,
+      "physical": [
+        51,
+        3436187,
+        33188,
+        1,
+        221,
+        1798708151186786189,
+        1798709123623829116
+      ],
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/mempool_typed_phases_current_route_v2.py": {
+      "bytes": 5217,
+      "mode": 420,
+      "physical": [
+        51,
+        3940379,
+        33188,
+        1,
+        5217,
+        1798713652281993286,
+        1798713652281993286
+      ],
+      "sha256": "254819fc45a42b016a8bfadf001947b07652b965e91ee8ed60895efe77d90fc3"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "mode": 420,
+      "physical": [
+        51,
+        3436255,
+        33188,
+        1,
+        14370,
+        1798708151191050607,
+        1798709123628829084
+      ],
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "mode": 420,
+      "physical": [
+        51,
+        3436259,
+        33188,
+        1,
+        86,
+        1798708151191050607,
+        1798709123630829072
+      ],
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "scripts/ci/public_host_ci_observation.py": {
+      "bytes": 13543,
+      "mode": 420,
+      "physical": [
+        51,
+        3436535,
+        33188,
+        1,
+        13543,
+        1798708151203050283,
+        1798718010587263880
+      ],
+      "sha256": "cc0facf46d14bc113d6a83d6b1215afe91c7b5cf22d65892f34921c8f1b983e3"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "mode": 420,
+      "physical": [
+        51,
+        3437283,
+        33188,
+        1,
+        42774,
+        1798708151240049283,
+        1798709123632829059
+      ],
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2366,
+      "mode": 420,
+      "physical": [
+        51,
+        3437284,
+        33188,
+        1,
+        2366,
+        1798708151241138602,
+        1798709123634829046
+      ],
+      "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+    },
+    "trillionnium/crates/trnm-mempool/Cargo.toml": {
+      "bytes": 523,
+      "mode": 420,
+      "physical": [
+        51,
+        3437852,
+        33188,
+        1,
+        523,
+        1798713652282015167,
+        1798713652282015167
+      ],
+      "sha256": "ac69e15745578d5e579dce994b1b7b348a67dedb02b751c32d3a31044ad80126"
+    },
+    "trillionnium/crates/trnm-mempool/build.rs": {
+      "bytes": 5130,
+      "mode": 420,
+      "physical": [
+        51,
+        3437854,
+        33188,
+        1,
+        5130,
+        1798713652282028933,
+        1798713652282028933
+      ],
+      "sha256": "7f457b0ffd67867ab72eb95830b34af1233fc87f667ddc6e126a71e6429839a2"
+    },
+    "trillionnium/crates/trnm-mempool/current_source_build.rs": {
+      "bytes": 18883,
+      "mode": 420,
+      "physical": [
+        51,
+        3940380,
+        33188,
+        1,
+        18883,
+        1798713652282037709,
+        1798713652282037709
+      ],
+      "sha256": "6ca4184567b5adc85fdd334a95ba3d37b8bc47d5820333d0106d09e7a8b6fc94"
+    },
+    "trillionnium/crates/trnm-mempool/durable_build.rs": {
+      "bytes": 11066,
+      "mode": 420,
+      "physical": [
+        51,
+        3437855,
+        33188,
+        1,
+        11066,
+        1798713652282047578,
+        1798713652282047578
+      ],
+      "sha256": "c3da241fd7bced110690bd9277652182758d83325d5f719ddc2ae15a1193a69c"
+    },
+    "trillionnium/crates/trnm-mempool/native/current_source_v2.manifest": {
+      "bytes": 11996,
+      "mode": 420,
+      "physical": [
+        51,
+        3940381,
+        33188,
+        1,
+        11996,
+        1798713652282056475,
+        1798713652282056475
+      ],
+      "sha256": "103c51a9d03110c70552509f95247aab8c9eda7527c3e94c57768f274f58b80e"
+    },
+    "trillionnium/crates/trnm-mempool/native/current_source_v2_delta.manifest": {
+      "bytes": 2193,
+      "mode": 420,
+      "physical": [
+        51,
+        3940382,
+        33188,
+        1,
+        2193,
+        1798713652282065061,
+        1798713652282065061
+      ],
+      "sha256": "13bfe3e1bff17381aa278ffda78ce0dac28b822c5ccf36d26dfcc7e8bbf0ddc5"
+    },
+    "trillionnium/crates/trnm-mempool/native/current_source_v2_publish.py": {
+      "bytes": 10934,
+      "mode": 420,
+      "physical": [
+        51,
+        3940383,
+        33188,
+        1,
+        10934,
+        1798713652282072314,
+        1798713652282072314
+      ],
+      "sha256": "ef19c2f1a500be37485237f1fed903edae9fc98b08e27d1589d2088a65a9b26e"
+    },
+    "trillionnium/crates/trnm-mempool/native/mempool_durable_batch_selfhost.hex": {
+      "bytes": 50244,
+      "mode": 420,
+      "physical": [
+        51,
+        3437857,
+        33188,
+        1,
+        50244,
+        1798708151269479656,
+        1798718010592263866
+      ],
+      "sha256": "87af14acee74554d4cd489e0ecfec6caeb8b9cb5d412e6f2264cf0589b9cb5e4"
+    },
+    "trillionnium/crates/trnm-mempool/native/mempool_durable_selfhost.manifest": {
+      "bytes": 7665,
+      "mode": 420,
+      "physical": [
+        51,
+        3437858,
+        33188,
+        1,
+        7665,
+        1798708151269709721,
+        1798718010592263866
+      ],
+      "sha256": "d2e7f16e1eccf57d46e39eb93d80b1dfec569c5f890da27c83bf0afb69b726e1"
+    },
+    "trillionnium/crates/trnm-mempool/native/mempool_qos_selfhost.hex": {
+      "bytes": 34780,
+      "mode": 420,
+      "physical": [
+        51,
+        3437859,
+        33188,
+        1,
+        34780,
+        1798708151269709721,
+        1798718010592263866
+      ],
+      "sha256": "2d8ca674199500592bfad62f85b12c588ff670fad1efdf396b41b318db20fc2e"
+    },
+    "trillionnium/crates/trnm-mempool/native/mempool_qos_selfhost.manifest": {
+      "bytes": 2276,
+      "mode": 420,
+      "physical": [
+        51,
+        3437860,
+        33188,
+        1,
+        2276,
+        1798708151269709721,
+        1798718010592263866
+      ],
+      "sha256": "98c65e3a34142a9366df5857466af0e19d7f3fc23f9f569635fd5cfa8cbe082d"
+    },
+    "trillionnium/crates/trnm-mempool/native/mempool_terminal_gc_selfhost.hex": {
+      "bytes": 38336,
+      "mode": 420,
+      "physical": [
+        51,
+        3437861,
+        33188,
+        1,
+        38336,
+        1798708151269709721,
+        1798718010592263866
+      ],
+      "sha256": "ec1850ff214c8f8e1ce05ad3779d9b39b84aa55f1b01e67ec8110e9fd70b3b5b"
+    },
+    "trillionnium/crates/trnm-mempool/native/typed_metadata_v2_publish.py": {
+      "bytes": 6489,
+      "mode": 420,
+      "physical": [
+        51,
+        3940384,
+        33188,
+        1,
+        6489,
+        1798713652282080740,
+        1798713652282080740
+      ],
+      "sha256": "999ecb7a06123bf32cdae94b1671df4c0ae7d6730f76644aabc85d5895212ec4"
+    },
+    "trillionnium/crates/trnm-mempool/native/typed_metadata_v2_selfhost.hex": {
+      "bytes": 20604,
+      "mode": 420,
+      "physical": [
+        51,
+        3940385,
+        33188,
+        1,
+        20604,
+        1798713652282089396,
+        1798713652282089396
+      ],
+      "sha256": "bc49035bd4c6ae082d08d1f271ef999d8ca43075622f7feed82485909dc2e862"
+    },
+    "trillionnium/crates/trnm-mempool/native/typed_metadata_v2_selfhost.manifest": {
+      "bytes": 2543,
+      "mode": 420,
+      "physical": [
+        51,
+        3940386,
+        33188,
+        1,
+        2543,
+        1798713652282099054,
+        1798713652282099054
+      ],
+      "sha256": "ee2c4f32475613842b0c4178349d0fab463ad66b4eeb4d0085df7bbbc4267312"
+    },
+    "trillionnium/crates/trnm-mempool/src/lib.rs": {
+      "bytes": 191609,
+      "mode": 420,
+      "physical": [
+        51,
+        3437892,
+        33188,
+        1,
+        191609,
+        1798713652282120765,
+        1798713652282120765
+      ],
+      "sha256": "fbedebcceda67c951c052bf30cd144d6ce1cb21e58f8fa29e380941a17682d38"
+    },
+    "trillionnium/crates/trnm-mempool/src/qos_native.rs": {
+      "bytes": 5131,
+      "mode": 420,
+      "physical": [
+        51,
+        3437894,
+        33188,
+        1,
+        5131,
+        1798708151270430133,
+        1798718010592263866
+      ],
+      "sha256": "8c05d7f57278187ad77907754fa5554b1ca33d34613a99635361df4fe5d7ace6"
+    },
+    "trillionnium/crates/trnm-mempool/src/qos_native_tests.rs": {
+      "bytes": 3489,
+      "mode": 420,
+      "physical": [
+        51,
+        3437895,
+        33188,
+        1,
+        3489,
+        1798708151270430133,
+        1798718010592263866
+      ],
+      "sha256": "63f717abddbc806c69dc14f0c1dd8f3fa070beb399cc16fd652d38068b6a7b13"
+    },
+    "trillionnium/crates/trnm-mempool/src/typed_admission.rs": {
+      "bytes": 66417,
+      "mode": 420,
+      "physical": [
+        51,
+        3437904,
+        33188,
+        1,
+        66417,
+        1798713652282159167,
+        1798713652282159167
+      ],
+      "sha256": "4c3b08a59bf5c7ef2a4cae0b239c0aacef544920e9fd4be89b58f775b2a399f6"
+    },
+    "trillionnium/crates/trnm-mempool/src/typed_metadata_native.rs": {
+      "bytes": 7088,
+      "mode": 420,
+      "physical": [
+        51,
+        3940387,
+        33188,
+        1,
+        7088,
+        1798713652282174075,
+        1798713652282174075
+      ],
+      "sha256": "ea7843d8755775f60259eb59db40aa9bfc5b792038499300c9f12b162ee9c48f"
+    },
+    "trillionnium/crates/trnm-mempool/typed_metadata_build.rs": {
+      "bytes": 7637,
+      "mode": 420,
+      "physical": [
+        51,
+        3940388,
+        33188,
+        1,
+        7637,
+        1798713652282181939,
+        1798713652282181939
+      ],
+      "sha256": "5c92044d5a969ff851de12ed617f5ead573438abc12c1eabdc7fa702add46e3c"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 5530,
+      "mode": 420,
+      "physical": [
+        51,
+        3438251,
+        33188,
+        1,
+        5530,
+        1798708151280923368,
+        1798718010598263848
+      ],
+      "sha256": "cef1cf1a6b1b67b0f0ae5242518a7685f94dbd804859a880297acb035a20d361"
+    },
+    "trillionnium/crates/trnm-pon-node/src/error.rs": {
+      "bytes": 37309,
+      "mode": 420,
+      "physical": [
+        51,
+        3438340,
+        33188,
+        1,
+        37309,
+        1798708151289271158,
+        1798718010599263845
+      ],
+      "sha256": "0f7952a02aca0dfc9d6da3f38e6a1883b7943ad5b9ab94cfef9b4036dd1395fc"
+    },
+    "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs": {
+      "bytes": 67363,
+      "mode": 420,
+      "physical": [
+        51,
+        3438345,
+        33188,
+        1,
+        67363,
+        1798708151289271158,
+        1798718010599263845
+      ],
+      "sha256": "6645e5718115e6e31d270f34d4049a3f57b324bf594dbbe7660e9c2220e01836"
+    },
+    "trillionnium/crates/trnm-pon-node/src/lib.rs": {
+      "bytes": 38091,
+      "mode": 420,
+      "physical": [
+        51,
+        3438447,
+        33188,
+        1,
+        38091,
+        1798708151297047743,
+        1798718010599263845
+      ],
+      "sha256": "62ef01f168ad961054af83c29b14530775e172c9abe90ea1b54d3f57e8bc3bd0"
+    },
+    "trillionnium/crates/trnm-pon-node/src/mining.rs": {
+      "bytes": 46543,
+      "mode": 420,
+      "physical": [
+        51,
+        3438449,
+        33188,
+        1,
+        46543,
+        1798708151297047743,
+        1798718010599263845
+      ],
+      "sha256": "dafebddb9b30baf4ef4e6c9c38173998e8da3f84bf773a004201d7094cfe030a"
+    },
+    "trillionnium/crates/trnm-pon-node/src/pool_reconcile_control_tests.rs": {
+      "bytes": 8536,
+      "mode": 420,
+      "physical": [
+        51,
+        3438497,
+        33188,
+        1,
+        8536,
+        1798708151300047661,
+        1798718010599263845
+      ],
+      "sha256": "b732a3c613f6da0d73f84c7e345d390bfaa357fa337af001d2c4ed68afd6a197"
+    },
+    "trillionnium/crates/trnm-pon-node/src/pool_run_control_tests.rs": {
+      "bytes": 19292,
+      "mode": 420,
+      "physical": [
+        51,
+        3438498,
+        33188,
+        1,
+        19292,
+        1798708151300047661,
+        1798718010600263842
+      ],
+      "sha256": "ca6009352e67fe8fe20719102a95b3714b8d9946e30d3cc53266b621df9c1d2e"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/mempool.rs": {
+      "bytes": 99649,
+      "mode": 420,
+      "physical": [
+        51,
+        3438696,
+        33188,
+        1,
+        99649,
+        1798708151309047418,
+        1798718010600263842
+      ],
+      "sha256": "87045822c3df2b4faf9f0fae0482cf99796051ec62c00117f2102b9ab76aaee3"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/mempool_durable_tests.rs": {
+      "bytes": 6540,
+      "mode": 420,
+      "physical": [
+        51,
+        3438697,
+        33188,
+        1,
+        6540,
+        1798708151309047418,
+        1798718010600263842
+      ],
+      "sha256": "1474c687d03399506ccc2027445aafa45dc638eae6d46290c629a0797bc47e75"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/local_mempool.rs": {
+      "bytes": 44174,
+      "mode": 420,
+      "physical": [
+        51,
+        3438833,
+        33188,
+        1,
+        44174,
+        1798708151315593451,
+        1798718010601263840
+      ],
+      "sha256": "c8c31dc216af2efcbc6fe6777d7ca8760bd8ab9e2ecf6cec5521ed97302015b8"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/pool_mining.rs": {
+      "bytes": 28894,
+      "mode": 420,
+      "physical": [
+        51,
+        3438862,
+        33188,
+        1,
+        28894,
+        1798708151317047202,
+        1798718010603263834
+      ],
+      "sha256": "b1792936811587d045a673c375ba69f2e1bb8682d404bbb43ddd0fb005294794"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/public_pool_cli.rs": {
+      "bytes": 37556,
+      "mode": 420,
+      "physical": [
+        51,
+        3438894,
+        33188,
+        1,
+        37556,
+        1798708151318389339,
+        1798718010603263834
+      ],
+      "sha256": "d2c3f9ff4f5826beef9427abf6ad995cb09bcd15892eb4688cd2f57d548b23db"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/public_pool_v3.rs": {
+      "bytes": 11618,
+      "mode": 420,
+      "physical": [
+        51,
+        3438895,
+        33188,
+        1,
+        11618,
+        1798708151318389339,
+        1798718010603263834
+      ],
+      "sha256": "b2b4523a27d4b3c8067eb2587e8ef320323d4dbbadd1e613c173f6e9d3ffd359"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/support/current_elf_host.rs": {
+      "bytes": 2996,
+      "mode": 420,
+      "physical": [
+        51,
+        3438923,
+        33188,
+        1,
+        2996,
+        1798708151320677889,
+        1798718010604263831
+      ],
+      "sha256": "ef7582a4f8e00c0bb3162a951b3bfbe9f322e56c13244942b005e34398f9354e"
+    }
+  },
+  "schema": "trnm.mempool-current-v2.merged-source-readback.v2",
+  "source_bytes_changed": false,
+  "status": "PASS_EXACT_96_CURRENT_PUBLICATION_AFTER_MODE_RECOVERY"
+}
