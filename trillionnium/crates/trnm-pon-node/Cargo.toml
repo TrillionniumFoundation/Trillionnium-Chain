@@ -14,6 +14,8 @@ consensus_authority = false
 
 [features]
 default = []
+# Explicit bounded M14 query admission; both existing observation owners remain unchanged.
+hia-confirmation-query-native = ["trnm-protocol/hia-confirmation-query-native"]
 # Explicit read-only M05 QoS snapshot; queue, seen and authority stay original.
 hia-mempool-qos-native = ["trnm-mempool/hia-mempool-qos-native"]
 # Explicit ordered batch and admission-cache decisions; Node retains M06 and SQL.

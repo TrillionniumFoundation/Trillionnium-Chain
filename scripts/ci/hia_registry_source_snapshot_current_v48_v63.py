@@ -130,8 +130,7 @@ def _absolute_path(value):
     return PurePosixPath(value)
 
 
-def _admit_snapshot(value, policy, *, active_profile="default"):
-    """Validate data against an already verified, complete current authority."""
+def _admit_snapshot_shape(value):
     fields = {"schema", "lock", "cargo_home", "registry_source_root",
               "locked_registry_packages", "active_registry_packages",
               "materialized_registry_packages", "current_registry_sha256",
@@ -139,6 +138,11 @@ def _admit_snapshot(value, policy, *, active_profile="default"):
               "packages", "read_only", "compiled_registry_sources_qualified"}
     require(type(value) is dict and set(value) == fields and value["schema"] == SCHEMA,
             "missing, foreign or historically relabelled current registry snapshot")
+
+
+def _admit_snapshot(value, policy, *, active_profile="default"):
+    """Validate data against an already verified, complete current authority."""
+    _admit_snapshot_shape(value)
     require(active_profile in ("default", "all"), "unreviewed active registry profile")
     active = policy["default_active"] if active_profile == "default" else [row[:3] for row in policy["locked"]]
     require(type(value["locked_registry_packages"]) is int and value["locked_registry_packages"] == 162
@@ -190,6 +194,7 @@ def _admit_snapshot(value, policy, *, active_profile="default"):
 
 def admit_snapshot(value, root=ROOT, *, active_profile="default"):
     """Replay the exact current receipt domain with the genuine V63 authority."""
+    _admit_snapshot_shape(value)
     return _admit_snapshot(value, current_policy(root), active_profile=active_profile)
 
 

@@ -13,6 +13,8 @@ mod canonical_row_reuse_tests;
 pub mod capacity_observation;
 #[cfg(test)]
 mod confirmation_chainwork_tests;
+#[cfg(test)]
+mod confirmation_query_tests;
 pub mod demand_evidence;
 pub mod evaluation_observation;
 pub mod evaluation_round_observation;
@@ -7457,9 +7459,7 @@ impl Node {
         progress: &mut dyn FnMut(u64) -> Result<()>,
     ) -> Result<ConfirmationBatch> {
         use std::collections::BTreeSet;
-        ensure((1..=256).contains(&queries.len()), "CONFIRMATION_LIMIT")?;
-        let unique: BTreeSet<_> = queries.iter().copied().collect();
-        ensure(unique.len() == queries.len(), "DUPLICATE_QUERY")?;
+        trnm_protocol::confirmation_query::validate(queries).map_err(Error::from)?;
         progress(0)?;
         // The growth W1/M06 callback is Sync. Never discard it or silently
         // substitute this legacy non-Sync FnMut callback for its checkpoints.

@@ -57,6 +57,7 @@ SOURCE_HYDRATE_LINE = '          python3 -B scripts/ci/hia_current_inputs_workfl
 PROGRAM_HEAD = "e982b70904538c1a05288a9573e9b429de08ec61"
 # Genuine single-leaf input for the separately identified historical test view.
 LEGACY_SCOPE_COMPONENTS = {'revision': 'ef8b3d4c758e222b0cc156601f94078e5a90ef65', 'tree': 'bf32eda9cc5a185c8bc6ba7a595b228594a102cf', 'path': 'hia/components.json', 'bytes': 1100655, 'sha256': '94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b'}
+LEGACY_SCOPE_NODE = {"revision": "76b1501f93ad219d105696b381bd338289f99e38", "tree": "72d79157c5a88350d69bc604e54365dbc05919a7", "path": "trillionnium/crates/trnm-pon-node/Cargo.toml", "bytes": 5359, "sha256": "218c690ce4c93ae1e28fd1d97e1f069315540394a164cceadc26b53081f11ea3"}
 PROGRAM_TREE = "1cfc22d98da5755ba02611ffc25a6c93de2eb2e8"
 PROGRAM_IDENTITIES = {'.github/workflows/hia-current-profiles-v42.yml': {'bytes': 169240,
                                                     'sha256': '515601e1eeee9dbc39763bcced5573afbe66dfab8fd89dad31b3fdba55e7422d'},
@@ -189,6 +190,18 @@ PROGRAM_REPLACEMENTS['.github/workflows/hia-current-profiles-v42.yml'] = (('test
 PROGRAM_REPLACEMENTS['scripts/ci/hia_current_workflow_v42.py'] += (('test_hia_workflow_source_scope_v42.py', 'test_hia_workflow_source_scope_v42_v63.py', 1), ('        "          bash scripts/project-preflight.sh --audit\\n"\n', '        "          bash scripts/project-preflight.sh --audit\\n"\n        "          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head \\"$EXPECTED_HEAD\\" --output \\"$EVIDENCE/historical-git-source.json\\"\\n"\n', 1))
 
 
+# Every current hosted source gate uses the complete retained-suite adapter.
+PROGRAM_REPLACEMENTS[".github/workflows/hia-current-profiles-v42.yml"] += (
+    ("test_hia_current_execution_scope_v48", "test_hia_current_execution_scope_v48_v63", 3),
+)
+PROGRAM_REPLACEMENTS["scripts/ci/hia_current_workflow_v42.py"] += (
+    ('    "test_hia_current_execution_scope_v48.py",\n',
+     '    "test_hia_current_execution_scope_v48_v63.py",\n', 1),
+)
+SCOPE_CONTROL = "scripts/ci/test_hia_current_execution_scope_v48.py"
+CURRENT_SCOPE_CONTROL = "scripts/ci/test_hia_current_execution_scope_v48_v63.py"
+
+
 def require(condition, message):
     if not condition:
         raise ValueError("Current V48/V63 input route: " + message)
@@ -224,11 +237,19 @@ def current_consumers(raw, workflow=WORKFLOW):
     require(text.count(BIND_PREFLIGHT_LINE) == 2 and HYDRATE_STEP not in text,
             "complete retained-object preparation placement differs")
     text = text.replace(BIND_PREFLIGHT_LINE, BIND_PREFLIGHT_LINE + HYDRATE_STEP)
+    expected = 2 if workflow == DIGEST_WORKFLOW else 0
+    require(text.count(SCOPE_CONTROL) == expected and CURRENT_SCOPE_CONTROL not in text,
+            "the complete original digest scope-control route differs")
+    text = text.replace(SCOPE_CONTROL, CURRENT_SCOPE_CONTROL)
     return text.replace(SPARSE_ANCHOR, SPARSE_ANCHOR + addition).encode("utf-8")
 
 
 def original_consumers(raw, workflow=WORKFLOW):
     text = raw.decode("utf-8")
+    expected = 2 if workflow == DIGEST_WORKFLOW else 0
+    require(text.count(CURRENT_SCOPE_CONTROL) == expected and SCOPE_CONTROL not in text,
+            "the complete current digest scope-control route differs")
+    text = text.replace(CURRENT_SCOPE_CONTROL, SCOPE_CONTROL)
     require(text.count(BIND_PREFLIGHT_LINE + HYDRATE_STEP) == 2
             and text.count(HYDRATE_STEP) == 2,
             "exact retained-object preparation is absent, repeated or moved")
@@ -292,7 +313,7 @@ def original_program(root, name):
 
 
 def historical_git_records():
-    """Preserve all eight original objects and add one exact historical test input."""
+    """Preserve all eight original objects and add both exact historical test inputs."""
     return tuple(
         {"revision": previous.HISTORICAL_HEAD, "tree": previous.HISTORICAL_TREE,
          "path": name, **expected}
@@ -300,7 +321,7 @@ def historical_git_records():
     ) + tuple(
         {"revision": PROGRAM_HEAD, "tree": PROGRAM_TREE, "path": name, **expected}
         for name, expected in PROGRAM_IDENTITIES.items()
-    ) + (dict(LEGACY_SCOPE_COMPONENTS),)
+    ) + (dict(LEGACY_SCOPE_COMPONENTS), dict(LEGACY_SCOPE_NODE))
 
 
 def _materialize_git_records(root, records, *, expected_head, commands=None, objects=None):

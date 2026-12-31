@@ -1,0 +1,46 @@
+{
+  "capture": {
+    "bytes": 1439505,
+    "mode": 420,
+    "sha256": "04afee79e6d6d0a35b7e0fd6f97dc2ff848df0810a836d99475fd5cd98a1e119"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/dev/shm/trnm-v63-merged-features-849732-r1/source/scripts/ci/test_hia_exact_ci_graph_v63_observed.py",
+        "--root",
+        "/dev/shm/trnm-v63-merged-features-849732-r1/source",
+        "--historical-root",
+        "/dev/shm/trnm-v63-merged-features-849732-r1/historical-source",
+        "--cargo-home",
+        "/dev/shm/trnm-v63-merged-features-849732-r1/cargo-home",
+        "--head",
+        "76b1501f93ad219d105696b381bd338289f99e38",
+        "--candidate",
+        "--metadata-output",
+        "/dev/shm/trnm-v63-merged-features-849732-r1/observed-metadata-r3"
+      ],
+      "cwd": "/dev/shm/trnm-v63-merged-features-849732-r1/source",
+      "name": "observed",
+      "returncode": 0,
+      "seconds": 348.7211560230062,
+      "stderr": {
+        "bytes": 5632,
+        "mode": 420,
+        "sha256": "99fc80d1e5d0519b3bced028ae16172dfc13ceb6f5a262cc3296ce7145786d6f"
+      },
+      "stdout": {
+        "bytes": 213,
+        "mode": 420,
+        "sha256": "6e574c892d19b793e7d6b57ee1ef1872358c7dfb5ea93f5e8d6032b6225a0b49"
+      },
+      "timeout_seconds": 900
+    }
+  ],
+  "exact_committed_current_qualified": false,
+  "native_execution_qualified": false,
+  "schema": "trnm.v63.merged-feature-actual-metadata-candidate.v1",
+  "status": "PASS_ORIGINAL_37_AND_SIXTEEN_REAL_METADATA_PRIVATE_CANDIDATE"
+}

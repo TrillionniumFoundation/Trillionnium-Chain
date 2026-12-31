@@ -5,6 +5,9 @@ from __future__ import annotations
 import ast
 import copy
 import inspect
+import os
+import shutil
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -263,6 +266,252 @@ class CurrentRegistryRoutes(unittest.TestCase):
         changed["schema"] = "trnm.hia.original-registry-source-snapshot.v1"
         with self.assertRaises(ValueError):
             joined.registry_domain(changed)
+
+
+class RetainedAuthorityInterval(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.directory = tempfile.TemporaryDirectory(prefix="v63-retained-interval-")
+        cls.addClassCleanup(cls.directory.cleanup)
+        cls.root = Path(cls.directory.name) / "source"
+        cls.root.mkdir()
+        # Independent Git metadata borrows immutable original objects through a read-only alternate.
+        history_git = reader.authority.predecessor.historical.predecessor.git
+        original_objects = Path(history_git(reader.ROOT, "rev-parse", "--git-path", "objects"))
+        if not original_objects.is_absolute():
+            original_objects = reader.ROOT / original_objects
+        original_objects = original_objects.resolve(strict=True)
+        history_git(cls.root, "init", "--quiet")
+        (cls.root / ".git/objects/info/alternates").write_text(str(original_objects) + "\n")
+        names = set(reader.authority.retained_replay_input_digests()) | {
+            reader.authority.AUTHORITY, reader.authority.GRAPHS,
+            reader.authority.HISTORICAL_WORKFLOW,
+        }
+        for name in sorted(names):
+            destination = cls.root / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(reader.ROOT / name, destination)
+
+    def test_complete_physical_domain_includes_the_transitive_v60_archive(self):
+        captured = reader.authority.retained_replay_source_snapshot(self.root)
+        self.assertEqual(len(captured), 81)
+        name = "hia/qualification/current-cargo-graph-v60/normalized-graphs.json.gz"
+        self.assertEqual(captured[name]["identity"]["sha256"],
+                         "4337fda36ee76d11473dd44b6183d168e48922ea3981e4ff7d7744885bc8cbbb")
+        self.assertEqual(captured, reader.authority.retained_replay_source_snapshot(self.root))
+
+    def test_changed_missing_symlinked_and_hardlinked_history_are_refused(self):
+        path = self.root / "hia/qualification/current-cargo-graph-v60/normalized-graphs.json.gz"
+        original = path.read_bytes()
+        mode = path.stat().st_mode & 0o777
+        backup = self.root / "original-v60.fixture"
+        backup.write_bytes(original)
+        try:
+            for mutation in ("bytes", "missing", "symlink", "hardlink"):
+                with self.subTest(mutation=mutation):
+                    path.unlink()
+                    try:
+                        if mutation == "bytes":
+                            path.write_bytes(original + b"\n")
+                        elif mutation == "symlink":
+                            path.symlink_to(backup)
+                        elif mutation == "hardlink":
+                            os.link(backup, path)
+                        with self.assertRaises((ValueError, OSError)):
+                            reader.authority.retained_replay_source_snapshot(self.root)
+                    finally:
+                        if path.exists() or path.is_symlink():
+                            path.unlink()
+                        path.write_bytes(original)
+                        path.chmod(mode)
+        finally:
+            backup.unlink()
+
+    def test_same_bytes_replacement_and_mode_change_do_not_keep_the_interval(self):
+        path = self.root / reader.authority.predecessor.AUTHORITY
+        original, mode = path.read_bytes(), path.stat().st_mode & 0o777
+        before = reader.authority.retained_replay_source_snapshot(self.root)
+        try:
+            path.chmod(mode ^ 0o100)
+            self.assertNotEqual(before, reader.authority.retained_replay_source_snapshot(self.root))
+        finally:
+            path.chmod(mode)
+        before = reader.authority.retained_replay_source_snapshot(self.root)
+        replacement = path.with_name(path.name + ".replacement")
+        replacement.write_bytes(original)
+        replacement.chmod(mode)
+        os.replace(replacement, path)
+        self.assertNotEqual(before, reader.authority.retained_replay_source_snapshot(self.root))
+
+    def test_changed_replay_domain_cannot_omit_or_substitute_inputs(self):
+        original = reader.authority.HISTORICAL_AUTHORITIES
+        for change in ("omit", "substitute", "add"):
+            candidate = dict(original)
+            name = reader.authority.predecessor.AUTHORITY
+            if change == "omit":
+                candidate.pop(name)
+            elif change == "substitute":
+                candidate[name] = "0" * 64
+            else:
+                candidate["unreviewed-history.json"] = "0" * 64
+            with self.subTest(change=change), patch.object(reader.authority, "HISTORICAL_AUTHORITIES", candidate):
+                with self.assertRaisesRegex(ValueError, "physical input domain"):
+                    reader.authority.retained_replay_input_digests()
+
+    def test_every_attempt_still_requires_the_original_cold_authority(self):
+        with patch.object(reader.authority, "retained_authority", side_effect=RuntimeError("cold replay refused")) as cold:
+            for _ in range(2):
+                with self.assertRaisesRegex(RuntimeError, "cold replay refused"):
+                    reader.authority.authority(reader.ROOT)
+            self.assertEqual(cold.call_count, 2)
+
+    def test_actual_authority_refuses_same_byte_history_replacement_during_replay(self):
+        prior = reader.authority.predecessor
+        document = reader.authority.strict_json((self.root / prior.AUTHORITY).read_bytes())
+        graphs = prior._read_graphs(self.root, document)
+        path = self.root / prior.AUTHORITY
+
+        def replace_during_replay(root):
+            self.assertEqual(root, self.root)
+            replacement = path.with_name(path.name + ".during-replay")
+            shutil.copy2(path, replacement)
+            os.replace(replacement, path)
+            return document, graphs
+
+        with patch.object(reader.authority, "retained_authority", side_effect=replace_during_replay):
+            with self.assertRaisesRegex(ValueError, "retained replay physical source interval changed"):
+                reader.authority.authority(self.root)
+
+
+class CurrentReceiptShapeRefusal(unittest.TestCase):
+    def test_invalid_shape_is_refused_without_replaying_history(self):
+        with patch.object(reader, "current_policy", side_effect=AssertionError("unexpected history replay")) as policy:
+            for value in (None, [], {}, {"schema": "historical"}):
+                with self.subTest(value=value), self.assertRaises(ValueError):
+                    reader.admit_snapshot(value)
+            policy.assert_not_called()
+
+    def test_shape_alone_never_admits_a_receipt_or_reuses_a_policy(self):
+        value = {name: None for name in (
+            "schema", "lock", "cargo_home", "registry_source_root",
+            "locked_registry_packages", "active_registry_packages",
+            "materialized_registry_packages", "current_registry_sha256",
+            "active_registry_sha256", "current_registry_authority",
+            "packages", "read_only", "compiled_registry_sources_qualified")}
+        value["schema"] = reader.SCHEMA
+        with patch.object(reader, "current_policy", side_effect=RuntimeError("original policy refused")) as policy:
+            for _ in range(2):
+                with self.assertRaisesRegex(RuntimeError, "original policy refused"):
+                    reader.admit_snapshot(value)
+            self.assertEqual(policy.call_count, 2)
+
+
+
+class RetainedGitAuthorityInterval(unittest.TestCase):
+    def test_complete_git_domain_has_the_original_tree_and_all_exact_blob_modes(self):
+        history = reader.authority.predecessor.historical
+        observed = reader.authority.retained_replay_git_snapshot(reader.ROOT)
+        self.assertEqual(observed["commit"], "56eb81595334cead1980e5efc7a1370cd2175728")
+        self.assertEqual(observed["tree"], "1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6")
+        self.assertEqual(len(observed["entries"]), 69)
+        self.assertEqual(observed["entries"], {
+            name: (row["mode"], "blob", row["git_blob"])
+            for name, row in history.SOURCES.items()
+        })
+
+    def test_git_tree_roster_mode_and_blob_mutations_are_refused(self):
+        history = reader.authority.predecessor.historical
+        query_tree = ("rev-parse", history.HISTORICAL_HEAD + "^{tree}")
+        query_entries = ("ls-tree", "-rz", history.HISTORICAL_HEAD,
+                         "--", *sorted(history.SOURCES))
+        original_git = history.predecessor.git
+        tree = original_git(reader.ROOT, *query_tree)
+        raw = original_git(reader.ROOT, *query_entries, raw=True)
+        rows = raw.split(b"\0")
+        self.assertEqual(rows[-1], b"")
+        self.assertEqual(len(rows), 70)
+        header, name = rows[0].split(b"\t", 1)
+        mode, kind, oid = header.split()
+        changed_mode = (b"100755" if mode == b"100644" else b"100644") + b" " + kind + b" " + oid + b"\t" + name
+        changed_blob = mode + b" " + kind + b" " + b"0" * 40 + b"\t" + name
+        changes = (
+            ("tree", "0" * 40, raw),
+            ("missing", tree, b"\0".join(rows[1:])),
+            ("extra", tree, raw + header + b"\tunreviewed-history-input\0"),
+            ("duplicate", tree, raw + rows[0] + b"\0"),
+            ("mode", tree, b"\0".join([changed_mode, *rows[1:]])),
+            ("blob", tree, b"\0".join([changed_blob, *rows[1:]])),
+        )
+        for mutation, observed_tree, observed_rows in changes:
+            def read_git(root, *args, raw=False):
+                self.assertEqual(root, reader.ROOT)
+                if args == query_tree:
+                    self.assertFalse(raw)
+                    return observed_tree
+                self.assertEqual(args, query_entries)
+                self.assertTrue(raw)
+                return observed_rows
+
+            with self.subTest(mutation=mutation), patch.object(history.predecessor, "git", side_effect=read_git):
+                with self.assertRaisesRegex(ValueError, "retained replay historical Git"):
+                    reader.authority.retained_replay_git_snapshot(reader.ROOT)
+
+    def assert_real_git_refusal_after_cold_replay(self, objects, failed_query):
+        original_cold = reader.authority.retained_authority
+        source_before = reader.authority.retained_replay_source_snapshot(reader.ROOT)
+        environment_before = dict(os.environ)
+        completed = []
+        with patch.dict(os.environ):
+            def cold_then_redirect_objects(root):
+                result = original_cold(root)
+                completed.append(root)
+                os.environ["GIT_OBJECT_DIRECTORY"] = str(objects)
+                os.environ["GIT_ALTERNATE_OBJECT_DIRECTORIES"] = ""
+                return result
+
+            with patch.object(reader.authority, "retained_authority", side_effect=cold_then_redirect_objects):
+                with self.assertRaises(subprocess.CalledProcessError) as caught:
+                    reader.authority.authority(reader.ROOT)
+        self.assertEqual(dict(os.environ), environment_before)
+        self.assertEqual(completed, [reader.ROOT])
+        self.assertEqual(caught.exception.cmd,
+                         ["git", "-C", str(reader.ROOT), "--no-replace-objects", *failed_query])
+        self.assertEqual(reader.authority.retained_replay_source_snapshot(reader.ROOT), source_before)
+
+    def test_actual_authority_refuses_unreadable_git_after_the_original_cold_replay(self):
+        history = reader.authority.predecessor.historical
+        with tempfile.TemporaryDirectory(prefix="v63-empty-history-objects-") as directory:
+            objects = Path(directory) / "objects"
+            objects.mkdir()
+            self.assert_real_git_refusal_after_cold_replay(
+                objects, ("rev-parse", history.HISTORICAL_HEAD + "^{tree}"))
+
+    def test_actual_authority_requires_the_complete_git_tree_after_the_original_cold_replay(self):
+        history = reader.authority.predecessor.historical
+        payloads = [
+            ("commit", history.HISTORICAL_HEAD,
+             history.predecessor.git(reader.ROOT, "cat-file", "commit", history.HISTORICAL_HEAD, raw=True)),
+            ("tree", history.HISTORICAL_TREE,
+             history.predecessor.git(reader.ROOT, "cat-file", "tree", history.HISTORICAL_TREE, raw=True)),
+        ]
+        with tempfile.TemporaryDirectory(prefix="v63-incomplete-history-objects-") as directory:
+            objects = Path(directory) / "objects"
+            objects.mkdir()
+            object_env = {**os.environ, "GIT_NO_REPLACE_OBJECTS": "1", "GIT_NO_LAZY_FETCH": "1",
+                          "GIT_OPTIONAL_LOCKS": "0", "GIT_OBJECT_DIRECTORY": str(objects),
+                          "GIT_ALTERNATE_OBJECT_DIRECTORIES": ""}
+            for kind, expected, raw in payloads:
+                actual = subprocess.check_output(
+                    ["git", "-C", str(reader.ROOT), "--no-replace-objects",
+                     "hash-object", "-w", "-t", kind, "--stdin"],
+                    input=raw, timeout=60, env=object_env).decode().strip()
+                self.assertEqual(actual, expected)
+            with patch.dict(os.environ, object_env, clear=True):
+                self.assertEqual(
+                    history.predecessor.git(reader.ROOT, "rev-parse", history.HISTORICAL_HEAD + "^{tree}"),
+                    history.HISTORICAL_TREE)
+            self.assert_real_git_refusal_after_cold_replay(
+                objects, ("ls-tree", "-rz", history.HISTORICAL_HEAD, "--", *sorted(history.SOURCES)))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,104 @@
+{
+  "files": [
+    {
+      "before": {
+        "bytes": 41209,
+        "git_blob": "8054fd0e40059b5618301f52f9abbc877162e9e4",
+        "mode": 420,
+        "sha256": "1e87e044f00c2761e6f0a55801f1953d0eb4e912d32720f060e94ed4e0af21a5"
+      },
+      "bytes": 62330,
+      "git_blob": "40a11a2ea8e57a35238fc1ca21bb4c0318aec9c2",
+      "mode": 420,
+      "path": "scripts/ci/hia_exact_ci_graph_v63.py",
+      "sha256": "5a446251730ff2f7d82ee7ad2035920246d21ae2b490e08a26414ffaeaf04484"
+    },
+    {
+      "before": {
+        "bytes": 27016,
+        "git_blob": "a3c0b928b36433a52696959960486c204ad26947",
+        "mode": 420,
+        "sha256": "c791c8b70afb592ae6a7d22e08d671bf4e84c1ce0d2fd3b53d854dd637511a0e"
+      },
+      "bytes": 35713,
+      "git_blob": "a7eaef35eff4861ae2dcccdac42ce98fe283a94c",
+      "mode": 420,
+      "path": "scripts/ci/test_hia_exact_ci_graph_v63.py",
+      "sha256": "ac8938cec32dc3992681d4172bfdb29f5e8bda708ae61c0acf2fe00469762378"
+    },
+    {
+      "before": {
+        "bytes": 51836,
+        "git_blob": "d1a688e56ac8d881259bf285247aadca4d6260e1",
+        "mode": 420,
+        "sha256": "d70c90926e9a97d0b628b6f6ce1feda11735c070bb6854681da92b7b078a66ae"
+      },
+      "bytes": 55186,
+      "git_blob": "549928fe6ea81f08de09eab94781edd023772724",
+      "mode": 420,
+      "path": "scripts/ci/test_hia_exact_ci_graph_v63_observed.py",
+      "sha256": "147b4d3d05649f719c22893fd0943ea41cf54e157df32139a0608f9c8e953a79"
+    },
+    {
+      "before": {
+        "bytes": 12968,
+        "git_blob": "520152be908c5bf3a0f8380a48122b2be6dfdf0e",
+        "mode": 420,
+        "sha256": "997b93fa4b4373f1cbb2c576e92478b1289618cc1279d36beefdb1f601a671b9"
+      },
+      "bytes": 12969,
+      "git_blob": "e173cf491552e338365f561662b447c4a36bc936",
+      "mode": 420,
+      "path": "scripts/ci/hia_current_cargo_graph_v48_v63.py",
+      "sha256": "6f4324bb2b90a00d788f94d680157c5e268d7635cd7c7999539df9a374f75019"
+    },
+    {
+      "before": {
+        "bytes": 31276,
+        "git_blob": "c41a33b6e7bbfdab65f8b8e165cb08d3f8df3c02",
+        "mode": 420,
+        "sha256": "319d105e713051f900fa47d396163edc3f5458a4c915dc6b4fce1903aa26050b"
+      },
+      "bytes": 32140,
+      "git_blob": "5165da344d8918077218eee4cec57e6f61328a0c",
+      "mode": 420,
+      "path": "scripts/ci/test_hia_current_cargo_graph_v48_v63.py",
+      "sha256": "a242fc833496efebcacc3e0932004e3b5fc7c90e8622de2672733c6d52f26953"
+    },
+    {
+      "before": {
+        "bytes": 8869,
+        "git_blob": "4c361bf5b9813ef3f0dedd32527247d851fdeeb3",
+        "mode": 420,
+        "sha256": "a99e8a9a05b6abf5a99e043faa555e54cd62ded28e6119b34d064c5e3480e953"
+      },
+      "bytes": 10774,
+      "git_blob": "4dc625e494b97b4a421f1c4fe9077a7da75b2ba4",
+      "mode": 420,
+      "path": ".github/workflows/hia-current-cargo-graph-v56.yml",
+      "sha256": "236af991c8cec027c838b53c44c718be450bc97677953c756bf56991614f5360"
+    },
+    {
+      "before": {
+        "bytes": 7891,
+        "git_blob": "a8f9dcbc8bfee7577d46ba8ddc87d9221ae2d310",
+        "mode": 420,
+        "sha256": "58856cc93eeb7f86a7463c166e5b8733371d3afc12d7b3e75bb3635734588487"
+      },
+      "bytes": 8268,
+      "git_blob": "994a18db0723b7e050496fde0315dc2efebaa386",
+      "mode": 420,
+      "path": ".github/workflows/hia-current-cargo-graph-v63.yml",
+      "sha256": "47c52f3eae4210572e91a56d0bf2972d990006de60b114be3a44c2ea6dc2669e"
+    }
+  ],
+  "final_authority_outputs_installed": false,
+  "original_method_rosters_preserved": true,
+  "schema": "trnm.v63-merged-feature-static-candidate.v1",
+  "scope_transition": {
+    "current_files": 7,
+    "prior_files": 5,
+    "reason": "exact bound current publisher inputs were absent from reusable checkout and dispatch triggers"
+  },
+  "status": "DRAFT_ACTUAL_METADATA_PENDING"
+}

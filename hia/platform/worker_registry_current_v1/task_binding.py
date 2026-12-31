@@ -15,10 +15,10 @@ from . import derive, source_history as registry
 ROOT = Path(__file__).resolve().parents[3]
 SELF = registry.HERE + "task_binding.py"
 ORIGINAL = "hia/platform/worker_task_lock_aarch64_v1/wide_path_binding.py"
-FIXTURE = registry.HERE + "task-receipt-fixture-v1.json"
+FIXTURE = registry.HERE + "task-receipt-fixture-v2.json"
 COMPONENT = "hia/components.json"
-CURRENT_REFERENCE_BODY_SHA256 = "4ab531af69b8fa61012b1423698ab654f9260fb9c414c30ce35638c8f4986129"
-CURRENT_RECEIPT_BODY_SHA256 = "ced765574d460be178844ab702209aa9573d8c5a10131200e0219ed823d567a7"
+CURRENT_REFERENCE_BODY_SHA256 = "5106159a02ed13a674187cb02684cd0bfa268641267213d1e3f5c43f286f3b29"
+CURRENT_RECEIPT_BODY_SHA256 = "003f516e60bc7eefb0c81f805a915806006311b39470f974c1d14826c4ee62f3"
 LOADED = Path(__file__).read_bytes()
 entry = original.entry
 need, identity, read, encoded = registry.need, registry.identity, registry.read, registry.encoded

@@ -1,0 +1,174 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_confirmation_query_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  n:usize = buffer.len(i)
+  header:usize = const() {"value":16}
+  enough:bool = compare.ge(n,header)
+  branch enough header_check(i,o,n) malformed()
+block header_check(hi:readbuf,ho:mutbuf,hn:usize)
+  h0:usize = const() {"value":0}
+  h4:usize = const() {"value":4}
+  h8:usize = const() {"value":8}
+  magic:u64 = call(hi,h0,h4) {"function":"cq_read"}
+  reserved:u64 = call(hi,h4,h4) {"function":"cq_read"}
+  count:u64 = call(hi,h8,h8) {"function":"cq_read"}
+  magic_expected:u64 = const() {"value":826429763}
+  zero:u64 = const() {"value":0}
+  magic_ok:bool = compare.eq(magic,magic_expected)
+  reserved_ok:bool = compare.eq(reserved,zero)
+  header_ok:bool = bool.and(magic_ok,reserved_ok)
+  branch header_ok count_check(hi,ho,hn,count) malformed()
+block count_check(ci:readbuf,co:mutbuf,cn:usize,cc:u64)
+  minimum:u64 = const() {"value":1}
+  maximum:u64 = const() {"value":256}
+  low:bool = compare.ge(cc,minimum)
+  high:bool = compare.le(cc,maximum)
+  bounded:bool = bool.and(low,high)
+  branch bounded valid_shape(ci,co,cn,cc) limit_shape(co,cn)
+block limit_shape(lo:mutbuf,ln:usize)
+  lh:usize = const() {"value":16}
+  exact_limit:bool = compare.eq(ln,lh)
+  branch exact_limit limit_capacity(lo) malformed()
+block limit_capacity(lc:mutbuf)
+  lc_len:usize = buffer.len(lc)
+  lc_need:usize = const() {"value":8}
+  lc_ok:bool = compare.ge(lc_len,lc_need)
+  branch lc_ok limited(lc) short()
+block limited(lm:mutbuf)
+  limit_code:u64 = const() {"value":1}
+  limit_result:u32 = call(lm,limit_code) {"function":"cq_write"}
+  ret(limit_result)
+block valid_shape(vi:readbuf,vo:mutbuf,vn:usize,vc:u64)
+  count_size:usize = int.cast(vc) {"mode":"wrap"}
+  width:usize = const() {"value":64}
+  fixed:usize = const() {"value":16}
+  body:usize = int.mul.wrap(count_size,width)
+  expected:usize = int.add.wrap(fixed,body)
+  exact:bool = compare.eq(vn,expected)
+  branch exact valid_capacity(vi,vo,count_size) malformed()
+block valid_capacity(pi:readbuf,po:mutbuf,pc:usize)
+  out_len:usize = buffer.len(po)
+  out_need:usize = const() {"value":8}
+  out_ok:bool = compare.ge(out_len,out_need)
+  branch out_ok decide(pi,po,pc) short()
+block decide(di:readbuf,do:mutbuf,dc:usize)
+  code:u64 = call(di,dc) {"function":"cq_decide"}
+  result:u32 = call(do,code) {"function":"cq_write"}
+  ret(result)
+block malformed()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+block short()
+  small:u32 = const() {"value":4294967294}
+  ret(small)
+end
+
+fn cq_decide(i:readbuf,count:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,count:usize)
+  first:usize = const() {"value":1}
+  jump outer(i,count,first)
+block outer(oi:readbuf,on:usize,oa:usize)
+  has_more:bool = compare.lt(oa,on)
+  branch has_more inner_start(oi,on,oa) accepted()
+block inner_start(si:readbuf,sn:usize,sa:usize)
+  sj:usize = const() {"value":0}
+  jump inner(si,sn,sa,sj)
+block inner(ii:readbuf,ic:usize,ia:usize,ib:usize)
+  prior:bool = compare.lt(ib,ia)
+  branch prior compare_pair(ii,ic,ia,ib) next_outer(ii,ic,ia)
+block compare_pair(pi:readbuf,pn:usize,pa:usize,pb:usize)
+  width:usize = const() {"value":64}
+  header:usize = const() {"value":16}
+  a_body:usize = int.mul.wrap(pa,width)
+  b_body:usize = int.mul.wrap(pb,width)
+  a_at:usize = int.add.wrap(header,a_body)
+  b_at:usize = int.add.wrap(header,b_body)
+  equal:bool = call(pi,a_at,b_at) {"function":"cq_equal"}
+  branch equal duplicate() next_inner(pi,pn,pa,pb)
+block next_inner(ni:readbuf,nn:usize,na:usize,nb:usize)
+  increment:usize = const() {"value":1}
+  next_b:usize = int.add.wrap(nb,increment)
+  jump inner(ni,nn,na,next_b)
+block next_outer(xi:readbuf,xn:usize,xa:usize)
+  advance:usize = const() {"value":1}
+  next_a:usize = int.add.wrap(xa,advance)
+  jump outer(xi,xn,next_a)
+block accepted()
+  ok:u64 = const() {"value":0}
+  ret(ok)
+block duplicate()
+  repeated:u64 = const() {"value":2}
+  ret(repeated)
+end
+
+fn cq_equal(i:readbuf,a:usize,b:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,a:usize,b:usize)
+  zero:usize = const() {"value":0}
+  jump byte(i,a,b,zero)
+block byte(bi:readbuf,ba:usize,bb:usize,bk:usize)
+  ap:usize = int.add.wrap(ba,bk)
+  bp:usize = int.add.wrap(bb,bk)
+  av:u8 = buffer.load(bi,ap)
+  bv:u8 = buffer.load(bi,bp)
+  same:bool = compare.eq(av,bv)
+  branch same advance(bi,ba,bb,bk) unequal()
+block advance(ai:readbuf,aa:usize,ab:usize,ak:usize)
+  one:usize = const() {"value":1}
+  width:usize = const() {"value":64}
+  next:usize = int.add.wrap(ak,one)
+  finished:bool = compare.eq(next,width)
+  branch finished equal() byte(ai,aa,ab,next)
+block equal()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block unequal()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn cq_read(i:readbuf,at:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,width:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  jump byte(i,at,width,zero,one)
+block byte(bi:readbuf,ba:usize,bw:usize,bv:u64,bm:u64)
+  octet:u8 = buffer.load(bi,ba)
+  value:u64 = int.cast(octet) {"mode":"wrap"}
+  part:u64 = int.mul.wrap(value,bm)
+  next:u64 = int.add.wrap(bv,part)
+  single:usize = const() {"value":1}
+  remaining:usize = int.sub.wrap(bw,single)
+  finished:bool = compare.eq(bw,single)
+  branch finished done(next) again(bi,ba,remaining,next,bm)
+block again(ai:readbuf,aa:usize,aw:usize,av:u64,am:u64)
+  step:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,step)
+  multiplier:u64 = int.mul.wrap(am,base)
+  jump byte(ai,after,aw,av,multiplier)
+block done(result:u64)
+  ret(result)
+end
+
+fn cq_write(o:mutbuf,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,value:u64)
+  at:usize = const() {"value":0}
+  width:usize = const() {"value":8}
+  jump byte(o,at,value,width)
+block byte(bo:mutbuf,ba:usize,bv:u64,bw:usize)
+  octet:u8 = int.cast(bv) {"mode":"wrap"}
+  _ = buffer.store(bo,ba,octet)
+  single:usize = const() {"value":1}
+  finished:bool = compare.eq(bw,single)
+  branch finished done() again(bo,ba,bv,bw)
+block again(ao:mutbuf,aa:usize,av:u64,aw:usize)
+  one:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,one)
+  rest:u64 = int.div.checked(av,base)
+  remaining:usize = int.sub.wrap(aw,one)
+  jump byte(ao,after,rest,remaining)
+block done()
+  success:u32 = const() {"value":0}
+  ret(success)
+end

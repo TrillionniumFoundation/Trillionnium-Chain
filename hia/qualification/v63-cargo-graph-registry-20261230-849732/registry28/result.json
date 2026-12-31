@@ -1,0 +1,100 @@
+{
+  "Graph7_included": false,
+  "base": "76b1501f93ad219d105696b381bd338289f99e38",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/trnm-native-registry28-rog-849732-r1/checkout/source",
+      "returncode": 0,
+      "seconds": 0.06376265099970624,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 163,
+        "sha256": "c9e64f0f366a419b2cde6e6bdf7df2f7ff8f1ac5048952c0f8c50f9e5b9c4f10"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/trnm-native-registry28-rog-849732-r1/checkout/source",
+      "returncode": 0,
+      "seconds": 0.06388530001277104,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 163,
+        "sha256": "c9e64f0f366a419b2cde6e6bdf7df2f7ff8f1ac5048952c0f8c50f9e5b9c4f10"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_registry_source_snapshot_current_v48_v63.py",
+        "-v"
+      ],
+      "cwd": "/home/qian-qi/trnm-native-registry28-rog-849732-r1/checkout/source",
+      "returncode": 0,
+      "seconds": 71.3997163810127,
+      "stderr": {
+        "bytes": 5580,
+        "sha256": "a98b183e9422de6e9ae2ae28ef1351fb62f5d6666ac90cd4a1b28a4b997b52ca"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    }
+  ],
+  "committed_qualified": false,
+  "complete_source_and_git_interval_unchanged": true,
+  "errors": 0,
+  "failures": 0,
+  "files": {
+    "scripts/ci/hia_exact_ci_graph_v63.py": {
+      "bytes": 45184,
+      "mode": "0644",
+      "sha256": "185c8bb2a42453f0f6491678ffe9c69210f61805ad0aedf7fbab6c1283385a9c"
+    },
+    "scripts/ci/hia_registry_source_snapshot_current_v48_v63.py": {
+      "bytes": 14252,
+      "mode": "0644",
+      "sha256": "e8f3808a91e6a8f25830ec61d5925bd06b7b5d337fb1c92f25ce9ba800870fbe"
+    },
+    "scripts/ci/test_hia_registry_source_snapshot_current_v48_v63.py": {
+      "bytes": 28676,
+      "mode": "0644",
+      "sha256": "28cae3cdd5c01c848edcfe45fbd2a8ac3309117db95fd1496096deca1502f1ca"
+    }
+  },
+  "merged_nine_files_qualified": false,
+  "native_qualified": false,
+  "original24_receipt_preserved": true,
+  "original_private_baseline": "/home/qian-qi/trnm-root-849732-transfer-r1/registry-authority-optim-r1/source-view-r2/source",
+  "original_private_r1_source_and_git_unchanged": true,
+  "other_private_baseline_overlays_retained": true,
+  "root_full_source_and_git_observation_unchanged": true,
+  "root_integration_modified": false,
+  "schema": "trnm.registry28.actual-rog-private-r1-plus-three-file.v1",
+  "skipped": 0,
+  "status": "PASS_ORIGINAL28_WITHIN_180_SECONDS_ROG_PRIVATE_R1_PLUS_THREE_FILE_R2_ONLY",
+  "tests_run": 28
+}

@@ -22467,3 +22467,80 @@ the complete fifty-one controls, all thirty-one native contexts and their
 independent join. Prior source observations do not satisfy these current
 native obligations. The nine whole-chain gates, retained-package count,
 production-activation flag and retirement conditions stay unchanged.
+
+
+### 2026-12-30 ordinary Oracle decisions and M14 confirmation queries
+
+The published parent `76b1501f93ad219d105696b381bd338289f99e38` passed
+463 source-control methods, 32 actual Cargo metadata commands, 480 ordinary
+Oracle ID Rust tests, four strict Clippy profiles, the original 51 Worker
+publication controls, 20 Node publication controls and workspace formatting.
+The [parent delivery](../../hia/qualification/current-76b1501-20261230-849732/README.md)
+retains the exact committed observations and verified non-force GitHub push.
+
+The next implementation integrates ordinary Oracle policy, snapshot guards
+and deviation selection with the ID consumer. Its private qualified source
+passed 4,016 Rust tests and 24 scalar tests, 32 strict Clippy profiles and
+retained 64 Cargo executables plus four scalar executables. All four original
+Oracle publishers subsequently passed on the merged physical source, retaining
+the exact qualified machine archives and binding the merged registration and
+builder inputs. The [Oracle delivery](../../hia/qualification/oracle-policy-snapshot-deviation-20261230-849732/README.md)
+keeps private-source qualification separate from merged-source publication;
+complete combined-source qualification remains required.
+
+The M14 confirmation-query component is selected explicitly through protocol
+and ordinary Node features. Its private source passed 35 default and 36
+selected methods, 1,924 native ABI cases, four strict Clippy runs, 13 profile
+refusals, two real configuration compile-error cases and nine installer
+controls. All 112 commands, 224 raw streams, ten Cargo executables and eight
+build-script executables are retained. On merged Root, the original producer
+installed and verified only its two declared outputs; all 21 inputs and the
+Git state stayed unchanged. The [M14 delivery](../../hia/qualification/m14-confirmation-query-20261230-849732/README.md)
+records those distinct source intervals and the original registration controls.
+
+The current Cargo repair binds the actual Oracle and Protocol build targets,
+complete selected source closure and original execution workflows. Eight
+locked/offline metadata commands passed on the merged Root source. The
+result binds 34 Cargo documents, 484 targets, 24 README paths and 146
+supplemental inputs, for 688 distinct current paths. Its two data files and
+two exact reader declarations were independently checked and installed;
+all unrelated physical sources and Git state stayed unchanged. The four
+ordinary Worker outputs were rebuilt by the original two publishers before
+this generation and passed both complete readers.
+
+The registry repair preserves the original policy replay while checking
+all 69 retained historical inputs against their actual Git blobs and modes.
+Its independent three-file ROG qualification passed all 28 methods in
+71.3997 seconds under the original 180-second budget. The earlier local
+timeout and bounded diagnostic remain recorded. The
+[Cargo and registry records](../../hia/qualification/v63-cargo-graph-registry-20261230-849732/README.md)
+separate the private registry qualification and merged graph generation from
+subsequent committed-source controls.
+
+The published parent's ordinary durable Node workflow completed its original
+27 commands in 8,184.84 seconds. The complete hosted artifact was downloaded
+and independently read: 3,137 members, all command streams, 600 retained
+executable records and the complete selected native code bindings. Its Rust
+summaries record 5,202 passed, zero failed, 148 ignored and 9,576 filtered
+executions. The default and selected CLI binaries retained the expected
+native symbol and machine-code distinction. This observation covers the
+original ordinary Node profile at 76b1501; the extended profile keeps its
+separate obligation. The earlier AI-host disk-quota failure and desktop
+test timeout remain preserved as their original outcomes.
+
+At that same published parent, native group B completed its requested
+contexts and common readback. Groups A, C, D and E failed at the original
+registry time limit before completing their native work. Their source
+repair therefore proceeds through the original five groups and independent
+join on the next committed source; one group supplies no complete matrix
+acceptance.
+
+The current Worker successor retains both historical source transitions,
+all original producer and reader contracts, and its finite current registry
+binding. Combined-source continuation requires the complete Oracle and M14
+qualification, all eighteen x64 and nine physical ARM producer groups,
+six fresh Node publications and their complete current product gate,
+original committed Cargo and source controls, and all thirty-one native
+contexts with their independent join. The nine whole-chain gates,
+Rust-package retirement conditions and production activation retain their
+existing acceptance requirements.

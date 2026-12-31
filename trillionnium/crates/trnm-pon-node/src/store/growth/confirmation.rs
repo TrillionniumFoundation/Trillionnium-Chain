@@ -125,9 +125,7 @@ impl Node {
         observed_now: u64,
         progress: &(impl Fn(GrowthProgress) -> Result<()> + Sync),
     ) -> Result<ConfirmationBatch> {
-        ensure((1..=256).contains(&queries.len()), "CONFIRMATION_LIMIT")?;
-        let unique: BTreeSet<_> = queries.iter().copied().collect();
-        ensure(unique.len() == queries.len(), "DUPLICATE_QUERY")?;
+        trnm_protocol::confirmation_query::validate(queries).map_err(Error::from)?;
         progress(GrowthProgress::BeforeObservation)?;
         self.growth_guard()?;
         self.ready()?;

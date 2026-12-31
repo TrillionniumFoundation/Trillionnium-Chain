@@ -1,0 +1,151 @@
+{
+  "actual_merged_root_eight_metadata_generation_passed": true,
+  "combined_final_source_qualified": false,
+  "complete_native_matrix_qualified": false,
+  "count": 25,
+  "files": {
+    "README.md": {
+      "bytes": 4811,
+      "mode": 420,
+      "sha256": "cc0b248bf7309656344179df2ab8198e6ff9450d137154d1867ab121c14c9d06"
+    },
+    "graph688-dependency-domain.json": {
+      "bytes": 83465,
+      "mode": 420,
+      "sha256": "e46a7dab43506c0313a71f81e930e04ce01053ea064ed701fd586fc92815a3d8"
+    },
+    "graph7/actual-eight-summary-r2.json": {
+      "bytes": 21814,
+      "mode": 420,
+      "sha256": "529e637d12301c4e2568ac3455a814af3abb043c97d5e83430dd4f54b153d212"
+    },
+    "graph7/actual-observed-result-r3.json": {
+      "bytes": 1546,
+      "mode": 420,
+      "sha256": "de9f361756028f4b66e1d9ec20717d8b2f5c4aa2548f35c20a12c4859cca05a2"
+    },
+    "graph7/actual-observed-stderr-r3.raw": {
+      "bytes": 5632,
+      "mode": 420,
+      "sha256": "99fc80d1e5d0519b3bced028ae16172dfc13ceb6f5a262cc3296ce7145786d6f"
+    },
+    "graph7/change-seven-r3.patch.gz": {
+      "bytes": 11212,
+      "mode": 420,
+      "sha256": "8997043bb6218bccc152bc16e64b452dd4a027e6a89776471f0f881968f6c638"
+    },
+    "graph7/seven-file-before-after-r3.json": {
+      "bytes": 3783,
+      "mode": 420,
+      "sha256": "14f3275153af45d21bd1e2c9a78387e3ee4777c5cb2f2e81fec08d9b4e1f74ae"
+    },
+    "graph7/source-closure-analysis.json": {
+      "bytes": 107754,
+      "mode": 420,
+      "sha256": "bf1b7bee4b4fba8ee58e4d5eaa9de9f83cae00417feefd508b75c417c5ccdcf2"
+    },
+    "graph7/structural-proof-seven-r3.json": {
+      "bytes": 23245,
+      "mode": 420,
+      "sha256": "ab68f50ea99d2177ee5dc987612d6ff70cacda8bbff8b37289d300a1015c9d54"
+    },
+    "graph7/worker-six-domain-actual-r1.json": {
+      "bytes": 1277,
+      "mode": 420,
+      "sha256": "5d842c83ce1ba318d2c5bcf18093e47c490a9a23761151ae2e2fdaa69790d53d"
+    },
+    "graph7/workflow-closure-missing.json": {
+      "bytes": 4390,
+      "mode": 420,
+      "sha256": "e945cc02f9df7ba4490ab17d99c869404bc3cf476570a5821890504a494f39e2"
+    },
+    "graph7/workflow-closure-proof-r3.json": {
+      "bytes": 7106,
+      "mode": 420,
+      "sha256": "15ee86e1adfcd32f552423ceab8bf2604f1bfc44b02e686c461fe74492214012"
+    },
+    "merged-root-generation/rebind-manifest.json": {
+      "bytes": 2985,
+      "mode": 420,
+      "sha256": "9de83680378c980d581e3e79e0c1bb7f5f2319bad559bdbd9654180ad91bad3c"
+    },
+    "merged-root-generation/result.json": {
+      "bytes": 2656,
+      "mode": 420,
+      "sha256": "d0e63422fb21ced71299823d1643ecb9e5596e3c462240892f9a1a2562627730"
+    },
+    "registry28/commands/registry28/command.json": {
+      "bytes": 537,
+      "mode": 420,
+      "sha256": "e535218327fd117bfb73f33608bb5d02ce51fbe7129dc03f4b17dbd8c87d341b"
+    },
+    "registry28/commands/registry28/stderr.raw": {
+      "bytes": 5580,
+      "mode": 420,
+      "sha256": "a98b183e9422de6e9ae2ae28ef1351fb62f5d6666ac90cd4a1b28a4b997b52ca"
+    },
+    "registry28/exact-three-candidate.patch.gz": {
+      "bytes": 3024,
+      "mode": 420,
+      "sha256": "211fa8a9987b226b036a2224781cf881f5dcc1238db5a1c4f0757f98859034ce"
+    },
+    "registry28/execution-driver.py.txt": {
+      "bytes": 10276,
+      "mode": 420,
+      "sha256": "f7ad672e97931c0fd6631519926a7e86a71a6577d43a05b99fb1b26a6039b224"
+    },
+    "registry28/local-180s-failure.json": {
+      "bytes": 3195,
+      "mode": 420,
+      "sha256": "09b917b84a25f3d7feb2a859ae971c1598bc21b514e6cd4a1017e7c605da0b85"
+    },
+    "registry28/local-180s-stderr.raw": {
+      "bytes": 320,
+      "mode": 420,
+      "sha256": "708095fd82406d680cc0a81260a3fb3fa0b990f6e96f22c56060d39018dd2c59"
+    },
+    "registry28/local-bounded-diagnostic/git-trace2.jsonl": {
+      "bytes": 36692,
+      "mode": 420,
+      "sha256": "19504378e71a71be4ecf0a94c070d3af4957a2c563af97200c0c08eb8431667a"
+    },
+    "registry28/local-bounded-diagnostic/stderr.raw": {
+      "bytes": 12741,
+      "mode": 420,
+      "sha256": "bf50e5416e38c1d87f517642a4ecd37633c3ac41aea13da5522ba2214f421e63"
+    },
+    "registry28/local-bounded-diagnostic/summary.json": {
+      "bytes": 1807,
+      "mode": 420,
+      "sha256": "4da7ead2a306cd598e23113d7c5e5531c1c603587f5b9195a30484bb486334db"
+    },
+    "registry28/result.json": {
+      "bytes": 3237,
+      "mode": 420,
+      "sha256": "d5463daae47f5f333352d391d2b1a86860eace7ddb4b98753743e15765e69f41"
+    },
+    "registry28/runtime-environment.json": {
+      "bytes": 327,
+      "mode": 420,
+      "sha256": "0453457cccbc9055ec970ca1789aee3a88af4f26ac9b794608149485be2a7dbe"
+    }
+  },
+  "schema": "trnm.v63-graph-and-registry-compact-evidence.v2",
+  "serialization_transforms": {
+    "graph7/actual-eight-summary-r2.json": {
+      "operation": "remove_exactly_one_redundant_terminal_LF",
+      "original": {
+        "bytes": 21815,
+        "mode": 420,
+        "sha256": "cb86129648f47de7e25db24604d60aeafadb728369fdd9cfd8acf5f41d4b2db6"
+      },
+      "original_complete_bytes_preserved_at": "/home/qian-qi/trnm-root-849732-transfer-r1/compact-summary-eof-normalization-r1/before/hia/qualification/v63-cargo-graph-registry-20261230-849732/graph7/actual-eight-summary-r2.json",
+      "parsed_json_data_unchanged": true,
+      "stored": {
+        "bytes": 21814,
+        "mode": 420,
+        "sha256": "529e637d12301c4e2568ac3455a814af3abb043c97d5e83430dd4f54b153d212"
+      }
+    }
+  }
+}

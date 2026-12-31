@@ -5172,6 +5172,101 @@
         "trillionnium/crates/trnm-oracle/src/id_hia.rs",
         "trillionnium/crates/trnm-oracle/src/lib.rs"
       ]
+    },
+    {
+      "id": "oracle/policy-callable-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Opt-in Linux x86-64 OraclePolicy scalar validation through a four-word HIA callable. Native code preserves the original first-error order for minimum source count, full-width u64 maximum staleness, deviation in basis points, maximum update rate and the count/rate relation; the three original u32 fields are widened exactly and foreign-width words are refused. Rust retains typed fields, ABI selection and exact OracleError construction without a selected policy fallback. Checked/release policy-only and combined ID/policy ordinary profiles retain the original tests, strict Clippy, complete actual executable code binding and loader refusals. This finite policy decision does not qualify the remaining Oracle state, storage, Node, cross-target execution, whole-chain completion, package retirement or production activation.",
+      "sources": [
+        "hia/platform/oracle_policy_callable_v1/entry.hepta"
+      ],
+      "tests": [
+        "hia/platform/oracle_policy_callable_v1/CONTRACT.md",
+        "hia/platform/oracle_policy_callable_v1/static_build.py",
+        "hia/platform/oracle_policy_consumer_v1/CONTRACT.md",
+        "hia/platform/oracle_policy_consumer_v1/publish.py",
+        "hia/platform/oracle_policy_consumer_v1/qualify.py",
+        "hia/tests/rust_oracle_policy_callable.rs",
+        "hia/tests/test_oracle_policy_callable.py",
+        "hia/tests/test_oracle_policy_consumer.py",
+        "hia/tests/test_migration_external_oracle_policy_witness_paths.py",
+        "trillionnium/crates/trnm-oracle/Cargo.toml",
+        "trillionnium/crates/trnm-oracle/build.rs",
+        "trillionnium/crates/trnm-oracle/policy_build.rs",
+        "trillionnium/crates/trnm-oracle/src/policy_hia.rs",
+        "trillionnium/crates/trnm-oracle/src/lib.rs"
+      ]
+    },
+    {
+      "id": "oracle/snapshot-guards-callable-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Explicit Linux x86-64 snapshot window, timestamp freshness, sample-count, quorum and update-rate guards through a four-word selfhost HIA callable. The ordinary constructor and policy entry retain canonical IDs, source ordering, hash validation, deviation checks and original first-error ordering. Quorum compares the complete source-count word while error payloads retain the original u32 cast. Qualification covers exact native code, all ordinary tests, explicit feature/profile selection, typed errors and source-bound loader refusals. Package retirement and whole-chain activation remain separate gates.",
+      "sources": [
+        "hia/platform/oracle_snapshot_guards_callable_v1/entry.hepta"
+      ],
+      "tests": [
+        "hia/platform/oracle_snapshot_guards_callable_v1/CONTRACT.md",
+        "hia/platform/oracle_snapshot_guards_callable_v1/static_build.py",
+        "hia/platform/oracle_snapshot_guards_consumer_v1/CONTRACT.md",
+        "hia/platform/oracle_snapshot_guards_consumer_v1/publish.py",
+        "hia/platform/oracle_snapshot_guards_consumer_v1/qualify.py",
+        "hia/tests/rust_oracle_snapshot_guards_callable.rs",
+        "hia/tests/test_oracle_snapshot_guards_callable.py",
+        "hia/tests/test_oracle_snapshot_guards_consumer.py",
+        "hia/tests/test_migration_external_oracle_snapshot_witness_paths.py",
+        "trillionnium/crates/trnm-oracle/Cargo.toml",
+        "trillionnium/crates/trnm-oracle/build.rs",
+        "trillionnium/crates/trnm-oracle/snapshot_build.rs",
+        "trillionnium/crates/trnm-oracle/src/snapshot_hia.rs",
+        "trillionnium/crates/trnm-oracle/src/lib.rs"
+      ]
+    },
+    {
+      "id": "oracle/deviation-callable-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Explicit Linux x86-64 signed 128-bit deviation and inclusive positive threshold decisions through a five-word selfhost HIA callable. The native scalar preserves the original saturating multiplication before unsigned division, floor and cap, signed extreme values, zero baseline and full u32 boundary operands. Ordinary snapshot policy and observed reports select the same native operations while retaining original error ordering. Qualification requires actual linked machine code, complete ordinary tests, independent ID, policy and snapshot selections and source-bound loader refusals.",
+      "sources": [
+        "hia/platform/oracle_deviation_callable_v1/entry.hepta"
+      ],
+      "tests": [
+        "hia/platform/oracle_deviation_callable_v1/CONTRACT.md",
+        "hia/platform/oracle_deviation_callable_v1/static_build.py",
+        "hia/platform/oracle_deviation_consumer_v1/CONTRACT.md",
+        "hia/platform/oracle_deviation_consumer_v1/publish.py",
+        "hia/platform/oracle_deviation_consumer_v1/qualify.py",
+        "hia/tests/rust_oracle_deviation_callable.rs",
+        "hia/tests/test_oracle_deviation_callable.py",
+        "hia/tests/test_oracle_deviation_consumer.py",
+        "hia/tests/test_migration_external_oracle_deviation_witness_paths.py",
+        "trillionnium/crates/trnm-oracle/Cargo.toml",
+        "trillionnium/crates/trnm-oracle/build.rs",
+        "trillionnium/crates/trnm-oracle/deviation_build.rs",
+        "trillionnium/crates/trnm-oracle/src/deviation_hia.rs",
+        "trillionnium/crates/trnm-oracle/src/lib.rs"
+      ]
+    },
+    {
+      "id": "node/confirmation-query-admission-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Bounded count 1..256 and exact 64-byte transaction/block pair uniqueness before the two retained Node confirmation owners read SQL or invoke progress. Explicit feature plus selfhost profile selects the source-bound x86_64 native ABI. All other owner behavior and the original Rust reference remain retained; this is not full M14 ownership, whole-Node qualification, other-target qualification or production activation.",
+      "sources": [
+        "hia/platform/confirmation_query_v1/query.hepta"
+      ],
+      "tests": [
+        "hia/platform/confirmation_query_v1/CONTRACT.md",
+        "hia/platform/confirmation_query_v1/build_static.py",
+        "hia/platform/confirmation_query_v1/native_abi_controls.py",
+        "hia/platform/confirmation_query_v1/qualify.py",
+        "trillionnium/crates/trnm-pon-node/src/store/confirmation_query_tests.rs",
+        "trillionnium/crates/trnm-protocol/build.rs",
+        "trillionnium/crates/trnm-protocol/src/confirmation_query/mod.rs",
+        "trillionnium/crates/trnm-protocol/src/confirmation_query/selected.rs",
+        "trillionnium/crates/trnm-protocol/src/confirmation_query/tests.rs"
+      ]
     }
   ],
   "production_activation": false,

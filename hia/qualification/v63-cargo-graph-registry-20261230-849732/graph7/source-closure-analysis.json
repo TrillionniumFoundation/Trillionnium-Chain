@@ -1,0 +1,2439 @@
+{
+  "base_head": "76b1501f93ad219d105696b381bd338289f99e38",
+  "counts": {
+    "current_extra": 146,
+    "current_targets": 484,
+    "old_extra": 90,
+    "old_targets": 482,
+    "policy": {
+      "added": 69,
+      "changed": 9,
+      "unchanged": 68
+    }
+  },
+  "current_extra": {
+    ".github/workflows/hia-oracle-id-v1.yml": {
+      "bytes": 3738,
+      "git_blob": "bde91c8a45038bc1bdac18a9295666dca5f447fb",
+      "sha256": "465ab0f5c71dd3cd68aac80d6167f609745191ca9c23f72ae4a8e4cfcd67b164"
+    },
+    ".github/workflows/hia-worker-proc-children-v1.yml": {
+      "bytes": 3896,
+      "git_blob": "b87c7303eb0f6f8b9e442a6c62ca9a7ee850d1c4",
+      "sha256": "319af7e7b74459c07f4a6f19364529f4cb63e496becef13060936d8ce006a826"
+    },
+    ".github/workflows/hia-worker-proc-identity-v1.yml": {
+      "bytes": 3896,
+      "git_blob": "c3e1a84948619ca2d397588b11d0b6c9f26980a1",
+      "sha256": "b39eff1dbfbff69d2a31e89f867124fd0f9f1bb585e8bcf63e073eafeb9b2e21"
+    },
+    "config/hia-migration-additions-v2.json": {
+      "bytes": 408299,
+      "git_blob": "ccbe3273c3dfc98b7028897ee6ba6e32cf5eb2f7",
+      "sha256": "c9dc6775f7e858074eddeda9469ad68c9d574857e24e6a826ff43260656d30f6"
+    },
+    "config/systemd/trnmponpublic.slice": {
+      "bytes": 325,
+      "git_blob": "8981b6aeed4c08c21679664940366b36a991444a",
+      "sha256": "74eb36a63559bf8603c15ddd3753a1db143684a2cefd84cce5aff10a76bbd622"
+    },
+    "hia/components.json": {
+      "bytes": 1101573,
+      "git_blob": "4fe454773746513a42fec7cebc1a6113b29d206e",
+      "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"
+    },
+    "hia/platform/confirmation_query_v1/CONTRACT.md": {
+      "bytes": 2523,
+      "git_blob": "27f71d04468bba713e2f2e505a8425a9fa4a9a84",
+      "sha256": "0f54bc4f8da274f5f6de49f0477f326a6a131127cabdfdfbc7d175f140c32c6f"
+    },
+    "hia/platform/confirmation_query_v1/build_static.py": {
+      "bytes": 14831,
+      "git_blob": "f1385d302b2e19202507cefa54eb77c356c37138",
+      "sha256": "0cdcff38989a9797ec08535671bdf8e9db0d0812631f48dfc2dfdd54daffd5f0"
+    },
+    "hia/platform/confirmation_query_v1/native_abi_controls.py": {
+      "bytes": 5500,
+      "git_blob": "d82b44e5a90841e01d3e123114edc9a35dc57548",
+      "sha256": "a2b3dd04e238f1adf0ced8946af0a58e164808a476919951d51b79f450eba307"
+    },
+    "hia/platform/confirmation_query_v1/qualify.py": {
+      "bytes": 41689,
+      "git_blob": "e449f67e59972c8248b64ab5ba1e665d96125178",
+      "sha256": "e9cb87f4211cfce3f896544a511b8064920a030647181d8fe65ef341464876c8"
+    },
+    "hia/platform/confirmation_query_v1/query.hepta": {
+      "bytes": 6517,
+      "git_blob": "e8b30019b1ed7474820a822fdb6206e9384f1d18",
+      "sha256": "88449ce9327e02f4da9fc6b288cf9e842398060980c35b1529d5ac5eab9dae3d"
+    },
+    "hia/platform/mempool_durable_batch_v1/batch.hepta": {
+      "bytes": 21390,
+      "git_blob": "5adca5a202602837bb67e09332d2263392f31ab7",
+      "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+    },
+    "hia/platform/mempool_durable_batch_v1/consumer.rs": {
+      "bytes": 7971,
+      "git_blob": "ac223e575f3e621fe17e7e9baa51b99634138aca",
+      "sha256": "250c99a2b3425ec43beda41e6630447ff188553ced55342aad68a17b1a4dc014"
+    },
+    "hia/platform/mempool_durable_node_v1/test_runner.py": {
+      "bytes": 27482,
+      "git_blob": "b4ff27a515a79abd9c1bae4a6882f5335a68f30c",
+      "sha256": "b369ad7e0eeef7d8ccc6bdd3a45e0939c1215b30f308e601d1c2ded30d99bef0"
+    },
+    "hia/platform/mempool_terminal_gc_v1/bridge.rs": {
+      "bytes": 5656,
+      "git_blob": "5f82ebfa62c0c43ea994919dd8350efb47273e91",
+      "sha256": "7fe5e1e3763a89bf57c75887af1c3c436a8e7854448be752ddbe016e90ecf0de"
+    },
+    "hia/platform/mempool_terminal_gc_v1/decision.hepta": {
+      "bytes": 16652,
+      "git_blob": "bea855a39a35548c36930a7a66c56321da8c368e",
+      "sha256": "49fceb2b4d59b0db16cf080f4f5360960d7e324c625ac34bd7ab317e095bd70e"
+    },
+    "hia/platform/oracle_deviation_callable_v1/CONTRACT.md": {
+      "bytes": 3446,
+      "git_blob": "3bb367e8670f29741ca63b3506fc3b3efc4a539d",
+      "sha256": "79d5e6997c60bd84153b146e53214ace848d940a19ffc3e0c38529127b9be623"
+    },
+    "hia/platform/oracle_deviation_callable_v1/entry.hepta": {
+      "bytes": 9808,
+      "git_blob": "5bf093cced88dcc9820d63818be0926f762470de",
+      "sha256": "bc190b3d2d18232acccf8942c04f48bf353ec6d1a6ffcc0b1c00bf2e413de2fd"
+    },
+    "hia/platform/oracle_deviation_callable_v1/static_build.py": {
+      "bytes": 14470,
+      "git_blob": "041212a3d1111fc6e5835abe2826edd49960f47e",
+      "sha256": "11380d4681dea089e09fb2b6176048f5ae555cea3987a8e241e2a65845a48229"
+    },
+    "hia/platform/oracle_deviation_consumer_v1/CONTRACT.md": {
+      "bytes": 3378,
+      "git_blob": "39c8a157e6922c5bb89f82d435ad43d072b528b5",
+      "sha256": "9b995acd8326f0f186a7b8a60f2f3adbba5a1980e1e90c3271d5d15b07f07adb"
+    },
+    "hia/platform/oracle_deviation_consumer_v1/publish.py": {
+      "bytes": 21666,
+      "git_blob": "50abe20836b5c01feb00ea833d4b3ef468c4779a",
+      "sha256": "a9ddbeaf0029535ec199d365720e093ba4bbb894ac2fb5c8552ab35e61bf22cc"
+    },
+    "hia/platform/oracle_deviation_consumer_v1/qualify.py": {
+      "bytes": 49193,
+      "git_blob": "1ac738cf92cbc0791248f8b6f731fbaf84ab8035",
+      "sha256": "46dfd2082d4c2296ab67a42f83d70bb9adfb16c823d949999525df81d6318f48"
+    },
+    "hia/platform/oracle_id_callable_v1/CONTRACT.md": {
+      "bytes": 2557,
+      "git_blob": "7686d0c27f24478da4f4ca2276a0b10f3fcb1534",
+      "sha256": "49a4e15189b4d33d2313e5c1bb5ec47f1870c2dc10f50bcfc50e32b47289e928"
+    },
+    "hia/platform/oracle_id_callable_v1/binding.rs": {
+      "bytes": 3019,
+      "git_blob": "df5a434c92817cb0f9dea2876a99af81ae471c60",
+      "sha256": "aefa85e07cf080863b88af681cbef212318dde80057193aef2b7b5f98c14ac6f"
+    },
+    "hia/platform/oracle_id_callable_v1/entry.hepta": {
+      "bytes": 5880,
+      "git_blob": "4776bc921c8bc7f06ef23e4971e56c807db16094",
+      "sha256": "1c9b97152b457b7dd7f16b7f800f41b508be72f26db7cd28431adc2723cbbd87"
+    },
+    "hia/platform/oracle_id_callable_v1/oracle_id.h": {
+      "bytes": 915,
+      "git_blob": "4a1189bfb1b67819bb86ef25c85b6e54f9f95cbd",
+      "sha256": "759b1e8207c26b055e612ea6f68bb4c61a3b1d184f3def3e386baed1ab6e1af8"
+    },
+    "hia/platform/oracle_id_callable_v1/static_build.py": {
+      "bytes": 15506,
+      "git_blob": "734dbb157fa092a6abf6567ffb88e1743621bf61",
+      "sha256": "cebe41b9e150ecc71a36646f535306b3e4c4aeea9ff0c70d605eb5eb5c557ef1"
+    },
+    "hia/platform/oracle_id_consumer_v1/CONTRACT.md": {
+      "bytes": 4073,
+      "git_blob": "d53f68414b7f6a1d6ebc79d02f022573c79d08d9",
+      "sha256": "b80aa34fff568f839ccee9f000df44087d94eb479498e8a3f357eebbf8994f8b"
+    },
+    "hia/platform/oracle_id_consumer_v1/publish.py": {
+      "bytes": 30032,
+      "git_blob": "e52e7d74c641e745db2eeb7db7e17f37ab23e9db",
+      "sha256": "b3fef49fb2040f6323daeef07751d494b0dc8dbe64ec27085383ec7224ef43e2"
+    },
+    "hia/platform/oracle_id_consumer_v1/qualify.py": {
+      "bytes": 32264,
+      "git_blob": "7794cda8cdab6573c5df86e534e4436e4828fa15",
+      "sha256": "deca506ea54dfe0889964e706955295409cf6b9186b0a06e2266b1d2307b6012"
+    },
+    "hia/platform/oracle_policy_callable_v1/CONTRACT.md": {
+      "bytes": 1247,
+      "git_blob": "b0cf69bebce072b63077ee9594dd10596e5470aa",
+      "sha256": "006de37af57c079fe913ac64f0a30b7cacd5f7e4b699334b26f565b4b2923465"
+    },
+    "hia/platform/oracle_policy_callable_v1/entry.hepta": {
+      "bytes": 2522,
+      "git_blob": "40e79bb6c693bbe621580432072b7cc4848f8641",
+      "sha256": "f98d02ae09f0600f663459d9032f5865270c7eb51b93b16c609c3bfc064db5c2"
+    },
+    "hia/platform/oracle_policy_callable_v1/static_build.py": {
+      "bytes": 11363,
+      "git_blob": "6c5ea3572eb3eb24d22f4b855b14a861d01dcb23",
+      "sha256": "47e5656af5072d60e5a45b2d49d63097d973bf7efb6cbd11f566250c85af97c0"
+    },
+    "hia/platform/oracle_policy_consumer_v1/CONTRACT.md": {
+      "bytes": 1564,
+      "git_blob": "11d7b89b3c4bbcdb9cafa6573d2d0d0135f3ba0c",
+      "sha256": "429852e9baddd157055a406c52908726a6cc8f01bc1e62b8d751b98834756361"
+    },
+    "hia/platform/oracle_policy_consumer_v1/publish.py": {
+      "bytes": 19889,
+      "git_blob": "a2b9ca290ebf6c1d2bfd2160bc16d1b98a649a11",
+      "sha256": "8b6e1c172e17711ff7a0d1655a4c4dda9971e93aeef42e2708c6c8627b64fc5c"
+    },
+    "hia/platform/oracle_policy_consumer_v1/qualify.py": {
+      "bytes": 37372,
+      "git_blob": "c369141c003b196dd864a505037a3229d9fcddd1",
+      "sha256": "3195267ebba5b7ed1ed225b34ab5c6749bf9c5eb3f85ded04ca8eecf5e23b625"
+    },
+    "hia/platform/oracle_snapshot_guards_callable_v1/CONTRACT.md": {
+      "bytes": 2552,
+      "git_blob": "67233e23d4421dd13f6e8a7e9d8b7fbaa7652d95",
+      "sha256": "d33d9fa840949b4f1398754516dae3cfc543daa76fb4b3e49bd8a75a4fa061d1"
+    },
+    "hia/platform/oracle_snapshot_guards_callable_v1/entry.hepta": {
+      "bytes": 5290,
+      "git_blob": "8b9100e7fb156ad0bc60327ebeeaf034a6732ed3",
+      "sha256": "e16873c6d385f675437a7d3c3952565943e6c5eaefecd0a75e85bd22189f190b"
+    },
+    "hia/platform/oracle_snapshot_guards_callable_v1/static_build.py": {
+      "bytes": 14180,
+      "git_blob": "8b48204d0acf91517536842ba4ed0c4ea17e68e1",
+      "sha256": "835e9a1646288dcc23cec6cfe63f9bfb3e82f93b884b08abbb7a61f9b3a0f15e"
+    },
+    "hia/platform/oracle_snapshot_guards_consumer_v1/CONTRACT.md": {
+      "bytes": 2484,
+      "git_blob": "52ee069d8bb552fca92fc43836546ae3d923086a",
+      "sha256": "c6c99974cee760ef1b54cb75cbfe4ed5c57df7f9e03870da060063282b12d52e"
+    },
+    "hia/platform/oracle_snapshot_guards_consumer_v1/publish.py": {
+      "bytes": 21416,
+      "git_blob": "9b7903d7ed9daecbcf8fff1b6bc0a5815103d176",
+      "sha256": "5a9244f9a2bb33e8c3ca3373143b0f4db56382eb119d7da904a0dfae36d4ee2a"
+    },
+    "hia/platform/oracle_snapshot_guards_consumer_v1/qualify.py": {
+      "bytes": 44964,
+      "git_blob": "3016802ce151b5b6097ac7f37af660ae30cad71d",
+      "sha256": "ad11562c7894ff447ac8baa5861baf2b6e7b1e70371d2f89836b6db6692ba3fb"
+    },
+    "hia/platform/worker_proc_children_callable_v1/CONTRACT.md": {
+      "bytes": 5594,
+      "git_blob": "ec31c8032130aaffdf20240cede2b497a12e8792",
+      "sha256": "5825a48e7001c5f7350dca9ae80d8de0cc5e9ed134b00bd9d0edd3f98a8ed4bb"
+    },
+    "hia/platform/worker_proc_children_callable_v1/binding.rs": {
+      "bytes": 3671,
+      "git_blob": "4c90eb1a6da43abbb48a2e8f640573e17e7be6a5",
+      "sha256": "131d3784ce78cfe8e15f3413ff1b87f2cecbcf53133667fc93d6d080338f351d"
+    },
+    "hia/platform/worker_proc_children_callable_v1/static_build.py": {
+      "bytes": 15368,
+      "git_blob": "3730ca40fa74972fd9c04bfdbc8361956a21b176",
+      "sha256": "c2ab6fd4b3ac0bc3854edc86de3f29efe3d79e084b72fe4652d64c38307d3d8c"
+    },
+    "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h": {
+      "bytes": 649,
+      "git_blob": "afbacd446b22604634bd0701e2643f3d3db531d1",
+      "sha256": "4efdaf88ced0db14c1e152cff32cef6f07dd83efff86dd4de4091d64709d29d0"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md": {
+      "bytes": 7076,
+      "git_blob": "6b58a719305e388a91cf9d45810ebbb11478b742",
+      "sha256": "9573f6411c99a42a39a91d6287fc43c6b90e90d9f66cba6f62f39f2c2741a8be"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/publish.py": {
+      "bytes": 17099,
+      "git_blob": "0dd924df4d61a91d9dbb3b076dd83fafc3b6fb8e",
+      "sha256": "558e394c6fee0e5233d88bb709ff50f93596d512744faf20023c4899f2fcea33"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/qualify.py": {
+      "bytes": 33234,
+      "git_blob": "4997af6258ee8ec31cec5e57d37344b9d0031f41",
+      "sha256": "2d5e20964b52df20729be0fdd1f69208f408ff79c602659e39078d7e0efeb962"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/CONTRACT.md": {
+      "bytes": 5309,
+      "git_blob": "ebdd34f0fd34ceca03d7301eb0d88ee03481395b",
+      "sha256": "adebc50cbce6aef293fd48ef9ecba8f3390330f3eddf819c49af651922f29202"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/binding.rs": {
+      "bytes": 2818,
+      "git_blob": "2bdafb3c5e2e999bb4c7b67ad3392167cc661a60",
+      "sha256": "e8d53924ab1edb640fd21e5a73e5dd34c2f0120658223c4a1b4373318c936219"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/static_build.py": {
+      "bytes": 12041,
+      "git_blob": "062f4a28c4f02f6de98540e8c9eff711236bddc6",
+      "sha256": "259eb41d35784109de894f7d0d684f553ed968bce9f0c38f08ce428e388d2f56"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/worker_proc_identity.h": {
+      "bytes": 568,
+      "git_blob": "8abf23b799a78abb6aa1d9d6a966fa05f83e19bb",
+      "sha256": "fa6a59cd63b2d1a1b74365785a7d0c175d42365f62d4ad7c6fb8a0b33ebd0028"
+    },
+    "hia/platform/worker_proc_identity_consumer_v1/CONTRACT.md": {
+      "bytes": 6263,
+      "git_blob": "5c7f3970199178c0274de3eb3c2cd5b667ebd9dd",
+      "sha256": "374e3097f6a2a2503dd500999bf22a72d0bfddfb8ef66e0c333be82b6c0d8f8d"
+    },
+    "hia/platform/worker_proc_identity_consumer_v1/publish.py": {
+      "bytes": 15006,
+      "git_blob": "75e66d552a183c9019dc3053c6718f441c8e239e",
+      "sha256": "20711ed70413a11d22cc09bc51690fd60ef886eee481c2ff34828ffa3d8ed60c"
+    },
+    "hia/platform/worker_proc_identity_consumer_v1/qualify.py": {
+      "bytes": 33099,
+      "git_blob": "cb21ce0a97749c276e75e67ac12271d34f13b0f2",
+      "sha256": "850b17603d92a061164dd91c5d320f08ddf40ca9ed59bc36d56033ac9038da88"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "git_blob": "659234f8508a42d9bbdcad7653b3f44cc66c8ce4",
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/control_plane/core.hepta": {
+      "bytes": 109130,
+      "git_blob": "269ef614f1f7f02737d6dbf8087b6da1424e9834",
+      "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "git_blob": "94b234b26a3a094f496829ef8bafdeb4ea7c8732",
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/oracle/values.hepta": {
+      "bytes": 180671,
+      "git_blob": "af555d227be161856339d97b4fdfe01da322b089",
+      "sha256": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed"
+    },
+    "hia/src/worker_agent/audit_metadata_normalize.hepta": {
+      "bytes": 10356,
+      "git_blob": "1c14155522d2b5a928b3e001546503a9866c60bf",
+      "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9"
+    },
+    "hia/src/worker_agent/proc_children.hepta": {
+      "bytes": 25811,
+      "git_blob": "229170815d195778cf85c097fe45e4bb049b2b0e",
+      "sha256": "012f78d32ffb208fde406f470386164661a1b12682a304185dc24148c35424e3"
+    },
+    "hia/src/worker_agent/proc_identity.hepta": {
+      "bytes": 9430,
+      "git_blob": "abcce4481f30a1df2338621513383e4d15ab70b3",
+      "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37"
+    },
+    "hia/tests/c_oracle_id_callable.c": {
+      "bytes": 11131,
+      "git_blob": "d2e91654e71297d3121707d5f14351697cce7016",
+      "sha256": "39bae4beeff4c2c87e227a0aa5aeac8eb7ef90036716d1a627de2fff5b13fb33"
+    },
+    "hia/tests/c_worker_proc_children_callable.c": {
+      "bytes": 7318,
+      "git_blob": "611ec775619e57763a6d12bf0da4d11238782cc6",
+      "sha256": "7d7b666c4ca90329393e496abbb575032340567b33b9f6d4e29dbb5127dbe7e9"
+    },
+    "hia/tests/c_worker_proc_identity_callable.c": {
+      "bytes": 5801,
+      "git_blob": "b47d22f9d539f7b358032bb17853c0cc330e8448",
+      "sha256": "17ae57c2c04e449c2d2d081866785c47a63297ad8717754ba7d6e78fdb062304"
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "git_blob": "bcb626e1705c99db0ce98c0f19d1cb9fb0b158e0",
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "hia/tests/oracle_cases.py": {
+      "bytes": 4598,
+      "git_blob": "8392abd80ce54dbc815304d7edbc68a7af2294af",
+      "sha256": "5885ade463911dd4577259055aa4cf6fd23fa89b27df0639297c65221de42dfd"
+    },
+    "hia/tests/oracle_native.py": {
+      "bytes": 11594,
+      "git_blob": "ee39992a31f70bd090741f2a7859349d5da9b95a",
+      "sha256": "063b1db1ed77940e01bb90e3eff827ddc5629485e8aaa6ce1a1ab32f70008928"
+    },
+    "hia/tests/oracle_original.rs": {
+      "bytes": 21785,
+      "git_blob": "f6359aaf82b031c2f2027be944f9d1c9c003d625",
+      "sha256": "4b583e60b06064ccc232823c516ca75a554860ac551c43c73c15eaf56663c07b"
+    },
+    "hia/tests/rust_oracle_deviation_callable.rs": {
+      "bytes": 7535,
+      "git_blob": "702038e0bef6ae49af81aa6fb4c8442a4e2036f4",
+      "sha256": "e4a2108c4a341887b11dd28a2c012665b73b6f25b97e73d3cc17778a2bccb340"
+    },
+    "hia/tests/rust_oracle_id_callable.rs": {
+      "bytes": 5099,
+      "git_blob": "7d8b7d798577c27a8ecdc8c27a5f12de92f6426e",
+      "sha256": "bbdfcc6e7d56e1cdc180e52b3c0f6c9927e3d1371adc3a143ec38a76c9c5b532"
+    },
+    "hia/tests/rust_oracle_policy_callable.rs": {
+      "bytes": 11639,
+      "git_blob": "342bd53ac62522ea283e1e87dae8c6066b4beca0",
+      "sha256": "b897014e120c3233946be14ea54706259d0fc9528e9e35456d7817d163bd78bc"
+    },
+    "hia/tests/rust_oracle_snapshot_guards_callable.rs": {
+      "bytes": 4751,
+      "git_blob": "1349401210813430ab7dd7db9df076b92603d34a",
+      "sha256": "1176088d56a83f70254f9018ca956ec559b2f34af65b709d7249c63f0508c82e"
+    },
+    "hia/tests/rust_worker_proc_children.rs": {
+      "bytes": 1813,
+      "git_blob": "a5f54a3662db1c4fd714440ddb99a459eaeebbb8",
+      "sha256": "233d4677ff09278dbba3045b5f765a94d2a67ea9261bd2c9d4c85000078a8b39"
+    },
+    "hia/tests/rust_worker_proc_children_callable.rs": {
+      "bytes": 3208,
+      "git_blob": "a336f81c645423bed348e39171b74298545872cf",
+      "sha256": "4f9089f8c6bcb56e4a778580f2253354fc2bcf45ee5f08c1c7a59e0a49641c35"
+    },
+    "hia/tests/rust_worker_proc_identity.rs": {
+      "bytes": 2588,
+      "git_blob": "e05c272899aacb0bb2cf66ab9640fd5b272391e3",
+      "sha256": "5c07a0a32c958fdef531ae405c9aa23c406a670cb8f63f9dbd83a44575ab95b6"
+    },
+    "hia/tests/rust_worker_proc_identity_callable.rs": {
+      "bytes": 4088,
+      "git_blob": "2f268b2761a048ec2457d1cd35662df11c3c421e",
+      "sha256": "bd455dcf5f14a688585498ec4ef4be294a9d072acd62a1c92b05b36c038a6e00"
+    },
+    "hia/tests/test_mempool_durable_node_cwd.py": {
+      "bytes": 3649,
+      "git_blob": "cd7f8d7464645c14057e25d79117c06f19fc084c",
+      "sha256": "81693a12b3ed1922908b499463a6b7d7c8be08c00f24435f5ad75e6debf8abd8"
+    },
+    "hia/tests/test_migration_external_oracle_deviation_witness_paths.py": {
+      "bytes": 3596,
+      "git_blob": "c9f07dfb379c87410d27f7adbeb14075f687562a",
+      "sha256": "fa368b97b0be2c184259b0b913f8c5702bcd9e7cbb1075b983351ecdfb504548"
+    },
+    "hia/tests/test_migration_external_oracle_snapshot_witness_paths.py": {
+      "bytes": 3600,
+      "git_blob": "aacfaf709463dfd73bb3f87e2e5f14c09edfd5b8",
+      "sha256": "65bacd8f1cbbdbd5eaada3ac27ea4bc4541af354bd71a87741688169792af1d0"
+    },
+    "hia/tests/test_oracle.py": {
+      "bytes": 36916,
+      "git_blob": "001eb5be92861118f14974085636fe90adf3ed5e",
+      "sha256": "182bd08869fbe34430cd2d9fbe5513ba3dcfb42d11ebaf00df6207437b73a43c"
+    },
+    "hia/tests/test_oracle_deviation_callable.py": {
+      "bytes": 6944,
+      "git_blob": "f495c5b282322c86795a5ebf7b933dcb2dcfbd43",
+      "sha256": "d9daaf8c394532af3a7010619cb48fa0e0bcc841d737e05531f6c3b7a8aed040"
+    },
+    "hia/tests/test_oracle_deviation_consumer.py": {
+      "bytes": 29450,
+      "git_blob": "501af12dbf962beaf6e7e81d8d3b0725aee1c81c",
+      "sha256": "1d7536387a869fa3e5f088bb260ce2279df40ab3324ba9353265b3358de3502c"
+    },
+    "hia/tests/test_oracle_id_callable.py": {
+      "bytes": 19891,
+      "git_blob": "0e0d514b91c8470281c7d5e3a7953229f2a6da44",
+      "sha256": "dd4451d6b8b03fcf09913b72ecc9417c87937820b68972673c684c925a5b87db"
+    },
+    "hia/tests/test_oracle_id_consumer.py": {
+      "bytes": 10427,
+      "git_blob": "189fddae42b1e7a21c5c3edd9796df3748484d7b",
+      "sha256": "bcc66da913b58581c15bde7847854de75483616fbbcf66248f7bea396e197be5"
+    },
+    "hia/tests/test_oracle_policy_callable.py": {
+      "bytes": 23333,
+      "git_blob": "03d4d1392aebc24a990c95547775ef1581765912",
+      "sha256": "5e5c5da9ca8b2f03e7ef108baa681cf4f3cbc59554fa271d6d12c4c2ac1146df"
+    },
+    "hia/tests/test_oracle_policy_consumer.py": {
+      "bytes": 10642,
+      "git_blob": "15f2ed92e52186b3a66872d45863f87d4cab701e",
+      "sha256": "ac607aa1983464c48914791ca2c94866e2e84f14098e6e380abd4359b0fd0204"
+    },
+    "hia/tests/test_oracle_snapshot_guards_callable.py": {
+      "bytes": 5904,
+      "git_blob": "4e914f087349cf21fb52532b01046cf0c18775c4",
+      "sha256": "e7744bb3f0e6016b0d769612d1ea557451745f773e71237692c8e46d98976858"
+    },
+    "hia/tests/test_oracle_snapshot_guards_consumer.py": {
+      "bytes": 28996,
+      "git_blob": "e7158acc1509837f17b2438db281f9d7d0226120",
+      "sha256": "c945b8e8734329a363c7683af1ca102b3504eb9a227a15d8d92e32a62342f34f"
+    },
+    "hia/tests/test_worker_proc_children.py": {
+      "bytes": 19442,
+      "git_blob": "6166be4bc395ae810fd8962e6ef626bf9fc68fd4",
+      "sha256": "7d4b98d8330848f49b5c8d4164266fcaaf838c28a140bca458e61dcef9698401"
+    },
+    "hia/tests/test_worker_proc_children_callable.py": {
+      "bytes": 14977,
+      "git_blob": "577c31ca0f71f0b779faa89aebe9e67ce200a2d7",
+      "sha256": "15f149806336158e5d36ee19da962100ecf87fc97a26327e07b3ebd764974ed3"
+    },
+    "hia/tests/test_worker_proc_children_consumer.py": {
+      "bytes": 11742,
+      "git_blob": "7bb14c762d0e7b5545912bb1721cba236fb7ed5e",
+      "sha256": "b7f3663f81de6eb83f0be823dd90077c732e330541a845c4792864e35e1133ea"
+    },
+    "hia/tests/test_worker_proc_identity.py": {
+      "bytes": 12015,
+      "git_blob": "cff6f744cf8676a96ad385dd91550dba6759b19f",
+      "sha256": "5456f24e78e10c5ad2cb7de2d7ea5073fd0ac77bff52d70c165cb71683c1a9a0"
+    },
+    "hia/tests/test_worker_proc_identity_callable.py": {
+      "bytes": 13978,
+      "git_blob": "7eca1488a6f49ed7f363ae4286110d66993d82f8",
+      "sha256": "232de4c06d0cfe486beac22225dc5ecd9d52f6e41f94cfb0a6714493b3485c86"
+    },
+    "hia/tests/test_worker_proc_identity_consumer.py": {
+      "bytes": 10739,
+      "git_blob": "6d914efdc10debc905e97a18fd4f461869744ec3",
+      "sha256": "71d5afe18bcb75066f30983b6162bc194a9df3128876cc86cf223241498d49c8"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/check_migration.py": {
+      "bytes": 23785,
+      "git_blob": "40c0eb34c6ac5eaac5a1067ba3c7b98250e85217",
+      "sha256": "2750e76478594a00221af13ad72e17eab27ff73967e6eb393c1b03397b721629"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "scripts/ci/public_host_ci_observation.py": {
+      "bytes": 13543,
+      "git_blob": "160c489693f3ec600e2e015c30773d66cff3bcdf",
+      "sha256": "cc0facf46d14bc113d6a83d6b1215afe91c7b5cf22d65892f34921c8f1b983e3"
+    },
+    "trillionnium/crates/trnm-mempool/durable_build.rs": {
+      "bytes": 10991,
+      "git_blob": "d9a23518c54aec5ff71b4d5be8cdb72334bd80f5",
+      "sha256": "e5cda293b704cce111a9d7130030c03e98b6deae939c92af98b3e0d107a06b64"
+    },
+    "trillionnium/crates/trnm-mempool/native/mempool_durable_batch_selfhost.hex": {
+      "bytes": 50244,
+      "git_blob": "7e2a254f165af610f2eaedf72ec5c690319af009",
+      "sha256": "87af14acee74554d4cd489e0ecfec6caeb8b9cb5d412e6f2264cf0589b9cb5e4"
+    },
+    "trillionnium/crates/trnm-mempool/native/mempool_durable_selfhost.manifest": {
+      "bytes": 7665,
+      "git_blob": "de6bc88bc272659229e6cf35145e845b1bbf52c0",
+      "sha256": "b57592545010b79908a74e747851683a80fc6c92435b9cce2a093f331659c07d"
+    },
+    "trillionnium/crates/trnm-mempool/native/mempool_terminal_gc_selfhost.hex": {
+      "bytes": 38336,
+      "git_blob": "d4f9db1a1e395c591800a07f919e1420866a8a0f",
+      "sha256": "ec1850ff214c8f8e1ce05ad3779d9b39b84aa55f1b01e67ec8110e9fd70b3b5b"
+    },
+    "trillionnium/crates/trnm-oracle/deviation_build.rs": {
+      "bytes": 7634,
+      "git_blob": "7e8a3cb48082885b6ecdb516b80e6ab82f8726d4",
+      "sha256": "24bfec65de844b65c8a18b1638bd3e68562ef5f1e63a1413275b6a2046acc288"
+    },
+    "trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.hex": {
+      "bytes": 20084,
+      "git_blob": "58682b7a98fddabdb0e06e805f12366465e4f39f",
+      "sha256": "e76256528d7062a64870a253914a30347d5a9da3537e9f0c66469794eb939219"
+    },
+    "trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.manifest": {
+      "bytes": 4743,
+      "git_blob": "4bce660029270616a264484a976452d304efb8db",
+      "sha256": "c65aedf789ff64a3d7ad406a8b5de14dfdbd092f8c8e06c4f3aa9dcd08eb498a"
+    },
+    "trillionnium/crates/trnm-oracle/native/oracle_id_selfhost.hex": {
+      "bytes": 67996,
+      "git_blob": "b15d850b62ed9072842ffc237af9d7af9a183da3",
+      "sha256": "a632dfeee3d4cd1a034e2903c1655ed5a3273bf79097476afde7940adbbde5d0"
+    },
+    "trillionnium/crates/trnm-oracle/native/oracle_id_selfhost.manifest": {
+      "bytes": 3682,
+      "git_blob": "b38dfed35e90010fab9d1cee1340115b052708c4",
+      "sha256": "30f8c9fc00e1d7f7a91708f87e2caeabbb84a6d2ac615a8647e8c084e66ed41e"
+    },
+    "trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.hex": {
+      "bytes": 5280,
+      "git_blob": "147d52e4094af26cc8bfdab36e340c29b8a0a968",
+      "sha256": "00a34d7298a6ec37a629c20166306a40c37a7939c443720b681fe264ffaa06e8"
+    },
+    "trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.manifest": {
+      "bytes": 2901,
+      "git_blob": "64b8d3ec4e58485942694b0f0e426563c87325b8",
+      "sha256": "44f50aeb480218aa7d6e12eeba1d1765d6bca7d6bd182944b8b563b4b3fe89d9"
+    },
+    "trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.hex": {
+      "bytes": 9228,
+      "git_blob": "dbafcd1224f56427bc7c8b790d5adc81f8d3e950",
+      "sha256": "373dc68127efaa0858083dfb06f3d9aff10e81379ba31a2dee73b3af38db6dbc"
+    },
+    "trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.manifest": {
+      "bytes": 4127,
+      "git_blob": "3af9fc223a4b85e5e70a5c6b83d382c2e2c99d48",
+      "sha256": "1375252eb2b8d63bed1c6e807e2f98c1b8416dd66dfb8d053e0a3513ac66df3f"
+    },
+    "trillionnium/crates/trnm-oracle/policy_build.rs": {
+      "bytes": 6625,
+      "git_blob": "23688bfe8f8bbc849240c0edc3f3d071ae9b4504",
+      "sha256": "06a6707fe092fb9b78a7dcc67275b969acea411f15d54813e007cb4ef239ee9d"
+    },
+    "trillionnium/crates/trnm-oracle/snapshot_build.rs": {
+      "bytes": 7374,
+      "git_blob": "1ead9fcb164fe6841579889653dafa5107ed3a27",
+      "sha256": "6ecfe1de0064eb1008ba3abc9c39fb41031d35bf071679758ebd985ff646e973"
+    },
+    "trillionnium/crates/trnm-oracle/src/deviation_hia.rs": {
+      "bytes": 6277,
+      "git_blob": "3ab403bc75829b69c910d1caf304f562038a5b25",
+      "sha256": "d4b49cccfe96d9cff855076eb2d208bf0883b6767b90c74a95a37d19ab7fe155"
+    },
+    "trillionnium/crates/trnm-oracle/src/id_hia.rs": {
+      "bytes": 5584,
+      "git_blob": "56af2d1afebee24eae9502da1f41d410af37a097",
+      "sha256": "bdb9739f5702d9ba472b7cc45d34bd8e7cf85e16e34435db969fcedd4e97b790"
+    },
+    "trillionnium/crates/trnm-oracle/src/policy_hia.rs": {
+      "bytes": 3266,
+      "git_blob": "2702a0312d268e6813fe7410a3e12ab09e728b71",
+      "sha256": "73b36b7be4e487451d51d582a92f064383d4be58258f7cd09265b72ef31645f7"
+    },
+    "trillionnium/crates/trnm-oracle/src/snapshot_hia.rs": {
+      "bytes": 10157,
+      "git_blob": "eca5ae68583c1096d24a012c6b96921bd2a392ef",
+      "sha256": "6a71b1654367695fc17f7fb5f059d07be92a3239c8c4342065843ca26d9198e0"
+    },
+    "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs": {
+      "bytes": 67363,
+      "git_blob": "c70b9948f48d8349f63420b6c82d70ef9cf2afa6",
+      "sha256": "6645e5718115e6e31d270f34d4049a3f57b324bf594dbbe7660e9c2220e01836"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 415529,
+      "git_blob": "d57b1edb615b6b38b21e9ce7d6ccf4b9bca8d013",
+      "sha256": "4a012e28a1a0d45dd71b63ba2dd9d394d0ff54c6451e5e1591e30a2fb50f5346"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/confirmation_query_tests.rs": {
+      "bytes": 3475,
+      "git_blob": "9da20f7b30be3ef86aa0e9a78c95bd1409fcda13",
+      "sha256": "da9baa732fa629a6ac08ff4bb75243e29c28ab81059db44c250e8c7e828cc230"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/growth/confirmation.rs": {
+      "bytes": 10060,
+      "git_blob": "16d9a53094b25fdd88bcb01ca8165f64515b2f83",
+      "sha256": "7e4f941697b60211e961c8d3e1f0373c49ef1eba381012df43d468fae5291ab6"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/mempool.rs": {
+      "bytes": 99649,
+      "git_blob": "2019a29ed50547861f65bd45de4b808967d14870",
+      "sha256": "87045822c3df2b4faf9f0fae0482cf99796051ec62c00117f2102b9ab76aaee3"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/mempool_durable_tests.rs": {
+      "bytes": 6540,
+      "git_blob": "b223152f7f5fbb08a14e24bfaffa844c982610a5",
+      "sha256": "1474c687d03399506ccc2027445aafa45dc638eae6d46290c629a0797bc47e75"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/support/current_elf_host.rs": {
+      "bytes": 2996,
+      "git_blob": "243f28fca0fb179927a0fabedc8f480bebfeffb8",
+      "sha256": "ef7582a4f8e00c0bb3162a951b3bfbe9f322e56c13244942b005e34398f9354e"
+    },
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.hex": {
+      "bytes": 15597,
+      "git_blob": "979cb385d041aa4794fcc7c8a44e3e66ac7d7957",
+      "sha256": "045b0541d9356c8e5bf1d6619e2cb2d14ab2464cf5ef0af0a1983d6d1c6e9a39"
+    },
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.manifest": {
+      "bytes": 2893,
+      "git_blob": "ce12a22196cb4c5bc6c32ddc8427c4c236fd08de",
+      "sha256": "bb3ff7194eba9b36bbc9a63a37306442a8911b30b85660124865bd4522e7355c"
+    },
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/mod.rs": {
+      "bytes": 1535,
+      "git_blob": "3d268a146d338c3e89db27864b9565cc1bab753d",
+      "sha256": "0266db5da6c51dc6dfef2b506c724243663890223b82726ac2bdea525070b428"
+    },
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/selected.rs": {
+      "bytes": 3402,
+      "git_blob": "672a158ad0891759b4882fe238f89a43b1b69e07",
+      "sha256": "13af2eaefa5703a82d0e8396353f8b3cbe3b95f298f7a62e84ed0eaedb1f9be6"
+    },
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/tests.rs": {
+      "bytes": 2095,
+      "git_blob": "fa1c6b8140f9893ea811d5b7c581704a30ab05ba",
+      "sha256": "e2a85703d1bd5c960249acbae084d8930e22ff1b4aeab99fc12782441a36b894"
+    },
+    "trillionnium/crates/trnm-types/README.md": {
+      "bytes": 565,
+      "git_blob": "4bc2cfb4e1713064f7e8cf0aeb671e9e994dd337",
+      "sha256": "e159f861f146c12715840b7e2045c0e5c78e671754f5dd2b260436516534f696"
+    },
+    "trillionnium/crates/trnm-worker-agent/README.md": {
+      "bytes": 708,
+      "git_blob": "e57b501c303419eb603e1b2899a2ce4186623e4e",
+      "sha256": "ce3d4ea0868c1fbf825ca6de6dbe67417c129a4eae6d07e7de8d2f606649b4ed"
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs": {
+      "bytes": 9319,
+      "git_blob": "695e29db6aa936892dce602dfa7e6ea468d16d73",
+      "sha256": "3e7f1e2b072335865e307d64ca8c3a9bbabc2ca11a9c71b55fb9196c2094309c"
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_identity.rs": {
+      "bytes": 9267,
+      "git_blob": "e7e07b84e0c28c7037dcf4451526eecbcaa47dbf",
+      "sha256": "b35bc70b38801724a1bd8cb39bc399f9b21654afb9ea17e278a6029768fc665b"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.hex": {
+      "bytes": 110060,
+      "git_blob": "e943274b763567d067be5910cfc31b12218a1677",
+      "sha256": "02ce5c3e91128ef1fcc57471df47af38e2e8bfb70bf8f735032d2274b0ea69b6"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest": {
+      "bytes": 4176,
+      "git_blob": "a6718a994db34c8d94649520faef273eb053e035",
+      "sha256": "423aefd613fd035221bd0748c037a7d7b45f3b6609c73a390d4dccb9001f300d"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.hex": {
+      "bytes": 43420,
+      "git_blob": "08d123b6c2204c9453be7ab506b0285f30ec6d5a",
+      "sha256": "c3f803df05d5f9955edeb495416e6857e0e6f30c717897aeb189d81c6415784d"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.manifest": {
+      "bytes": 4057,
+      "git_blob": "e6adef37385bb9d774bf98935e01721ff70b299d",
+      "sha256": "fc66150d3a5f5d65ff63ccfa8294e75d2088fa9a8b5d7ecd7cf18083a654e256"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "bytes": 36569,
+      "git_blob": "4f60457259b4eea9a8df5271ae36f468b8180df0",
+      "sha256": "3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs": {
+      "bytes": 3062,
+      "git_blob": "6899ca21b1c5dbc8ae1d044c94678a19fc636614",
+      "sha256": "06060ce022d17b5718acacd14760eec7214921f4a869ab1af78ca4ca5e60de9f"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs": {
+      "bytes": 10329,
+      "git_blob": "303aa82ef30ba465354d49c1c90115b2dfdf3432",
+      "sha256": "a38f83a4353383ea37d80484cbc4500295bde1b6f1e962d30e55210c683d3846"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_hia.rs": {
+      "bytes": 3154,
+      "git_blob": "6ee3713dc0752dcff6957802208736cc387cf7f9",
+      "sha256": "150b7d6f85acf72eb75529e9494c02abd168cd17e665257dbfab205fc8694d26"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_tests.rs": {
+      "bytes": 10979,
+      "git_blob": "94014dd031d7237c3e6e15019ec8c4c8fac0a5fd",
+      "sha256": "0316f8920ac510bc16db3ec312f26eaae2b09750edd27485b237e9a6ddc19023"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/README.md": {
+      "bytes": 2779,
+      "git_blob": "97bb994c2a65da6bbec11eafdf17731f7cc7320b",
+      "sha256": "0ab0f78ed062465a086f98a15bfaf7a9a1663015695e44b368bc71fd61ec2992"
+    }
+  },
+  "extra_policy": {
+    ".github/workflows/hia-oracle-id-v1.yml": "added",
+    ".github/workflows/hia-worker-proc-children-v1.yml": "unchanged",
+    ".github/workflows/hia-worker-proc-identity-v1.yml": "unchanged",
+    "config/hia-migration-additions-v2.json": "changed",
+    "config/systemd/trnmponpublic.slice": "unchanged",
+    "hia/components.json": "changed",
+    "hia/platform/confirmation_query_v1/CONTRACT.md": "added",
+    "hia/platform/confirmation_query_v1/build_static.py": "added",
+    "hia/platform/confirmation_query_v1/native_abi_controls.py": "added",
+    "hia/platform/confirmation_query_v1/qualify.py": "added",
+    "hia/platform/confirmation_query_v1/query.hepta": "added",
+    "hia/platform/mempool_durable_batch_v1/batch.hepta": "unchanged",
+    "hia/platform/mempool_durable_batch_v1/consumer.rs": "unchanged",
+    "hia/platform/mempool_durable_node_v1/test_runner.py": "changed",
+    "hia/platform/mempool_terminal_gc_v1/bridge.rs": "unchanged",
+    "hia/platform/mempool_terminal_gc_v1/decision.hepta": "unchanged",
+    "hia/platform/oracle_deviation_callable_v1/CONTRACT.md": "added",
+    "hia/platform/oracle_deviation_callable_v1/entry.hepta": "added",
+    "hia/platform/oracle_deviation_callable_v1/static_build.py": "added",
+    "hia/platform/oracle_deviation_consumer_v1/CONTRACT.md": "added",
+    "hia/platform/oracle_deviation_consumer_v1/publish.py": "added",
+    "hia/platform/oracle_deviation_consumer_v1/qualify.py": "added",
+    "hia/platform/oracle_id_callable_v1/CONTRACT.md": "added",
+    "hia/platform/oracle_id_callable_v1/binding.rs": "added",
+    "hia/platform/oracle_id_callable_v1/entry.hepta": "added",
+    "hia/platform/oracle_id_callable_v1/oracle_id.h": "added",
+    "hia/platform/oracle_id_callable_v1/static_build.py": "added",
+    "hia/platform/oracle_id_consumer_v1/CONTRACT.md": "added",
+    "hia/platform/oracle_id_consumer_v1/publish.py": "added",
+    "hia/platform/oracle_id_consumer_v1/qualify.py": "added",
+    "hia/platform/oracle_policy_callable_v1/CONTRACT.md": "added",
+    "hia/platform/oracle_policy_callable_v1/entry.hepta": "added",
+    "hia/platform/oracle_policy_callable_v1/static_build.py": "added",
+    "hia/platform/oracle_policy_consumer_v1/CONTRACT.md": "added",
+    "hia/platform/oracle_policy_consumer_v1/publish.py": "added",
+    "hia/platform/oracle_policy_consumer_v1/qualify.py": "added",
+    "hia/platform/oracle_snapshot_guards_callable_v1/CONTRACT.md": "added",
+    "hia/platform/oracle_snapshot_guards_callable_v1/entry.hepta": "added",
+    "hia/platform/oracle_snapshot_guards_callable_v1/static_build.py": "added",
+    "hia/platform/oracle_snapshot_guards_consumer_v1/CONTRACT.md": "added",
+    "hia/platform/oracle_snapshot_guards_consumer_v1/publish.py": "added",
+    "hia/platform/oracle_snapshot_guards_consumer_v1/qualify.py": "added",
+    "hia/platform/worker_proc_children_callable_v1/CONTRACT.md": "unchanged",
+    "hia/platform/worker_proc_children_callable_v1/binding.rs": "unchanged",
+    "hia/platform/worker_proc_children_callable_v1/static_build.py": "unchanged",
+    "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h": "unchanged",
+    "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md": "unchanged",
+    "hia/platform/worker_proc_children_consumer_v1/publish.py": "unchanged",
+    "hia/platform/worker_proc_children_consumer_v1/qualify.py": "unchanged",
+    "hia/platform/worker_proc_identity_callable_v1/CONTRACT.md": "unchanged",
+    "hia/platform/worker_proc_identity_callable_v1/binding.rs": "unchanged",
+    "hia/platform/worker_proc_identity_callable_v1/static_build.py": "unchanged",
+    "hia/platform/worker_proc_identity_callable_v1/worker_proc_identity.h": "unchanged",
+    "hia/platform/worker_proc_identity_consumer_v1/CONTRACT.md": "unchanged",
+    "hia/platform/worker_proc_identity_consumer_v1/publish.py": "unchanged",
+    "hia/platform/worker_proc_identity_consumer_v1/qualify.py": "unchanged",
+    "hia/src/codec/json_primitives.hepta": "unchanged",
+    "hia/src/control_plane/core.hepta": "unchanged",
+    "hia/src/crypto/sha256_stream.hepta": "unchanged",
+    "hia/src/oracle/values.hepta": "unchanged",
+    "hia/src/worker_agent/audit_metadata_normalize.hepta": "unchanged",
+    "hia/src/worker_agent/proc_children.hepta": "unchanged",
+    "hia/src/worker_agent/proc_identity.hepta": "unchanged",
+    "hia/tests/c_oracle_id_callable.c": "added",
+    "hia/tests/c_worker_proc_children_callable.c": "unchanged",
+    "hia/tests/c_worker_proc_identity_callable.c": "unchanged",
+    "hia/tests/native_support.py": "unchanged",
+    "hia/tests/oracle_cases.py": "unchanged",
+    "hia/tests/oracle_native.py": "unchanged",
+    "hia/tests/oracle_original.rs": "unchanged",
+    "hia/tests/rust_oracle_deviation_callable.rs": "added",
+    "hia/tests/rust_oracle_id_callable.rs": "added",
+    "hia/tests/rust_oracle_policy_callable.rs": "added",
+    "hia/tests/rust_oracle_snapshot_guards_callable.rs": "added",
+    "hia/tests/rust_worker_proc_children.rs": "unchanged",
+    "hia/tests/rust_worker_proc_children_callable.rs": "unchanged",
+    "hia/tests/rust_worker_proc_identity.rs": "unchanged",
+    "hia/tests/rust_worker_proc_identity_callable.rs": "unchanged",
+    "hia/tests/test_mempool_durable_node_cwd.py": "added",
+    "hia/tests/test_migration_external_oracle_deviation_witness_paths.py": "added",
+    "hia/tests/test_migration_external_oracle_snapshot_witness_paths.py": "added",
+    "hia/tests/test_oracle.py": "unchanged",
+    "hia/tests/test_oracle_deviation_callable.py": "added",
+    "hia/tests/test_oracle_deviation_consumer.py": "added",
+    "hia/tests/test_oracle_id_callable.py": "added",
+    "hia/tests/test_oracle_id_consumer.py": "added",
+    "hia/tests/test_oracle_policy_callable.py": "added",
+    "hia/tests/test_oracle_policy_consumer.py": "added",
+    "hia/tests/test_oracle_snapshot_guards_callable.py": "added",
+    "hia/tests/test_oracle_snapshot_guards_consumer.py": "added",
+    "hia/tests/test_worker_proc_children.py": "unchanged",
+    "hia/tests/test_worker_proc_children_callable.py": "unchanged",
+    "hia/tests/test_worker_proc_children_consumer.py": "unchanged",
+    "hia/tests/test_worker_proc_identity.py": "unchanged",
+    "hia/tests/test_worker_proc_identity_callable.py": "unchanged",
+    "hia/tests/test_worker_proc_identity_consumer.py": "unchanged",
+    "hia/toolchain.lock.json": "unchanged",
+    "hia/tools/check_migration.py": "changed",
+    "hia/tools/toolchain.py": "unchanged",
+    "rust-toolchain.toml": "unchanged",
+    "scripts/ci/public_host_ci_observation.py": "unchanged",
+    "trillionnium/crates/trnm-mempool/durable_build.rs": "unchanged",
+    "trillionnium/crates/trnm-mempool/native/mempool_durable_batch_selfhost.hex": "unchanged",
+    "trillionnium/crates/trnm-mempool/native/mempool_durable_selfhost.manifest": "changed",
+    "trillionnium/crates/trnm-mempool/native/mempool_terminal_gc_selfhost.hex": "unchanged",
+    "trillionnium/crates/trnm-oracle/deviation_build.rs": "added",
+    "trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.hex": "added",
+    "trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.manifest": "added",
+    "trillionnium/crates/trnm-oracle/native/oracle_id_selfhost.hex": "added",
+    "trillionnium/crates/trnm-oracle/native/oracle_id_selfhost.manifest": "added",
+    "trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.hex": "added",
+    "trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.manifest": "added",
+    "trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.hex": "added",
+    "trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.manifest": "added",
+    "trillionnium/crates/trnm-oracle/policy_build.rs": "added",
+    "trillionnium/crates/trnm-oracle/snapshot_build.rs": "added",
+    "trillionnium/crates/trnm-oracle/src/deviation_hia.rs": "added",
+    "trillionnium/crates/trnm-oracle/src/id_hia.rs": "added",
+    "trillionnium/crates/trnm-oracle/src/policy_hia.rs": "added",
+    "trillionnium/crates/trnm-oracle/src/snapshot_hia.rs": "added",
+    "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs": "unchanged",
+    "trillionnium/crates/trnm-pon-node/src/store.rs": "changed",
+    "trillionnium/crates/trnm-pon-node/src/store/confirmation_query_tests.rs": "added",
+    "trillionnium/crates/trnm-pon-node/src/store/growth/confirmation.rs": "changed",
+    "trillionnium/crates/trnm-pon-node/src/store/mempool.rs": "unchanged",
+    "trillionnium/crates/trnm-pon-node/src/store/mempool_durable_tests.rs": "unchanged",
+    "trillionnium/crates/trnm-pon-node/tests/support/current_elf_host.rs": "unchanged",
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.hex": "added",
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.manifest": "added",
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/mod.rs": "added",
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/selected.rs": "added",
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/tests.rs": "added",
+    "trillionnium/crates/trnm-types/README.md": "unchanged",
+    "trillionnium/crates/trnm-worker-agent/README.md": "unchanged",
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs": "unchanged",
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_identity.rs": "unchanged",
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.hex": "unchanged",
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest": "changed",
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.hex": "unchanged",
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.manifest": "changed",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": "unchanged",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs": "unchanged",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs": "unchanged",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_hia.rs": "unchanged",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_tests.rs": "unchanged",
+    "trillionnium/crates/trnm-worker-task-state-boundary/README.md": "unchanged"
+  },
+  "old_commit": "47c6cd96499f945985fa022f06e4b20816b1fdb7",
+  "old_extra": {
+    ".github/workflows/hia-oracle-id-v1.yml": null,
+    ".github/workflows/hia-worker-proc-children-v1.yml": {
+      "bytes": 3896,
+      "git_blob": "b87c7303eb0f6f8b9e442a6c62ca9a7ee850d1c4",
+      "sha256": "319af7e7b74459c07f4a6f19364529f4cb63e496becef13060936d8ce006a826"
+    },
+    ".github/workflows/hia-worker-proc-identity-v1.yml": {
+      "bytes": 3896,
+      "git_blob": "c3e1a84948619ca2d397588b11d0b6c9f26980a1",
+      "sha256": "b39eff1dbfbff69d2a31e89f867124fd0f9f1bb585e8bcf63e073eafeb9b2e21"
+    },
+    "config/hia-migration-additions-v2.json": {
+      "bytes": 399006,
+      "git_blob": "969105c8a21a9f5a174b7b96d13a56ecd0549fe5",
+      "sha256": "11d348b1b5288dd25786acc4994d92d6dc9ff309b674252f098a881a29599df5"
+    },
+    "config/systemd/trnmponpublic.slice": {
+      "bytes": 325,
+      "git_blob": "8981b6aeed4c08c21679664940366b36a991444a",
+      "sha256": "74eb36a63559bf8603c15ddd3753a1db143684a2cefd84cce5aff10a76bbd622"
+    },
+    "hia/components.json": {
+      "bytes": 1100655,
+      "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/confirmation_query_v1/CONTRACT.md": null,
+    "hia/platform/confirmation_query_v1/build_static.py": null,
+    "hia/platform/confirmation_query_v1/native_abi_controls.py": null,
+    "hia/platform/confirmation_query_v1/qualify.py": null,
+    "hia/platform/confirmation_query_v1/query.hepta": null,
+    "hia/platform/mempool_durable_batch_v1/batch.hepta": {
+      "bytes": 21390,
+      "git_blob": "5adca5a202602837bb67e09332d2263392f31ab7",
+      "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+    },
+    "hia/platform/mempool_durable_batch_v1/consumer.rs": {
+      "bytes": 7971,
+      "git_blob": "ac223e575f3e621fe17e7e9baa51b99634138aca",
+      "sha256": "250c99a2b3425ec43beda41e6630447ff188553ced55342aad68a17b1a4dc014"
+    },
+    "hia/platform/mempool_durable_node_v1/test_runner.py": {
+      "bytes": 27254,
+      "git_blob": "bbfa8674cde378127130dde9f79abb888b4abfb5",
+      "sha256": "f1abe8a4af2a924c0fe74779af9f5005e40e700f443a389d15c13f7c117ace30"
+    },
+    "hia/platform/mempool_terminal_gc_v1/bridge.rs": {
+      "bytes": 5656,
+      "git_blob": "5f82ebfa62c0c43ea994919dd8350efb47273e91",
+      "sha256": "7fe5e1e3763a89bf57c75887af1c3c436a8e7854448be752ddbe016e90ecf0de"
+    },
+    "hia/platform/mempool_terminal_gc_v1/decision.hepta": {
+      "bytes": 16652,
+      "git_blob": "bea855a39a35548c36930a7a66c56321da8c368e",
+      "sha256": "49fceb2b4d59b0db16cf080f4f5360960d7e324c625ac34bd7ab317e095bd70e"
+    },
+    "hia/platform/oracle_deviation_callable_v1/CONTRACT.md": null,
+    "hia/platform/oracle_deviation_callable_v1/entry.hepta": null,
+    "hia/platform/oracle_deviation_callable_v1/static_build.py": null,
+    "hia/platform/oracle_deviation_consumer_v1/CONTRACT.md": null,
+    "hia/platform/oracle_deviation_consumer_v1/publish.py": null,
+    "hia/platform/oracle_deviation_consumer_v1/qualify.py": null,
+    "hia/platform/oracle_id_callable_v1/CONTRACT.md": null,
+    "hia/platform/oracle_id_callable_v1/binding.rs": null,
+    "hia/platform/oracle_id_callable_v1/entry.hepta": null,
+    "hia/platform/oracle_id_callable_v1/oracle_id.h": null,
+    "hia/platform/oracle_id_callable_v1/static_build.py": null,
+    "hia/platform/oracle_id_consumer_v1/CONTRACT.md": null,
+    "hia/platform/oracle_id_consumer_v1/publish.py": null,
+    "hia/platform/oracle_id_consumer_v1/qualify.py": null,
+    "hia/platform/oracle_policy_callable_v1/CONTRACT.md": null,
+    "hia/platform/oracle_policy_callable_v1/entry.hepta": null,
+    "hia/platform/oracle_policy_callable_v1/static_build.py": null,
+    "hia/platform/oracle_policy_consumer_v1/CONTRACT.md": null,
+    "hia/platform/oracle_policy_consumer_v1/publish.py": null,
+    "hia/platform/oracle_policy_consumer_v1/qualify.py": null,
+    "hia/platform/oracle_snapshot_guards_callable_v1/CONTRACT.md": null,
+    "hia/platform/oracle_snapshot_guards_callable_v1/entry.hepta": null,
+    "hia/platform/oracle_snapshot_guards_callable_v1/static_build.py": null,
+    "hia/platform/oracle_snapshot_guards_consumer_v1/CONTRACT.md": null,
+    "hia/platform/oracle_snapshot_guards_consumer_v1/publish.py": null,
+    "hia/platform/oracle_snapshot_guards_consumer_v1/qualify.py": null,
+    "hia/platform/worker_proc_children_callable_v1/CONTRACT.md": {
+      "bytes": 5594,
+      "git_blob": "ec31c8032130aaffdf20240cede2b497a12e8792",
+      "sha256": "5825a48e7001c5f7350dca9ae80d8de0cc5e9ed134b00bd9d0edd3f98a8ed4bb"
+    },
+    "hia/platform/worker_proc_children_callable_v1/binding.rs": {
+      "bytes": 3671,
+      "git_blob": "4c90eb1a6da43abbb48a2e8f640573e17e7be6a5",
+      "sha256": "131d3784ce78cfe8e15f3413ff1b87f2cecbcf53133667fc93d6d080338f351d"
+    },
+    "hia/platform/worker_proc_children_callable_v1/static_build.py": {
+      "bytes": 15368,
+      "git_blob": "3730ca40fa74972fd9c04bfdbc8361956a21b176",
+      "sha256": "c2ab6fd4b3ac0bc3854edc86de3f29efe3d79e084b72fe4652d64c38307d3d8c"
+    },
+    "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h": {
+      "bytes": 649,
+      "git_blob": "afbacd446b22604634bd0701e2643f3d3db531d1",
+      "sha256": "4efdaf88ced0db14c1e152cff32cef6f07dd83efff86dd4de4091d64709d29d0"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md": {
+      "bytes": 7076,
+      "git_blob": "6b58a719305e388a91cf9d45810ebbb11478b742",
+      "sha256": "9573f6411c99a42a39a91d6287fc43c6b90e90d9f66cba6f62f39f2c2741a8be"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/publish.py": {
+      "bytes": 17099,
+      "git_blob": "0dd924df4d61a91d9dbb3b076dd83fafc3b6fb8e",
+      "sha256": "558e394c6fee0e5233d88bb709ff50f93596d512744faf20023c4899f2fcea33"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/qualify.py": {
+      "bytes": 33234,
+      "git_blob": "4997af6258ee8ec31cec5e57d37344b9d0031f41",
+      "sha256": "2d5e20964b52df20729be0fdd1f69208f408ff79c602659e39078d7e0efeb962"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/CONTRACT.md": {
+      "bytes": 5309,
+      "git_blob": "ebdd34f0fd34ceca03d7301eb0d88ee03481395b",
+      "sha256": "adebc50cbce6aef293fd48ef9ecba8f3390330f3eddf819c49af651922f29202"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/binding.rs": {
+      "bytes": 2818,
+      "git_blob": "2bdafb3c5e2e999bb4c7b67ad3392167cc661a60",
+      "sha256": "e8d53924ab1edb640fd21e5a73e5dd34c2f0120658223c4a1b4373318c936219"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/static_build.py": {
+      "bytes": 12041,
+      "git_blob": "062f4a28c4f02f6de98540e8c9eff711236bddc6",
+      "sha256": "259eb41d35784109de894f7d0d684f553ed968bce9f0c38f08ce428e388d2f56"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/worker_proc_identity.h": {
+      "bytes": 568,
+      "git_blob": "8abf23b799a78abb6aa1d9d6a966fa05f83e19bb",
+      "sha256": "fa6a59cd63b2d1a1b74365785a7d0c175d42365f62d4ad7c6fb8a0b33ebd0028"
+    },
+    "hia/platform/worker_proc_identity_consumer_v1/CONTRACT.md": {
+      "bytes": 6263,
+      "git_blob": "5c7f3970199178c0274de3eb3c2cd5b667ebd9dd",
+      "sha256": "374e3097f6a2a2503dd500999bf22a72d0bfddfb8ef66e0c333be82b6c0d8f8d"
+    },
+    "hia/platform/worker_proc_identity_consumer_v1/publish.py": {
+      "bytes": 15006,
+      "git_blob": "75e66d552a183c9019dc3053c6718f441c8e239e",
+      "sha256": "20711ed70413a11d22cc09bc51690fd60ef886eee481c2ff34828ffa3d8ed60c"
+    },
+    "hia/platform/worker_proc_identity_consumer_v1/qualify.py": {
+      "bytes": 33099,
+      "git_blob": "cb21ce0a97749c276e75e67ac12271d34f13b0f2",
+      "sha256": "850b17603d92a061164dd91c5d320f08ddf40ca9ed59bc36d56033ac9038da88"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "git_blob": "659234f8508a42d9bbdcad7653b3f44cc66c8ce4",
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/control_plane/core.hepta": {
+      "bytes": 109130,
+      "git_blob": "269ef614f1f7f02737d6dbf8087b6da1424e9834",
+      "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "git_blob": "94b234b26a3a094f496829ef8bafdeb4ea7c8732",
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/oracle/values.hepta": {
+      "bytes": 180671,
+      "git_blob": "af555d227be161856339d97b4fdfe01da322b089",
+      "sha256": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed"
+    },
+    "hia/src/worker_agent/audit_metadata_normalize.hepta": {
+      "bytes": 10356,
+      "git_blob": "1c14155522d2b5a928b3e001546503a9866c60bf",
+      "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9"
+    },
+    "hia/src/worker_agent/proc_children.hepta": {
+      "bytes": 25811,
+      "git_blob": "229170815d195778cf85c097fe45e4bb049b2b0e",
+      "sha256": "012f78d32ffb208fde406f470386164661a1b12682a304185dc24148c35424e3"
+    },
+    "hia/src/worker_agent/proc_identity.hepta": {
+      "bytes": 9430,
+      "git_blob": "abcce4481f30a1df2338621513383e4d15ab70b3",
+      "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37"
+    },
+    "hia/tests/c_oracle_id_callable.c": null,
+    "hia/tests/c_worker_proc_children_callable.c": {
+      "bytes": 7318,
+      "git_blob": "611ec775619e57763a6d12bf0da4d11238782cc6",
+      "sha256": "7d7b666c4ca90329393e496abbb575032340567b33b9f6d4e29dbb5127dbe7e9"
+    },
+    "hia/tests/c_worker_proc_identity_callable.c": {
+      "bytes": 5801,
+      "git_blob": "b47d22f9d539f7b358032bb17853c0cc330e8448",
+      "sha256": "17ae57c2c04e449c2d2d081866785c47a63297ad8717754ba7d6e78fdb062304"
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "git_blob": "bcb626e1705c99db0ce98c0f19d1cb9fb0b158e0",
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "hia/tests/oracle_cases.py": {
+      "bytes": 4598,
+      "git_blob": "8392abd80ce54dbc815304d7edbc68a7af2294af",
+      "sha256": "5885ade463911dd4577259055aa4cf6fd23fa89b27df0639297c65221de42dfd"
+    },
+    "hia/tests/oracle_native.py": {
+      "bytes": 11594,
+      "git_blob": "ee39992a31f70bd090741f2a7859349d5da9b95a",
+      "sha256": "063b1db1ed77940e01bb90e3eff827ddc5629485e8aaa6ce1a1ab32f70008928"
+    },
+    "hia/tests/oracle_original.rs": {
+      "bytes": 21785,
+      "git_blob": "f6359aaf82b031c2f2027be944f9d1c9c003d625",
+      "sha256": "4b583e60b06064ccc232823c516ca75a554860ac551c43c73c15eaf56663c07b"
+    },
+    "hia/tests/rust_oracle_deviation_callable.rs": null,
+    "hia/tests/rust_oracle_id_callable.rs": null,
+    "hia/tests/rust_oracle_policy_callable.rs": null,
+    "hia/tests/rust_oracle_snapshot_guards_callable.rs": null,
+    "hia/tests/rust_worker_proc_children.rs": {
+      "bytes": 1813,
+      "git_blob": "a5f54a3662db1c4fd714440ddb99a459eaeebbb8",
+      "sha256": "233d4677ff09278dbba3045b5f765a94d2a67ea9261bd2c9d4c85000078a8b39"
+    },
+    "hia/tests/rust_worker_proc_children_callable.rs": {
+      "bytes": 3208,
+      "git_blob": "a336f81c645423bed348e39171b74298545872cf",
+      "sha256": "4f9089f8c6bcb56e4a778580f2253354fc2bcf45ee5f08c1c7a59e0a49641c35"
+    },
+    "hia/tests/rust_worker_proc_identity.rs": {
+      "bytes": 2588,
+      "git_blob": "e05c272899aacb0bb2cf66ab9640fd5b272391e3",
+      "sha256": "5c07a0a32c958fdef531ae405c9aa23c406a670cb8f63f9dbd83a44575ab95b6"
+    },
+    "hia/tests/rust_worker_proc_identity_callable.rs": {
+      "bytes": 4088,
+      "git_blob": "2f268b2761a048ec2457d1cd35662df11c3c421e",
+      "sha256": "bd455dcf5f14a688585498ec4ef4be294a9d072acd62a1c92b05b36c038a6e00"
+    },
+    "hia/tests/test_mempool_durable_node_cwd.py": null,
+    "hia/tests/test_migration_external_oracle_deviation_witness_paths.py": null,
+    "hia/tests/test_migration_external_oracle_snapshot_witness_paths.py": null,
+    "hia/tests/test_oracle.py": {
+      "bytes": 36916,
+      "git_blob": "001eb5be92861118f14974085636fe90adf3ed5e",
+      "sha256": "182bd08869fbe34430cd2d9fbe5513ba3dcfb42d11ebaf00df6207437b73a43c"
+    },
+    "hia/tests/test_oracle_deviation_callable.py": null,
+    "hia/tests/test_oracle_deviation_consumer.py": null,
+    "hia/tests/test_oracle_id_callable.py": null,
+    "hia/tests/test_oracle_id_consumer.py": null,
+    "hia/tests/test_oracle_policy_callable.py": null,
+    "hia/tests/test_oracle_policy_consumer.py": null,
+    "hia/tests/test_oracle_snapshot_guards_callable.py": null,
+    "hia/tests/test_oracle_snapshot_guards_consumer.py": null,
+    "hia/tests/test_worker_proc_children.py": {
+      "bytes": 19442,
+      "git_blob": "6166be4bc395ae810fd8962e6ef626bf9fc68fd4",
+      "sha256": "7d4b98d8330848f49b5c8d4164266fcaaf838c28a140bca458e61dcef9698401"
+    },
+    "hia/tests/test_worker_proc_children_callable.py": {
+      "bytes": 14977,
+      "git_blob": "577c31ca0f71f0b779faa89aebe9e67ce200a2d7",
+      "sha256": "15f149806336158e5d36ee19da962100ecf87fc97a26327e07b3ebd764974ed3"
+    },
+    "hia/tests/test_worker_proc_children_consumer.py": {
+      "bytes": 11742,
+      "git_blob": "7bb14c762d0e7b5545912bb1721cba236fb7ed5e",
+      "sha256": "b7f3663f81de6eb83f0be823dd90077c732e330541a845c4792864e35e1133ea"
+    },
+    "hia/tests/test_worker_proc_identity.py": {
+      "bytes": 12015,
+      "git_blob": "cff6f744cf8676a96ad385dd91550dba6759b19f",
+      "sha256": "5456f24e78e10c5ad2cb7de2d7ea5073fd0ac77bff52d70c165cb71683c1a9a0"
+    },
+    "hia/tests/test_worker_proc_identity_callable.py": {
+      "bytes": 13978,
+      "git_blob": "7eca1488a6f49ed7f363ae4286110d66993d82f8",
+      "sha256": "232de4c06d0cfe486beac22225dc5ecd9d52f6e41f94cfb0a6714493b3485c86"
+    },
+    "hia/tests/test_worker_proc_identity_consumer.py": {
+      "bytes": 10739,
+      "git_blob": "6d914efdc10debc905e97a18fd4f461869744ec3",
+      "sha256": "71d5afe18bcb75066f30983b6162bc194a9df3128876cc86cf223241498d49c8"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/check_migration.py": {
+      "bytes": 21099,
+      "git_blob": "1e4fa0858cd09c0c722233d2f1f872b149d693d7",
+      "sha256": "a2820d90fcbb6709ed9a624b52e644307ec20b9d095b1af238d306e6e4f51cf7"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "scripts/ci/public_host_ci_observation.py": {
+      "bytes": 13543,
+      "git_blob": "160c489693f3ec600e2e015c30773d66cff3bcdf",
+      "sha256": "cc0facf46d14bc113d6a83d6b1215afe91c7b5cf22d65892f34921c8f1b983e3"
+    },
+    "trillionnium/crates/trnm-mempool/durable_build.rs": {
+      "bytes": 10991,
+      "git_blob": "d9a23518c54aec5ff71b4d5be8cdb72334bd80f5",
+      "sha256": "e5cda293b704cce111a9d7130030c03e98b6deae939c92af98b3e0d107a06b64"
+    },
+    "trillionnium/crates/trnm-mempool/native/mempool_durable_batch_selfhost.hex": {
+      "bytes": 50244,
+      "git_blob": "7e2a254f165af610f2eaedf72ec5c690319af009",
+      "sha256": "87af14acee74554d4cd489e0ecfec6caeb8b9cb5d412e6f2264cf0589b9cb5e4"
+    },
+    "trillionnium/crates/trnm-mempool/native/mempool_durable_selfhost.manifest": {
+      "bytes": 7665,
+      "git_blob": "a01a27bfccd9645ff267b153cf22e6fc1be64bc2",
+      "sha256": "3e6106f90d51a74ccfe87c2800a875047b1ca62fa3dc7afa8983a15514994ec6"
+    },
+    "trillionnium/crates/trnm-mempool/native/mempool_terminal_gc_selfhost.hex": {
+      "bytes": 38336,
+      "git_blob": "d4f9db1a1e395c591800a07f919e1420866a8a0f",
+      "sha256": "ec1850ff214c8f8e1ce05ad3779d9b39b84aa55f1b01e67ec8110e9fd70b3b5b"
+    },
+    "trillionnium/crates/trnm-oracle/deviation_build.rs": null,
+    "trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.hex": null,
+    "trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.manifest": null,
+    "trillionnium/crates/trnm-oracle/native/oracle_id_selfhost.hex": null,
+    "trillionnium/crates/trnm-oracle/native/oracle_id_selfhost.manifest": null,
+    "trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.hex": null,
+    "trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.manifest": null,
+    "trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.hex": null,
+    "trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.manifest": null,
+    "trillionnium/crates/trnm-oracle/policy_build.rs": null,
+    "trillionnium/crates/trnm-oracle/snapshot_build.rs": null,
+    "trillionnium/crates/trnm-oracle/src/deviation_hia.rs": null,
+    "trillionnium/crates/trnm-oracle/src/id_hia.rs": null,
+    "trillionnium/crates/trnm-oracle/src/policy_hia.rs": null,
+    "trillionnium/crates/trnm-oracle/src/snapshot_hia.rs": null,
+    "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs": {
+      "bytes": 67363,
+      "git_blob": "c70b9948f48d8349f63420b6c82d70ef9cf2afa6",
+      "sha256": "6645e5718115e6e31d270f34d4049a3f57b324bf594dbbe7660e9c2220e01836"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 415613,
+      "git_blob": "f78be0b51b02975d98dc047e8d6bf3526b161667",
+      "sha256": "c29078b1646e6f6d233e8ee3a23e0fb36a53c46dc7b45db832861487cb5ee1c4"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/confirmation_query_tests.rs": null,
+    "trillionnium/crates/trnm-pon-node/src/store/growth/confirmation.rs": {
+      "bytes": 10187,
+      "git_blob": "6459b0e3bb71690aa7403007010d533cd910ee89",
+      "sha256": "b80069fdbe8c508b560838db8220ce2de3a519f4875de666bf8031248674d431"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/mempool.rs": {
+      "bytes": 99649,
+      "git_blob": "2019a29ed50547861f65bd45de4b808967d14870",
+      "sha256": "87045822c3df2b4faf9f0fae0482cf99796051ec62c00117f2102b9ab76aaee3"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/mempool_durable_tests.rs": {
+      "bytes": 6540,
+      "git_blob": "b223152f7f5fbb08a14e24bfaffa844c982610a5",
+      "sha256": "1474c687d03399506ccc2027445aafa45dc638eae6d46290c629a0797bc47e75"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/support/current_elf_host.rs": {
+      "bytes": 2996,
+      "git_blob": "243f28fca0fb179927a0fabedc8f480bebfeffb8",
+      "sha256": "ef7582a4f8e00c0bb3162a951b3bfbe9f322e56c13244942b005e34398f9354e"
+    },
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.hex": null,
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.manifest": null,
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/mod.rs": null,
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/selected.rs": null,
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/tests.rs": null,
+    "trillionnium/crates/trnm-types/README.md": {
+      "bytes": 565,
+      "git_blob": "4bc2cfb4e1713064f7e8cf0aeb671e9e994dd337",
+      "sha256": "e159f861f146c12715840b7e2045c0e5c78e671754f5dd2b260436516534f696"
+    },
+    "trillionnium/crates/trnm-worker-agent/README.md": {
+      "bytes": 708,
+      "git_blob": "e57b501c303419eb603e1b2899a2ce4186623e4e",
+      "sha256": "ce3d4ea0868c1fbf825ca6de6dbe67417c129a4eae6d07e7de8d2f606649b4ed"
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs": {
+      "bytes": 9319,
+      "git_blob": "695e29db6aa936892dce602dfa7e6ea468d16d73",
+      "sha256": "3e7f1e2b072335865e307d64ca8c3a9bbabc2ca11a9c71b55fb9196c2094309c"
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_identity.rs": {
+      "bytes": 9267,
+      "git_blob": "e7e07b84e0c28c7037dcf4451526eecbcaa47dbf",
+      "sha256": "b35bc70b38801724a1bd8cb39bc399f9b21654afb9ea17e278a6029768fc665b"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.hex": {
+      "bytes": 110060,
+      "git_blob": "e943274b763567d067be5910cfc31b12218a1677",
+      "sha256": "02ce5c3e91128ef1fcc57471df47af38e2e8bfb70bf8f735032d2274b0ea69b6"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest": {
+      "bytes": 4176,
+      "git_blob": "e8a2f1f7b8fa5aa4d67c83813e1d97892585ce8a",
+      "sha256": "9a78923f78806d51a0a2210b95ef5fbeb13bd007f265a7cbec3efc267f365ea8"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.hex": {
+      "bytes": 43420,
+      "git_blob": "08d123b6c2204c9453be7ab506b0285f30ec6d5a",
+      "sha256": "c3f803df05d5f9955edeb495416e6857e0e6f30c717897aeb189d81c6415784d"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.manifest": {
+      "bytes": 4057,
+      "git_blob": "03613ab1a54ca8fdb5c87fdeb5450364f2ba53b8",
+      "sha256": "28ab7ba56d5121c1a72788f3e1feeb78dbe7d5b49e5535b3bc48fe740e12d130"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "bytes": 36569,
+      "git_blob": "4f60457259b4eea9a8df5271ae36f468b8180df0",
+      "sha256": "3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs": {
+      "bytes": 3062,
+      "git_blob": "6899ca21b1c5dbc8ae1d044c94678a19fc636614",
+      "sha256": "06060ce022d17b5718acacd14760eec7214921f4a869ab1af78ca4ca5e60de9f"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs": {
+      "bytes": 10329,
+      "git_blob": "303aa82ef30ba465354d49c1c90115b2dfdf3432",
+      "sha256": "a38f83a4353383ea37d80484cbc4500295bde1b6f1e962d30e55210c683d3846"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_hia.rs": {
+      "bytes": 3154,
+      "git_blob": "6ee3713dc0752dcff6957802208736cc387cf7f9",
+      "sha256": "150b7d6f85acf72eb75529e9494c02abd168cd17e665257dbfab205fc8694d26"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_tests.rs": {
+      "bytes": 10979,
+      "git_blob": "94014dd031d7237c3e6e15019ec8c4c8fac0a5fd",
+      "sha256": "0316f8920ac510bc16db3ec312f26eaae2b09750edd27485b237e9a6ddc19023"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/README.md": {
+      "bytes": 2779,
+      "git_blob": "97bb994c2a65da6bbec11eafdf17731f7cc7320b",
+      "sha256": "0ab0f78ed062465a086f98a15bfaf7a9a1663015695e44b368bc71fd61ec2992"
+    }
+  },
+  "outputs": {
+    "confirmation_query": {
+      "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.hex": {
+        "bytes": 15597,
+        "mode": 420,
+        "sha256": "045b0541d9356c8e5bf1d6619e2cb2d14ab2464cf5ef0af0a1983d6d1c6e9a39"
+      },
+      "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.manifest": {
+        "bytes": 2893,
+        "mode": 420,
+        "sha256": "bb3ff7194eba9b36bbc9a63a37306442a8911b30b85660124865bd4522e7355c"
+      }
+    },
+    "deviation": {
+      "trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.hex": {
+        "bytes": 20084,
+        "sha256": "e76256528d7062a64870a253914a30347d5a9da3537e9f0c66469794eb939219"
+      },
+      "trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.manifest": {
+        "bytes": 4743,
+        "sha256": "c65aedf789ff64a3d7ad406a8b5de14dfdbd092f8c8e06c4f3aa9dcd08eb498a"
+      }
+    },
+    "id": {
+      "trillionnium/crates/trnm-oracle/native/oracle_id_selfhost.hex": {
+        "bytes": 67996,
+        "sha256": "a632dfeee3d4cd1a034e2903c1655ed5a3273bf79097476afde7940adbbde5d0"
+      },
+      "trillionnium/crates/trnm-oracle/native/oracle_id_selfhost.manifest": {
+        "bytes": 3682,
+        "sha256": "30f8c9fc00e1d7f7a91708f87e2caeabbb84a6d2ac615a8647e8c084e66ed41e"
+      }
+    },
+    "policy": {
+      "trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.hex": {
+        "bytes": 5280,
+        "sha256": "00a34d7298a6ec37a629c20166306a40c37a7939c443720b681fe264ffaa06e8"
+      },
+      "trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.manifest": {
+        "bytes": 2901,
+        "sha256": "44f50aeb480218aa7d6e12eeba1d1765d6bca7d6bd182944b8b563b4b3fe89d9"
+      }
+    },
+    "snapshot_guards": {
+      "trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.hex": {
+        "bytes": 9228,
+        "sha256": "373dc68127efaa0858083dfb06f3d9aff10e81379ba31a2dee73b3af38db6dbc"
+      },
+      "trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.manifest": {
+        "bytes": 4127,
+        "sha256": "1375252eb2b8d63bed1c6e807e2f98c1b8416dd66dfb8d053e0a3513ac66df3f"
+      }
+    }
+  },
+  "policy_delta": {
+    "config/hia-migration-additions-v2.json": {
+      "after": "changed",
+      "before": null
+    },
+    "hia/platform/confirmation_query_v1/CONTRACT.md": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/confirmation_query_v1/build_static.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/confirmation_query_v1/native_abi_controls.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/confirmation_query_v1/qualify.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/confirmation_query_v1/query.hepta": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_deviation_callable_v1/CONTRACT.md": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_deviation_callable_v1/entry.hepta": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_deviation_callable_v1/static_build.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_deviation_consumer_v1/CONTRACT.md": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_deviation_consumer_v1/publish.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_deviation_consumer_v1/qualify.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_policy_callable_v1/CONTRACT.md": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_policy_callable_v1/entry.hepta": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_policy_callable_v1/static_build.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_policy_consumer_v1/CONTRACT.md": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_policy_consumer_v1/publish.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_policy_consumer_v1/qualify.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_snapshot_guards_callable_v1/CONTRACT.md": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_snapshot_guards_callable_v1/entry.hepta": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_snapshot_guards_callable_v1/static_build.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_snapshot_guards_consumer_v1/CONTRACT.md": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_snapshot_guards_consumer_v1/publish.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/platform/oracle_snapshot_guards_consumer_v1/qualify.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/tests/rust_oracle_deviation_callable.rs": {
+      "after": "added",
+      "before": null
+    },
+    "hia/tests/rust_oracle_policy_callable.rs": {
+      "after": "added",
+      "before": null
+    },
+    "hia/tests/rust_oracle_snapshot_guards_callable.rs": {
+      "after": "added",
+      "before": null
+    },
+    "hia/tests/test_migration_external_oracle_deviation_witness_paths.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/tests/test_migration_external_oracle_snapshot_witness_paths.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/tests/test_oracle_deviation_callable.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/tests/test_oracle_deviation_consumer.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/tests/test_oracle_policy_callable.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/tests/test_oracle_policy_consumer.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/tests/test_oracle_snapshot_guards_callable.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/tests/test_oracle_snapshot_guards_consumer.py": {
+      "after": "added",
+      "before": null
+    },
+    "hia/tools/check_migration.py": {
+      "after": "changed",
+      "before": null
+    },
+    "trillionnium/crates/trnm-oracle/deviation_build.rs": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.hex": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.manifest": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.hex": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.manifest": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.hex": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.manifest": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-oracle/policy_build.rs": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-oracle/snapshot_build.rs": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-oracle/src/deviation_hia.rs": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-oracle/src/policy_hia.rs": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-oracle/src/snapshot_hia.rs": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "after": "changed",
+      "before": null
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/confirmation_query_tests.rs": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/growth/confirmation.rs": {
+      "after": "changed",
+      "before": null
+    },
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.hex": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.manifest": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/mod.rs": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/selected.rs": {
+      "after": "added",
+      "before": null
+    },
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/tests.rs": {
+      "after": "added",
+      "before": null
+    }
+  },
+  "producer_evidence": {
+    "confirmation_query": {
+      "bytes": 4500,
+      "git_blob": "971eb66c869eb28f84fb01335c06f09aed657a9d",
+      "path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/compact-evidence-r1/files/hia/qualification/m14-confirmation-query-20261230-849732/merged-source-reader.json",
+      "sha256": "03035d8de5162e44de36e9565a0e83aa9dfccade5d61718696d6b8e5aee5682c"
+    },
+    "deviation": {
+      "bytes": 18449,
+      "git_blob": "f4dc0f886c29964a5af30a2552376585b4178ff7",
+      "path": "/home/qian-qi/trnm-root-849732-transfer-r1/oracle-current-publication-r2/deviation/result.json",
+      "sha256": "1b038b7108b0d366d64348b81295add9ba20e378d5644bae108d6a72a3cbfaa4",
+      "status": "EMITTED_AND_VALIDATED_ORACLE_DEVIATION_GUARDS_ARCHIVE"
+    },
+    "id": {
+      "bytes": 14458,
+      "git_blob": "db5042b754c1e7eff7cb62321b16a4f50b4cff02",
+      "path": "/home/qian-qi/trnm-root-849732-transfer-r1/oracle-current-publication-r2/id/result.json",
+      "sha256": "cddf1d5942b8bb1fcf9469716c67e65041bba199a6e4c02cc67e626547fadebc",
+      "status": "EMITTED_AND_VALIDATED_ORACLE_ID_ARCHIVE"
+    },
+    "policy": {
+      "bytes": 11711,
+      "git_blob": "f939db34a4ac261f3b7350f2721f216b584e2daa",
+      "path": "/home/qian-qi/trnm-root-849732-transfer-r1/oracle-current-publication-r2/policy/result.json",
+      "sha256": "47e04a8886f0893c0512b43651ade71c2a15bca7c6c368a63dc062e5c17a0ef3",
+      "status": "EMITTED_AND_VALIDATED_ORACLE_POLICY_ARCHIVE"
+    },
+    "snapshot_guards": {
+      "bytes": 16211,
+      "git_blob": "7d0c2c12e85a6cb817d097d41700a523efea4a6a",
+      "path": "/home/qian-qi/trnm-root-849732-transfer-r1/oracle-current-publication-r2/snapshot_guards/result.json",
+      "sha256": "3a729b99ecbc89426cd003ac50941df41099d75dbfa8f207aafb69f67c5ab226",
+      "status": "EMITTED_AND_VALIDATED_ORACLE_SNAPSHOT_GUARDS_ARCHIVE"
+    }
+  },
+  "profiles": {
+    "confirmation_query": {
+      "config/hia-migration-additions-v2.json": {
+        "bytes": 408299,
+        "mode": 420,
+        "sha256": "c9dc6775f7e858074eddeda9469ad68c9d574857e24e6a826ff43260656d30f6"
+      },
+      "hia/components.json": {
+        "bytes": 1101573,
+        "mode": 420,
+        "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"
+      },
+      "hia/platform/confirmation_query_v1/CONTRACT.md": {
+        "bytes": 2523,
+        "mode": 420,
+        "sha256": "0f54bc4f8da274f5f6de49f0477f326a6a131127cabdfdfbc7d175f140c32c6f"
+      },
+      "hia/platform/confirmation_query_v1/build_static.py": {
+        "bytes": 14831,
+        "mode": 420,
+        "sha256": "0cdcff38989a9797ec08535671bdf8e9db0d0812631f48dfc2dfdd54daffd5f0"
+      },
+      "hia/platform/confirmation_query_v1/native_abi_controls.py": {
+        "bytes": 5500,
+        "mode": 420,
+        "sha256": "a2b3dd04e238f1adf0ced8946af0a58e164808a476919951d51b79f450eba307"
+      },
+      "hia/platform/confirmation_query_v1/qualify.py": {
+        "bytes": 41689,
+        "mode": 420,
+        "sha256": "e9cb87f4211cfce3f896544a511b8064920a030647181d8fe65ef341464876c8"
+      },
+      "hia/platform/confirmation_query_v1/query.hepta": {
+        "bytes": 6517,
+        "mode": 420,
+        "sha256": "88449ce9327e02f4da9fc6b288cf9e842398060980c35b1529d5ac5eab9dae3d"
+      },
+      "hia/toolchain.lock.json": {
+        "bytes": 221,
+        "mode": 420,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "hia/tools/check_migration.py": {
+        "bytes": 23785,
+        "mode": 420,
+        "sha256": "2750e76478594a00221af13ad72e17eab27ff73967e6eb393c1b03397b721629"
+      },
+      "hia/tools/toolchain.py": {
+        "bytes": 14370,
+        "mode": 420,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "trillionnium/Cargo.lock": {
+        "bytes": 42774,
+        "mode": 420,
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      },
+      "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+        "bytes": 5530,
+        "mode": 420,
+        "sha256": "cef1cf1a6b1b67b0f0ae5242518a7685f94dbd804859a880297acb035a20d361"
+      },
+      "trillionnium/crates/trnm-pon-node/src/store.rs": {
+        "bytes": 415529,
+        "mode": 420,
+        "sha256": "4a012e28a1a0d45dd71b63ba2dd9d394d0ff54c6451e5e1591e30a2fb50f5346"
+      },
+      "trillionnium/crates/trnm-pon-node/src/store/confirmation_query_tests.rs": {
+        "bytes": 3475,
+        "mode": 420,
+        "sha256": "da9baa732fa629a6ac08ff4bb75243e29c28ab81059db44c250e8c7e828cc230"
+      },
+      "trillionnium/crates/trnm-pon-node/src/store/growth/confirmation.rs": {
+        "bytes": 10060,
+        "mode": 420,
+        "sha256": "7e4f941697b60211e961c8d3e1f0373c49ef1eba381012df43d468fae5291ab6"
+      },
+      "trillionnium/crates/trnm-protocol/Cargo.toml": {
+        "bytes": 824,
+        "mode": 420,
+        "sha256": "20238e04a0cea60b9956b179733ebf3bdb871866c3f1c8a6c9feb1bb1cdc86ec"
+      },
+      "trillionnium/crates/trnm-protocol/build.rs": {
+        "bytes": 9634,
+        "mode": 420,
+        "sha256": "8885b8ddd6b0afde22db7f124e1bc4e94b4cc3e21860d0687f94d9a8baa1d450"
+      },
+      "trillionnium/crates/trnm-protocol/src/confirmation_query/mod.rs": {
+        "bytes": 1535,
+        "mode": 420,
+        "sha256": "0266db5da6c51dc6dfef2b506c724243663890223b82726ac2bdea525070b428"
+      },
+      "trillionnium/crates/trnm-protocol/src/confirmation_query/selected.rs": {
+        "bytes": 3402,
+        "mode": 420,
+        "sha256": "13af2eaefa5703a82d0e8396353f8b3cbe3b95f298f7a62e84ed0eaedb1f9be6"
+      },
+      "trillionnium/crates/trnm-protocol/src/confirmation_query/tests.rs": {
+        "bytes": 2095,
+        "mode": 420,
+        "sha256": "e2a85703d1bd5c960249acbae084d8930e22ff1b4aeab99fc12782441a36b894"
+      },
+      "trillionnium/crates/trnm-protocol/src/lib.rs": {
+        "bytes": 17407,
+        "mode": 420,
+        "sha256": "b2fc358af28c0f7158c0666eece4767ccfc22c05b86a072f867a02684ab25994"
+      }
+    },
+    "deviation": {
+      "config/hia-migration-additions-v2.json": {
+        "bytes": 408299,
+        "mode": 420,
+        "sha256": "c9dc6775f7e858074eddeda9469ad68c9d574857e24e6a826ff43260656d30f6"
+      },
+      "hia/components.json": {
+        "bytes": 1101573,
+        "mode": 420,
+        "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"
+      },
+      "hia/platform/oracle_deviation_callable_v1/CONTRACT.md": {
+        "bytes": 3446,
+        "mode": 420,
+        "sha256": "79d5e6997c60bd84153b146e53214ace848d940a19ffc3e0c38529127b9be623"
+      },
+      "hia/platform/oracle_deviation_callable_v1/entry.hepta": {
+        "bytes": 9808,
+        "mode": 420,
+        "sha256": "bc190b3d2d18232acccf8942c04f48bf353ec6d1a6ffcc0b1c00bf2e413de2fd"
+      },
+      "hia/platform/oracle_deviation_callable_v1/static_build.py": {
+        "bytes": 14470,
+        "mode": 420,
+        "sha256": "11380d4681dea089e09fb2b6176048f5ae555cea3987a8e241e2a65845a48229"
+      },
+      "hia/platform/oracle_deviation_consumer_v1/CONTRACT.md": {
+        "bytes": 3378,
+        "mode": 420,
+        "sha256": "9b995acd8326f0f186a7b8a60f2f3adbba5a1980e1e90c3271d5d15b07f07adb"
+      },
+      "hia/platform/oracle_deviation_consumer_v1/publish.py": {
+        "bytes": 21666,
+        "mode": 420,
+        "sha256": "a9ddbeaf0029535ec199d365720e093ba4bbb894ac2fb5c8552ab35e61bf22cc"
+      },
+      "hia/platform/oracle_deviation_consumer_v1/qualify.py": {
+        "bytes": 49193,
+        "mode": 420,
+        "sha256": "46dfd2082d4c2296ab67a42f83d70bb9adfb16c823d949999525df81d6318f48"
+      },
+      "hia/platform/oracle_id_callable_v1/static_build.py": {
+        "bytes": 15506,
+        "mode": 420,
+        "sha256": "cebe41b9e150ecc71a36646f535306b3e4c4aeea9ff0c70d605eb5eb5c557ef1"
+      },
+      "hia/platform/oracle_id_consumer_v1/publish.py": {
+        "bytes": 30032,
+        "mode": 420,
+        "sha256": "b3fef49fb2040f6323daeef07751d494b0dc8dbe64ec27085383ec7224ef43e2"
+      },
+      "hia/platform/oracle_id_consumer_v1/qualify.py": {
+        "bytes": 32264,
+        "mode": 420,
+        "sha256": "deca506ea54dfe0889964e706955295409cf6b9186b0a06e2266b1d2307b6012"
+      },
+      "hia/platform/oracle_policy_callable_v1/static_build.py": {
+        "bytes": 11363,
+        "mode": 420,
+        "sha256": "47e5656af5072d60e5a45b2d49d63097d973bf7efb6cbd11f566250c85af97c0"
+      },
+      "hia/platform/oracle_policy_consumer_v1/publish.py": {
+        "bytes": 19889,
+        "mode": 420,
+        "sha256": "8b6e1c172e17711ff7a0d1655a4c4dda9971e93aeef42e2708c6c8627b64fc5c"
+      },
+      "hia/platform/oracle_policy_consumer_v1/qualify.py": {
+        "bytes": 37372,
+        "mode": 420,
+        "sha256": "3195267ebba5b7ed1ed225b34ab5c6749bf9c5eb3f85ded04ca8eecf5e23b625"
+      },
+      "hia/platform/oracle_snapshot_guards_callable_v1/static_build.py": {
+        "bytes": 14180,
+        "mode": 420,
+        "sha256": "835e9a1646288dcc23cec6cfe63f9bfb3e82f93b884b08abbb7a61f9b3a0f15e"
+      },
+      "hia/platform/oracle_snapshot_guards_consumer_v1/publish.py": {
+        "bytes": 21416,
+        "mode": 420,
+        "sha256": "5a9244f9a2bb33e8c3ca3373143b0f4db56382eb119d7da904a0dfae36d4ee2a"
+      },
+      "hia/platform/oracle_snapshot_guards_consumer_v1/qualify.py": {
+        "bytes": 44964,
+        "mode": 420,
+        "sha256": "ad11562c7894ff447ac8baa5861baf2b6e7b1e70371d2f89836b6db6692ba3fb"
+      },
+      "hia/tests/rust_oracle_deviation_callable.rs": {
+        "bytes": 7535,
+        "mode": 420,
+        "sha256": "e4a2108c4a341887b11dd28a2c012665b73b6f25b97e73d3cc17778a2bccb340"
+      },
+      "hia/tests/test_migration_external_oracle_deviation_witness_paths.py": {
+        "bytes": 3596,
+        "mode": 420,
+        "sha256": "fa368b97b0be2c184259b0b913f8c5702bcd9e7cbb1075b983351ecdfb504548"
+      },
+      "hia/tests/test_oracle_deviation_callable.py": {
+        "bytes": 6944,
+        "mode": 420,
+        "sha256": "d9daaf8c394532af3a7010619cb48fa0e0bcc841d737e05531f6c3b7a8aed040"
+      },
+      "hia/tests/test_oracle_deviation_consumer.py": {
+        "bytes": 29450,
+        "mode": 420,
+        "sha256": "1d7536387a869fa3e5f088bb260ce2279df40ab3324ba9353265b3358de3502c"
+      },
+      "hia/toolchain.lock.json": {
+        "bytes": 221,
+        "mode": 420,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "hia/tools/check_migration.py": {
+        "bytes": 23785,
+        "mode": 420,
+        "sha256": "2750e76478594a00221af13ad72e17eab27ff73967e6eb393c1b03397b721629"
+      },
+      "hia/tools/toolchain.py": {
+        "bytes": 14370,
+        "mode": 420,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "rust-toolchain.toml": {
+        "bytes": 86,
+        "mode": 420,
+        "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+      },
+      "trillionnium/Cargo.lock": {
+        "bytes": 42774,
+        "mode": 420,
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      },
+      "trillionnium/Cargo.toml": {
+        "bytes": 2366,
+        "mode": 420,
+        "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+      },
+      "trillionnium/crates/trnm-oracle/Cargo.toml": {
+        "bytes": 506,
+        "mode": 420,
+        "sha256": "7f46d89901912bfea1c289404709e1539426df438053fd90d0b1bf06b45fa479"
+      },
+      "trillionnium/crates/trnm-oracle/build.rs": {
+        "bytes": 11009,
+        "mode": 420,
+        "sha256": "aaf45285ede384046f815cf90bcbe994903ea9f62a3da8536b537616bc97cd35"
+      },
+      "trillionnium/crates/trnm-oracle/deviation_build.rs": {
+        "bytes": 7634,
+        "mode": 420,
+        "sha256": "24bfec65de844b65c8a18b1638bd3e68562ef5f1e63a1413275b6a2046acc288"
+      },
+      "trillionnium/crates/trnm-oracle/policy_build.rs": {
+        "bytes": 6625,
+        "mode": 420,
+        "sha256": "06a6707fe092fb9b78a7dcc67275b969acea411f15d54813e007cb4ef239ee9d"
+      },
+      "trillionnium/crates/trnm-oracle/snapshot_build.rs": {
+        "bytes": 7374,
+        "mode": 420,
+        "sha256": "6ecfe1de0064eb1008ba3abc9c39fb41031d35bf071679758ebd985ff646e973"
+      },
+      "trillionnium/crates/trnm-oracle/src/deviation_hia.rs": {
+        "bytes": 6277,
+        "mode": 420,
+        "sha256": "d4b49cccfe96d9cff855076eb2d208bf0883b6767b90c74a95a37d19ab7fe155"
+      },
+      "trillionnium/crates/trnm-oracle/src/id_hia.rs": {
+        "bytes": 5584,
+        "mode": 420,
+        "sha256": "bdb9739f5702d9ba472b7cc45d34bd8e7cf85e16e34435db969fcedd4e97b790"
+      },
+      "trillionnium/crates/trnm-oracle/src/lib.rs": {
+        "bytes": 140808,
+        "mode": 420,
+        "sha256": "92431ac43065421b9bf847d16c07e48f1e734d0d603feb010bff8f7a3f5b2054"
+      },
+      "trillionnium/crates/trnm-oracle/src/policy_hia.rs": {
+        "bytes": 3266,
+        "mode": 420,
+        "sha256": "73b36b7be4e487451d51d582a92f064383d4be58258f7cd09265b72ef31645f7"
+      },
+      "trillionnium/crates/trnm-oracle/src/snapshot_hia.rs": {
+        "bytes": 10157,
+        "mode": 420,
+        "sha256": "6a71b1654367695fc17f7fb5f059d07be92a3239c8c4342065843ca26d9198e0"
+      }
+    },
+    "id": {
+      "hia/components.json": {
+        "bytes": 1101573,
+        "mode": 420,
+        "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"
+      },
+      "hia/platform/oracle_id_callable_v1/CONTRACT.md": {
+        "bytes": 2557,
+        "mode": 420,
+        "sha256": "49a4e15189b4d33d2313e5c1bb5ec47f1870c2dc10f50bcfc50e32b47289e928"
+      },
+      "hia/platform/oracle_id_callable_v1/binding.rs": {
+        "bytes": 3019,
+        "mode": 420,
+        "sha256": "aefa85e07cf080863b88af681cbef212318dde80057193aef2b7b5f98c14ac6f"
+      },
+      "hia/platform/oracle_id_callable_v1/entry.hepta": {
+        "bytes": 5880,
+        "mode": 420,
+        "sha256": "1c9b97152b457b7dd7f16b7f800f41b508be72f26db7cd28431adc2723cbbd87"
+      },
+      "hia/platform/oracle_id_callable_v1/oracle_id.h": {
+        "bytes": 915,
+        "mode": 420,
+        "sha256": "759b1e8207c26b055e612ea6f68bb4c61a3b1d184f3def3e386baed1ab6e1af8"
+      },
+      "hia/platform/oracle_id_callable_v1/static_build.py": {
+        "bytes": 15506,
+        "mode": 420,
+        "sha256": "cebe41b9e150ecc71a36646f535306b3e4c4aeea9ff0c70d605eb5eb5c557ef1"
+      },
+      "hia/platform/oracle_id_consumer_v1/CONTRACT.md": {
+        "bytes": 4073,
+        "mode": 420,
+        "sha256": "b80aa34fff568f839ccee9f000df44087d94eb479498e8a3f357eebbf8994f8b"
+      },
+      "hia/platform/oracle_id_consumer_v1/publish.py": {
+        "bytes": 30032,
+        "mode": 420,
+        "sha256": "b3fef49fb2040f6323daeef07751d494b0dc8dbe64ec27085383ec7224ef43e2"
+      },
+      "hia/platform/oracle_id_consumer_v1/qualify.py": {
+        "bytes": 32264,
+        "mode": 420,
+        "sha256": "deca506ea54dfe0889964e706955295409cf6b9186b0a06e2266b1d2307b6012"
+      },
+      "hia/src/codec/json_primitives.hepta": {
+        "bytes": 8258,
+        "mode": 420,
+        "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+      },
+      "hia/src/control_plane/core.hepta": {
+        "bytes": 109130,
+        "mode": 420,
+        "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+      },
+      "hia/src/crypto/sha256_stream.hepta": {
+        "bytes": 115632,
+        "mode": 420,
+        "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+      },
+      "hia/src/oracle/values.hepta": {
+        "bytes": 180671,
+        "mode": 420,
+        "sha256": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed"
+      },
+      "hia/tests/c_oracle_id_callable.c": {
+        "bytes": 11131,
+        "mode": 420,
+        "sha256": "39bae4beeff4c2c87e227a0aa5aeac8eb7ef90036716d1a627de2fff5b13fb33"
+      },
+      "hia/tests/native_support.py": {
+        "bytes": 11826,
+        "mode": 420,
+        "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+      },
+      "hia/tests/oracle_cases.py": {
+        "bytes": 4598,
+        "mode": 420,
+        "sha256": "5885ade463911dd4577259055aa4cf6fd23fa89b27df0639297c65221de42dfd"
+      },
+      "hia/tests/oracle_native.py": {
+        "bytes": 11594,
+        "mode": 420,
+        "sha256": "063b1db1ed77940e01bb90e3eff827ddc5629485e8aaa6ce1a1ab32f70008928"
+      },
+      "hia/tests/oracle_original.rs": {
+        "bytes": 21785,
+        "mode": 420,
+        "sha256": "4b583e60b06064ccc232823c516ca75a554860ac551c43c73c15eaf56663c07b"
+      },
+      "hia/tests/rust_oracle_id_callable.rs": {
+        "bytes": 5099,
+        "mode": 420,
+        "sha256": "bbdfcc6e7d56e1cdc180e52b3c0f6c9927e3d1371adc3a143ec38a76c9c5b532"
+      },
+      "hia/tests/test_oracle.py": {
+        "bytes": 36916,
+        "mode": 420,
+        "sha256": "182bd08869fbe34430cd2d9fbe5513ba3dcfb42d11ebaf00df6207437b73a43c"
+      },
+      "hia/tests/test_oracle_id_callable.py": {
+        "bytes": 19891,
+        "mode": 420,
+        "sha256": "dd4451d6b8b03fcf09913b72ecc9417c87937820b68972673c684c925a5b87db"
+      },
+      "hia/tests/test_oracle_id_consumer.py": {
+        "bytes": 10427,
+        "mode": 420,
+        "sha256": "bcc66da913b58581c15bde7847854de75483616fbbcf66248f7bea396e197be5"
+      },
+      "hia/toolchain.lock.json": {
+        "bytes": 221,
+        "mode": 420,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "hia/tools/toolchain.py": {
+        "bytes": 14370,
+        "mode": 420,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "rust-toolchain.toml": {
+        "bytes": 86,
+        "mode": 420,
+        "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+      },
+      "trillionnium/Cargo.lock": {
+        "bytes": 42774,
+        "mode": 420,
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      },
+      "trillionnium/Cargo.toml": {
+        "bytes": 2366,
+        "mode": 420,
+        "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+      },
+      "trillionnium/crates/trnm-oracle/Cargo.toml": {
+        "bytes": 506,
+        "mode": 420,
+        "sha256": "7f46d89901912bfea1c289404709e1539426df438053fd90d0b1bf06b45fa479"
+      },
+      "trillionnium/crates/trnm-oracle/build.rs": {
+        "bytes": 11009,
+        "mode": 420,
+        "sha256": "aaf45285ede384046f815cf90bcbe994903ea9f62a3da8536b537616bc97cd35"
+      },
+      "trillionnium/crates/trnm-oracle/src/id_hia.rs": {
+        "bytes": 5584,
+        "mode": 420,
+        "sha256": "bdb9739f5702d9ba472b7cc45d34bd8e7cf85e16e34435db969fcedd4e97b790"
+      },
+      "trillionnium/crates/trnm-oracle/src/lib.rs": {
+        "bytes": 140808,
+        "mode": 420,
+        "sha256": "92431ac43065421b9bf847d16c07e48f1e734d0d603feb010bff8f7a3f5b2054"
+      }
+    },
+    "policy": {
+      "hia/components.json": {
+        "bytes": 1101573,
+        "mode": 420,
+        "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"
+      },
+      "hia/platform/oracle_id_callable_v1/static_build.py": {
+        "bytes": 15506,
+        "mode": 420,
+        "sha256": "cebe41b9e150ecc71a36646f535306b3e4c4aeea9ff0c70d605eb5eb5c557ef1"
+      },
+      "hia/platform/oracle_id_consumer_v1/publish.py": {
+        "bytes": 30032,
+        "mode": 420,
+        "sha256": "b3fef49fb2040f6323daeef07751d494b0dc8dbe64ec27085383ec7224ef43e2"
+      },
+      "hia/platform/oracle_id_consumer_v1/qualify.py": {
+        "bytes": 32264,
+        "mode": 420,
+        "sha256": "deca506ea54dfe0889964e706955295409cf6b9186b0a06e2266b1d2307b6012"
+      },
+      "hia/platform/oracle_policy_callable_v1/CONTRACT.md": {
+        "bytes": 1247,
+        "mode": 420,
+        "sha256": "006de37af57c079fe913ac64f0a30b7cacd5f7e4b699334b26f565b4b2923465"
+      },
+      "hia/platform/oracle_policy_callable_v1/entry.hepta": {
+        "bytes": 2522,
+        "mode": 420,
+        "sha256": "f98d02ae09f0600f663459d9032f5865270c7eb51b93b16c609c3bfc064db5c2"
+      },
+      "hia/platform/oracle_policy_callable_v1/static_build.py": {
+        "bytes": 11363,
+        "mode": 420,
+        "sha256": "47e5656af5072d60e5a45b2d49d63097d973bf7efb6cbd11f566250c85af97c0"
+      },
+      "hia/platform/oracle_policy_consumer_v1/CONTRACT.md": {
+        "bytes": 1564,
+        "mode": 420,
+        "sha256": "429852e9baddd157055a406c52908726a6cc8f01bc1e62b8d751b98834756361"
+      },
+      "hia/platform/oracle_policy_consumer_v1/publish.py": {
+        "bytes": 19889,
+        "mode": 420,
+        "sha256": "8b6e1c172e17711ff7a0d1655a4c4dda9971e93aeef42e2708c6c8627b64fc5c"
+      },
+      "hia/platform/oracle_policy_consumer_v1/qualify.py": {
+        "bytes": 37372,
+        "mode": 420,
+        "sha256": "3195267ebba5b7ed1ed225b34ab5c6749bf9c5eb3f85ded04ca8eecf5e23b625"
+      },
+      "hia/tests/rust_oracle_policy_callable.rs": {
+        "bytes": 11639,
+        "mode": 420,
+        "sha256": "b897014e120c3233946be14ea54706259d0fc9528e9e35456d7817d163bd78bc"
+      },
+      "hia/tests/test_oracle_policy_callable.py": {
+        "bytes": 23333,
+        "mode": 420,
+        "sha256": "5e5c5da9ca8b2f03e7ef108baa681cf4f3cbc59554fa271d6d12c4c2ac1146df"
+      },
+      "hia/tests/test_oracle_policy_consumer.py": {
+        "bytes": 10642,
+        "mode": 420,
+        "sha256": "ac607aa1983464c48914791ca2c94866e2e84f14098e6e380abd4359b0fd0204"
+      },
+      "hia/toolchain.lock.json": {
+        "bytes": 221,
+        "mode": 420,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "hia/tools/toolchain.py": {
+        "bytes": 14370,
+        "mode": 420,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "rust-toolchain.toml": {
+        "bytes": 86,
+        "mode": 420,
+        "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+      },
+      "trillionnium/Cargo.lock": {
+        "bytes": 42774,
+        "mode": 420,
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      },
+      "trillionnium/Cargo.toml": {
+        "bytes": 2366,
+        "mode": 420,
+        "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+      },
+      "trillionnium/crates/trnm-oracle/Cargo.toml": {
+        "bytes": 506,
+        "mode": 420,
+        "sha256": "7f46d89901912bfea1c289404709e1539426df438053fd90d0b1bf06b45fa479"
+      },
+      "trillionnium/crates/trnm-oracle/build.rs": {
+        "bytes": 11009,
+        "mode": 420,
+        "sha256": "aaf45285ede384046f815cf90bcbe994903ea9f62a3da8536b537616bc97cd35"
+      },
+      "trillionnium/crates/trnm-oracle/policy_build.rs": {
+        "bytes": 6625,
+        "mode": 420,
+        "sha256": "06a6707fe092fb9b78a7dcc67275b969acea411f15d54813e007cb4ef239ee9d"
+      },
+      "trillionnium/crates/trnm-oracle/src/lib.rs": {
+        "bytes": 140808,
+        "mode": 420,
+        "sha256": "92431ac43065421b9bf847d16c07e48f1e734d0d603feb010bff8f7a3f5b2054"
+      },
+      "trillionnium/crates/trnm-oracle/src/policy_hia.rs": {
+        "bytes": 3266,
+        "mode": 420,
+        "sha256": "73b36b7be4e487451d51d582a92f064383d4be58258f7cd09265b72ef31645f7"
+      }
+    },
+    "snapshot_guards": {
+      "config/hia-migration-additions-v2.json": {
+        "bytes": 408299,
+        "mode": 420,
+        "sha256": "c9dc6775f7e858074eddeda9469ad68c9d574857e24e6a826ff43260656d30f6"
+      },
+      "hia/components.json": {
+        "bytes": 1101573,
+        "mode": 420,
+        "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"
+      },
+      "hia/platform/oracle_id_callable_v1/static_build.py": {
+        "bytes": 15506,
+        "mode": 420,
+        "sha256": "cebe41b9e150ecc71a36646f535306b3e4c4aeea9ff0c70d605eb5eb5c557ef1"
+      },
+      "hia/platform/oracle_id_consumer_v1/publish.py": {
+        "bytes": 30032,
+        "mode": 420,
+        "sha256": "b3fef49fb2040f6323daeef07751d494b0dc8dbe64ec27085383ec7224ef43e2"
+      },
+      "hia/platform/oracle_id_consumer_v1/qualify.py": {
+        "bytes": 32264,
+        "mode": 420,
+        "sha256": "deca506ea54dfe0889964e706955295409cf6b9186b0a06e2266b1d2307b6012"
+      },
+      "hia/platform/oracle_policy_callable_v1/static_build.py": {
+        "bytes": 11363,
+        "mode": 420,
+        "sha256": "47e5656af5072d60e5a45b2d49d63097d973bf7efb6cbd11f566250c85af97c0"
+      },
+      "hia/platform/oracle_policy_consumer_v1/publish.py": {
+        "bytes": 19889,
+        "mode": 420,
+        "sha256": "8b6e1c172e17711ff7a0d1655a4c4dda9971e93aeef42e2708c6c8627b64fc5c"
+      },
+      "hia/platform/oracle_policy_consumer_v1/qualify.py": {
+        "bytes": 37372,
+        "mode": 420,
+        "sha256": "3195267ebba5b7ed1ed225b34ab5c6749bf9c5eb3f85ded04ca8eecf5e23b625"
+      },
+      "hia/platform/oracle_snapshot_guards_callable_v1/CONTRACT.md": {
+        "bytes": 2552,
+        "mode": 420,
+        "sha256": "d33d9fa840949b4f1398754516dae3cfc543daa76fb4b3e49bd8a75a4fa061d1"
+      },
+      "hia/platform/oracle_snapshot_guards_callable_v1/entry.hepta": {
+        "bytes": 5290,
+        "mode": 420,
+        "sha256": "e16873c6d385f675437a7d3c3952565943e6c5eaefecd0a75e85bd22189f190b"
+      },
+      "hia/platform/oracle_snapshot_guards_callable_v1/static_build.py": {
+        "bytes": 14180,
+        "mode": 420,
+        "sha256": "835e9a1646288dcc23cec6cfe63f9bfb3e82f93b884b08abbb7a61f9b3a0f15e"
+      },
+      "hia/platform/oracle_snapshot_guards_consumer_v1/CONTRACT.md": {
+        "bytes": 2484,
+        "mode": 420,
+        "sha256": "c6c99974cee760ef1b54cb75cbfe4ed5c57df7f9e03870da060063282b12d52e"
+      },
+      "hia/platform/oracle_snapshot_guards_consumer_v1/publish.py": {
+        "bytes": 21416,
+        "mode": 420,
+        "sha256": "5a9244f9a2bb33e8c3ca3373143b0f4db56382eb119d7da904a0dfae36d4ee2a"
+      },
+      "hia/platform/oracle_snapshot_guards_consumer_v1/qualify.py": {
+        "bytes": 44964,
+        "mode": 420,
+        "sha256": "ad11562c7894ff447ac8baa5861baf2b6e7b1e70371d2f89836b6db6692ba3fb"
+      },
+      "hia/tests/rust_oracle_snapshot_guards_callable.rs": {
+        "bytes": 4751,
+        "mode": 420,
+        "sha256": "1176088d56a83f70254f9018ca956ec559b2f34af65b709d7249c63f0508c82e"
+      },
+      "hia/tests/test_migration_external_oracle_snapshot_witness_paths.py": {
+        "bytes": 3600,
+        "mode": 420,
+        "sha256": "65bacd8f1cbbdbd5eaada3ac27ea4bc4541af354bd71a87741688169792af1d0"
+      },
+      "hia/tests/test_oracle_snapshot_guards_callable.py": {
+        "bytes": 5904,
+        "mode": 420,
+        "sha256": "e7744bb3f0e6016b0d769612d1ea557451745f773e71237692c8e46d98976858"
+      },
+      "hia/tests/test_oracle_snapshot_guards_consumer.py": {
+        "bytes": 28996,
+        "mode": 420,
+        "sha256": "c945b8e8734329a363c7683af1ca102b3504eb9a227a15d8d92e32a62342f34f"
+      },
+      "hia/toolchain.lock.json": {
+        "bytes": 221,
+        "mode": 420,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "hia/tools/check_migration.py": {
+        "bytes": 23785,
+        "mode": 420,
+        "sha256": "2750e76478594a00221af13ad72e17eab27ff73967e6eb393c1b03397b721629"
+      },
+      "hia/tools/toolchain.py": {
+        "bytes": 14370,
+        "mode": 420,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "rust-toolchain.toml": {
+        "bytes": 86,
+        "mode": 420,
+        "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+      },
+      "trillionnium/Cargo.lock": {
+        "bytes": 42774,
+        "mode": 420,
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      },
+      "trillionnium/Cargo.toml": {
+        "bytes": 2366,
+        "mode": 420,
+        "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+      },
+      "trillionnium/crates/trnm-oracle/Cargo.toml": {
+        "bytes": 506,
+        "mode": 420,
+        "sha256": "7f46d89901912bfea1c289404709e1539426df438053fd90d0b1bf06b45fa479"
+      },
+      "trillionnium/crates/trnm-oracle/build.rs": {
+        "bytes": 11009,
+        "mode": 420,
+        "sha256": "aaf45285ede384046f815cf90bcbe994903ea9f62a3da8536b537616bc97cd35"
+      },
+      "trillionnium/crates/trnm-oracle/policy_build.rs": {
+        "bytes": 6625,
+        "mode": 420,
+        "sha256": "06a6707fe092fb9b78a7dcc67275b969acea411f15d54813e007cb4ef239ee9d"
+      },
+      "trillionnium/crates/trnm-oracle/snapshot_build.rs": {
+        "bytes": 7374,
+        "mode": 420,
+        "sha256": "6ecfe1de0064eb1008ba3abc9c39fb41031d35bf071679758ebd985ff646e973"
+      },
+      "trillionnium/crates/trnm-oracle/src/id_hia.rs": {
+        "bytes": 5584,
+        "mode": 420,
+        "sha256": "bdb9739f5702d9ba472b7cc45d34bd8e7cf85e16e34435db969fcedd4e97b790"
+      },
+      "trillionnium/crates/trnm-oracle/src/lib.rs": {
+        "bytes": 140808,
+        "mode": 420,
+        "sha256": "92431ac43065421b9bf847d16c07e48f1e734d0d603feb010bff8f7a3f5b2054"
+      },
+      "trillionnium/crates/trnm-oracle/src/policy_hia.rs": {
+        "bytes": 3266,
+        "mode": 420,
+        "sha256": "73b36b7be4e487451d51d582a92f064383d4be58258f7cd09265b72ef31645f7"
+      },
+      "trillionnium/crates/trnm-oracle/src/snapshot_hia.rs": {
+        "bytes": 10157,
+        "mode": 420,
+        "sha256": "6a71b1654367695fc17f7fb5f059d07be92a3239c8c4342065843ca26d9198e0"
+      }
+    }
+  },
+  "schema": "trnm.v63-merged-feature-source-closure.v1",
+  "status": "PASS_READ_ONLY_SOURCE_CLOSURE",
+  "target_additions": {
+    "trillionnium/crates/trnm-oracle/build.rs": {
+      "bytes": 11009,
+      "git_blob": "6a5173cb579ae6622ec223c7c2e2b7abb215dbd1",
+      "sha256": "aaf45285ede384046f815cf90bcbe994903ea9f62a3da8536b537616bc97cd35"
+    },
+    "trillionnium/crates/trnm-protocol/build.rs": {
+      "bytes": 9634,
+      "git_blob": "7f03b3de2f44ef96ffd239fe350a19418710142a",
+      "sha256": "8885b8ddd6b0afde22db7f124e1bc4e94b4cc3e21860d0687f94d9a8baa1d450"
+    }
+  },
+  "target_changes": {
+    "trillionnium/crates/trnm-oracle/src/lib.rs": {
+      "current": {
+        "bytes": 140808,
+        "git_blob": "20141c15091b9168096e4d5ef50a3fd3243388f3",
+        "sha256": "92431ac43065421b9bf847d16c07e48f1e734d0d603feb010bff8f7a3f5b2054"
+      },
+      "old": {
+        "bytes": 137263,
+        "git_blob": "f39fa745870b57ba87b4c4a26ac6dd5566c28dc1",
+        "sha256": "44a3913d7cbf682912147ef41e7f8be53e6130c1219a65ff9e1440ac697621ad"
+      }
+    },
+    "trillionnium/crates/trnm-protocol/src/lib.rs": {
+      "current": {
+        "bytes": 17407,
+        "git_blob": "409ccad57dfc9448b3e1729a5869e016338236f2",
+        "sha256": "b2fc358af28c0f7158c0666eece4767ccfc22c05b86a072f867a02684ab25994"
+      },
+      "old": {
+        "bytes": 17379,
+        "git_blob": "1485a8b672009e69c57c0bf9963cf6ed8e9ad896",
+        "sha256": "0ed69ce0a7e4868186038042708eb134633f7707c08e939e9eb6ff5b5c7ca844"
+      }
+    }
+  }
+}

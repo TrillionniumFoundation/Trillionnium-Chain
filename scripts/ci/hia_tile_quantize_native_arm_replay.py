@@ -22,6 +22,12 @@ PINNED_RUSTC_COMMIT="59807616e1fa2540724bfbac14d7976d7e4a3860"
 SOURCE_PINS={'hia/components.json': {'bytes': 1100655, 'git_blob': 'c90fc158da92ac97bf57b749a66a949882e62005', 'sha256': '94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b'}, 'hia/src/checkpoint/tile_quantize.hepta': {'bytes': 7437, 'git_blob': '46950b65de7068e58ce95ef835bcae894d12c058', 'sha256': 'c4e36511b86346227ed2b22b0f52e6a74ddd4342c3f55de5d4b10bd65591199d'}, 'hia/src/crypto/sha256_stream.hepta': {'bytes': 115632, 'git_blob': '94b234b26a3a094f496829ef8bafdeb4ea7c8732', 'sha256': 'a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe'}, 'hia/tests/rust_checkpoint_tile_quantize_reference.rs': {'bytes': 855, 'git_blob': '55ecfb4122d47f5b9875f51c686bc6a4c745d1b0', 'sha256': 'f5a43e70f894f47814565ece560111faf88e0578746add4f1eb73df3c67eb6eb'}, 'hia/tests/test_checkpoint_tile_quantize.py': {'bytes': 7336, 'git_blob': '82479d2410ace1b02edc3862197e5ff1a439d7a5', 'sha256': 'dceec3bd586311de1045d1821b2ff5f343f94c1b809527457a4ab707a8429d30'}, 'hia/toolchain.lock.json': {'bytes': 221, 'git_blob': '72455394a26b79b134218b1f3a6d010ac9f7c0f6', 'sha256': '8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71'}, 'hia/tools/toolchain.py': {'bytes': 14370, 'git_blob': 'fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8', 'sha256': 'c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63'}, 'rust-toolchain.toml': {'bytes': 86, 'git_blob': '8770b1d875864c5356dc4abad904b69ec484817f', 'sha256': '24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a'}, 'trillionnium/Cargo.lock': {'bytes': 42774, 'git_blob': '6427d6a15c34747ca49768ef271b6fd102e67e4f', 'sha256': '7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae'}, 'trillionnium/crates/trnm-mvcc-fee/src/checkpoint_tile_material_v1.rs': {'bytes': 37020, 'git_blob': 'a6a85234ead46189ef32993d5af530afbd69b9b2', 'sha256': '6643eb9536eacbc2a29a463ca76ded72d8c06669f889cbd750499be473db1720'}}
 MEMBERS=('aarch64-compile-public.json', 'aarch64.ll', 'aarch64.o', 'aarch64/native-output.bin', 'aarch64/native.stderr', 'aarch64/original-output.bin', 'aarch64/original.stderr', 'actual-result.json', 'composed.hepta', 'frozen_tile_material.rs', 'original-test.py', 'quantize_reference.rs', 'replay.rs', 'source-identities.json', 'source.hepta', 'stimulus.bin', 'stock-direct-public-receipt.json', 'stock-direct.o', 'stock-direct/native-output.bin', 'stock-direct/native.stderr', 'x86_64-compile-public.json', 'x86_64.ll', 'x86_64.o', 'x86_64/native-output.bin', 'x86_64/native.stderr', 'x86_64/original-output.bin', 'x86_64/original.stderr')
 
+COMPONENTS_HISTORY_PIN = {"bytes":1100655,"git_blob":"c90fc158da92ac97bf57b749a66a949882e62005","sha256":"94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"}
+COMPONENTS_CURRENT_VERSIONS = (
+    ({"bytes":1101333,"git_blob":"297d7f953eb4ff4b94708d32f4a1b5f16a652eec","sha256":"ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e"}, {"platform/oracle_id_callable_v1/entry.hepta":[{"functions":["or_char_size","or_character","or_error_str","or_id","or_normalize","or_space","or_trim_end","or_trim_start"],"source":"src/oracle/values.hepta"},{"functions":["cp_copy","cp_equal","cp_get","cp_put","cp_wout"],"source":"src/control_plane/core.hepta"},{"functions":["value_utf8"],"source":"src/codec/json_primitives.hepta"}]}),
+    ({"bytes":1101573,"git_blob":"4fe454773746513a42fec7cebc1a6113b29d206e","sha256":"817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"}, {"platform/confirmation_query_v1/query.hepta":[],"platform/oracle_deviation_callable_v1/entry.hepta":[],"platform/oracle_id_callable_v1/entry.hepta":[{"functions":["or_char_size","or_character","or_error_str","or_id","or_normalize","or_space","or_trim_end","or_trim_start"],"source":"src/oracle/values.hepta"},{"functions":["cp_copy","cp_equal","cp_get","cp_put","cp_wout"],"source":"src/control_plane/core.hepta"},{"functions":["value_utf8"],"source":"src/codec/json_primitives.hepta"}],"platform/oracle_policy_callable_v1/entry.hepta":[],"platform/oracle_snapshot_guards_callable_v1/entry.hepta":[]}),
+)
+
 def need(ok, reason):
     if not ok: raise ValueError(reason)
 
@@ -50,13 +56,51 @@ def git(root,*args,raw=False):
     x=subprocess.check_output(["git","--no-replace-objects",*args],cwd=root,timeout=45,env={**os.environ,"GIT_NO_LAZY_FETCH":"1"})
     return x if raw else x.decode().strip()
 
+def checked_registry_history(raw):
+    """Project two exact reviewed registry versions onto the unchanged archive."""
+    need(SOURCE_PINS["hia/components.json"] == COMPONENTS_HISTORY_PIN,
+         "historical components pin changed")
+    manifest = strict_json(raw)
+    need(isinstance(manifest, dict) and set(manifest) == {"schema", "includes"}
+         and manifest["schema"] == "trnm.hia.component-includes.v1"
+         and isinstance(manifest["includes"], dict), "components registry schema")
+    observed = ident(raw) | {"git_blob": blob(raw)}
+    if observed == COMPONENTS_HISTORY_PIN:
+        need(len(manifest["includes"]) == 767, "historical components roster")
+        return raw
+    versions = [additions for pin, additions in COMPONENTS_CURRENT_VERSIONS if observed == pin]
+    need(len(versions) == 1, "current components whole-file pin")
+    additions = versions[0]
+    need(len(manifest["includes"]) == 767 + len(additions), "current components roster")
+    for name, rows in additions.items():
+        need(name in manifest["includes"] and manifest["includes"][name] == rows,
+             "reviewed component registration differs")
+        del manifest["includes"][name]
+    # The historical registry contains deliberately preserved unsorted entries.
+    historical = (json.dumps(manifest, indent=2) + "\n").encode()
+    need(ident(historical) | {"git_blob": blob(historical)} == COMPONENTS_HISTORY_PIN,
+         "historical components projection differs")
+    return historical
+
+def checked_composition_input(root, path, raw):
+    if path.relative_to(root).as_posix() != "hia/components.json":
+        return raw
+    need(raw == regular(root, "hia/components.json"), "current registry capture changed")
+    need(git(root, "rev-parse", "HEAD:hia/components.json") == blob(raw),
+         "current registry Git blob")
+    return checked_registry_history(raw)
+
+
 def verify_source(root,head):
     need(re.fullmatch("[0-9a-f]{40}",head) is not None and git(root,"rev-parse","HEAD")==head,"current head")
     need(git(root,"rev-parse",SOURCE_PARENT+"^{tree}")==SOURCE_TREE,"historical public source tree")
     for rel,r in SOURCE_PINS.items():
-        b=regular(root,rel);need(ident(b)|{"git_blob":blob(b)}==r,"exact source identity")
+        current=regular(root,rel)
+        b=checked_registry_history(current) if rel=="hia/components.json" else current
+        need(ident(b)|{"git_blob":blob(b)}==r,"exact source identity")
         for revision in (head,SOURCE_PARENT):
-            need(git(root,"rev-parse",revision+":"+rel)==r["git_blob"],"source Git blob")
+            expected=blob(current) if revision==head else r["git_blob"]
+            need(git(root,"rev-parse",revision+":"+rel)==expected,"source Git blob")
     for rel in (EVIDENCE+"/observation.json",EVIDENCE+"/artifacts.tar.xz"):
         b=regular(root,rel);need(git(root,"rev-parse",head+":"+rel)==blob(b),"artifact Git blob")
 
@@ -112,6 +156,7 @@ def verify_composition(root,hepta,members):
     need(core.sha256==CORE_SHA and not core.scalar_entrypoints and core.structured_bytes is None,"verified exact Core contract")
     source_pins=strict_json(members["source-identities.json"])
     for f,b in rows:
+        b=checked_composition_input(root,f,b)
         rel=f.relative_to(root).as_posix();need(ident(b)|{"git_blob":blob(b)}==source_pins[rel],"composition source pin")
     # Recreate original pure math declaration closure; no rewriting and no
     # complete checkpoint/owner call. Exact test witness remains original.

@@ -1,0 +1,155 @@
+{
+  "actual_cfg_compile_errors": 2,
+  "actual_installer_executions": 9,
+  "actual_native_abi_calls": 1924,
+  "actual_profile_controls": 13,
+  "actual_registration_tests": 84,
+  "actual_rust_tests": 71,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "hia.platform.confirmation_query_v1.build_static",
+        "--verify-existing"
+      ],
+      "name": "verify-absent-readonly",
+      "returncode": 1,
+      "seconds": 0.06508345200563781,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2014,
+        "sha256": "c9a5a6d940ec78b7f6f7dc710880f56790cc2a3e38136e1218f1e1e4e158345e"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "hia.platform.confirmation_query_v1.build_static",
+        "--output",
+        "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/pure-publication-r1",
+        "--compiler",
+        "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/native-compiler"
+      ],
+      "name": "pure-publication",
+      "returncode": 0,
+      "seconds": 0.7159854009805713,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 8061,
+        "sha256": "d58f4fcf6175ff654ba71dbb38d10e52a83166edb863b14e6b5e1a5b211d499b"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "hia.platform.confirmation_query_v1.build_static",
+        "--output",
+        "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/publication-r1",
+        "--compiler",
+        "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/native-compiler",
+        "--install"
+      ],
+      "name": "publication",
+      "returncode": 0,
+      "seconds": 0.3656574869819451,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 17625,
+        "sha256": "a1832dbbb7d4064695edca57333992f16aa804a76b51325f87221bcbf2e46430"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "hia.platform.confirmation_query_v1.qualify",
+        "--output",
+        "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/qualification-r1",
+        "--rust-bin",
+        "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/rust-1.95-r2/bin",
+        "--cargo-home",
+        "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/cargo-home",
+        "--compiler",
+        "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/native-compiler",
+        "--toolchain-root",
+        "/home/qian-qi/chain-v48-849732-hepta-f33d8da-r1"
+      ],
+      "name": "qualification",
+      "returncode": 0,
+      "seconds": 1145.6508968550188,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 104,
+        "sha256": "f08d9636c6733abac4a63703303d9a9eb35ad5ea8ce09d0bb174566f207415aa"
+      },
+      "timed_out": false,
+      "timeout_seconds": 7200
+    }
+  ],
+  "complete_rust_mirror_interval_unchanged": true,
+  "git_sidecars_complete_interval_unchanged": true,
+  "native_build_jobs": 2,
+  "production_activation": false,
+  "publication": {
+    "bytes": 22235,
+    "sha256": "0f15064504f6e95cf4d950cc9b282f737655b63f1fb31578b01ee29224e7bd6b"
+  },
+  "pure_build": {
+    "bytes": 9823,
+    "sha256": "7d206419ee4037cad68c0b1eb6a722c5e1774ab3f15bbd8396b40770f032da00"
+  },
+  "pure_build_absent_root_outputs_unchanged": true,
+  "qualification": {
+    "bytes": 203370,
+    "sha256": "6fd173d2abe69386b3a4aa4ce284b6b4ecb70d992eeffb801b0a0edbfacef15e"
+  },
+  "resources": {
+    "free_bytes": 43188314112,
+    "mem_available_line": "MemAvailable:   25430672 kB"
+  },
+  "retained_cargo_elf_count": 10,
+  "root_integration_modified": false,
+  "rust_mirror_files": 5838,
+  "rust_mirror_manifest": {
+    "bytes": 345174,
+    "sha256": "dcf8a4c7f4409482f95c349f2eae64d6ad2fffa083df5b436cb7cf94fc1d63aa"
+  },
+  "rust_mirror_receipt": {
+    "bytes": 2943,
+    "sha256": "8ae7e4a3ac385d2b7918862628df15187c44947e2dee1005b1759f61a1d1b0e8"
+  },
+  "seconds": 1157.7095169999811,
+  "source_interval_unchanged": true,
+  "source_manifest": {
+    "bytes": 6667,
+    "sha256": "63affd4c5d6e95eb80827c1dfc5ff9a2d847a5c82594ca05dbdd907b48675808"
+  },
+  "status": "PASS_M14_ACTUAL_PUBLISH_AND_QUALIFY",
+  "umask": "0022",
+  "whole_node_qualified": false
+}

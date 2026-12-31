@@ -1,3 +1,4 @@
+pub mod confirmation_query;
 pub mod crypto_profile;
 pub mod funded_service_task_v1;
 pub mod pq_frame;

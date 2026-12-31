@@ -1,0 +1,133 @@
+"""Original ROG private r1 plus exact registry r2 three-file variant; not merged Graph7 qualification."""
+from pathlib import Path
+import ast,difflib,hashlib,json,os,platform,re,shutil,signal,stat,subprocess,sys,time,traceback
+B=Path(__file__).resolve().parent;BASE=Path('/home/qian-qi/trnm-root-849732-transfer-r1/registry-authority-optim-r1/source-view-r2/source');R=B/'checkout/source';O=B/'actual-original28-r1';O.mkdir(exist_ok=False)
+PRIOR=BASE.parents[1]/'qualification-r2/result.json'
+ROOT=Path('/home/qian-qi/trnm-root-849732-integration-r2')
+HEAD='76b1501f93ad219d105696b381bd338289f99e38';T=B/'tmp-r1';T.mkdir(mode=0o700,exist_ok=False)
+E={**os.environ,'GIT_NO_LAZY_FETCH':'1','GIT_OPTIONAL_LOCKS':'0','GIT_TERMINAL_PROMPT':'0','GIT_NO_REPLACE_OBJECTS':'1','PYTHONDONTWRITEBYTECODE':'1','PYTHONPATH':str(R/'scripts/ci'),'TMPDIR':str(T)}
+for k in ('GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES'):E.pop(k,None)
+os.umask(0o022)
+def pin(raw):return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+def fs(s):return [s.st_dev,s.st_ino,s.st_mode,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_uid,s.st_gid]
+def read(p):
+ s=p.lstat();assert p.resolve()==p and stat.S_ISREG(s.st_mode) and s.st_nlink==1
+ with os.fdopen(os.open(p,os.O_RDONLY|os.O_NOFOLLOW),'rb') as f:
+  assert fs(os.fstat(f.fileno()))==fs(s);raw=f.read();assert fs(os.fstat(f.fileno()))==fs(s)
+ assert fs(p.lstat())==fs(s);return raw,{**pin(raw),'physical':fs(s)}
+def save(n,v):
+ p=O/n;p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open('xb') as f:f.write(v if isinstance(v,bytes) else (json.dumps(v,indent=2,sort_keys=True)+'\n').encode())
+def sources():
+ rows={}
+ for d,ds,ns in os.walk(R):
+  if Path(d)==R:ds[:]=[x for x in ds if x!='.git']
+  ds.sort()
+  for n in sorted(ns):p=Path(d)/n;rows[p.relative_to(R).as_posix()]=read(p)[1]
+ return rows
+def git(*argv):return subprocess.check_output(['git','--no-replace-objects',*argv],cwd=R,env=E,stderr=subprocess.PIPE,timeout=30)
+def gs(label):
+ result={}
+ for name,argv in {'head':('rev-parse','HEAD'),'tree':('rev-parse','HEAD^{tree}'),'branch':('symbolic-ref','HEAD'),'stage':('ls-files','--stage','-z'),'flags':('ls-files','-v','-z'),'refs':('for-each-ref','--format=%(refname) %(objectname)')}.items():
+  raw=git(*argv);save(label+'/'+name+'.raw',raw);result[name]=pin(raw)
+ raw,state=read(R/'.git/index');save(label+'/index.raw',raw);result['index']=state
+ return result
+def command(name,argv,timeout):
+ d=O/'commands'/name;d.mkdir(parents=True);row={'argv':list(map(str,argv)),'cwd':str(R),'timeout_seconds':timeout,'timed_out':False};start=time.monotonic();p=None
+ save('commands/'+name+'/request.json',row)
+ try:
+  with (d/'stdout.raw').open('xb') as out,(d/'stderr.raw').open('xb') as err:
+   p=subprocess.Popen(row['argv'],cwd=R,env=E,stdout=out,stderr=err,start_new_session=True)
+   try:row['returncode']=p.wait(timeout=timeout)
+   except subprocess.TimeoutExpired:row.update(returncode=None,timed_out=True);os.killpg(p.pid,signal.SIGKILL);p.wait(timeout=10)
+ finally:
+  if p is not None and p.poll() is None:os.killpg(p.pid,signal.SIGKILL);p.wait(timeout=10)
+  row['seconds']=time.monotonic()-start
+  for leaf in ('stdout','stderr'):
+   if (d/(leaf+'.raw')).exists():row[leaf]=pin(read(d/(leaf+'.raw'))[0])
+  save('commands/'+name+'/command.json',row)
+ assert row['returncode']==0 and not row['timed_out'],row
+ return row
+result={'schema':'trnm.registry28.actual-rog-private-r1-plus-three-file.v1','status':'FAIL','base':HEAD,'Graph7_included':False,'merged_nine_files_qualified':False,'native_qualified':False,'committed_qualified':False,'commands':[]}
+interval_before=git_before=base_sources=base_git=root_sources=root_git=None
+OLD={
+ 'scripts/ci/hia_exact_ci_graph_v63.py':{'bytes':43398,'sha256':'7322e31ccae761091ceeab6df961815d8766cabe0523676098d13269b651f7bf'},
+ 'scripts/ci/hia_registry_source_snapshot_current_v48_v63.py':{'bytes':14252,'sha256':'e8f3808a91e6a8f25830ec61d5925bd06b7b5d337fb1c92f25ce9ba800870fbe'},
+ 'scripts/ci/test_hia_registry_source_snapshot_current_v48_v63.py':{'bytes':22003,'sha256':'ef19fdf6076e781291e55be11c7db1e2cc17002d9146edb5c20b2b17e8419bc0'}}
+try:
+ assert not sys.flags.optimize and R.resolve()==R and not R.exists()
+ assert pin(read(PRIOR)[0])=={'bytes':993,'sha256':'34d0f77b5f945427476cec5f3df2ed2386af8921fd6ff518a0c0e1da901a8a80'}
+ save('prior24-result.json',read(PRIOR)[0])
+ assert {n:pin(read(BASE/n)[0]) for n in OLD}==OLD
+ destination=R;R=ROOT
+ root_sources=sources();root_git=gs('root-git-before');save('root-source-before.json',root_sources)
+ assert len(root_sources)==16208 and git('rev-parse','HEAD').decode().strip()==HEAD
+ R=BASE
+ base_sources=sources();base_git=gs('base-git-before-copy');save('base-source-before-copy.json',base_sources)
+ assert len(base_sources)==16206 and git('rev-parse','HEAD').decode().strip()==HEAD
+ R=destination
+ available=os.statvfs(B);assert available.f_bavail*available.f_frsize>3*(sum(v['bytes'] for v in base_sources.values())+64*1024*1024)
+ print('COPYING_INDEPENDENT_ORIGINAL_R1_SOURCE',flush=True)
+ R.parent.mkdir(exist_ok=False);shutil.copytree(BASE,R,symlinks=True,copy_function=shutil.copy2)
+ copied=sources()
+ simplified=lambda rows:{n:{'bytes':v['bytes'],'sha256':v['sha256'],'mode':stat.S_IMODE(v['physical'][2])} for n,v in rows.items()}
+ assert simplified(copied)==simplified(base_sources)
+ copied_git=gs('copied-git-before-tests')
+ assert {k:v for k,v in copied_git.items() if k!='index'}=={k:v for k,v in base_git.items() if k!='index'}
+ assert {k:copied_git['index'][k] for k in ('bytes','sha256')}=={k:base_git['index'][k] for k in ('bytes','sha256')}
+ assert copied_git['index']['physical'][2]==base_git['index']['physical'][2]
+ assert git('rev-parse','--show-toplevel').decode().strip()==str(R)
+ result.update(original_private_baseline=str(BASE),original24_receipt_preserved=True,other_private_baseline_overlays_retained=True,root_integration_modified=False)
+ assert git('rev-parse','HEAD').decode().strip()==HEAD
+ result['commands'].append(command('preflight-original',['bash','scripts/project-preflight.sh','--dev'],180))
+ before=sources();initial_git=gs('git-before-install');save('source-before-install.json',before)
+ manifest=json.loads((B/'candidate-manifest.json').read_text());rows=manifest['files'];assert len(rows)==3
+ patch=[]
+ for name,row in rows.items():
+  old,old_state=read(R/name);new,new_state=read(B/'candidate'/name);assert pin(new)=={k:row[k] for k in ('bytes','sha256')};assert old_state==before[name]
+  assert pin(old)==OLD[name]
+  if name.endswith('/test_hia_registry_source_snapshot_current_v48_v63.py'):
+   def methods(raw):
+    lines=raw.decode().splitlines(keepends=True);return {n.name:''.join(lines[n.lineno-1:n.end_lineno]) for n in ast.walk(ast.parse(raw)) if isinstance(n,ast.FunctionDef) and n.name.startswith('test_')}
+   prior_methods,current_methods=methods(old),methods(new);assert len(prior_methods)==24 and len(current_methods)==28 and all(current_methods[n]==v for n,v in prior_methods.items())
+  save('before/'+name,old);save('candidate/'+name,new)
+  patch.extend(difflib.unified_diff(old.decode().splitlines(True),new.decode().splitlines(True),fromfile='a/'+name,tofile='b/'+name))
+ for name,row in rows.items():
+  raw=(B/'candidate'/name).read_bytes();assert read(R/name)[1]==before[name]
+  (R/name).write_bytes(raw);(R/name).chmod(0o644);assert pin(read(R/name)[0])=={k:row[k] for k in ('bytes','sha256')}
+ save('exact-three-candidate.patch',''.join(patch).encode())
+ interval_before=sources();git_before=gs('git-before-tests');save('source-before-tests.json',interval_before)
+ assert set(interval_before)==set(before) and all(v==interval_before[n] for n,v in before.items() if n not in rows)
+ assert git_before==initial_git
+ result['files']=rows
+ save('runtime-environment.json',{'python':sys.version,'executable':sys.executable,'platform':platform.platform(),'machine':platform.machine(),'TMPDIR':str(T),'git_lazy_fetch_disabled':True,'source_file_count':len(interval_before)})
+ result['commands'].append(command('preflight-candidate',['bash','scripts/project-preflight.sh','--dev'],180))
+ original=R/'scripts/ci/test_hia_registry_source_snapshot_current_v48_v63.py'
+ result['commands'].append(command('registry28',['python3','-B','scripts/ci/test_hia_registry_source_snapshot_current_v48_v63.py','-v'],180))
+ raw=read(O/'commands/registry28/stderr.raw')[0]
+ tests={n.name for n in ast.walk(ast.parse(original.read_bytes())) if isinstance(n,ast.FunctionDef) and n.name.startswith('test_')}
+ assert len(tests)==28 and re.search(rb'Ran 28 tests in [0-9.]+s\s+OK\s*$',raw),raw[-2000:]
+ assert all(re.search(rb'^'+re.escape(n.encode())+rb' \(',raw,re.M) for n in tests)
+ result.update(status='PASS_ORIGINAL28_WITHIN_180_SECONDS_ROG_PRIVATE_R1_PLUS_THREE_FILE_R2_ONLY',tests_run=28,failures=0,errors=0,skipped=0)
+except BaseException:result['error']=traceback.format_exc()
+finally:
+ try:
+  after=sources();save('source-after-tests.json',after);after_git=gs('git-after-tests')
+  assert interval_before is not None and after==interval_before and after_git==git_before
+  result['complete_source_and_git_interval_unchanged']=True
+ except BaseException:result['interval_error']=traceback.format_exc();result['status']='FAIL'
+ try:
+  destination=R;R=BASE
+  assert base_sources is not None and sources()==base_sources and gs('base-git-after-tests')==base_git
+  save('base-source-after-tests.json',sources());result['original_private_r1_source_and_git_unchanged']=True
+ except BaseException:result['base_interval_error']=traceback.format_exc();result['status']='FAIL'
+ finally:R=destination
+ try:
+  destination=R;R=ROOT
+  root_after=sources();root_git_after=gs('root-git-after');save('root-source-after.json',root_after)
+  assert root_sources is not None and root_after==root_sources and root_git_after==root_git
+  result['root_full_source_and_git_observation_unchanged']=True
+ except BaseException:result['root_interval_error']=traceback.format_exc();result['status']='FAIL'
+ finally:R=destination
+ save('result.json',result);print(json.dumps({'status':result['status'],'result':str(O/'result.json'),'identity':pin((O/'result.json').read_bytes())}),flush=True)
+raise SystemExit(0 if result['status'].startswith('PASS_') else 1)

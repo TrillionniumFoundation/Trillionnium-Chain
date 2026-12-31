@@ -1,0 +1,26 @@
+{
+  "archive": {
+    "bytes": 1164676201,
+    "sha256": "2fd09dbbb985a56df528c776dc838dfd6cbf687ab05628d20c1a039b07f691b9"
+  },
+  "archive_path": "/home/qian-qi/trnm-oracle-deviation-849732-r1/qualified-seal-r1/oracle-deviation-qualified-source-and-evidence.tar.gz",
+  "complete_cargo_elfs": 64,
+  "complete_scalar_elfs": 4,
+  "main_integration_modified": false,
+  "manifest": {
+    "bytes": 16848507,
+    "sha256": "087644b0cc8ccde94c5762c43677def32726719963f76b3a61e2265f09ccd9c0"
+  },
+  "members": 28057,
+  "ordinary_qualified": true,
+  "qualified_private_head": "88d2c5c46566c1d20c4ed84f41fe7043364aed71",
+  "raw_input_bytes": 3114166317,
+  "remote_published": false,
+  "seconds": 71.51036544301314,
+  "source_evidence_and_git_intervals_unchanged": true,
+  "source_files": 16171,
+  "status": "PASS_COMPLETE_ORACLE_DEVIATION_SOURCE_AND_EVIDENCE_ARCHIVE",
+  "symlinks_recorded_as_metadata": 4,
+  "whole_chain_native": false,
+  "whole_oracle_qualified": false
+}

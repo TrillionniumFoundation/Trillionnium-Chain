@@ -282,16 +282,16 @@ class GraphV63Observed(finite.FiniteOracleTransition):
         self.assertEqual(set(self.doc["target_transition"]), g.TARGET_CHANGES | g.TARGET_ADDITIONS)
         self.assertEqual(g.supplemental_transition(self.maps), self.doc["supplemental_transition"])
         self.assertEqual(len(self.maps["old"]["targets"]), 482)
-        self.assertEqual(len(self.maps["current"]["targets"]), 483)
+        self.assertEqual(len(self.maps["current"]["targets"]), 484)
         for period in ("old", "current"):
             self.assertEqual(len(self.maps[period]["readmes"]), 24)
         self.assertFalse(self.doc["native_execution_qualified"])
         self.assertFalse(self.doc["historical_v62_qualifies_current"])
         self.assertFalse(self.doc["v59_authority_used"])
-        self.assertEqual(len(g.EXTRA_POLICY), 90)
+        self.assertEqual(len(g.EXTRA_POLICY), 146)
         self.assertEqual({policy: list(g.EXTRA_POLICY.values()).count(policy)
                           for policy in ("added", "changed", "unchanged")},
-                         {"added": 17, "changed": 5, "unchanged": 68})
+                         {"added": 69, "changed": 9, "unchanged": 68})
 
 
     def test_feature_declarations_and_only_workspace_all_activation(self):
@@ -299,19 +299,33 @@ class GraphV63Observed(finite.FiniteOracleTransition):
             for mode in ("default", "all"):
                 old, current = (self.graphs[period + "_" + family + "_" + mode] for period in ("old", "current"))
                 changes = g.core._row_changes(old, current)
-                ids = {g.ORACLE_ID} if family == "workspace" else set()
+                protocol_id, node_id = g.owner_id("trnm-protocol", family), g.owner_id("trnm-pon-node", family)
+                ids = {protocol_id, node_id} | ({g.ORACLE_ID} if family == "workspace" else set())
+                active = family == "workspace" and mode == "all"
+                changed_nodes = {protocol_id} | ({node_id, g.ORACLE_ID} if active else set())
                 self.assertEqual(set(changes["packages"]["changed"]), ids)
-                self.assertEqual(set(changes["nodes"]["changed"]), ids if mode == "all" else set())
+                self.assertEqual(set(changes["nodes"]["changed"]), changed_nodes)
                 for kind in ("packages", "nodes"):
                     self.assertEqual(changes[kind]["added"], [])
                     self.assertEqual(changes[kind]["removed"], [])
+                self.assertEqual(row(current, "package", protocol_id),
+                                 g.expected_protocol_package(row(old, "package", protocol_id), family))
+                self.assertEqual(row(current, "node", protocol_id),
+                                 g.expected_protocol_node(row(old, "node", protocol_id), family, mode))
+                self.assertEqual(row(current, "package", node_id),
+                                 g.expected_node_package(row(old, "package", node_id), family))
+                self.assertEqual(row(current, "node", node_id),
+                                 g.expected_node_resolution(row(old, "node", node_id), family, mode))
+                self.assertEqual(row(current, "package", protocol_id)["features"]["default"], [])
+                for identity in (protocol_id, node_id):
+                    self.assertEqual(row(current, "node", identity)["features"].count(g.QUERY_FEATURE), int(active))
                 if family == "fuzz":
-                    self.assertEqual(old, current)
                     self.assertFalse(any(entry["name"] == "trnm-oracle" for entry in current["packages"]))
                     continue
-                self.assertNotIn(g.FEATURE, row(old, "package", g.ORACLE_ID)["features"])
-                self.assertEqual(row(current, "package", g.ORACLE_ID)["features"][g.FEATURE], ["dep:sha2"])
-                self.assertEqual(row(current, "node", g.ORACLE_ID)["features"].count(g.FEATURE), int(mode == "all"))
+                for feature in g.ORACLE_FEATURES:
+                    self.assertNotIn(feature, row(old, "package", g.ORACLE_ID)["features"])
+                    self.assertEqual(row(current, "package", g.ORACLE_ID)["features"][feature], ["dep:sha2"])
+                    self.assertEqual(row(current, "node", g.ORACLE_ID)["features"].count(feature), int(active))
                 self.assertEqual(row(current, "package", g.ORACLE_ID),
                                  g.expected_oracle_package(row(old, "package", g.ORACLE_ID)))
                 self.assertEqual(row(current, "node", g.ORACLE_ID),
@@ -344,7 +358,7 @@ class GraphV63Observed(finite.FiniteOracleTransition):
                 g.baseline_binding(self.graphs, maps, retained_doc, retained)
 
     def test_manifest_refuses_default_activation_dependency_and_forwarding_changes(self):
-        path = next(iter(g.CHANGED))
+        path = g.ORACLE + "Cargo.toml"
         for mutation in ("default", "empty-default", "delete-feature", "rename-feature", "extra-dependency", "wrong-forwarding", "existing-dependency"):
             current = dict(self.current_docs)
             raw = current[path]
@@ -609,6 +623,37 @@ class GraphV63Observed(finite.FiniteOracleTransition):
         reusable = g.read_regular(self.root / g.RUNNERS[-1]).decode()
         paths = lambda text: set(re.findall(r"(?m)^      - (.+)$", text.split("permissions:", 1)[0]))
         additions = {
+            'config/hia-migration-additions-v2.json',
+            'hia/platform/confirmation_query_v1/**',
+            'hia/platform/oracle_deviation_callable_v1/**',
+            'hia/platform/oracle_deviation_consumer_v1/**',
+            'hia/platform/oracle_policy_callable_v1/**',
+            'hia/platform/oracle_policy_consumer_v1/**',
+            'hia/platform/oracle_snapshot_guards_callable_v1/**',
+            'hia/platform/oracle_snapshot_guards_consumer_v1/**',
+            'hia/tests/rust_oracle_deviation_callable.rs',
+            'hia/tests/rust_oracle_policy_callable.rs',
+            'hia/tests/rust_oracle_snapshot_guards_callable.rs',
+            'hia/tests/test_migration_external_oracle_deviation_witness_paths.py',
+            'hia/tests/test_migration_external_oracle_snapshot_witness_paths.py',
+            'hia/tests/test_oracle_deviation_callable.py',
+            'hia/tests/test_oracle_deviation_consumer.py',
+            'hia/tests/test_oracle_policy_callable.py',
+            'hia/tests/test_oracle_policy_consumer.py',
+            'hia/tests/test_oracle_snapshot_guards_callable.py',
+            'hia/tests/test_oracle_snapshot_guards_consumer.py',
+            'hia/tools/check_migration.py',
+            'trillionnium/crates/trnm-oracle/deviation_build.rs',
+            'trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.hex',
+            'trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.manifest',
+            'trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.hex',
+            'trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.manifest',
+            'trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.hex',
+            'trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.manifest',
+            'trillionnium/crates/trnm-oracle/policy_build.rs',
+            'trillionnium/crates/trnm-oracle/snapshot_build.rs',
+            'trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.hex',
+            'trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.manifest',
             ".github/workflows/hia-current-cargo-graph-v63.yml",
             ".github/workflows/hia-oracle-id-v1.yml",
             "config/pon/hia-current-cargo-graph-v63.json",

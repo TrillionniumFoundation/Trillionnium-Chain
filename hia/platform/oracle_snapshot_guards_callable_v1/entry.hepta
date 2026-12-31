@@ -1,0 +1,114 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_oracle_snapshot_guards_callable_v1
+fn trnm_oracle_snapshot_guards_v1(operation:u64,a:u64,b:u64,c:u64) -> (u64) effects() entry(dispatch)
+block dispatch(operation:u64,a:u64,b:u64,c:u64)
+  window_operation:u64 = const() {"value":0}
+  is_window:bool = compare.eq(operation,window_operation)
+  branch is_window window(a,b,c) choose_freshness(operation,a,b,c)
+block choose_freshness(fo:u64,fa:u64,fb:u64,fc:u64)
+  freshness_operation:u64 = const() {"value":1}
+  is_freshness:bool = compare.eq(fo,freshness_operation)
+  branch is_freshness freshness(fa,fb,fc) choose_samples(fo,fa,fb,fc)
+block choose_samples(so:u64,sa:u64,sb:u64,sc:u64)
+  samples_operation:u64 = const() {"value":2}
+  is_samples:bool = compare.eq(so,samples_operation)
+  branch is_samples sample_reserved(sa,sb,sc) choose_quorum(so,sa,sb,sc)
+block choose_quorum(qo:u64,qa:u64,qb:u64,qc:u64)
+  quorum_operation:u64 = const() {"value":3}
+  is_quorum:bool = compare.eq(qo,quorum_operation)
+  branch is_quorum quorum_minimum_width(qa,qb,qc) choose_rate(qo,qa,qb,qc)
+block choose_rate(ro:u64,ra:u64,rb:u64,rc:u64)
+  rate_operation:u64 = const() {"value":4}
+  is_rate:bool = compare.eq(ro,rate_operation)
+  branch is_rate rate_reserved(ra,rb,rc) abi_error()
+block window(ws:u64,we:u64,wt:u64)
+  reversed:bool = compare.gt(ws,we)
+  branch reversed window_error() window_timestamp(we,wt)
+block window_timestamp(we2:u64,wt2:u64)
+  before_end:bool = compare.lt(wt2,we2)
+  branch before_end timestamp_error() accepted()
+block freshness(ft:u64,fnow:u64,fm:u64)
+  future:bool = compare.gt(ft,fnow)
+  branch future future_error() freshness_age(ft,fnow,fm)
+block freshness_age(at:u64,an:u64,am:u64)
+  age:u64 = int.sub.wrap(an,at)
+  stale:bool = compare.gt(age,am)
+  branch stale stale_error() accepted()
+block sample_reserved(sr_count:u64,sr_sources:u64,sr_reserved:u64)
+  sr_zero:u64 = const() {"value":0}
+  sr_valid:bool = compare.eq(sr_reserved,sr_zero)
+  branch sr_valid sample_count_width(sr_count,sr_sources) abi_error()
+block sample_count_width(sw_count:u64,sw_sources:u64)
+  sw_max:u64 = const() {"value":4294967295}
+  sw_outside:bool = compare.gt(sw_count,sw_max)
+  branch sw_outside abi_error() sample_source_width(sw_count,sw_sources)
+block sample_source_width(ss_count:u64,ss_sources:u64)
+  ss_max:u64 = const() {"value":4294967295}
+  ss_outside:bool = compare.gt(ss_sources,ss_max)
+  branch ss_outside abi_error() sample_nonzero(ss_count,ss_sources)
+block sample_nonzero(sn_count:u64,sn_sources:u64)
+  sn_zero:u64 = const() {"value":0}
+  sn_empty:bool = compare.eq(sn_count,sn_zero)
+  branch sn_empty sample_count_error() sample_relation(sn_count,sn_sources)
+block sample_relation(sm_count:u64,sm_sources:u64)
+  sm_short:bool = compare.lt(sm_count,sm_sources)
+  branch sm_short sample_relation_error() accepted()
+block quorum_minimum_width(qm_min:u64,qm_sources:u64,qm_samples:u64)
+  qm_max:u64 = const() {"value":4294967295}
+  qm_outside:bool = compare.gt(qm_min,qm_max)
+  branch qm_outside abi_error() quorum_sample_width(qm_min,qm_sources,qm_samples)
+block quorum_sample_width(qs_min:u64,qs_sources:u64,qs_samples:u64)
+  qs_max:u64 = const() {"value":4294967295}
+  qs_outside:bool = compare.gt(qs_samples,qs_max)
+  branch qs_outside abi_error() quorum_sources(qs_min,qs_sources,qs_samples)
+block quorum_sources(qn_min:u64,qn_sources:u64,qn_samples:u64)
+  qn_short:bool = compare.lt(qn_sources,qn_min)
+  branch qn_short quorum_error() quorum_samples(qn_min,qn_samples)
+block quorum_samples(qp_min:u64,qp_samples:u64)
+  qp_short:bool = compare.lt(qp_samples,qp_min)
+  branch qp_short quorum_error() accepted()
+block rate_reserved(rr_count:u64,rr_maximum:u64,rr_reserved:u64)
+  rr_zero:u64 = const() {"value":0}
+  rr_valid:bool = compare.eq(rr_reserved,rr_zero)
+  branch rr_valid rate_count_width(rr_count,rr_maximum) abi_error()
+block rate_count_width(rw_count:u64,rw_maximum:u64)
+  rw_max:u64 = const() {"value":4294967295}
+  rw_outside:bool = compare.gt(rw_count,rw_max)
+  branch rw_outside abi_error() rate_maximum_width(rw_count,rw_maximum)
+block rate_maximum_width(rx_count:u64,rx_maximum:u64)
+  rx_max:u64 = const() {"value":4294967295}
+  rx_outside:bool = compare.gt(rx_maximum,rx_max)
+  branch rx_outside abi_error() rate_relation(rx_count,rx_maximum)
+block rate_relation(rl_count:u64,rl_maximum:u64)
+  rl_excessive:bool = compare.gt(rl_count,rl_maximum)
+  branch rl_excessive rate_error() accepted()
+block accepted()
+  accepted_status:u64 = const() {"value":0}
+  ret(accepted_status)
+block window_error()
+  window_status:u64 = const() {"value":1}
+  ret(window_status)
+block timestamp_error()
+  timestamp_status:u64 = const() {"value":2}
+  ret(timestamp_status)
+block future_error()
+  future_status:u64 = const() {"value":3}
+  ret(future_status)
+block stale_error()
+  stale_status:u64 = const() {"value":4}
+  ret(stale_status)
+block sample_count_error()
+  sample_count_status:u64 = const() {"value":5}
+  ret(sample_count_status)
+block sample_relation_error()
+  sample_relation_status:u64 = const() {"value":6}
+  ret(sample_relation_status)
+block quorum_error()
+  quorum_status:u64 = const() {"value":7}
+  ret(quorum_status)
+block rate_error()
+  rate_status:u64 = const() {"value":8}
+  ret(rate_status)
+block abi_error()
+  abi_status:u64 = const() {"value":100}
+  ret(abi_status)
+end

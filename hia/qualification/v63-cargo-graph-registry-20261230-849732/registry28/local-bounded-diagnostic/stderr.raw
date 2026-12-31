@@ -1,0 +1,114 @@
+Timeout (0:00:10)!
+Thread 0x00007f22815cb740 (most recent call first):
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v49.py", line 33 in need
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v49.py", line 58 in pairs
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 354 in raw_decode
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338 in decode
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 359 in loads
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v49.py", line 60 in strict_json
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v52.py", line 127 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v53.py", line 81 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v54.py", line 81 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v55.py", line 81 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v56.py", line 81 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v58.py", line 355 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v60.py", line 305 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v61.py", line 297 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_current_v61_history_v1.py", line 353 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v62.py", line 394 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v63.py", line 147 in retained_authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v63.py", line 494 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_registry_source_snapshot_current_v48_v63.py", line 63 in current_policy
+  File "<string>", line 1 in <module>
+Timeout (0:00:10)!
+Thread 0x00007f22815cb740 (most recent call first):
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v60.py", line 155 in graph_transition
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v60.py", line 308 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v61.py", line 297 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_current_v61_history_v1.py", line 353 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v62.py", line 394 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v63.py", line 147 in retained_authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v63.py", line 494 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_registry_source_snapshot_current_v48_v63.py", line 63 in current_policy
+  File "<string>", line 1 in <module>
+Timeout (0:00:10)!
+Thread 0x00007f22815cb740 (most recent call first):
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v49.py", line 56 in pairs
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 354 in raw_decode
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338 in decode
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 359 in loads
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v49.py", line 60 in strict_json
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v50.py", line 95 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v51.py", line 209 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v52.py", line 129 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v53.py", line 81 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v54.py", line 81 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v55.py", line 81 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v56.py", line 81 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v58.py", line 355 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v60.py", line 259 in historical_evidence
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v60.py", line 318 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v61.py", line 297 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_current_v61_history_v1.py", line 353 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v62.py", line 394 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v63.py", line 147 in retained_authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v63.py", line 494 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_registry_source_snapshot_current_v48_v63.py", line 63 in current_policy
+  File "<string>", line 1 in <module>
+Timeout (0:00:10)!
+Thread 0x00007f22815cb740 (most recent call first):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 354 in raw_decode
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338 in decode
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 359 in loads
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v49.py", line 60 in strict_json
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v58.py", line 340 in _read_graph_archive
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v58.py", line 354 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v60.py", line 305 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v61.py", line 251 in historical_evidence
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v61.py", line 310 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_current_v61_history_v1.py", line 353 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v62.py", line 394 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v63.py", line 147 in retained_authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v63.py", line 494 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_registry_source_snapshot_current_v48_v63.py", line 63 in current_policy
+  File "<string>", line 1 in <module>
+Timeout (0:00:10)!
+Thread 0x00007f22815cb740 (most recent call first):
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v51.py", line 145 in graph_transition
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v51.py", line 215 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v52.py", line 129 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v53.py", line 81 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v54.py", line 81 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v55.py", line 81 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v56.py", line 81 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v58.py", line 355 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v60.py", line 305 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v61.py", line 251 in historical_evidence
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v61.py", line 310 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_current_v61_history_v1.py", line 353 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v62.py", line 394 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v63.py", line 147 in retained_authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v63.py", line 494 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_registry_source_snapshot_current_v48_v63.py", line 63 in current_policy
+  File "<string>", line 1 in <module>
+Timeout (0:00:10)!
+Thread 0x00007f22815cb740 (most recent call first):
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v49.py", line 59 in pairs
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 354 in raw_decode
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338 in decode
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 359 in loads
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v49.py", line 60 in strict_json
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v54.py", line 79 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v55.py", line 81 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v56.py", line 81 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v58.py", line 355 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v60.py", line 259 in historical_evidence
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v60.py", line 318 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v61.py", line 251 in historical_evidence
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v61.py", line 310 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_current_v61_history_v1.py", line 353 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v62.py", line 394 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v63.py", line 147 in retained_authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v63.py", line 494 in authority
+  File "/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_registry_source_snapshot_current_v48_v63.py", line 63 in current_policy
+  File "<string>", line 1 in <module>

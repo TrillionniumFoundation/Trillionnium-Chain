@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Complete original V48 controls in a test-only one-leaf historical read view.
+"""Complete original V48 controls in a test-only two-leaf historical read view.
 
-The exact Oracle registry insertion is reversed to its genuine ef8 Git blob.
-All original 36 methods and their source remain unchanged. Only the 21 legacy
-admission methods receive the historical view; the 15 production replay methods
-keep actual current registry bytes. The original
-current-input command still runs its 26 methods on actual V63 source.
+The five exact registry insertions recover the genuine ef8 Git blob. The exact
+M14 Node manifest insertion recovers the genuine 76b1501 Git blob. All original
+36 methods and their source remain unchanged. Only the 21 historical admission
+methods receive those reads; the 15 production replay methods and the separate
+current-input command keep the actual current source.
 """
 from __future__ import annotations
 import argparse
@@ -31,7 +31,12 @@ COMPONENTS = "hia/components.json"
 BASE = "ef8b3d4c758e222b0cc156601f94078e5a90ef65"
 BASE_TREE = "bf32eda9cc5a185c8bc6ba7a595b228594a102cf"
 PREVIOUS_COMPONENTS = {"bytes": 1100655, "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"}
-CURRENT_COMPONENTS = {"bytes": 1101333, "sha256": "ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e"}
+CURRENT_COMPONENTS = {"bytes": 1101573, "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"}
+NODE_MANIFEST = "trillionnium/crates/trnm-pon-node/Cargo.toml"
+NODE_BASE = "76b1501f93ad219d105696b381bd338289f99e38"
+NODE_BASE_TREE = "72d79157c5a88350d69bc604e54365dbc05919a7"
+PREVIOUS_NODE = {"bytes": 5359, "sha256": "218c690ce4c93ae1e28fd1d97e1f069315540394a164cceadc26b53081f11ea3"}
+CURRENT_NODE = {"bytes": 5530, "sha256": "cef1cf1a6b1b67b0f0ae5242518a7685f94dbd804859a880297acb035a20d361"}
 ORIGINAL_PATH = "scripts/ci/test_hia_current_execution_scope_v48.py"
 ORIGINAL_PIN = {"bytes": 45386, "sha256": "d5413f3e8bcec69c22a87d3f22fe226c0e3c80cfd3d5420e61b793a371595510"}
 SCOPE_PATH = "scripts/ci/hia_current_execution_scope_v48.py"
@@ -77,7 +82,7 @@ ORIGINAL_METHODS = [
     "RecoveryCaseStreamReplay.test_duplicate_fields_nonfinite_values_and_stale_raw_identities_are_refused"
 ]
 PRIOR_HUNK = "    \"platform/node_init_schema_validation_v1/validate.hepta\": []\n".encode()
-CURRENT_HUNK = "    \"platform/node_init_schema_validation_v1/validate.hepta\": [],\n    \"platform/oracle_id_callable_v1/entry.hepta\": [\n      {\n        \"source\": \"src/oracle/values.hepta\",\n        \"functions\": [\n          \"or_char_size\",\n          \"or_character\",\n          \"or_error_str\",\n          \"or_id\",\n          \"or_normalize\",\n          \"or_space\",\n          \"or_trim_end\",\n          \"or_trim_start\"\n        ]\n      },\n      {\n        \"source\": \"src/control_plane/core.hepta\",\n        \"functions\": [\n          \"cp_copy\",\n          \"cp_equal\",\n          \"cp_get\",\n          \"cp_put\",\n          \"cp_wout\"\n        ]\n      },\n      {\n        \"source\": \"src/codec/json_primitives.hepta\",\n        \"functions\": [\n          \"value_utf8\"\n        ]\n      }\n    ]\n".encode()
+CURRENT_HUNK = "    \"platform/node_init_schema_validation_v1/validate.hepta\": [],\n    \"platform/oracle_id_callable_v1/entry.hepta\": [\n      {\n        \"source\": \"src/oracle/values.hepta\",\n        \"functions\": [\n          \"or_char_size\",\n          \"or_character\",\n          \"or_error_str\",\n          \"or_id\",\n          \"or_normalize\",\n          \"or_space\",\n          \"or_trim_end\",\n          \"or_trim_start\"\n        ]\n      },\n      {\n        \"source\": \"src/control_plane/core.hepta\",\n        \"functions\": [\n          \"cp_copy\",\n          \"cp_equal\",\n          \"cp_get\",\n          \"cp_put\",\n          \"cp_wout\"\n        ]\n      },\n      {\n        \"source\": \"src/codec/json_primitives.hepta\",\n        \"functions\": [\n          \"value_utf8\"\n        ]\n      }\n    ],\n    \"platform/oracle_policy_callable_v1/entry.hepta\": [],\n    \"platform/oracle_snapshot_guards_callable_v1/entry.hepta\": [],\n    \"platform/oracle_deviation_callable_v1/entry.hepta\": [],\n    \"platform/confirmation_query_v1/query.hepta\": []\n".encode()
 
 
 def require(condition, message):
@@ -114,7 +119,7 @@ def project_current(raw):
     require(type(raw) is bytes and identity(raw) == CURRENT_COMPONENTS,
             "actual current registry bytes differ")
     require(raw.count(CURRENT_HUNK) == 1 and PRIOR_HUNK not in raw,
-            "the sole reviewed Oracle registry insertion differs")
+            "the exact five reviewed registry insertions differ")
     previous = raw.replace(CURRENT_HUNK, PRIOR_HUNK, 1)
     require(identity(previous) == PREVIOUS_COMPONENTS
             and previous.count(PRIOR_HUNK) == 1 and CURRENT_HUNK not in previous,
@@ -143,6 +148,16 @@ def verify_previous_blob(raw, tree_record):
     return oid
 
 
+def verify_previous_node_blob(raw, tree_record):
+    require(type(raw) is bytes and identity(raw) == PREVIOUS_NODE,
+            "genuine previous Node manifest bytes differ")
+    oid = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw,
+                      usedforsecurity=False).hexdigest()
+    require(tree_record == ("100644 blob " + oid + "\t" + NODE_MANIFEST).encode() + b"\0",
+            "genuine previous Node path, object or mode differs")
+    return oid
+
+
 def admission():
     require(ROOT.resolve(strict=True) == ROOT and
             git("rev-parse", "--show-toplevel").decode().strip() == str(ROOT),
@@ -168,14 +183,29 @@ def admission():
     require(routing.LEGACY_SCOPE_COMPONENTS == {
         "revision": BASE, "tree": BASE_TREE, "path": COMPONENTS, **PREVIOUS_COMPONENTS},
         "the exact historical test input is not in source preparation")
+    node_raw, node_state = read_regular(ROOT / NODE_MANIFEST)
+    require(identity(node_raw) == CURRENT_NODE, "actual current Node manifest bytes differ")
+    node_previous = current.previous_node_manifest(node_raw)
+    require(git("rev-parse", NODE_BASE + "^{tree}").decode().strip() == NODE_BASE_TREE,
+            "the genuine Node predecessor tree differs")
+    git("merge-base", "--is-ancestor", NODE_BASE, "HEAD")
+    node_old = git("show", NODE_BASE + ":" + NODE_MANIFEST)
+    node_oid = verify_previous_node_blob(node_old, git("ls-tree", "-z", NODE_BASE, "--", NODE_MANIFEST))
+    require(node_old == node_previous, "the finite Node inverse differs from the genuine Git blob")
+    require(routing.LEGACY_SCOPE_NODE == {
+        "revision": NODE_BASE, "tree": NODE_BASE_TREE, "path": NODE_MANIFEST, **PREVIOUS_NODE},
+        "the exact historical Node input is not in source preparation")
     current.verify_retained_reader(ROOT)
     return {"current": raw, "previous": old, "physical": state, "frozen": frozen,
-            "git_blob": oid, "git_head": git("rev-parse", "HEAD")}
+            "node_current": node_raw, "node_previous": node_old, "node_physical": node_state,
+            "node_git_blob": node_oid, "git_blob": oid, "git_head": git("rev-parse", "HEAD")}
 
 
 def verify_interval(value):
     require(read_regular(ROOT / COMPONENTS) == (value["current"], value["physical"]),
             "actual current registry changed during the historical test view")
+    require(read_regular(ROOT / NODE_MANIFEST) == (value["node_current"], value["node_physical"]),
+            "actual current Node manifest changed during the historical test view")
     for name, before in value["frozen"].items():
         require(read_regular(ROOT / name) == before,
                 "an unchanged original test source changed during execution")
@@ -189,8 +219,14 @@ def select_view(value, base, relative):
         require(actual == value["current"] and state == value["physical"],
                 "current registry changed before its exact historical projection")
         return value["previous"]
-    require((Path(base) / relative).resolve() != ROOT / COMPONENTS,
-            "a registry path alias cannot enter the historical test view")
+    if relative == NODE_MANIFEST:
+        require(Path(base) == ROOT, "a foreign root cannot receive historical Node manifest bytes")
+        actual, state = read_regular(ROOT / NODE_MANIFEST)
+        require(actual == value["node_current"] and state == value["node_physical"],
+                "current Node manifest changed before its exact historical projection")
+        return value["node_previous"]
+    require((Path(base) / relative).resolve() not in {ROOT / COMPONENTS, ROOT / NODE_MANIFEST},
+            "a source path alias cannot enter the historical test view")
     return ORIGINAL_ORDINARY(base, relative)
 
 
@@ -261,10 +297,12 @@ def routed_original_suite():
 
 
 class HistoricalViewControls(unittest.TestCase):
-    def test_complete_one_leaf_inverse_equals_the_genuine_git_blob(self):
+    def test_complete_two_leaf_inverse_equals_both_genuine_git_blobs(self):
         value = admission()
         self.assertEqual(project_current(value["current"]), value["previous"])
         self.assertEqual(identity(value["previous"]), PREVIOUS_COMPONENTS)
+        self.assertEqual(current.previous_node_manifest(value["node_current"]), value["node_previous"])
+        self.assertEqual(identity(value["node_previous"]), PREVIOUS_NODE)
         verify_interval(value)
 
     def test_missing_duplicate_unrelated_and_coherently_rehashed_current_changes_are_refused(self):
@@ -359,14 +397,17 @@ class HistoricalViewControls(unittest.TestCase):
                 self.assertRaises(ValueError):
             original_suite()
 
-    def test_all_original_historical_records_and_the_single_new_git_blob_are_required(self):
+    def test_all_original_historical_records_and_both_reviewed_git_blobs_are_required(self):
         rows = routing.historical_git_records()
-        self.assertEqual(len(rows), 9)
-        self.assertEqual([row["path"] for row in rows[:-1]],
+        self.assertEqual(len(rows), 10)
+        self.assertEqual([row["path"] for row in rows[:-2]],
                          [*routing.ORIGINAL_WORKFLOWS, *routing.PROGRAM_IDENTITIES])
-        self.assertEqual(rows[-1], routing.LEGACY_SCOPE_COMPONENTS)
-        self.assertEqual(rows[-1], {"revision": BASE, "tree": BASE_TREE,
+        self.assertEqual(rows[-2], routing.LEGACY_SCOPE_COMPONENTS)
+        self.assertEqual(rows[-2], {"revision": BASE, "tree": BASE_TREE,
                                    "path": COMPONENTS, **PREVIOUS_COMPONENTS})
+        self.assertEqual(rows[-1], routing.LEGACY_SCOPE_NODE)
+        self.assertEqual(rows[-1], {"revision": NODE_BASE, "tree": NODE_BASE_TREE,
+                                   "path": NODE_MANIFEST, **PREVIOUS_NODE})
 
     def test_both_runtime_control_routes_keep_their_original_arguments_and_budgets(self):
         name = "scripts/ci/run_generation_current_consumers_v48.py"
@@ -382,6 +423,28 @@ class HistoricalViewControls(unittest.TestCase):
             self.assertIn(old, raw)
             with self.subTest(token=old), self.assertRaises(ValueError):
                 routing.previous_program(raw.replace(old, new, 1), name)
+
+    def test_node_leaf_requires_genuine_git_bytes_and_refuses_aliases_or_changed_state(self):
+        value = admission()
+        row = ("100644 blob " + value["node_git_blob"] + "\t" + NODE_MANIFEST).encode() + b"\0"
+        self.assertEqual(verify_previous_node_blob(value["node_previous"], row), value["node_git_blob"])
+        for raw, record in ((value["node_previous"] + b"\n", row),
+                            (value["node_previous"], row.replace(b"100644", b"100755", 1)),
+                            (value["node_previous"], row.replace(NODE_MANIFEST.encode(), b"foreign", 1)),
+                            (value["node_previous"], row + row)):
+            with self.subTest(record=record[:100]), self.assertRaises(ValueError):
+                verify_previous_node_blob(raw, record)
+        with self.assertRaises(ValueError):
+            select_view(value, ROOT.parent, NODE_MANIFEST)
+        for alias in ("./" + NODE_MANIFEST, "trillionnium/../" + NODE_MANIFEST):
+            with self.subTest(alias=alias), self.assertRaises(ValueError):
+                select_view(value, ROOT, alias)
+        with self.assertRaises(ValueError):
+            select_view({**value, "node_physical": ()}, ROOT, NODE_MANIFEST)
+        with historical_test_view():
+            self.assertEqual(LEGACY.ordinary(ROOT, NODE_MANIFEST), value["node_previous"])
+            self.assertEqual(current.ordinary(ROOT, NODE_MANIFEST), value["node_current"])
+        verify_interval(value)
 
     def test_cli_cannot_select_only_a_subset_of_the_retained_tests(self):
         for args in (["ActualSourceScope"], ["-k", "current"], ["--failfast"]):
@@ -418,7 +481,9 @@ def main():
                       "historical_admission_methods": 21,
                       "actual_current_production_replay_methods": 15,
                       "current_26_methods_remain_in_separate_original_command": True,
-                      "single_test_only_inverse_path": COMPONENTS,
+                      "test_only_inverse_paths": [COMPONENTS, NODE_MANIFEST],
+                      "genuine_node_prior_commit": NODE_BASE,
+                      "genuine_node_prior_tree": NODE_BASE_TREE,
                       "genuine_prior_commit": BASE, "genuine_prior_tree": BASE_TREE,
                       "original_test_source_unchanged": True,
                       "production_current_capture_schema": current.SCHEMA,

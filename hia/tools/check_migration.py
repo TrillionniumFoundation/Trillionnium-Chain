@@ -198,6 +198,43 @@ _ORACLE_ID_TEST_WITNESSES = {
 }
 
 
+# Exact ordinary Oracle policy callers. This owner has five fixed Rust/build
+# witnesses and no native-source or crate-wide path exemption.
+_ORACLE_POLICY_TEST_WITNESSES = {
+    "oracle/policy-callable-v1": frozenset({
+        "trillionnium/crates/trnm-oracle/Cargo.toml",
+        "trillionnium/crates/trnm-oracle/build.rs",
+        "trillionnium/crates/trnm-oracle/policy_build.rs",
+        "trillionnium/crates/trnm-oracle/src/policy_hia.rs",
+        "trillionnium/crates/trnm-oracle/src/lib.rs",
+    }),
+}
+
+
+# Exact ordinary Oracle snapshot callers, each retained as a Rust/build witness.
+_ORACLE_SNAPSHOT_TEST_WITNESSES = {
+    "oracle/snapshot-guards-callable-v1": frozenset({
+        "trillionnium/crates/trnm-oracle/Cargo.toml",
+        "trillionnium/crates/trnm-oracle/build.rs",
+        "trillionnium/crates/trnm-oracle/snapshot_build.rs",
+        "trillionnium/crates/trnm-oracle/src/snapshot_hia.rs",
+        "trillionnium/crates/trnm-oracle/src/lib.rs",
+    }),
+}
+
+
+# Exact ordinary Oracle deviation callers, each retained as a Rust/build witness.
+_ORACLE_DEVIATION_TEST_WITNESSES = {
+    "oracle/deviation-callable-v1": frozenset({
+        "trillionnium/crates/trnm-oracle/Cargo.toml",
+        "trillionnium/crates/trnm-oracle/build.rs",
+        "trillionnium/crates/trnm-oracle/deviation_build.rs",
+        "trillionnium/crates/trnm-oracle/src/deviation_hia.rs",
+        "trillionnium/crates/trnm-oracle/src/lib.rs",
+    }),
+}
+
+
 _MEMPOOL_DURABLE_CALLERS = frozenset({
     "trillionnium/crates/trnm-mempool/Cargo.toml",
     "trillionnium/crates/trnm-mempool/build.rs",
@@ -221,12 +258,27 @@ _MEMPOOL_DURABLE_TEST_WITNESSES = {
 }
 
 
+# Exact M14 count/pair caller witnesses; no native-source or crate-wide exception.
+_CONFIRMATION_QUERY_TEST_WITNESSES = {
+    "node/confirmation-query-admission-v1": frozenset({
+        "trillionnium/crates/trnm-pon-node/src/store/confirmation_query_tests.rs",
+        "trillionnium/crates/trnm-protocol/build.rs",
+        "trillionnium/crates/trnm-protocol/src/confirmation_query/mod.rs",
+        "trillionnium/crates/trnm-protocol/src/confirmation_query/selected.rs",
+        "trillionnium/crates/trnm-protocol/src/confirmation_query/tests.rs",
+    }),
+}
+
+
 def external_test_witnesses(records):
     """Validate exact owner-bound caller authorities, never native-source exemptions."""
     present = {row["id"] for row in records}
     authorities = {**_NODE_TEST_WITNESSES, **_WORKER_PROCESS_IO_TEST_WITNESSES,
                    **_MEMPOOL_DURABLE_TEST_WITNESSES, **_WORKER_PROC_IDENTITY_TEST_WITNESSES,
-                   **_WORKER_PROC_CHILDREN_TEST_WITNESSES, **_ORACLE_ID_TEST_WITNESSES}
+                   **_WORKER_PROC_CHILDREN_TEST_WITNESSES, **_ORACLE_ID_TEST_WITNESSES,
+                   **_ORACLE_POLICY_TEST_WITNESSES, **_ORACLE_SNAPSHOT_TEST_WITNESSES,
+                   **_ORACLE_DEVIATION_TEST_WITNESSES,
+                   **_CONFIRMATION_QUERY_TEST_WITNESSES}
     expected = {(owner, path) for owner, paths in authorities.items()
                 if owner in present for path in paths}
     observed = set()

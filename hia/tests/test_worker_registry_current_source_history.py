@@ -58,7 +58,13 @@ class CurrentRegistryHistoryTests(unittest.TestCase):
         current = json.loads(history.read(ROOT / path)[0])
         self.assertEqual(set(current), set(old))
         self.assertEqual(set(current["includes"]) - set(old["includes"]),
-                         {"platform/oracle_id_callable_v1/entry.hepta"})
+                         {
+                             "platform/oracle_id_callable_v1/entry.hepta",
+                             "platform/confirmation_query_v1/query.hepta",
+                             "platform/oracle_deviation_callable_v1/entry.hepta",
+                             "platform/oracle_policy_callable_v1/entry.hepta",
+                             "platform/oracle_snapshot_guards_callable_v1/entry.hepta",
+                         })
         self.assertEqual({name: current["includes"][name] for name in old["includes"]},
                          old["includes"])
         self.assertEqual({name: current[name] for name in old if name != "includes"},
@@ -206,7 +212,7 @@ class CurrentRegistryHistoryTests(unittest.TestCase):
             history.arm_additions("not-a-profile")
 
 
-TASK_FIXTURE_SHA256 = "5707d04951b6386ec92bee8ddf3f36898d7b2962d98c5e19644c8e236c115d39"
+TASK_FIXTURE_SHA256 = "0dc2b0e55c97e2e824355a5a4dccb1fe4900978b85a9978e343cd87c9c1ad07a"
 
 
 def task_receipt_fixture(root=ROOT):
@@ -372,6 +378,28 @@ class CurrentTaskReceiptTests(unittest.TestCase):
     def test_noncanonical_output_path_is_rejected_by_original_guard(self):
         files = self.changed("receipt.json", lambda value: value.update(output="/tmp/../unreviewed.o"))
         with self.assertRaisesRegex(ValueError, "unchanged original Task receipt guard"):
+            self.verify(files)
+
+    def test_retained_first_current_receipt_cannot_claim_merged_source(self):
+        import base64
+        import zlib
+        raw, pin = history.read(ROOT / (history.HERE + "task-receipt-fixture-v1.json"))
+        self.assertEqual({"bytes": pin["bytes"], "sha256": pin["sha256"]}, {
+            "bytes": 49696,
+            "sha256": "5707d04951b6386ec92bee8ddf3f36898d7b2962d98c5e19644c8e236c115d39",
+        })
+        value = history.strict.exact_json(raw)
+        files = {}
+        for name, row in value["files"].items():
+            decoder = zlib.decompressobj()
+            data = decoder.decompress(base64.b64decode(row["zlib_base64"], validate=True),
+                                      row["bytes"] + 1)
+            self.assertTrue(decoder.eof)
+            self.assertFalse(decoder.unused_data or decoder.unconsumed_tail)
+            self.assertEqual(history.identity(data),
+                             {key: row[key] for key in ("bytes", "sha256")})
+            files[name] = data
+        with self.assertRaisesRegex(ValueError, "complete fixed current-registry bounded receipt"):
             self.verify(files)
 
     def test_packager_and_task_original_methods_and_budgets_are_unchanged(self):

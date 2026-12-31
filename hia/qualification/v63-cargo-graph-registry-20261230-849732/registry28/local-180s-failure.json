@@ -1,0 +1,70 @@
+{
+  "Graph7_included": false,
+  "base": "76b1501f93ad219d105696b381bd338289f99e38",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/workspace/scratch/849732b02e3e/chain-head76-local-r1",
+      "returncode": 0,
+      "seconds": 1.2450769789998049,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 155,
+        "sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/workspace/scratch/849732b02e3e/chain-head76-local-r1",
+      "returncode": 0,
+      "seconds": 0.9133881589996236,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 155,
+        "sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    }
+  ],
+  "committed_qualified": false,
+  "complete_source_and_git_interval_unchanged": true,
+  "error": "Traceback (most recent call last):\n  File \"/workspace/scratch/849732b02e3e/native_registry28_head76_r1/run_original28_r1.py\", line 73, in <module>\n    result['commands'].append(command('registry28',['python3','-B',str(original),'-v'],180))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/849732b02e3e/native_registry28_head76_r1/run_original28_r1.py\", line 46, in command\n    assert row['returncode']==0 and not row['timed_out'],row\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'argv': ['python3', '-B', '/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/test_hia_registry_source_snapshot_current_v48_v63.py', '-v'], 'cwd': '/workspace/scratch/849732b02e3e/chain-head76-local-r1', 'timeout_seconds': 180, 'timed_out': True, 'returncode': None, 'seconds': 180.12521770400008, 'stdout': {'bytes': 0, 'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'}, 'stderr': {'bytes': 320, 'sha256': '708095fd82406d680cc0a81260a3fb3fa0b990f6e96f22c56060d39018dd2c59'}}\n",
+  "files": {
+    "scripts/ci/hia_exact_ci_graph_v63.py": {
+      "bytes": 45184,
+      "mode": "0644",
+      "sha256": "185c8bb2a42453f0f6491678ffe9c69210f61805ad0aedf7fbab6c1283385a9c"
+    },
+    "scripts/ci/hia_registry_source_snapshot_current_v48_v63.py": {
+      "bytes": 14252,
+      "mode": "0644",
+      "sha256": "e8f3808a91e6a8f25830ec61d5925bd06b7b5d337fb1c92f25ce9ba800870fbe"
+    },
+    "scripts/ci/test_hia_registry_source_snapshot_current_v48_v63.py": {
+      "bytes": 28676,
+      "mode": "0644",
+      "sha256": "28cae3cdd5c01c848edcfe45fbd2a8ac3309117db95fd1496096deca1502f1ca"
+    }
+  },
+  "merged_nine_files_qualified": false,
+  "native_qualified": false,
+  "schema": "trnm.registry28.actual-published76-three-file.v1",
+  "status": "FAIL"
+}

@@ -60,6 +60,13 @@ jobs:
             hia/platform/worker_proc_children_consumer_v1
             hia/platform/oracle_id_callable_v1
             hia/platform/oracle_id_consumer_v1
+            hia/platform/confirmation_query_v1
+            hia/platform/oracle_deviation_callable_v1
+            hia/platform/oracle_deviation_consumer_v1
+            hia/platform/oracle_policy_callable_v1
+            hia/platform/oracle_policy_consumer_v1
+            hia/platform/oracle_snapshot_guards_callable_v1
+            hia/platform/oracle_snapshot_guards_consumer_v1
             hia/src/control_plane
             hia/src/crypto
             hia/src/oracle

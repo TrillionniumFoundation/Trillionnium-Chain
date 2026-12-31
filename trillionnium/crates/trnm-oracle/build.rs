@@ -2,6 +2,15 @@
 use std::env;
 
 const PROFILE: &str = "TRNM_ORACLE_ID_PROFILE";
+const POLICY_PROFILE: &str = "TRNM_ORACLE_POLICY_PROFILE";
+#[cfg(all(unix, feature = "oracle-policy-candidate"))]
+mod policy_build;
+const SNAPSHOT_PROFILE: &str = "TRNM_ORACLE_SNAPSHOT_PROFILE";
+#[cfg(all(unix, feature = "oracle-snapshot-candidate"))]
+mod snapshot_build;
+const DEVIATION_PROFILE: &str = "TRNM_ORACLE_DEVIATION_PROFILE";
+#[cfg(all(unix, feature = "oracle-deviation-candidate"))]
+mod deviation_build;
 
 fn main() {
     println!("cargo::rustc-check-cfg=cfg(oracle_id_hia)");
@@ -20,6 +29,66 @@ fn main() {
         selected::configure();
         #[cfg(not(unix))]
         panic!("Oracle ID requires Linux x86-64");
+    }
+    println!("cargo::rustc-check-cfg=cfg(oracle_policy_hia)");
+    println!("cargo::rerun-if-env-changed={POLICY_PROFILE}");
+    let policy_profile = env::var_os(POLICY_PROFILE);
+    #[cfg(not(feature = "oracle-policy-candidate"))]
+    assert!(
+        policy_profile.is_none(),
+        "{POLICY_PROFILE} requires oracle-policy-candidate"
+    );
+    #[cfg(feature = "oracle-policy-candidate")]
+    {
+        assert_eq!(
+            policy_profile.as_deref(),
+            Some(std::ffi::OsStr::new("selfhost")),
+            "oracle-policy-candidate requires {POLICY_PROFILE}=selfhost without fallback"
+        );
+        #[cfg(unix)]
+        policy_build::configure();
+        #[cfg(not(unix))]
+        panic!("Oracle policy requires Linux x86-64");
+    }
+    println!("cargo::rustc-check-cfg=cfg(oracle_snapshot_hia)");
+    println!("cargo::rerun-if-env-changed={SNAPSHOT_PROFILE}");
+    let snapshot_profile = env::var_os(SNAPSHOT_PROFILE);
+    #[cfg(not(feature = "oracle-snapshot-candidate"))]
+    assert!(
+        snapshot_profile.is_none(),
+        "{SNAPSHOT_PROFILE} requires oracle-snapshot-candidate"
+    );
+    #[cfg(feature = "oracle-snapshot-candidate")]
+    {
+        assert_eq!(
+            snapshot_profile.as_deref(),
+            Some(std::ffi::OsStr::new("selfhost")),
+            "oracle-snapshot-candidate requires {SNAPSHOT_PROFILE}=selfhost without fallback"
+        );
+        #[cfg(unix)]
+        snapshot_build::configure();
+        #[cfg(not(unix))]
+        panic!("Oracle snapshot requires Linux x86-64");
+    }
+    println!("cargo::rustc-check-cfg=cfg(oracle_deviation_hia)");
+    println!("cargo::rerun-if-env-changed={DEVIATION_PROFILE}");
+    let deviation_profile = env::var_os(DEVIATION_PROFILE);
+    #[cfg(not(feature = "oracle-deviation-candidate"))]
+    assert!(
+        deviation_profile.is_none(),
+        "{DEVIATION_PROFILE} requires oracle-deviation-candidate"
+    );
+    #[cfg(feature = "oracle-deviation-candidate")]
+    {
+        assert_eq!(
+            deviation_profile.as_deref(),
+            Some(std::ffi::OsStr::new("selfhost")),
+            "oracle-deviation-candidate requires {DEVIATION_PROFILE}=selfhost without fallback"
+        );
+        #[cfg(unix)]
+        deviation_build::configure();
+        #[cfg(not(unix))]
+        panic!("Oracle deviation requires Linux x86-64");
     }
 }
 

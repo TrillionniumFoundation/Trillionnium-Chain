@@ -12,6 +12,33 @@ mod id_hia;
 #[cfg(oracle_id_hia)]
 use id_hia::{feed as validate_canonical_feed_id, source as validate_canonical_source_id};
 
+#[cfg(all(feature = "oracle-policy-candidate", not(oracle_policy_hia)))]
+compile_error!("oracle-policy-candidate requires the validated native build profile");
+#[cfg(all(oracle_policy_hia, not(feature = "oracle-policy-candidate")))]
+compile_error!("oracle_policy_hia requires oracle-policy-candidate");
+#[cfg(oracle_policy_hia)]
+mod policy_hia;
+
+#[cfg(all(feature = "oracle-snapshot-candidate", not(oracle_snapshot_hia)))]
+compile_error!("oracle-snapshot-candidate requires the validated native build profile");
+#[cfg(all(oracle_snapshot_hia, not(feature = "oracle-snapshot-candidate")))]
+compile_error!("oracle_snapshot_hia requires oracle-snapshot-candidate");
+#[cfg(oracle_snapshot_hia)]
+mod snapshot_hia;
+#[cfg(oracle_snapshot_hia)]
+use snapshot_hia::{
+    sample_count as validate_sample_count_against_sources, window as validate_snapshot_window,
+};
+
+#[cfg(all(feature = "oracle-deviation-candidate", not(oracle_deviation_hia)))]
+compile_error!("oracle-deviation-candidate requires the validated native build profile");
+#[cfg(all(oracle_deviation_hia, not(feature = "oracle-deviation-candidate")))]
+compile_error!("oracle_deviation_hia requires oracle-deviation-candidate");
+#[cfg(oracle_deviation_hia)]
+mod deviation_hia;
+#[cfg(oracle_deviation_hia)]
+use deviation_hia::{deviation_bps, deviation_reaches_boundary};
+
 const MAX_DEVIATION_BPS_CAP: u32 = 10_000;
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -159,6 +186,7 @@ pub struct OraclePolicy {
 }
 
 impl OraclePolicy {
+    #[cfg(not(oracle_policy_hia))]
     pub fn validate(&self) -> Result<(), OracleError> {
         if self.min_sources == 0 {
             return Err(OracleError::InvalidPolicy("min_sources must be > 0"));
@@ -184,6 +212,11 @@ impl OraclePolicy {
         Ok(())
     }
 
+    #[cfg(oracle_policy_hia)]
+    pub fn validate(&self) -> Result<(), OracleError> {
+        policy_hia::validate(self)
+    }
+
     /// Validates that a snapshot is canonical, fresh, and policy-compliant
     /// enough to be consumed by higher layers.
     ///
@@ -207,6 +240,7 @@ impl OraclePolicy {
     /// - `sample_count` may exceed the number of unique canonical sources when a
     ///   report aggregates repeated observations inside one window; the opposite
     ///   direction remains invalid and is rejected below.
+    #[cfg(not(oracle_snapshot_hia))]
     pub fn validate_snapshot(
         &self,
         snapshot: &OracleSnapshot,
@@ -274,6 +308,52 @@ impl OraclePolicy {
 
         Ok(())
     }
+
+    #[cfg(oracle_snapshot_hia)]
+    pub fn validate_snapshot(
+        &self,
+        snapshot: &OracleSnapshot,
+        now_ts_ms: u64,
+    ) -> Result<(), OracleError> {
+        self.validate()?;
+
+        validate_canonical_feed_id(&snapshot.feed_id)?;
+        validate_snapshot_window(
+            snapshot.window_start_ms,
+            snapshot.window_end_ms,
+            snapshot.snapshot_ts_ms,
+        )?;
+
+        validate_snapshot_sources(snapshot)?;
+
+        snapshot.validate_hash()?;
+
+        snapshot_hia::freshness(snapshot.snapshot_ts_ms, now_ts_ms, self.max_staleness_ms)?;
+
+        validate_sample_count_against_sources(
+            snapshot.sample_count,
+            snapshot.sources.len() as u32,
+        )?;
+
+        snapshot_hia::quorum(
+            self.min_sources,
+            snapshot.sources.len(),
+            snapshot.sample_count,
+        )?;
+        snapshot_hia::rate(snapshot.sample_count, self.max_update_rate_per_window)?;
+
+        if let Some(median) = snapshot.median {
+            let deviation = deviation_bps(snapshot.value, median);
+            if deviation_reaches_boundary(deviation, self.max_deviation_bps) {
+                return Err(OracleError::DeviationExceeded {
+                    deviation_bps: deviation,
+                    max_deviation_bps: self.max_deviation_bps,
+                });
+            }
+        }
+
+        Ok(())
+    }
 }
 
 #[cfg(not(oracle_id_hia))]
@@ -311,6 +391,7 @@ fn validate_canonical_feed_id(raw: &str) -> Result<String, OracleError> {
     Ok(canonical)
 }
 
+#[cfg(not(oracle_snapshot_hia))]
 fn validate_snapshot_window(
     window_start_ms: u64,
     window_end_ms: u64,
@@ -331,6 +412,7 @@ fn validate_snapshot_window(
     Ok(())
 }
 
+#[cfg(not(oracle_snapshot_hia))]
 fn validate_sample_count_against_sources(
     sample_count: u32,
     actual_sources: u32,
@@ -354,11 +436,13 @@ fn is_canonical_lower_hex_digest(raw: &str) -> bool {
             .all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
 }
 
+#[cfg(not(oracle_deviation_hia))]
 fn deviation_reaches_boundary(deviation_bps: u32, max_deviation_bps: u32) -> bool {
     deviation_bps > max_deviation_bps
         || (max_deviation_bps != 0 && deviation_bps == max_deviation_bps)
 }
 
+#[cfg(not(oracle_deviation_hia))]
 fn deviation_bps(value: i128, baseline: i128) -> u32 {
     if baseline == value {
         return 0;

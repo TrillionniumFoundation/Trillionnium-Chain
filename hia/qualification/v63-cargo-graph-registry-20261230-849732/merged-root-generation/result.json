@@ -1,0 +1,83 @@
+{
+  "actual_metadata_commands": 8,
+  "additional_literal_matches": [],
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "returncode": 0,
+      "seconds": 0.06413367998902686,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 163,
+        "sha256": "c9e64f0f366a419b2cde6e6bdf7df2f7ff8f1ac5048952c0f8c50f9e5b9c4f10"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/trnm-root-849732-integration-r2/scripts/ci/hia_exact_ci_graph_v63.py",
+        "--root",
+        "/home/qian-qi/trnm-root-849732-integration-r2",
+        "--historical-root",
+        "/home/qian-qi/c48-849732-v63-history-src-r1",
+        "--cargo-home",
+        "/home/qian-qi/c48-849732-v63-final-cargo-home-r1",
+        "--mode",
+        "generate",
+        "--output",
+        "/home/qian-qi/trnm-root-849732-transfer-r1/final-graph-generation-r3-recovered-r1/generation"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "returncode": 0,
+      "seconds": 53.070001710992074,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "sha256": "b4c4b26dd88de2c893ecde19680a0b91502ad7744e6c1e8e64878e7bbef80645"
+      },
+      "timed_out": false,
+      "timeout_seconds": 900
+    }
+  ],
+  "complete_source_git_tools_interval_unchanged": true,
+  "controller_identity_is_new": true,
+  "current_source_union": 688,
+  "exact_committed_current_qualified": false,
+  "expected_head": "76b1501f93ad219d105696b381bd338289f99e38",
+  "generated_capture": {
+    "bytes": 1010228,
+    "sha256": "8ac6399830b52f1d23dc950a1432a62e08c5ffbece35701128b3237f1eb4b7d2"
+  },
+  "native_execution_qualified": false,
+  "original_5880_byte_controller_recovered": false,
+  "phase": "generate",
+  "proposed_rebind_manifest": {
+    "bytes": 2985,
+    "sha256": "9de83680378c980d581e3e79e0c1bb7f5f2319bad559bdbd9654180ad91bad3c"
+  },
+  "root": "/home/qian-qi/trnm-root-849732-integration-r2",
+  "root_installation_performed": false,
+  "schema": "trnm.final-root-original-graph-controller.v3",
+  "seconds": 59.0607675719948,
+  "source_counts": {
+    "documents": 34,
+    "extra": 146,
+    "readmes": 24,
+    "targets": 484
+  },
+  "status": "PASS_GENERATED_ORIGINAL_EIGHT_METADATA_EXTERNAL_CANDIDATES_ONLY"
+}

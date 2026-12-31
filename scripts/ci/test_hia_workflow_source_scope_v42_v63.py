@@ -2,8 +2,9 @@
 """Retain all 35 source-scope controls and exercise genuine partial Git objects.
 
 This is source preparation and route verification, never native qualification.
-The retained source test stays byte-identical. One route comparison first
-inverts the complete, identity-checked V63 transition.
+The retained source test stays byte-identical. Current route comparisons
+retain their complete arguments and budgets while selecting the exact V63
+source-control entrypoints and reversible input transitions.
 """
 from __future__ import annotations
 
@@ -68,6 +69,29 @@ class CompleteSourceScope(previous.CompleteSourceScope):
         for group in ("a", "b", "c", "d", "e"):
             self.assertIn("- group: part-" + group, actual[name])
         self.assertNotIn("--context ", actual[name])
+
+
+    def test_third_current_route_preserves_both_jobs_all_groups_deadlines_and_failures(self):
+        actual = (ROOT / current.DIGEST_WORKFLOW).read_bytes()
+        self.assertEqual(actual, current.current_digests(ROOT))
+        jobs = historical.jobs(actual)[1]
+        self.assertEqual(set(jobs), {"current-recovery-digests-v47", "current-recovery-digests-v47-join"})
+        group, join = jobs["current-recovery-digests-v47"], jobs["current-recovery-digests-v47-join"]
+        self.assertIn("timeout-minutes: 360", group)
+        self.assertIn("timeout-minutes: 90", join)
+        self.assertIn("scripts/ci/run_generation_current_consumers_v48.py", group)
+        self.assertIn("scripts/ci/join_generation_current_consumers_v48.py", join)
+        self.assertEqual(group.count("scripts/ci/test_hia_current_execution_scope_v48_v63.py -v"), 2)
+        self.assertIn(current.current_source_step(phase="before"), group)
+        self.assertIn(current.current_source_step(phase="after"), group)
+        for part in "abcde":
+            self.assertIn("- group: part-" + part, group)
+            self.assertIn("gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-" + part + ".tar.gz", join)
+        self.assertNotIn("--context ", group)
+        self.assertIn("if: always()", group)
+        self.assertIn("if: always()", join)
+        self.assertIn("if-no-files-found: error", group)
+        self.assertIn("if-no-files-found: error", join)
 
 
 ORIGINAL_METHODS = [
@@ -211,14 +235,15 @@ class HistoricalGitMaterializationControls(unittest.TestCase):
             unittest.defaultTestLoader.getTestCaseNames(CompleteSourceScope),
             unittest.defaultTestLoader.getTestCaseNames(previous.CompleteSourceScope))
         records = routing.historical_git_records()
-        self.assertEqual(len(records), 9)
+        self.assertEqual(len(records), 10)
         self.assertEqual([row["path"] for row in records],
                          [*routing.ORIGINAL_WORKFLOWS, *routing.PROGRAM_IDENTITIES,
-                          routing.LEGACY_SCOPE_COMPONENTS["path"]])
+                          routing.LEGACY_SCOPE_COMPONENTS["path"], routing.LEGACY_SCOPE_NODE["path"]])
         self.assertEqual([row["revision"] for row in records],
                          [routing.previous.HISTORICAL_HEAD] * 2 + [routing.PROGRAM_HEAD] * 6
-                         + [routing.LEGACY_SCOPE_COMPONENTS["revision"]])
-        self.assertEqual(records[-1], routing.LEGACY_SCOPE_COMPONENTS)
+                         + [routing.LEGACY_SCOPE_COMPONENTS["revision"], routing.LEGACY_SCOPE_NODE["revision"]])
+        self.assertEqual(records[-2], routing.LEGACY_SCOPE_COMPONENTS)
+        self.assertEqual(records[-1], routing.LEGACY_SCOPE_NODE)
         for name in (routing.WORKFLOW, routing.DIGEST_WORKFLOW):
             actual_raw = (ROOT / name).read_bytes()
             self.assertEqual(routing.original_consumers(actual_raw, name),
@@ -237,6 +262,9 @@ class HistoricalGitMaterializationControls(unittest.TestCase):
                         gate.index("scripts/ci/test_hia_workflow_source_scope_v42_v63.py"))
         self.assertEqual(current.CONTROL_FILES[0], "test_hia_workflow_source_scope_v42_v63.py")
         self.assertIn("scripts/ci/test_hia_workflow_source_scope_v42_v63.py", routing.SOURCE_NAMES)
+        self.assertIn("test_hia_current_execution_scope_v48_v63.py", current.CONTROL_FILES)
+        self.assertNotIn("test_hia_current_execution_scope_v48.py", current.CONTROL_FILES)
+        self.assertEqual(gate.count("test_hia_current_execution_scope_v48_v63"), 3)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite V62 -> Oracle ID Cargo/source successor, metadata qualification only.
+"""Finite V62 -> Oracle and M14 Cargo/source successor, metadata qualification only.
 
 Generation requires eight real locked/offline metadata commands and complete
 before/after source, tools, official archive and historical authority intervals.
@@ -16,6 +16,7 @@ import io
 import json
 import os
 import re
+import stat
 import sys
 import tomllib
 from pathlib import Path
@@ -26,7 +27,7 @@ import hia_exact_ci_graph_v62 as predecessor
 SCHEMA = "trnm.current-cargo-graph-observation.v63"
 AUTHORITY = "config/pon/hia-current-cargo-graph-v63.json"
 # A final real generation must be reviewed before verification can be enabled.
-AUTHORITY_SHA = "b038902f0c16be9e1d821f74b2950451ce14127132f826de8654cc7e242337b6"
+AUTHORITY_SHA = "5bca1364f9ddf0d1f96920e93734edc3c7c4981cd4d6aa5b152d32d424a4ac9b"
 GRAPHS = "hia/qualification/current-cargo-graph-v63/normalized-graphs.json.gz"
 OLD = "47c6cd96499f945985fa022f06e4b20816b1fdb7"
 OLD_TREE = "aa4c6eae8298697c5fdfeea315db024794ec02ed"
@@ -35,10 +36,16 @@ HISTORICAL_WORKFLOW = "hia/qualification/current-cargo-graph-v63/historical-v62-
 FEATURE = "oracle-id-candidate"
 ORACLE = "trillionnium/crates/trnm-oracle/"
 ORACLE_ID = "local:crates/trnm-oracle@0.1.0"
+ORACLE_FEATURES = (FEATURE, "oracle-policy-candidate", "oracle-snapshot-candidate", "oracle-deviation-candidate")
+PROTOCOL = "trillionnium/crates/trnm-protocol/"
+NODE_PACKAGE = "trillionnium/crates/trnm-pon-node/"
+QUERY_FEATURE = "hia-confirmation-query-native"
+PROTOCOL_SHA2_TARGET = 'cfg(all(target_os = "linux", any(target_arch = "x86_64", target_arch = "aarch64")))'
+
 SHA2_ID = "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9"
-CHANGED = frozenset((ORACLE + "Cargo.toml",))
-TARGET_CHANGES = frozenset((ORACLE + "src/lib.rs",))
-TARGET_ADDITIONS = frozenset((ORACLE + "build.rs",))
+CHANGED = frozenset(base + "Cargo.toml" for base in (ORACLE, PROTOCOL, NODE_PACKAGE))
+TARGET_CHANGES = frozenset((ORACLE + "src/lib.rs", PROTOCOL + "src/lib.rs"))
+TARGET_ADDITIONS = frozenset((ORACLE + "build.rs", PROTOCOL + "build.rs"))
 ORACLE_INPUTS = (
     "hia/components.json",
     "hia/platform/oracle_id_callable_v1/CONTRACT.md",
@@ -109,6 +116,221 @@ EXTRA_POLICY.update({
     ".github/workflows/hia-oracle-id-v1.yml": "added",
     "hia/tests/test_mempool_durable_node_cwd.py": "added",
 })
+
+# Exact input/output rosters from the five original native publishers.
+NATIVE_INPUT_COUNTS = {'confirmation_query': 21, 'deviation': 37, 'id': 31, 'policy': 23, 'snapshot_guards': 32}
+NATIVE_INPUTS = {'confirmation_query': ('config/hia-migration-additions-v2.json',
+                        'hia/components.json',
+                        'hia/platform/confirmation_query_v1/CONTRACT.md',
+                        'hia/platform/confirmation_query_v1/build_static.py',
+                        'hia/platform/confirmation_query_v1/native_abi_controls.py',
+                        'hia/platform/confirmation_query_v1/qualify.py',
+                        'hia/platform/confirmation_query_v1/query.hepta',
+                        'hia/toolchain.lock.json',
+                        'hia/tools/check_migration.py',
+                        'hia/tools/toolchain.py',
+                        'trillionnium/Cargo.lock',
+                        'trillionnium/crates/trnm-pon-node/Cargo.toml',
+                        'trillionnium/crates/trnm-pon-node/src/store.rs',
+                        'trillionnium/crates/trnm-pon-node/src/store/confirmation_query_tests.rs',
+                        'trillionnium/crates/trnm-pon-node/src/store/growth/confirmation.rs',
+                        'trillionnium/crates/trnm-protocol/Cargo.toml',
+                        'trillionnium/crates/trnm-protocol/build.rs',
+                        'trillionnium/crates/trnm-protocol/src/confirmation_query/mod.rs',
+                        'trillionnium/crates/trnm-protocol/src/confirmation_query/selected.rs',
+                        'trillionnium/crates/trnm-protocol/src/confirmation_query/tests.rs',
+                        'trillionnium/crates/trnm-protocol/src/lib.rs'),
+ 'deviation': ('config/hia-migration-additions-v2.json',
+               'hia/components.json',
+               'hia/platform/oracle_deviation_callable_v1/CONTRACT.md',
+               'hia/platform/oracle_deviation_callable_v1/entry.hepta',
+               'hia/platform/oracle_deviation_callable_v1/static_build.py',
+               'hia/platform/oracle_deviation_consumer_v1/CONTRACT.md',
+               'hia/platform/oracle_deviation_consumer_v1/publish.py',
+               'hia/platform/oracle_deviation_consumer_v1/qualify.py',
+               'hia/platform/oracle_id_callable_v1/static_build.py',
+               'hia/platform/oracle_id_consumer_v1/publish.py',
+               'hia/platform/oracle_id_consumer_v1/qualify.py',
+               'hia/platform/oracle_policy_callable_v1/static_build.py',
+               'hia/platform/oracle_policy_consumer_v1/publish.py',
+               'hia/platform/oracle_policy_consumer_v1/qualify.py',
+               'hia/platform/oracle_snapshot_guards_callable_v1/static_build.py',
+               'hia/platform/oracle_snapshot_guards_consumer_v1/publish.py',
+               'hia/platform/oracle_snapshot_guards_consumer_v1/qualify.py',
+               'hia/tests/rust_oracle_deviation_callable.rs',
+               'hia/tests/test_migration_external_oracle_deviation_witness_paths.py',
+               'hia/tests/test_oracle_deviation_callable.py',
+               'hia/tests/test_oracle_deviation_consumer.py',
+               'hia/toolchain.lock.json',
+               'hia/tools/check_migration.py',
+               'hia/tools/toolchain.py',
+               'rust-toolchain.toml',
+               'trillionnium/Cargo.lock',
+               'trillionnium/Cargo.toml',
+               'trillionnium/crates/trnm-oracle/Cargo.toml',
+               'trillionnium/crates/trnm-oracle/build.rs',
+               'trillionnium/crates/trnm-oracle/deviation_build.rs',
+               'trillionnium/crates/trnm-oracle/policy_build.rs',
+               'trillionnium/crates/trnm-oracle/snapshot_build.rs',
+               'trillionnium/crates/trnm-oracle/src/deviation_hia.rs',
+               'trillionnium/crates/trnm-oracle/src/id_hia.rs',
+               'trillionnium/crates/trnm-oracle/src/lib.rs',
+               'trillionnium/crates/trnm-oracle/src/policy_hia.rs',
+               'trillionnium/crates/trnm-oracle/src/snapshot_hia.rs'),
+ 'id': ('hia/components.json',
+        'hia/platform/oracle_id_callable_v1/CONTRACT.md',
+        'hia/platform/oracle_id_callable_v1/binding.rs',
+        'hia/platform/oracle_id_callable_v1/entry.hepta',
+        'hia/platform/oracle_id_callable_v1/oracle_id.h',
+        'hia/platform/oracle_id_callable_v1/static_build.py',
+        'hia/platform/oracle_id_consumer_v1/CONTRACT.md',
+        'hia/platform/oracle_id_consumer_v1/publish.py',
+        'hia/platform/oracle_id_consumer_v1/qualify.py',
+        'hia/src/codec/json_primitives.hepta',
+        'hia/src/control_plane/core.hepta',
+        'hia/src/crypto/sha256_stream.hepta',
+        'hia/src/oracle/values.hepta',
+        'hia/tests/c_oracle_id_callable.c',
+        'hia/tests/native_support.py',
+        'hia/tests/oracle_cases.py',
+        'hia/tests/oracle_native.py',
+        'hia/tests/oracle_original.rs',
+        'hia/tests/rust_oracle_id_callable.rs',
+        'hia/tests/test_oracle.py',
+        'hia/tests/test_oracle_id_callable.py',
+        'hia/tests/test_oracle_id_consumer.py',
+        'hia/toolchain.lock.json',
+        'hia/tools/toolchain.py',
+        'rust-toolchain.toml',
+        'trillionnium/Cargo.lock',
+        'trillionnium/Cargo.toml',
+        'trillionnium/crates/trnm-oracle/Cargo.toml',
+        'trillionnium/crates/trnm-oracle/build.rs',
+        'trillionnium/crates/trnm-oracle/src/id_hia.rs',
+        'trillionnium/crates/trnm-oracle/src/lib.rs'),
+ 'policy': ('hia/components.json',
+            'hia/platform/oracle_id_callable_v1/static_build.py',
+            'hia/platform/oracle_id_consumer_v1/publish.py',
+            'hia/platform/oracle_id_consumer_v1/qualify.py',
+            'hia/platform/oracle_policy_callable_v1/CONTRACT.md',
+            'hia/platform/oracle_policy_callable_v1/entry.hepta',
+            'hia/platform/oracle_policy_callable_v1/static_build.py',
+            'hia/platform/oracle_policy_consumer_v1/CONTRACT.md',
+            'hia/platform/oracle_policy_consumer_v1/publish.py',
+            'hia/platform/oracle_policy_consumer_v1/qualify.py',
+            'hia/tests/rust_oracle_policy_callable.rs',
+            'hia/tests/test_oracle_policy_callable.py',
+            'hia/tests/test_oracle_policy_consumer.py',
+            'hia/toolchain.lock.json',
+            'hia/tools/toolchain.py',
+            'rust-toolchain.toml',
+            'trillionnium/Cargo.lock',
+            'trillionnium/Cargo.toml',
+            'trillionnium/crates/trnm-oracle/Cargo.toml',
+            'trillionnium/crates/trnm-oracle/build.rs',
+            'trillionnium/crates/trnm-oracle/policy_build.rs',
+            'trillionnium/crates/trnm-oracle/src/lib.rs',
+            'trillionnium/crates/trnm-oracle/src/policy_hia.rs'),
+ 'snapshot_guards': ('config/hia-migration-additions-v2.json',
+                     'hia/components.json',
+                     'hia/platform/oracle_id_callable_v1/static_build.py',
+                     'hia/platform/oracle_id_consumer_v1/publish.py',
+                     'hia/platform/oracle_id_consumer_v1/qualify.py',
+                     'hia/platform/oracle_policy_callable_v1/static_build.py',
+                     'hia/platform/oracle_policy_consumer_v1/publish.py',
+                     'hia/platform/oracle_policy_consumer_v1/qualify.py',
+                     'hia/platform/oracle_snapshot_guards_callable_v1/CONTRACT.md',
+                     'hia/platform/oracle_snapshot_guards_callable_v1/entry.hepta',
+                     'hia/platform/oracle_snapshot_guards_callable_v1/static_build.py',
+                     'hia/platform/oracle_snapshot_guards_consumer_v1/CONTRACT.md',
+                     'hia/platform/oracle_snapshot_guards_consumer_v1/publish.py',
+                     'hia/platform/oracle_snapshot_guards_consumer_v1/qualify.py',
+                     'hia/tests/rust_oracle_snapshot_guards_callable.rs',
+                     'hia/tests/test_migration_external_oracle_snapshot_witness_paths.py',
+                     'hia/tests/test_oracle_snapshot_guards_callable.py',
+                     'hia/tests/test_oracle_snapshot_guards_consumer.py',
+                     'hia/toolchain.lock.json',
+                     'hia/tools/check_migration.py',
+                     'hia/tools/toolchain.py',
+                     'rust-toolchain.toml',
+                     'trillionnium/Cargo.lock',
+                     'trillionnium/Cargo.toml',
+                     'trillionnium/crates/trnm-oracle/Cargo.toml',
+                     'trillionnium/crates/trnm-oracle/build.rs',
+                     'trillionnium/crates/trnm-oracle/policy_build.rs',
+                     'trillionnium/crates/trnm-oracle/snapshot_build.rs',
+                     'trillionnium/crates/trnm-oracle/src/id_hia.rs',
+                     'trillionnium/crates/trnm-oracle/src/lib.rs',
+                     'trillionnium/crates/trnm-oracle/src/policy_hia.rs',
+                     'trillionnium/crates/trnm-oracle/src/snapshot_hia.rs')}
+NATIVE_OUTPUTS = {'confirmation_query': ('trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.hex',
+                        'trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.manifest'),
+ 'deviation': ('trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.hex',
+               'trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.manifest'),
+ 'id': ('trillionnium/crates/trnm-oracle/native/oracle_id_selfhost.hex',
+        'trillionnium/crates/trnm-oracle/native/oracle_id_selfhost.manifest'),
+ 'policy': ('trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.hex',
+            'trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.manifest'),
+ 'snapshot_guards': ('trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.hex',
+                     'trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.manifest')}
+# Preserve all 90 previous supplemental paths and add this finite 56-path closure.
+EXTRA_POLICY.update({'config/hia-migration-additions-v2.json': 'changed',
+ 'hia/platform/confirmation_query_v1/CONTRACT.md': 'added',
+ 'hia/platform/confirmation_query_v1/build_static.py': 'added',
+ 'hia/platform/confirmation_query_v1/native_abi_controls.py': 'added',
+ 'hia/platform/confirmation_query_v1/qualify.py': 'added',
+ 'hia/platform/confirmation_query_v1/query.hepta': 'added',
+ 'hia/platform/oracle_deviation_callable_v1/CONTRACT.md': 'added',
+ 'hia/platform/oracle_deviation_callable_v1/entry.hepta': 'added',
+ 'hia/platform/oracle_deviation_callable_v1/static_build.py': 'added',
+ 'hia/platform/oracle_deviation_consumer_v1/CONTRACT.md': 'added',
+ 'hia/platform/oracle_deviation_consumer_v1/publish.py': 'added',
+ 'hia/platform/oracle_deviation_consumer_v1/qualify.py': 'added',
+ 'hia/platform/oracle_policy_callable_v1/CONTRACT.md': 'added',
+ 'hia/platform/oracle_policy_callable_v1/entry.hepta': 'added',
+ 'hia/platform/oracle_policy_callable_v1/static_build.py': 'added',
+ 'hia/platform/oracle_policy_consumer_v1/CONTRACT.md': 'added',
+ 'hia/platform/oracle_policy_consumer_v1/publish.py': 'added',
+ 'hia/platform/oracle_policy_consumer_v1/qualify.py': 'added',
+ 'hia/platform/oracle_snapshot_guards_callable_v1/CONTRACT.md': 'added',
+ 'hia/platform/oracle_snapshot_guards_callable_v1/entry.hepta': 'added',
+ 'hia/platform/oracle_snapshot_guards_callable_v1/static_build.py': 'added',
+ 'hia/platform/oracle_snapshot_guards_consumer_v1/CONTRACT.md': 'added',
+ 'hia/platform/oracle_snapshot_guards_consumer_v1/publish.py': 'added',
+ 'hia/platform/oracle_snapshot_guards_consumer_v1/qualify.py': 'added',
+ 'hia/tests/rust_oracle_deviation_callable.rs': 'added',
+ 'hia/tests/rust_oracle_policy_callable.rs': 'added',
+ 'hia/tests/rust_oracle_snapshot_guards_callable.rs': 'added',
+ 'hia/tests/test_migration_external_oracle_deviation_witness_paths.py': 'added',
+ 'hia/tests/test_migration_external_oracle_snapshot_witness_paths.py': 'added',
+ 'hia/tests/test_oracle_deviation_callable.py': 'added',
+ 'hia/tests/test_oracle_deviation_consumer.py': 'added',
+ 'hia/tests/test_oracle_policy_callable.py': 'added',
+ 'hia/tests/test_oracle_policy_consumer.py': 'added',
+ 'hia/tests/test_oracle_snapshot_guards_callable.py': 'added',
+ 'hia/tests/test_oracle_snapshot_guards_consumer.py': 'added',
+ 'hia/tools/check_migration.py': 'changed',
+ 'trillionnium/crates/trnm-oracle/deviation_build.rs': 'added',
+ 'trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.hex': 'added',
+ 'trillionnium/crates/trnm-oracle/native/oracle_deviation_selfhost.manifest': 'added',
+ 'trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.hex': 'added',
+ 'trillionnium/crates/trnm-oracle/native/oracle_policy_selfhost.manifest': 'added',
+ 'trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.hex': 'added',
+ 'trillionnium/crates/trnm-oracle/native/oracle_snapshot_guards_selfhost.manifest': 'added',
+ 'trillionnium/crates/trnm-oracle/policy_build.rs': 'added',
+ 'trillionnium/crates/trnm-oracle/snapshot_build.rs': 'added',
+ 'trillionnium/crates/trnm-oracle/src/deviation_hia.rs': 'added',
+ 'trillionnium/crates/trnm-oracle/src/policy_hia.rs': 'added',
+ 'trillionnium/crates/trnm-oracle/src/snapshot_hia.rs': 'added',
+ 'trillionnium/crates/trnm-pon-node/src/store.rs': 'changed',
+ 'trillionnium/crates/trnm-pon-node/src/store/confirmation_query_tests.rs': 'added',
+ 'trillionnium/crates/trnm-pon-node/src/store/growth/confirmation.rs': 'changed',
+ 'trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.hex': 'added',
+ 'trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.manifest': 'added',
+ 'trillionnium/crates/trnm-protocol/src/confirmation_query/mod.rs': 'added',
+ 'trillionnium/crates/trnm-protocol/src/confirmation_query/selected.rs': 'added',
+ 'trillionnium/crates/trnm-protocol/src/confirmation_query/tests.rs': 'added'})
+
 RUNNERS = ("scripts/ci/hia_exact_ci_graph_v63.py", "scripts/ci/test_hia_exact_ci_graph_v63.py",
            "scripts/ci/test_hia_exact_ci_graph_v63_observed.py",
            DISPATCHER, ".github/workflows/hia-current-cargo-graph-v63.yml")
@@ -158,22 +380,45 @@ def source_identity(raw):
 def manifest_transition(old, current):
     need(set(old) == set(current), "manifest document roster differs")
     need({path for path in old if old[path] != current[path]} == CHANGED,
-         "only the reviewed Oracle feature/build manifest may differ")
-    path = ORACLE + "Cargo.toml"
-    before, after = tomllib.loads(old[path].decode()), tomllib.loads(current[path].decode())
-    need("features" not in before and "build-dependencies" not in before
-         and "build" not in before["package"] and before["dependencies"].get("sha2") == "0.10",
-         "baseline Oracle default/build/dependency declaration differs")
-    expected = copy.deepcopy(before)
-    expected["package"]["build"] = "build.rs"
-    expected["features"] = {FEATURE: ["dep:sha2"]}
-    expected["build-dependencies"] = {"sha2": {"version": "0.10", "optional": True}}
-    need(expected == after, "unreviewed Oracle manifest/default/runtime-dependency transition")
-    return {path: {"old": source_identity(old[path]), "current": source_identity(current[path]),
-                   "added_features": {FEATURE: ["dep:sha2"]},
-                   "added_build_dependencies": {"sha2": {"version": "0.10", "optional": True}},
-                   "added_build_target": "build.rs", "default_route_changed": False,
-                   "normal_dependency_declarations_changed": False}}
+         "only the three reviewed Oracle/Protocol/Node manifests may differ")
+    result = {}
+    for path in sorted(CHANGED):
+        before, after = tomllib.loads(old[path].decode()), tomllib.loads(current[path].decode())
+        expected = copy.deepcopy(before)
+        if path == ORACLE + "Cargo.toml":
+            need("features" not in before and "build-dependencies" not in before
+                 and "build" not in before["package"] and before["dependencies"].get("sha2") == "0.10",
+                 "baseline Oracle default/build/dependency declaration differs")
+            added_features = {feature: ["dep:sha2"] for feature in ORACLE_FEATURES}
+            added_build = {"sha2": {"version": "0.10", "optional": True}}
+            expected["package"]["build"] = "build.rs"
+            expected["features"] = added_features
+            expected["build-dependencies"] = added_build
+            added_target, empty_default = "build.rs", False
+        elif path == PROTOCOL + "Cargo.toml":
+            need("features" not in before and "build-dependencies" not in before
+                 and "build" not in before["package"] and before["dependencies"].get("sha2") == "0.10",
+                 "baseline Protocol default/build/dependency declaration differs")
+            added_features = {"default": [], QUERY_FEATURE: ["dep:sha2"]}
+            added_build = {"sha2": {"version": "=0.10.9", "optional": True}}
+            expected["features"] = added_features
+            expected["build-dependencies"] = added_build
+            added_target, empty_default = "build.rs", True
+        else:
+            need(path == NODE_PACKAGE + "Cargo.toml" and QUERY_FEATURE not in before["features"]
+                 and before["features"].get("default") == [] and len(before["features"]) == 22,
+                 "baseline Node forwarding/default feature declaration differs")
+            added_features = {QUERY_FEATURE: ["trnm-protocol/" + QUERY_FEATURE]}
+            added_build = {}
+            expected["features"].update(added_features)
+            added_target, empty_default = None, False
+        need(expected == after, "unreviewed manifest/default/runtime-dependency transition: " + path)
+        result[path] = {"old": source_identity(old[path]), "current": source_identity(current[path]),
+                        "added_features": added_features, "added_build_dependencies": added_build,
+                        "added_build_target": added_target, "default_route_changed": False,
+                        "empty_default_declaration_added": empty_default,
+                        "normal_dependency_declarations_changed": False}
+    return result
 
 def expected_oracle_package(original):
     owner = copy.deepcopy(original)
@@ -191,7 +436,7 @@ def expected_oracle_package(original):
     need(not any(d["kind"] == "build" for d in owner["dependencies"]),
          "baseline Oracle already has a build dependency")
     owner["dependencies"] = sorted(owner["dependencies"] + [dependency], key=canonical)
-    owner["features"][FEATURE] = ["dep:sha2"]
+    owner["features"] = {feature: ["dep:sha2"] for feature in ORACLE_FEATURES}
     need(not any(t["kind"] == ["custom-build"] for t in owner["targets"]),
          "baseline Oracle already has a custom-build target")
     target = {"crate_types": ["bin"], "doc": False, "doctest": False, "edition": "2021",
@@ -206,7 +451,7 @@ def expected_oracle_node(original, mode):
     node = copy.deepcopy(original)
     need(node["id"] == ORACLE_ID and node["features"] == [], "baseline Oracle node differs")
     if mode == "all":
-        node["features"] = [FEATURE]
+        node["features"] = sorted(ORACLE_FEATURES)
         edges = [edge for edge in node["deps"] if edge["name"] == "sha2"]
         need(len(edges) == 1 and edges[0] == {
             "dep_kinds": [{"kind": None, "target": None}], "name": "sha2", "pkg": SHA2_ID},
@@ -215,6 +460,114 @@ def expected_oracle_node(original, mode):
                                  {"kind": None, "target": None}]
         node["deps"] = sorted(node["deps"], key=canonical)
     return node
+
+
+def owner_id(name, family):
+    need(family in ("workspace", "fuzz"), "unreviewed metadata family")
+    return "local:" + ("" if family == "workspace" else "trillionnium/") + "crates/" + name + "@0.1.0"
+
+
+def expected_protocol_package(original, family):
+    owner = copy.deepcopy(original)
+    need(owner["id"] == owner_id("trnm-protocol", family) and owner["source"] is None
+         and owner["features"] == {}, "baseline Protocol feature owner differs")
+    normal = [d for d in owner["dependencies"] if d["name"] == "sha2" and d["kind"] is None]
+    unconditional = {"features": [], "kind": None, "name": "sha2", "optional": False,
+                     "registry": None, "rename": None, "req": "^0.10",
+                     "source": "registry+https://github.com/rust-lang/crates.io-index",
+                     "target": None, "uses_default_features": True}
+    conditional = dict(unconditional, features=["asm"], target=PROTOCOL_SHA2_TARGET)
+    need(sorted(normal, key=canonical) == sorted([unconditional, conditional], key=canonical),
+         "baseline Protocol normal sha2 declarations differ")
+    need(not any(d["kind"] == "build" for d in owner["dependencies"]),
+         "baseline Protocol already has a build dependency")
+    dependency = dict(unconditional, kind="build", optional=True, req="=0.10.9")
+    owner["dependencies"] = sorted(owner["dependencies"] + [dependency], key=canonical)
+    owner["features"] = {"default": [], QUERY_FEATURE: ["dep:sha2"]}
+    need(not any(t["kind"] == ["custom-build"] for t in owner["targets"]),
+         "baseline Protocol already has a custom-build target")
+    prefix = "@workspace/crates/" if family == "workspace" else "@repository/trillionnium/crates/"
+    target = {"crate_types": ["bin"], "doc": False, "doctest": False, "edition": "2021",
+              "kind": ["custom-build"], "name": "build-script-build",
+              "src_path": prefix + "trnm-protocol/build.rs", "test": False}
+    owner["targets"] = sorted(owner["targets"] + [target], key=canonical)
+    return owner
+
+
+def expected_protocol_node(original, family, mode):
+    need(mode in ("default", "all"), "unreviewed Protocol metadata mode")
+    node = copy.deepcopy(original)
+    need(node["id"] == owner_id("trnm-protocol", family) and node["features"] == [],
+         "baseline Protocol node differs")
+    node["features"] = ["default"]
+    if family == "workspace" and mode == "all":
+        node["features"] = sorted(["default", QUERY_FEATURE])
+        edges = [edge for edge in node["deps"] if edge["name"] == "sha2"]
+        normal = [{"kind": None, "target": PROTOCOL_SHA2_TARGET}, {"kind": None, "target": None}]
+        need(len(edges) == 1 and edges[0] == {"dep_kinds": normal, "name": "sha2", "pkg": SHA2_ID},
+             "baseline Protocol sha2 resolve edge differs")
+        edges[0]["dep_kinds"] = sorted(normal + [{"kind": "build", "target": None}], key=canonical)
+        node["deps"] = sorted(node["deps"], key=canonical)
+    return node
+
+
+def expected_node_package(original, family):
+    owner = copy.deepcopy(original)
+    need(owner["id"] == owner_id("trnm-pon-node", family) and owner["source"] is None
+         and len(owner["features"]) == 22 and owner["features"].get("default") == []
+         and QUERY_FEATURE not in owner["features"], "baseline Node feature owner differs")
+    owner["features"][QUERY_FEATURE] = ["trnm-protocol/" + QUERY_FEATURE]
+    return owner
+
+
+def expected_node_resolution(original, family, mode):
+    need(mode in ("default", "all"), "unreviewed Node metadata mode")
+    node = copy.deepcopy(original)
+    need(node["id"] == owner_id("trnm-pon-node", family) and QUERY_FEATURE not in node["features"],
+         "baseline Node resolution differs")
+    if family == "workspace" and mode == "all":
+        need(len(node["features"]) == 22 and "default" in node["features"],
+             "baseline Node all-features resolution differs")
+        node["features"] = sorted(node["features"] + [QUERY_FEATURE])
+    else:
+        need(node["features"] == ["default"], "baseline Node default resolution differs")
+    return node
+
+
+def expected_current_graph(old, family, mode):
+    expected = copy.deepcopy(old)
+    owners = {owner_id("trnm-protocol", family): lambda p: expected_protocol_package(p, family),
+              owner_id("trnm-pon-node", family): lambda p: expected_node_package(p, family)}
+    nodes = {owner_id("trnm-protocol", family): lambda n: expected_protocol_node(n, family, mode),
+             owner_id("trnm-pon-node", family): lambda n: expected_node_resolution(n, family, mode)}
+    if family == "workspace":
+        owners[ORACLE_ID] = expected_oracle_package
+        nodes[ORACLE_ID] = lambda n: expected_oracle_node(n, mode)
+    else:
+        need(not any(p["name"] == "trnm-oracle" for p in old["packages"]),
+             "the actual fuzz dependency graph must not gain Oracle")
+    for field, transformations in ((expected["packages"], owners), (expected["resolve"]["nodes"], nodes)):
+        for identity, transform in transformations.items():
+            indices = [index for index, entry in enumerate(field) if entry["id"] == identity]
+            need(len(indices) == 1, "baseline feature owner is not unique: " + identity)
+            index = indices[0]
+            field[index] = transform(field[index])
+    return expected
+
+
+def native_input_binding(current_names):
+    need(len(ORACLE_INPUTS) == len(set(ORACLE_INPUTS)) == 31,
+         "original ordinary Oracle input roster differs")
+    need(set(NATIVE_INPUTS) == set(NATIVE_OUTPUTS) == set(NATIVE_INPUT_COUNTS)
+         == {"id", "policy", "snapshot_guards", "deviation", "confirmation_query"}
+         and set(NATIVE_INPUTS["id"]) == set(ORACLE_INPUTS)
+         and set(NATIVE_OUTPUTS["id"]) == set(ORACLE_OUTPUTS),
+         "complete native profile roster differs")
+    for profile, count in NATIVE_INPUT_COUNTS.items():
+        inputs, outputs = NATIVE_INPUTS[profile], NATIVE_OUTPUTS[profile]
+        need(len(inputs) == len(set(inputs)) == count and len(outputs) == len(set(outputs)) == 2
+             and set(inputs) | set(outputs) <= current_names,
+             "complete ordinary native input/output source binding is absent: " + profile)
 
 
 def graph_transition(graphs):
@@ -227,24 +580,13 @@ def graph_transition(graphs):
             core._denominator(old, family, mode)
             row = summary(current)
             counts = ((30, 187 if mode == "default" else 192,
-                       157 if mode == "default" else 162, 480)
-                      if family == "workspace" else (1, 155, 142, 416))
+                       157 if mode == "default" else 162, 481)
+                      if family == "workspace" else (1, 155, 142, 417))
             need((row["workspace_members"], row["packages"], row["active_registry_packages"],
                   row["local_targets"]) == counts and row["nodes"] == row["packages"],
                  "complete current workspace/fuzz graph denominators differ")
-            expected = copy.deepcopy(old)
-            owners = [index for index, p in enumerate(expected["packages"]) if p["name"] == "trnm-oracle"]
-            if family == "fuzz":
-                need(not owners, "the actual fuzz dependency graph must not gain Oracle")
-            else:
-                need(len(owners) == 1, "baseline Oracle owner is not unique")
-                index = owners[0]
-                expected["packages"][index] = expected_oracle_package(expected["packages"][index])
-                nodes = [index for index, n in enumerate(expected["resolve"]["nodes"]) if n["id"] == ORACLE_ID]
-                need(len(nodes) == 1, "baseline Oracle node is not unique")
-                index = nodes[0]
-                expected["resolve"]["nodes"][index] = expected_oracle_node(expected["resolve"]["nodes"][index], mode)
-            need(expected == current, "unreviewed package/resolve/target/feature transition: " + key)
+            need(expected_current_graph(old, family, mode) == current,
+                 "unreviewed package/resolve/target/feature transition: " + key)
             result[key] = core._row_changes(old, current)
     return result
 
@@ -277,7 +619,7 @@ def target_paths(graphs, period="current"):
                     for key, graph in graphs.items() if key.startswith(period + "_")
                     for package in graph["packages"] if package["source"] is None
                     for t in package["targets"]})
-    need(len(paths) == (482 if period == "old" else 483)
+    need(len(paths) == (482 if period == "old" else 484)
          and all(path.startswith(("trillionnium/crates/", "tests/fuzz/"))
                  and ".." not in Path(path).parts for path in paths),
          "exact current unique target roster differs")
@@ -321,7 +663,7 @@ def supplemental_transition(maps):
 def target_transition(maps):
     old, current = maps["old"]["targets"], maps["current"]["targets"]
     need(set(old) < set(current) and set(current) - set(old) == TARGET_ADDITIONS,
-         "only the reviewed Oracle build target may be added")
+         "only the reviewed Oracle and Protocol build targets may be added")
     changed = {path: {"old": old[path], "current": current[path]}
                for path in old if old[path] != current[path]}
     need(set(changed) == TARGET_CHANGES, "unreviewed existing target source byte transition")
@@ -335,8 +677,8 @@ def source_maps(root, old_root, graphs, committed_head=None, *, before_graph_exe
     manifest_transition(old, current)
     old_targets = target_paths(graphs, "old")
     current_targets = sorted(set(old_targets) | TARGET_ADDITIONS)
-    need(not set(old_targets) & TARGET_ADDITIONS and len(current_targets) == 483,
-         "reviewed added Oracle target already existed")
+    need(not set(old_targets) & TARGET_ADDITIONS and len(current_targets) == 484,
+         "reviewed added native target already existed")
     if before_graph_execution:
         need(all(graphs["old_" + family + "_" + mode] == graphs["current_" + family + "_" + mode]
                  for family in ("workspace", "fuzz") for mode in ("default", "all")),
@@ -362,16 +704,79 @@ def source_maps(root, old_root, graphs, committed_head=None, *, before_graph_exe
             _bind_records(base, commit, maps[period]["documents"] | targets | readmes | extra)
     need(maps["old"]["readmes"] == maps["current"]["readmes"], "README source bytes changed")
     current_names = set().union(*(set(rows) for rows in maps["current"].values()))
-    need(len(ORACLE_INPUTS) == len(set(ORACLE_INPUTS)) == 31
-         and set(ORACLE_INPUTS) | set(ORACLE_OUTPUTS) <= current_names,
-         "complete ordinary Oracle input/output source binding is absent")
+    native_input_binding(current_names)
     target_transition(maps)
     supplemental_transition(maps)
     return old, current, maps
 
-def historical_evidence(root, old_root=None, head=None):
+RETAINED_REPLAY_DOMAIN_SHA256 = "a302b3c18bc1415801fd0e0fc8c91304ac46fdfb1aa3d815ded2179aa7b09f4f"
+
+
+def retained_replay_input_digests():
+    """The complete physical input domain of the unchanged V62 replay."""
+    expected = {path: digest for path, digest in HISTORICAL_AUTHORITIES.items()
+                if path != HISTORICAL_WORKFLOW}
+    expected["hia/qualification/current-cargo-graph-v60/normalized-graphs.json.gz"] = (
+        "4337fda36ee76d11473dd44b6183d168e48922ea3981e4ff7d7744885bc8cbbb")
+    payload = json.dumps(expected, sort_keys=True, separators=(",", ":")).encode()
+    need(len(expected) == 81 and ident(payload)["sha256"] == RETAINED_REPLAY_DOMAIN_SHA256,
+         "unreviewed retained replay physical input domain")
+    return expected
+
+
+def retained_replay_git_snapshot(root):
+    """Recheck the unchanged historical Git view without replaying graph payloads."""
+    history = predecessor.historical
+    need(history.HISTORICAL_HEAD == predecessor.OLD
+         and history.HISTORICAL_TREE == predecessor.OLD_TREE,
+         "retained replay historical Git identity differs")
+    sources = history.SOURCES
+    roster = ("\n".join(sorted(sources)) + "\n").encode()
+    need(len(sources) == 69 and ident(roster)["sha256"] == history.SOURCE_ROSTER_SHA256,
+         "retained replay historical Git source roster differs")
+    tree = history.predecessor.git(root, "rev-parse", history.HISTORICAL_HEAD + "^{tree}")
+    need(tree == history.HISTORICAL_TREE, "retained replay historical Git tree differs")
+    entries = {}
+    raw = history.predecessor.git(root, "ls-tree", "-rz", history.HISTORICAL_HEAD,
+                                  "--", *sorted(sources), raw=True)
+    for row in raw.split(b"\0"):
+        if row:
+            header, name = row.split(b"\t", 1)
+            name = name.decode()
+            need(name not in entries, "retained replay historical Git path is duplicated")
+            entries[name] = tuple(header.decode().split())
+    need(set(entries) == set(sources), "retained replay historical Git source roster is incomplete")
+    for name, expected in sources.items():
+        need(entries[name] == (expected["mode"], "blob", expected["git_blob"]),
+             "retained replay historical Git blob or mode differs: " + name)
+    return {"commit": history.HISTORICAL_HEAD, "tree": tree, "entries": entries}
+
+
+def retained_replay_source_snapshot(root):
+    """Re-read every frozen input, including physical identity, without caching."""
+    def physical(value):
+        return (value.st_dev, value.st_ino, value.st_mode, value.st_nlink,
+                value.st_uid, value.st_gid, value.st_size,
+                value.st_mtime_ns, value.st_ctime_ns)
+
+    root = Path(root)
     result = {}
-    retained_doc, _ = retained_authority(root)
+    for name, expected in sorted(retained_replay_input_digests().items()):
+        path = root / name
+        before = path.lstat()
+        need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1,
+             "retained replay input is not one regular file: " + name)
+        raw = read_regular(path, 8 << 20)
+        after = path.lstat()
+        need(physical(before) == physical(after), "retained replay input changed while read: " + name)
+        record = source_identity(raw)
+        need(record["sha256"] == expected, "retained replay input bytes changed: " + name)
+        result[name] = {"identity": record, "physical": physical(after)}
+    return result
+
+
+def _historical_evidence_records(root, retained_doc, old_root=None, head=None):
+    result = {}
     need(retained_doc["normalized_graph_archive"]["sha256"] == HISTORICAL_AUTHORITIES[predecessor.GRAPHS],
          "retained V62 graph archive identity differs")
     for path, digest in sorted(HISTORICAL_AUTHORITIES.items()):
@@ -394,6 +799,11 @@ def historical_evidence(root, old_root=None, head=None):
                  and entry[1:] == ("blob", record["git_blob"]),
                  "historical evidence is not the genuine V62 baseline Git blob: " + path)
     return result
+
+
+def historical_evidence(root, old_root=None, head=None):
+    retained_doc, _ = retained_authority(root)
+    return _historical_evidence_records(root, retained_doc, old_root, head)
 
 def _read_graphs(root, doc):
     compressed = read_regular(root / GRAPHS, 8 << 20)
@@ -418,6 +828,8 @@ def authority(root):
          and doc["historical_v62_qualifies_current"] is False and doc["v59_authority_used"] is False
          and doc["native_execution_qualified"] is False, "historical/current qualification scope differs")
     graphs = _read_graphs(root, doc)
+    retained_before = retained_replay_source_snapshot(root)
+    retained_git_before = retained_replay_git_snapshot(root)
     retained_doc, retained_graphs = retained_authority(root)
     need(baseline_binding(graphs, doc["source_maps"], retained_doc, retained_graphs) == doc["baseline_binding"],
          "baseline authority differs")
@@ -430,11 +842,14 @@ def authority(root):
              and set(doc["source_maps"][period]["readmes"]) == set(README_PATHS),
              "source identity roster differs")
     names = set().union(*(set(rows) for rows in doc["source_maps"]["current"].values()))
-    need(set(ORACLE_INPUTS) | set(ORACLE_OUTPUTS) <= names,
-         "complete ordinary Oracle input/output authority is absent")
+    native_input_binding(names)
     need({key: summary(graph) for key, graph in graphs.items()} == doc["graph_summaries"],
          "graph summaries differ")
-    need(historical_evidence(root) == doc["historical_evidence"], "historical evidence roster differs")
+    need(_historical_evidence_records(root, retained_doc) == doc["historical_evidence"], "historical evidence roster differs")
+    need(retained_replay_source_snapshot(root) == retained_before,
+         "retained replay physical source interval changed")
+    need(retained_replay_git_snapshot(root) == retained_git_before,
+         "retained replay historical Git source interval changed")
     return doc, graphs
 
 def _source_tree_admission(root, old_root):
@@ -669,7 +1084,7 @@ def verify(root, old_root, home, head, output, mode="local"):
                     targets[key] = (core.v49.verify_target_bytes(base, base, commit, actual[key])
                                     if family == "workspace" else
                                     core.verify_fuzz_targets(base, base, commit, actual[key]))
-                    need(targets[key] == ((479 if period == "old" else 480) if family == "workspace" else 416), "bound target count differs")
+                    need(targets[key] == ((479 if period == "old" else 481) if family == "workspace" else (416 if period == "old" else 417)), "bound target count differs")
         need(verify_documents(root, old_root, head, doc) == (old, current, binding), "source interval changed")
         receipt["source_after"] = binding
         need(authority(root) == (doc, graphs) and archive_union(old, current, home) == archives,

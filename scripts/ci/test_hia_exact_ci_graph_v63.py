@@ -24,22 +24,18 @@ class FiniteOracleTransition(unittest.TestCase):
     def setUpClass(cls):
         cls.retained, previous = graph.retained_authority(ROOT)
         cls.graphs = {key: copy.deepcopy(value) for key, value in graph.core._seed_graphs(previous).items()}
-        for mode in ("default", "all"):
-            current = cls.graphs["current_workspace_" + mode]
-            for index, owner in enumerate(current["packages"]):
-                if owner["id"] == graph.ORACLE_ID:
-                    current["packages"][index] = graph.expected_oracle_package(owner)
-            for index, node in enumerate(current["resolve"]["nodes"]):
-                if node["id"] == graph.ORACLE_ID:
-                    current["resolve"]["nodes"][index] = graph.expected_oracle_node(node, mode)
+        for family in ("workspace", "fuzz"):
+            for mode in ("default", "all"):
+                key = family + "_" + mode
+                cls.graphs["current_" + key] = graph.expected_current_graph(cls.graphs["old_" + key], family, mode)
         cls.documents, _ = graph.docs(ROOT)
         cls.old_documents = copy.deepcopy(cls.documents)
-        cls.old_documents[graph.ORACLE + "Cargo.toml"] = graph.git(
-            ROOT, "show", graph.OLD + ":" + graph.ORACLE + "Cargo.toml", raw=True)
+        for path in sorted(graph.CHANGED):
+            cls.old_documents[path] = graph.git(ROOT, "show", graph.OLD + ":" + path, raw=True)
         cls.maps = {"old": copy.deepcopy(cls.retained["source_maps"]["current"]),
                     "current": copy.deepcopy(cls.retained["source_maps"]["current"])}
-        cls.maps["current"]["documents"][graph.ORACLE + "Cargo.toml"] = graph.source_identity(
-            cls.documents[graph.ORACLE + "Cargo.toml"])
+        for path in sorted(graph.CHANGED):
+            cls.maps["current"]["documents"][path] = graph.source_identity(cls.documents[path])
         for path in graph.TARGET_CHANGES | graph.TARGET_ADDITIONS:
             cls.maps["current"]["targets"][path] = graph.source_identity(
                 graph.read_regular(ROOT / path, 16 << 20))
@@ -73,9 +69,14 @@ class FiniteOracleTransition(unittest.TestCase):
         change = graph.graph_transition(self.graphs)
         self.assertEqual(set(change), {"workspace_default", "workspace_all", "fuzz_default", "fuzz_all"})
         self.assertEqual(len(graph.target_paths(self.graphs, "old")), 482)
-        self.assertEqual(len(graph.target_paths(self.graphs, "current")), 483)
-        self.assertEqual(graph.summary(self.graphs["current_workspace_default"])["local_targets"], 480)
-        self.assertEqual(self.graphs["current_fuzz_all"], self.graphs["old_fuzz_all"])
+        self.assertEqual(len(graph.target_paths(self.graphs, "current")), 484)
+        self.assertEqual(graph.summary(self.graphs["current_workspace_default"])["local_targets"], 481)
+        self.assertEqual(graph.summary(self.graphs["current_fuzz_all"])["local_targets"], 417)
+        for family in ("workspace", "fuzz"):
+            for mode in ("default", "all"):
+                key = family + "_" + mode
+                self.assertEqual(self.graphs["current_" + key],
+                                 graph.expected_current_graph(self.graphs["old_" + key], family, mode))
         self.assertEqual(self.node(self.graphs, "default"),
                          next(n for n in self.graphs["old_workspace_default"]["resolve"]["nodes"]
                               if n["id"] == graph.ORACLE_ID))
@@ -96,6 +97,17 @@ class FiniteOracleTransition(unittest.TestCase):
                     dependency[field] = value
                 self.rejected_graph(mutate)
 
+        for family in ("workspace", "fuzz"):
+            for condition in (None, graph.PROTOCOL_SHA2_TARGET):
+                def mutate(value, family=family, condition=condition):
+                    owner = next(p for p in value["current_" + family + "_all"]["packages"]
+                                 if p["id"] == graph.owner_id("trnm-protocol", family))
+                    dependency = next(d for d in owner["dependencies"]
+                                      if d["name"] == "sha2" and d["kind"] is None and d["target"] == condition)
+                    dependency["uses_default_features"] = False
+                with self.subTest(family=family, conditional=condition is not None):
+                    self.rejected_graph(mutate)
+
     def test_build_dependency_requires_exact_optional_same_name(self):
         for field, value in (("optional", False), ("rename", "oracle_build_sha2"),
                              ("target", "cfg(unix)"), ("features", ["asm"]), ("req", "*")):
@@ -105,6 +117,16 @@ class FiniteOracleTransition(unittest.TestCase):
                                       if d["kind"] == "build")
                     dependency[field] = value
                 self.rejected_graph(mutate)
+
+        for family in ("workspace", "fuzz"):
+            for field, replacement in (("optional", False), ("req", "^0.10.9"), ("rename", "query_sha2"),
+                                       ("target", "cfg(unix)"), ("features", ["asm"])):
+                def mutate(value, family=family, field=field, replacement=replacement):
+                    owner = next(p for p in value["current_" + family + "_all"]["packages"]
+                                 if p["id"] == graph.owner_id("trnm-protocol", family))
+                    next(d for d in owner["dependencies"] if d["kind"] == "build")[field] = replacement
+                with self.subTest(family=family, field=field):
+                    self.rejected_graph(mutate)
 
     def test_extra_dependency_and_duplicate_owner_are_rejected(self):
         def extra(graphs):
@@ -120,8 +142,48 @@ class FiniteOracleTransition(unittest.TestCase):
             with self.subTest(features=features):
                 self.rejected_graph(lambda value: self.package(value).update(features=features))
 
+        for feature in graph.ORACLE_FEATURES:
+            for replacement in (None, [], ["sha2"], ["unreviewed"]):
+                def mutate(value, feature=feature, replacement=replacement):
+                    features = self.package(value)["features"]
+                    if replacement is None:
+                        del features[feature]
+                    else:
+                        features[feature] = replacement
+                with self.subTest(feature=feature, replacement=replacement):
+                    self.rejected_graph(mutate)
+        for family in ("workspace", "fuzz"):
+            for package, features in (("trnm-protocol", {"default": [graph.QUERY_FEATURE], graph.QUERY_FEATURE: ["dep:sha2"]}),
+                                      ("trnm-protocol", {graph.QUERY_FEATURE: ["dep:sha2"]}),
+                                      ("trnm-protocol", {"default": [], graph.QUERY_FEATURE: []}),
+                                      ("trnm-pon-node", {graph.QUERY_FEATURE: ["trnm-oracle/" + graph.QUERY_FEATURE]})):
+                def mutate(value, family=family, package=package, features=features):
+                    owner = next(p for p in value["current_" + family + "_all"]["packages"]
+                                 if p["id"] == graph.owner_id(package, family))
+                    if package == "trnm-protocol":
+                        owner["features"] = copy.deepcopy(features)
+                    else:
+                        owner["features"].update(features)
+                with self.subTest(family=family, package=package, features=features):
+                    self.rejected_graph(mutate)
+
     def test_default_resolve_cannot_activate_candidate(self):
         self.rejected_graph(lambda value: self.node(value, "default").update(features=[graph.FEATURE]))
+
+        for feature in graph.ORACLE_FEATURES:
+            with self.subTest(feature=feature):
+                self.rejected_graph(lambda value, feature=feature: self.node(value, "default").update(features=[feature]))
+        for family in ("workspace", "fuzz"):
+            for mode in ("default", "all"):
+                if family == "workspace" and mode == "all":
+                    continue
+                for package in ("trnm-protocol", "trnm-pon-node"):
+                    def mutate(value, family=family, mode=mode, package=package):
+                        node = next(n for n in value["current_" + family + "_" + mode]["resolve"]["nodes"]
+                                    if n["id"] == graph.owner_id(package, family))
+                        node["features"].append(graph.QUERY_FEATURE)
+                    with self.subTest(family=family, mode=mode, package=package):
+                        self.rejected_graph(mutate)
 
     def test_all_resolve_requires_build_edge_without_replacing_normal_edge(self):
         for kinds in ([{"kind": None, "target": None}],
@@ -130,6 +192,25 @@ class FiniteOracleTransition(unittest.TestCase):
             with self.subTest(kinds=kinds):
                 def mutate(graphs):
                     next(d for d in self.node(graphs)["deps"] if d["name"] == "sha2")["dep_kinds"] = kinds
+                self.rejected_graph(mutate)
+
+        for replacement in ([], ["default"], [graph.QUERY_FEATURE]):
+            def mutate(value, replacement=replacement):
+                node = next(n for n in value["current_workspace_all"]["resolve"]["nodes"]
+                            if n["id"] == graph.owner_id("trnm-protocol", "workspace"))
+                node["features"] = replacement
+            with self.subTest(protocol_features=replacement):
+                self.rejected_graph(mutate)
+        for remove in ("build", "conditional", "unconditional"):
+            def mutate(value, remove=remove):
+                node = next(n for n in value["current_workspace_all"]["resolve"]["nodes"]
+                            if n["id"] == graph.owner_id("trnm-protocol", "workspace"))
+                edge = next(d for d in node["deps"] if d["name"] == "sha2")
+                edge["dep_kinds"] = [kind for kind in edge["dep_kinds"] if not
+                    ((remove == "build" and kind["kind"] == "build") or
+                     (remove == "conditional" and kind["target"] == graph.PROTOCOL_SHA2_TARGET) or
+                     (remove == "unconditional" and kind == {"kind": None, "target": None}))]
+            with self.subTest(protocol_edge=remove):
                 self.rejected_graph(mutate)
 
     def test_non_oracle_package_node_and_fuzz_changes_are_rejected(self):
@@ -149,12 +230,29 @@ class FiniteOracleTransition(unittest.TestCase):
                          if t["name"] == "build-script-build")[field] = value
                 self.rejected_graph(mutate)
 
+        for family in ("workspace", "fuzz"):
+            for field, replacement in (("src_path", "@repository/other/build.rs"), ("kind", ["bin"]),
+                                       ("test", True), ("doc", True), ("edition", "2024")):
+                def mutate(value, family=family, field=field, replacement=replacement):
+                    owner = next(p for p in value["current_" + family + "_all"]["packages"]
+                                 if p["id"] == graph.owner_id("trnm-protocol", family))
+                    next(t for t in owner["targets"] if t["kind"] == ["custom-build"])[field] = replacement
+                with self.subTest(family=family, field=field):
+                    self.rejected_graph(mutate)
+
     def test_exact_manifest_transition_keeps_runtime_dependency(self):
         transition = graph.manifest_transition(self.old_documents, self.documents)
-        self.assertEqual(set(transition), {graph.ORACLE + "Cargo.toml"})
+        self.assertEqual(set(transition), set(graph.CHANGED))
         row = transition[graph.ORACLE + "Cargo.toml"]
         self.assertFalse(row["default_route_changed"])
         self.assertFalse(row["normal_dependency_declarations_changed"])
+
+        for path in graph.CHANGED:
+            self.assertFalse(transition[path]["default_route_changed"])
+            self.assertFalse(transition[path]["normal_dependency_declarations_changed"])
+        self.assertTrue(transition[graph.PROTOCOL + "Cargo.toml"]["empty_default_declaration_added"])
+        self.assertEqual(transition[graph.NODE_PACKAGE + "Cargo.toml"]["added_features"],
+                         {graph.QUERY_FEATURE: ["trnm-protocol/" + graph.QUERY_FEATURE]})
 
     def test_manifest_extra_default_rename_or_runtime_change_is_rejected(self):
         name = graph.ORACLE + "Cargo.toml"
@@ -171,6 +269,25 @@ class FiniteOracleTransition(unittest.TestCase):
                 value[name] = value[name].replace(before, after, 1)
                 with self.assertRaises(ValueError):
                     graph.manifest_transition(self.old_documents, value)
+
+        mutations = []
+        for feature in graph.ORACLE_FEATURES:
+            literal = (feature + ' = ["dep:sha2"]').encode()
+            mutations.append((graph.ORACLE + "Cargo.toml", literal, (feature + ' = []').encode()))
+        mutations.extend((
+            (graph.PROTOCOL + "Cargo.toml", b'default = []', b'default = ["hia-confirmation-query-native"]'),
+            (graph.PROTOCOL + "Cargo.toml", b'version = "=0.10.9"', b'version = "0.10.9"'),
+            (graph.PROTOCOL + "Cargo.toml", b'hia-confirmation-query-native = ["dep:sha2"]',
+             b'hia-confirmation-query-native = ["sha2"]'),
+            (graph.NODE_PACKAGE + "Cargo.toml", b'hia-confirmation-query-native = ["trnm-protocol/hia-confirmation-query-native"]',
+             b'hia-confirmation-query-native = []'),
+        ))
+        for path, before, after in mutations:
+            current = dict(self.documents)
+            self.assertEqual(current[path].count(before), 1)
+            current[path] = current[path].replace(before, after, 1)
+            with self.subTest(path=path, replacement=after), self.assertRaises(ValueError):
+                graph.manifest_transition(self.old_documents, current)
 
     def test_manifest_roster_lock_and_unrelated_manifest_cannot_change(self):
         values = []
@@ -221,6 +338,15 @@ class FiniteOracleTransition(unittest.TestCase):
         self.assertEqual(graph.EXTRA_POLICY["hia/platform/mempool_durable_node_v1/test_runner.py"], "changed")
         self.assertEqual(graph.EXTRA_POLICY["trillionnium/crates/trnm-mempool/native/mempool_durable_selfhost.manifest"], "changed")
 
+        names = set(self.maps["current"]["documents"]) | set(self.maps["current"]["targets"]) | set(graph.EXTRA_POLICY)
+        graph.native_input_binding(names)
+        self.assertEqual(graph.NATIVE_INPUT_COUNTS,
+                         {"id": 31, "policy": 23, "snapshot_guards": 32, "deviation": 37, "confirmation_query": 21})
+        for profile, inputs in graph.NATIVE_INPUTS.items():
+            for path in set(inputs) | set(graph.NATIVE_OUTPUTS[profile]):
+                with self.subTest(profile=profile, missing=path), self.assertRaises(ValueError):
+                    graph.native_input_binding(names - {path})
+
     def test_supplemental_roster_policy_and_presence_are_required(self):
         self.assertEqual(set(graph.supplemental_transition(self.maps)), set(graph.EXTRA_POLICY))
         for name, policy in graph.EXTRA_POLICY.items():
@@ -254,6 +380,14 @@ class FiniteOracleTransition(unittest.TestCase):
             value = copy.deepcopy(self.maps)
             value["old"]["extra"][name] = value["current"]["extra"][name]
             with self.subTest(name=name), self.assertRaises(ValueError):
+                graph.supplemental_transition(value)
+
+        for name, policy in graph.EXTRA_POLICY.items():
+            if policy != "added":
+                continue
+            value = copy.deepcopy(self.maps)
+            value["old"]["extra"][name] = value["current"]["extra"][name]
+            with self.subTest(added_native_input=name), self.assertRaises(ValueError):
                 graph.supplemental_transition(value)
 
     def test_complete_frozen_v62_history_has_real_git_ancestry(self):

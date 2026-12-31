@@ -1,0 +1,162 @@
+{
+  "actual_original_tests": 84,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "hia/tools/check_migration.py"
+      ],
+      "name": "original-migration",
+      "returncode": 0,
+      "seconds": 0.4174830169940833,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 686,
+        "sha256": "729db6c581017a6d4fe3d34c6c6cc337730d47d15f61ef42d7c622de8cc489e0"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "hia.tests.test_component_partition",
+        "hia.tests.test_sha256_word_evidence",
+        "-v"
+      ],
+      "name": "original-component-and-sha256-84",
+      "returncode": 0,
+      "seconds": 158.87840749399038,
+      "stderr": {
+        "bytes": 16633,
+        "sha256": "ea132b15682a953dffbf162d5ba8f73332bcb804b0ebcdf04126b7cac321de9e"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 600
+    }
+  ],
+  "complete_retained_external_witness_count": 51,
+  "current_source_interval_unchanged": true,
+  "finite_external_witnesses": [
+    "trillionnium/crates/trnm-pon-node/src/store/confirmation_query_tests.rs",
+    "trillionnium/crates/trnm-protocol/build.rs",
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/mod.rs",
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/selected.rs",
+    "trillionnium/crates/trnm-protocol/src/confirmation_query/tests.rs"
+  ],
+  "migration": {
+    "all_hia_source_files": 1195,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 330,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "negative_controls": [
+    {
+      "error_type": "ValueError",
+      "message": "Retained Node test witness roster differs",
+      "name": "missing-witness",
+      "status": "REJECTED"
+    },
+    {
+      "error_type": "ValueError",
+      "message": "Unregistered external migration test witness: trillionnium/crates/trnm-pon-node/src/store.rs",
+      "name": "extra-witness",
+      "status": "REJECTED"
+    },
+    {
+      "error_type": "ValueError",
+      "message": "Unregistered external migration test witness: trillionnium/crates/trnm-pon-node/src/store/confirmation_query_tests.rs",
+      "name": "wrong-owner",
+      "status": "REJECTED"
+    },
+    {
+      "error_type": "ValueError",
+      "message": "Invalid migration test roster: node/confirmation-query-admission-v1",
+      "name": "duplicate-test",
+      "status": "REJECTED"
+    },
+    {
+      "error_type": "ValueError",
+      "message": "A native source cannot substitute for a migration test caller",
+      "name": "source-as-test",
+      "status": "REJECTED"
+    },
+    {
+      "error_type": "ValueError",
+      "message": "A native source cannot substitute for a migration test caller",
+      "name": "outside-native-source",
+      "status": "REJECTED"
+    },
+    {
+      "error_type": "ValueError",
+      "message": "HIA source inventory differs from the complete HIA tree",
+      "name": "omitted-foundation",
+      "status": "REJECTED"
+    },
+    {
+      "error_type": "ValueError",
+      "message": "Duplicate or invalid HIA component identity",
+      "name": "duplicate-owner",
+      "status": "REJECTED"
+    },
+    {
+      "error_type": "ValueError",
+      "message": "Unwitnessed runtime owner integration or retirement",
+      "name": "accepted-integration",
+      "status": "REJECTED"
+    },
+    {
+      "error_type": "ValueError",
+      "message": "Unwitnessed runtime owner integration or retirement",
+      "name": "accepted-retirement",
+      "status": "REJECTED"
+    },
+    {
+      "error_type": "ValueError",
+      "message": "Unregistered external migration test witness: ../escape.rs",
+      "name": "escaping-test",
+      "status": "REJECTED"
+    }
+  ],
+  "positive_inventory_counts": [
+    558,
+    330,
+    1195
+  ],
+  "root_integration_modified": false,
+  "seconds": 159.58863977101282,
+  "status": "PASS_FINITE_REGISTRATION_ORIGINAL_MIGRATION_AND_84"
+}

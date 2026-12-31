@@ -97,8 +97,71 @@ def source_names(root=ROOT):
     return names
 
 
+def _restore_policy_selection(raw):
+    """Invert only the exact independent policy selection."""
+    wiring = b'\n#[cfg(all(feature = "oracle-policy-candidate", not(oracle_policy_hia)))]\ncompile_error!("oracle-policy-candidate requires the validated native build profile");\n#[cfg(all(oracle_policy_hia, not(feature = "oracle-policy-candidate")))]\ncompile_error!("oracle_policy_hia requires oracle-policy-candidate");\n#[cfg(oracle_policy_hia)]\nmod policy_hia;\n'
+    guard = b'    #[cfg(not(oracle_policy_hia))]\n'
+    original = b'    pub fn validate(&self) -> Result<(), OracleError> {\n        if self.min_sources == 0 {\n            return Err(OracleError::InvalidPolicy("min_sources must be > 0"));\n        }\n        if self.max_staleness_ms == 0 {\n            return Err(OracleError::InvalidPolicy("max_staleness_ms must be > 0"));\n        }\n        if self.max_deviation_bps > MAX_DEVIATION_BPS_CAP {\n            return Err(OracleError::InvalidPolicy(\n                "max_deviation_bps must be <= 10000",\n            ));\n        }\n        if self.max_update_rate_per_window == 0 {\n            return Err(OracleError::InvalidPolicy(\n                "max_update_rate_per_window must be > 0",\n            ));\n        }\n        if self.min_sources > self.max_update_rate_per_window {\n            return Err(OracleError::InvalidPolicy(\n                "min_sources must be <= max_update_rate_per_window",\n            ));\n        }\n        Ok(())\n    }\n'
+    forward = b'\n    #[cfg(oracle_policy_hia)]\n    pub fn validate(&self) -> Result<(), OracleError> {\n        policy_hia::validate(self)\n    }\n'
+    if b"oracle_policy_hia" not in raw and b"oracle-policy-candidate" not in raw:
+        return raw
+    require(raw.count(wiring) == 1, "one exact ordinary Oracle policy selection block required")
+    require(raw.count(guard + original + forward) == 1,
+            "unchanged original policy method and exact native forwarder required")
+    return raw.replace(wiring, b"", 1).replace(guard + original + forward, original, 1)
+
+
+def _restore_deviation_selection(raw):
+    """Invert exactly the native scalar alias and both retained Rust declarations."""
+    if b"oracle_deviation_hia" not in raw and b"oracle-deviation-candidate" not in raw:
+        return raw
+    wiring = (
+        b'\n#[cfg(all(feature = "oracle-deviation-candidate", not(oracle_deviation_hia)))]\n'
+        b'compile_error!("oracle-deviation-candidate requires the validated native build profile");\n'
+        b'#[cfg(all(oracle_deviation_hia, not(feature = "oracle-deviation-candidate")))]\n'
+        b'compile_error!("oracle_deviation_hia requires oracle-deviation-candidate");\n'
+        b'#[cfg(oracle_deviation_hia)]\n'
+        b'mod deviation_hia;\n'
+        b'#[cfg(oracle_deviation_hia)]\n'
+        b'use deviation_hia::{deviation_bps, deviation_reaches_boundary};\n'
+    )
+    require(raw.count(wiring) == 1, "one exact ordinary Oracle deviation selection block required")
+    restored = raw.replace(wiring, b"", 1)
+    guard = b"#[cfg(not(oracle_deviation_hia))]\n"
+    require(restored.count(guard) == 2, "two original deviation declaration guards required")
+    for name in ("deviation_bps", "deviation_reaches_boundary"):
+        guarded = guard + b"fn " + name.encode() + b"("
+        require(restored.count(guarded) == 1, "one original guarded deviation declaration required")
+        restored = restored.replace(guarded, b"fn " + name.encode() + b"(", 1)
+    return restored
+
+
+def _restore_snapshot_selection(raw):
+    """Invert only the exact snapshot guard selection and retained original method."""
+    if b"oracle_snapshot_hia" not in raw and b"oracle-snapshot-candidate" not in raw:
+        return raw
+    wiring = b"\n#[cfg(all(feature = \"oracle-snapshot-candidate\", not(oracle_snapshot_hia)))]\ncompile_error!(\"oracle-snapshot-candidate requires the validated native build profile\");\n#[cfg(all(oracle_snapshot_hia, not(feature = \"oracle-snapshot-candidate\")))]\ncompile_error!(\"oracle_snapshot_hia requires oracle-snapshot-candidate\");\n#[cfg(oracle_snapshot_hia)]\nmod snapshot_hia;\n#[cfg(oracle_snapshot_hia)]\nuse snapshot_hia::{\n    sample_count as validate_sample_count_against_sources, window as validate_snapshot_window,\n};\n"
+    original = b"    pub fn validate_snapshot(\n        &self,\n        snapshot: &OracleSnapshot,\n        now_ts_ms: u64,\n    ) -> Result<(), OracleError> {\n        self.validate()?;\n\n        validate_canonical_feed_id(&snapshot.feed_id)?;\n        validate_snapshot_window(\n            snapshot.window_start_ms,\n            snapshot.window_end_ms,\n            snapshot.snapshot_ts_ms,\n        )?;\n\n        validate_snapshot_sources(snapshot)?;\n\n        snapshot.validate_hash()?;\n\n        if snapshot.snapshot_ts_ms > now_ts_ms {\n            return Err(OracleError::FutureSnapshot {\n                snapshot_ts_ms: snapshot.snapshot_ts_ms,\n                now_ts_ms,\n            });\n        }\n\n        if now_ts_ms.saturating_sub(snapshot.snapshot_ts_ms) > self.max_staleness_ms {\n            return Err(OracleError::StaleSnapshot {\n                snapshot_ts_ms: snapshot.snapshot_ts_ms,\n                now_ts_ms,\n                max_staleness_ms: self.max_staleness_ms,\n            });\n        }\n\n        validate_sample_count_against_sources(\n            snapshot.sample_count,\n            snapshot.sources.len() as u32,\n        )?;\n\n        if snapshot.sources.len() < self.min_sources as usize\n            || snapshot.sample_count < self.min_sources\n        {\n            return Err(OracleError::InsufficientSources {\n                min_sources: self.min_sources,\n                actual_sources: snapshot.sources.len() as u32,\n                sample_count: snapshot.sample_count,\n            });\n        }\n\n        if snapshot.sample_count > self.max_update_rate_per_window {\n            return Err(OracleError::UpdateRateExceeded {\n                sample_count: snapshot.sample_count,\n                max_update_rate_per_window: self.max_update_rate_per_window,\n            });\n        }\n\n        if let Some(median) = snapshot.median {\n            let deviation = deviation_bps(snapshot.value, median);\n            if deviation_reaches_boundary(deviation, self.max_deviation_bps) {\n                return Err(OracleError::DeviationExceeded {\n                    deviation_bps: deviation,\n                    max_deviation_bps: self.max_deviation_bps,\n                });\n            }\n        }\n\n        Ok(())\n    }\n"
+    forward = b"\n    #[cfg(oracle_snapshot_hia)]\n    pub fn validate_snapshot(\n        &self,\n        snapshot: &OracleSnapshot,\n        now_ts_ms: u64,\n    ) -> Result<(), OracleError> {\n        self.validate()?;\n\n        validate_canonical_feed_id(&snapshot.feed_id)?;\n        validate_snapshot_window(\n            snapshot.window_start_ms,\n            snapshot.window_end_ms,\n            snapshot.snapshot_ts_ms,\n        )?;\n\n        validate_snapshot_sources(snapshot)?;\n\n        snapshot.validate_hash()?;\n\n        snapshot_hia::freshness(snapshot.snapshot_ts_ms, now_ts_ms, self.max_staleness_ms)?;\n\n        validate_sample_count_against_sources(\n            snapshot.sample_count,\n            snapshot.sources.len() as u32,\n        )?;\n\n        snapshot_hia::quorum(\n            self.min_sources,\n            snapshot.sources.len(),\n            snapshot.sample_count,\n        )?;\n        snapshot_hia::rate(snapshot.sample_count, self.max_update_rate_per_window)?;\n\n        if let Some(median) = snapshot.median {\n            let deviation = deviation_bps(snapshot.value, median);\n            if deviation_reaches_boundary(deviation, self.max_deviation_bps) {\n                return Err(OracleError::DeviationExceeded {\n                    deviation_bps: deviation,\n                    max_deviation_bps: self.max_deviation_bps,\n                });\n            }\n        }\n\n        Ok(())\n    }\n"
+    guard = b"    #[cfg(not(oracle_snapshot_hia))]\n"
+    require(raw.count(wiring) == 1, "one exact ordinary Oracle snapshot selection block required")
+    require(raw.count(guard + original + forward) == 1,
+            "unchanged original snapshot method and exact native guard positions required")
+    restored = raw.replace(wiring, b"", 1).replace(guard + original + forward, original, 1)
+    declaration_guard = b"#[cfg(not(oracle_snapshot_hia))]\n"
+    require(restored.count(declaration_guard) == 2, "two original snapshot declaration guards required")
+    for name in ("validate_snapshot_window", "validate_sample_count_against_sources"):
+        guarded = declaration_guard + b"fn " + name.encode() + b"("
+        require(restored.count(guarded) == 1, "one original guarded snapshot declaration required")
+        restored = restored.replace(guarded, b"fn " + name.encode() + b"(", 1)
+    return restored
+
+
 def caller_contract(raw):
     """Invert only the explicit selection wiring and retain the whole Rust crate."""
+    raw = _restore_deviation_selection(raw)
+    raw = _restore_snapshot_selection(raw)
+    raw = _restore_policy_selection(raw)
     wiring = (
         b'\n#[cfg(all(feature = "oracle-id-candidate", not(oracle_id_hia)))]\n'
         b'compile_error!("oracle-id-candidate requires the validated native build profile");\n'
@@ -198,9 +261,33 @@ def install_files(root, files, baseline, validate):
     crate = root / CRATE
     require(crate.resolve(strict=True) == crate and crate.is_dir(), "canonical existing crate required")
     parent = root / NATIVE
-    staged, installed, created_parent, succeeded = {}, [], None, False
+    staged, staged_states, installed, created_parent, succeeded = {}, {}, {}, None, False
+    primary_error, cleanup_notes = None, []
+
+    def observe(name):
+        path = root / name
+        if not path.exists() and not path.is_symlink():
+            return None, None
+        state = file_state(path.lstat())
+        raw = previous_files(root, [name])[name]
+        require(file_state(path.lstat()) == state, "publication changed during ownership capture")
+        return raw, state
+
+    def discard_temporary(path, raw, owner):
+        try:
+            if not path.exists() and not path.is_symlink():
+                return
+            require(owner is not None, "temporary publication owner was not captured")
+            require(file_state(path.lstat()) == owner and read_file(path) == raw
+                    and file_state(path.lstat()) == owner, "temporary publication ownership changed")
+            path.unlink()
+        except BaseException as cleanup_error:
+            cleanup_notes.append("temporary cleanup refused for " + str(path) + ": " + repr(cleanup_error))
+
     try:
-        require(previous_files(root, files) == baseline, "publication changed before installation")
+        baseline_states = {name: observe(name) for name in files}
+        require({name: value[0] for name, value in baseline_states.items()} == baseline,
+                "publication changed before installation")
         if not parent.exists() and not parent.is_symlink():
             parent.mkdir(mode=0o755)
             parent.chmod(0o755)
@@ -215,40 +302,88 @@ def install_files(root, files, baseline, validate):
             staged[name] = Path(temporary)
             with os.fdopen(descriptor, "wb") as stream:
                 stream.write(raw); stream.flush(); os.fchmod(stream.fileno(), 0o644); os.fsync(stream.fileno())
-        require(previous_files(root, files) == baseline, "publication changed while staging")
+                prepared_state = file_state(os.fstat(stream.fileno()))
+            require(read_file(staged[name]) == raw and file_state(staged[name].lstat()) == prepared_state,
+                    "staged publication ownership changed")
+            staged_states[name] = prepared_state
+        require({name: observe(name) for name in files} == baseline_states,
+                "publication changed while staging")
         for name in files:
-            require(previous_files(root, [name])[name] == baseline[name],
+            require(observe(name) == baseline_states[name],
                     "publication changed during installation")
-            os.replace(staged[name], root / name); installed.append(name)
-        require(previous_files(root, files) == files, "installed publication readback differs")
+            require(read_file(staged[name]) == files[name]
+                    and file_state(staged[name].lstat()) == staged_states[name],
+                    "staged publication ownership changed")
+            os.replace(staged[name], root / name)
+            installed[name] = None
+            observed = observe(name)
+            require(observed[0] == files[name] and observed[1][:-1] == staged_states[name][:-1],
+                    "installed publication ownership differs")
+            installed[name] = observed
+        require(all(observe(name) == state for name, state in installed.items()),
+                "installed publication readback differs")
         require(validate() is True, "complete transactional publication validation refused")
+        require(all(observe(name) == state for name, state in installed.items()),
+                "publication changed during complete validation")
         succeeded = True
-    except BaseException:
+    except BaseException as error:
+        primary_error = error
+        conflicts = []
         for name in reversed(installed):
             path = root / name
-            require(previous_files(root, [name])[name] == files[name],
-                    "refusing rollback over concurrent publication change")
-            if baseline[name] is None:
-                path.unlink()
-            else:
-                descriptor, temporary = tempfile.mkstemp(prefix=".oracle-id-rollback-", dir=parent)
-                temporary = Path(temporary)
-                try:
-                    with os.fdopen(descriptor, "wb") as stream:
-                        stream.write(baseline[name]); stream.flush()
-                        os.fchmod(stream.fileno(), 0o644); os.fsync(stream.fileno())
-                    os.replace(temporary, path)
-                finally:
-                    temporary.unlink(missing_ok=True)
+            try:
+                if installed[name] is None or observe(name) != installed[name]:
+                    conflicts.append(name)
+                    continue
+                if baseline[name] is None:
+                    path.unlink()
+                else:
+                    descriptor, temporary = tempfile.mkstemp(
+                        prefix=".oracle-id-rollback-", dir=parent)
+                    temporary = Path(temporary)
+                    temporary_state = None
+                    try:
+                        with os.fdopen(descriptor, "wb") as stream:
+                            stream.write(baseline[name]); stream.flush()
+                            os.fchmod(stream.fileno(), 0o644); os.fsync(stream.fileno())
+                            prepared_state = file_state(os.fstat(stream.fileno()))
+                        require(read_file(temporary) == baseline[name]
+                                and file_state(temporary.lstat()) == prepared_state,
+                                "rollback temporary publication ownership changed")
+                        temporary_state = prepared_state
+                        if observe(name) != installed[name]:
+                            conflicts.append(name)
+                            continue
+                        require(read_file(temporary) == baseline[name]
+                                and file_state(temporary.lstat()) == temporary_state,
+                                "rollback temporary publication ownership changed")
+                        os.replace(temporary, path)
+                        restored = observe(name)
+                        require(restored[0] == baseline[name] and restored[1][:-1] == temporary_state[:-1],
+                                "restored publication ownership differs")
+                    finally:
+                        discard_temporary(temporary, baseline[name], temporary_state)
+            except BaseException as rollback_error:
+                error.add_note("Oracle id rollback refused for " + name + ": " + repr(rollback_error))
+        if conflicts:
+            error.add_note("refusing rollback over concurrent publication change: " + ", ".join(conflicts))
         raise
     finally:
-        for path in staged.values():
-            path.unlink(missing_ok=True)
-        if not succeeded and created_parent is not None and parent.exists() and not parent.is_symlink():
-            observed = parent.lstat()
-            if ((observed.st_dev, observed.st_ino) == created_parent and parent.is_dir()
-                    and not any(parent.iterdir())):
-                parent.rmdir()
+        for name, path in staged.items():
+            discard_temporary(path, files[name], staged_states.get(name))
+        try:
+            if not succeeded and created_parent is not None and parent.exists() and not parent.is_symlink():
+                observed = parent.lstat()
+                if ((observed.st_dev, observed.st_ino) == created_parent and parent.is_dir()
+                        and not any(parent.iterdir())):
+                    parent.rmdir()
+        except BaseException as cleanup_error:
+            cleanup_notes.append("publication directory cleanup refused: " + repr(cleanup_error))
+        if cleanup_notes:
+            if primary_error is None:
+                raise ValueError("publication temporary cleanup refused: " + "; ".join(cleanup_notes))
+            for note in cleanup_notes:
+                primary_error.add_note(note)
 
 
 def toolchain_identity():

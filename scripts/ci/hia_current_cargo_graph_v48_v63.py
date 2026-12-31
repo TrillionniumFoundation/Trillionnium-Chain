@@ -61,7 +61,7 @@ FROZEN_V62_CURRENT_READERS = {
         "sha256": "3b1834b81468fbd423d5102f18b8e40ecb550e82627de05504c2a887c4eb8a94"
     }
 }
-SOURCE_COUNTS = {"documents": 34, "targets": 483, "readmes": 24, "extra": 90}
+SOURCE_COUNTS = {"documents": 34, "targets": 484, "readmes": 24, "extra": 146}
 BASE_COMMIT = observed.OLD
 WORKSPACE, LOCK = observed.WORKSPACE, observed.LOCK
 NODE, M12, BOUNDARY = retained.NODE, retained.M12, retained.BOUNDARY
@@ -154,12 +154,12 @@ def admit(root, expected_head=None):
     require((summaries["workspace_default"]["workspace_members"],
              summaries["workspace_default"]["packages"],
              summaries["workspace_default"]["active_registry_packages"],
-             summaries["workspace_default"]["local_targets"]) == (30, 187, 157, 480)
+             summaries["workspace_default"]["local_targets"]) == (30, 187, 157, 481)
             and (summaries["workspace_all"]["packages"],
                  summaries["workspace_all"]["active_registry_packages"]) == (192, 162)
             and all((summaries["fuzz_" + mode]["workspace_members"],
                      summaries["fuzz_" + mode]["active_registry_packages"],
-                     summaries["fuzz_" + mode]["local_targets"]) == (1, 142, 416)
+                     summaries["fuzz_" + mode]["local_targets"]) == (1, 142, 417)
                     for mode in ("default", "all")),
             "complete observed graph denominators differ")
     baseline_documents = document["source_maps"]["old"]["documents"]

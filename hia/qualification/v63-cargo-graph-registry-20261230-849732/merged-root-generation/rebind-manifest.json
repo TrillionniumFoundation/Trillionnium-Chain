@@ -1,0 +1,81 @@
+{
+  "additional_matches_need_review": [],
+  "committed_qualification_pending": true,
+  "declaration_files": {
+    "scripts/ci/hia_exact_ci_graph_v63.py": {
+      "after": {
+        "bytes": 66305,
+        "git_blob": "a5e11a81049f2ba0ab9f87f2666cd2f1ab73d3b1",
+        "mode": "0644",
+        "sha256": "4c3706e4aa441f43fd1ed146cde5cb3e188b2132acd3e73aeef1c59e0fd369f2"
+      },
+      "before": {
+        "bytes": 66305,
+        "git_blob": "0d62c0ba6c9fa3448f8b92a231e5f8bf18b3b792",
+        "mode": "0644",
+        "sha256": "182ca927888320011c8bcbba6f936b1e736981406f334adb542ffb44622dc364"
+      },
+      "only_top_level_assignment_changed": "AUTHORITY_SHA"
+    },
+    "scripts/ci/hia_exact_ci_inputs_current_v48_v63.py": {
+      "after": {
+        "bytes": 25437,
+        "git_blob": "83eec1c73dfa6ac27a80af3dda0c3d2edade917a",
+        "mode": "0644",
+        "sha256": "6f1392f95e953d42177444a2ab0ee15fea825517e671220bcfff64c5f1914fc8"
+      },
+      "before": {
+        "bytes": 25438,
+        "git_blob": "dd40de66dc2f25c33e52aacd2fb690d76d9f2362",
+        "mode": "0644",
+        "sha256": "bf1dcb428f4e6ea1d1e9ce1dfe4c467ba8d8479c8b7a6fad1ffaa6d895da8e84"
+      },
+      "only_top_level_assignment_changed": "CURRENT_CAPTURE_INPUTS"
+    }
+  },
+  "exact_current_graph_input_intersection": [],
+  "generated_data": {
+    "config/pon/hia-current-cargo-graph-v63.json": {
+      "bytes": 584217,
+      "git_blob": "7c63e92151f523d2a3532c64e118716ec6bd75d8",
+      "mode": "0644",
+      "sha256": "5324eb238f713eaf34ef738b63e5e8310f6393f366f86cc97921099950f0a4d6"
+    },
+    "hia/qualification/current-cargo-graph-v63/normalized-graphs.json.gz": {
+      "bytes": 523100,
+      "git_blob": "b72a8f497534e03d5539363f0265ab0ae489db74",
+      "mode": "0644",
+      "sha256": "f02bd44c9d30c043f922d378efb54b4043bf66c9c6d6084ba02b4673ef0b68df"
+    }
+  },
+  "materialized_ci_python_literal_matches": {
+    "scripts/ci/hia_exact_ci_graph_v63.py": {
+      "bytes": 66305,
+      "matched_literals": [
+        "b038902f0c16be9e1d821f74b2950451ce14127132f826de8654cc7e242337b6"
+      ],
+      "sha256": "182ca927888320011c8bcbba6f936b1e736981406f334adb542ffb44622dc364"
+    },
+    "scripts/ci/hia_exact_ci_inputs_current_v48_v63.py": {
+      "bytes": 25438,
+      "matched_literals": [
+        "1461da62b80083ec9f8ab011f01865cdba5181b739ff5f6e2e9c845a82c3c497",
+        "faa4aa022fbe89dfffbd43b2e0beede1de131899"
+      ],
+      "sha256": "bf1dcb428f4e6ea1d1e9ce1dfe4c467ba8d8479c8b7a6fad1ffaa6d895da8e84"
+    }
+  },
+  "native_execution_qualified": false,
+  "root_written": false,
+  "scan_scope": "All materialized scripts/ci/*.py; every matching path recorded, none broad-replaced",
+  "schema": "trnm.final-v63-generated-rebind-candidate.v2",
+  "source_counts_asserted_unchanged": {
+    "scripts/ci/hia_current_cargo_graph_v48_v63.py": {
+      "documents": 34,
+      "extra": 146,
+      "readmes": 24,
+      "targets": 484
+    }
+  },
+  "status": "GENERATED_EXTERNAL_CANDIDATES_NOT_INSTALLED"
+}

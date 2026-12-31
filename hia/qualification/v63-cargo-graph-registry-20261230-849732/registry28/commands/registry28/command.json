@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/ci/test_hia_registry_source_snapshot_current_v48_v63.py",
+    "-v"
+  ],
+  "cwd": "/home/qian-qi/trnm-native-registry28-rog-849732-r1/checkout/source",
+  "returncode": 0,
+  "seconds": 71.3997163810127,
+  "stderr": {
+    "bytes": 5580,
+    "sha256": "a98b183e9422de6e9ae2ae28ef1351fb62f5d6666ac90cd4a1b28a4b997b52ca"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": false,
+  "timeout_seconds": 180
+}

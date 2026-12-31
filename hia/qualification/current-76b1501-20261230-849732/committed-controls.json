@@ -1,0 +1,465 @@
+{
+  "additional_exact_committed_scope_controls": 85,
+  "cargo_reader_original_metadata_commands": 16,
+  "cargo_report": {
+    "bytes": 23141,
+    "mode": 420,
+    "sha256": "78f7cc2607ccc6910da395525ef515e57d8879a4af722a39098baf489d52dcc7"
+  },
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "name": "development-preflight",
+      "original_program_budgets_modified": false,
+      "passed": true,
+      "returncode": 0,
+      "seconds": 0.031361086992546916,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 163,
+        "mode": 420,
+        "sha256": "c9e64f0f366a419b2cde6e6bdf7df2f7ff8f1ac5048952c0f8c50f9e5b9c4f10"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/trnm-root-849732-integration-r2/scripts/ci/test_hia_current_execution_scope_v48_v63.py",
+        "-v"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "expected_test_executions": 47,
+      "name": "legacy-current-execution-scope",
+      "no_skip_or_expected_failure_footer": true,
+      "observed_test_counts": [
+        47
+      ],
+      "original_program_budgets_modified": false,
+      "passed": true,
+      "returncode": 0,
+      "seconds": 6.732571250002366,
+      "stderr": {
+        "bytes": 9549,
+        "mode": 420,
+        "sha256": "c59e2ffb1e4be41a9269154607d171803bc9675524d4ebd3236dae495043b410"
+      },
+      "stdout": {
+        "bytes": 744,
+        "mode": 420,
+        "sha256": "0db35d5a955c6c10b43f3f6d317c58e853f0340705e2d6b1413d4ae5bb026cfe"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/trnm-root-849732-integration-r2/scripts/ci/test_hia_workflow_source_scope_v42_v63.py",
+        "-v"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "expected_test_executions": 38,
+      "name": "workflow-source-scope",
+      "no_skip_or_expected_failure_footer": true,
+      "observed_test_counts": [
+        38
+      ],
+      "original_program_budgets_modified": false,
+      "passed": true,
+      "returncode": 0,
+      "seconds": 1.9690208020037971,
+      "stderr": {
+        "bytes": 7144,
+        "mode": 420,
+        "sha256": "3af056cf0e83669cb11714ab64cd34b1e1148c2fdd82039e7554b82af182a64c"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "test_hia_exact_ci_graph_v63",
+        "-v"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "expected_test_executions": 39,
+      "name": "finite",
+      "no_skip_or_expected_failure_footer": true,
+      "observed_test_counts": [
+        39
+      ],
+      "original_program_budgets_modified": false,
+      "passed": true,
+      "returncode": 0,
+      "seconds": 55.04198132100282,
+      "stderr": {
+        "bytes": 6563,
+        "mode": 420,
+        "sha256": "1f00ae8040df8ce7de9e3181446e90584a54f7a699cd454c0f87882665b3b50f"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_mempool_durable_node_cwd"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "expected_test_executions": 8,
+      "name": "node-cwd",
+      "no_skip_or_expected_failure_footer": true,
+      "observed_test_counts": [
+        8
+      ],
+      "original_program_budgets_modified": false,
+      "passed": true,
+      "returncode": 0,
+      "seconds": 0.09906015600427054,
+      "stderr": {
+        "bytes": 1414,
+        "mode": 420,
+        "sha256": "1a85f320fa18dbec7dadcb276a55b78dc7cd304da4d91d2a76f4a44f24202ca8"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/trnm-root-849732-integration-r2/scripts/ci/test_hia_exact_ci_graph_v63_observed.py",
+        "--root",
+        "/home/qian-qi/trnm-root-849732-integration-r2",
+        "--historical-root",
+        "/home/qian-qi/c48-849732-v63-history-src-r1",
+        "--cargo-home",
+        "/home/qian-qi/c48-849732-v63-final-cargo-home-r1",
+        "--head",
+        "76b1501f93ad219d105696b381bd338289f99e38",
+        "--metadata-output",
+        "/home/qian-qi/trnm-root-849732-transfer-r1/ci-worker-node-committed-controls-r1/observed-metadata"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "expected_test_executions": 37,
+      "name": "observed",
+      "no_skip_or_expected_failure_footer": true,
+      "observed_test_counts": [
+        37
+      ],
+      "original_program_budgets_modified": false,
+      "passed": true,
+      "returncode": 0,
+      "seconds": 240.05811454399372,
+      "stderr": {
+        "bytes": 5632,
+        "mode": 420,
+        "sha256": "9a434646c6f9b0a70a860b6c32172da4a64235e5663b439288e53e961fe5773e"
+      },
+      "stdout": {
+        "bytes": 246,
+        "mode": 420,
+        "sha256": "35e06505228efcbf48b5e256d823d3b97fac9a9d594fc2cc3044b1a051c5d064"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "test_hia_exact_ci_graph_v42.MetadataIdentityRows",
+        "-v"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "expected_test_executions": 4,
+      "name": "metadata-identity",
+      "no_skip_or_expected_failure_footer": true,
+      "observed_test_counts": [
+        4
+      ],
+      "original_program_budgets_modified": false,
+      "passed": true,
+      "returncode": 0,
+      "seconds": 0.049384279001969844,
+      "stderr": {
+        "bytes": 686,
+        "mode": 420,
+        "sha256": "b8146efd1aadf18780e4dce328b0249cbec1d4664357799bd81693e4f1bd5520"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/trnm-root-849732-integration-r2/scripts/ci/hia_exact_ci_graph_v63.py",
+        "--root",
+        "/home/qian-qi/trnm-root-849732-integration-r2",
+        "--historical-root",
+        "/home/qian-qi/c48-849732-v63-history-src-r1",
+        "--cargo-home",
+        "/home/qian-qi/c48-849732-v63-final-cargo-home-r1",
+        "--head",
+        "76b1501f93ad219d105696b381bd338289f99e38",
+        "--mode",
+        "local",
+        "--output",
+        "/home/qian-qi/trnm-root-849732-transfer-r1/ci-worker-node-committed-controls-r1/current-metadata.json"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "name": "current-metadata-local",
+      "original_program_budgets_modified": false,
+      "passed": true,
+      "returncode": 0,
+      "seconds": 82.39290886401432,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 77,
+        "mode": 420,
+        "sha256": "f55eaf65a7f69b15401e67d04956d4ba5937bd3ed26c4afca1d4932e7b0a2e06"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/trnm-root-849732-integration-r2/scripts/ci/test_hia_current_cargo_graph_v48_v63.py",
+        "--root",
+        "/home/qian-qi/trnm-root-849732-integration-r2",
+        "--metadata",
+        "--result",
+        "/home/qian-qi/trnm-root-849732-transfer-r1/ci-worker-node-committed-controls-r1/commands/cargo-reader/result.json",
+        "-v"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "expected_test_executions": 122,
+      "name": "cargo-reader",
+      "no_skip_or_expected_failure_footer": true,
+      "observed_test_counts": [
+        122
+      ],
+      "original_program_budgets_modified": false,
+      "passed": true,
+      "returncode": 0,
+      "seconds": 160.25000440501026,
+      "stderr": {
+        "bytes": 18799,
+        "mode": 420,
+        "sha256": "a552c241ef9db5458572a7fca14f7c292cd63cd33c2572e2264a64119563ffaa"
+      },
+      "stdout": {
+        "bytes": 17461,
+        "mode": 420,
+        "sha256": "0ec1409495c4805a5b28b4295f17668b73cb6814f63d09763a9551ccced0c21d"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/trnm-root-849732-integration-r2/scripts/ci/test_hia_exact_ci_inputs_current_v48_v63.py",
+        "--root",
+        "/home/qian-qi/trnm-root-849732-integration-r2",
+        "--actual-capture",
+        "-v"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "expected_test_executions": 51,
+      "name": "input-reader",
+      "no_skip_or_expected_failure_footer": true,
+      "observed_test_counts": [
+        51
+      ],
+      "original_program_budgets_modified": false,
+      "passed": true,
+      "returncode": 0,
+      "seconds": 5.28041539300466,
+      "stderr": {
+        "bytes": 8415,
+        "mode": 420,
+        "sha256": "40deff23cb7ed035164a105736133582a194157b027b48cf3a658f4216445334"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/trnm-root-849732-integration-r2/scripts/ci/test_hia_current_execution_scope_current_v48_v63.py",
+        "-v"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "expected_test_executions": 26,
+      "name": "execution-scope",
+      "no_skip_or_expected_failure_footer": true,
+      "observed_test_counts": [
+        26
+      ],
+      "original_program_budgets_modified": false,
+      "passed": true,
+      "returncode": 0,
+      "seconds": 2.1085495009901933,
+      "stderr": {
+        "bytes": 4088,
+        "mode": 420,
+        "sha256": "8c8166d04725e15db15cbac7e52167f5a60318785ee7057e24de8e8cf27a81c8"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/trnm-root-849732-integration-r2/scripts/ci/test_hia_generation_current_consumers_v48_v63.py",
+        "-v"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "expected_test_executions": 39,
+      "name": "consumers",
+      "no_skip_or_expected_failure_footer": true,
+      "observed_test_counts": [
+        39
+      ],
+      "original_program_budgets_modified": false,
+      "passed": true,
+      "returncode": 0,
+      "seconds": 0.3637352509831544,
+      "stderr": {
+        "bytes": 7063,
+        "mode": 420,
+        "sha256": "c9569ee29578cdd2ae0b5a5351b7d87543b672573c00b37408b42bdc08278487"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/trnm-root-849732-integration-r2/scripts/ci/test_hia_generation_current_join_v48_v63.py",
+        "-v"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "expected_test_executions": 36,
+      "name": "join",
+      "no_skip_or_expected_failure_footer": true,
+      "observed_test_counts": [
+        36
+      ],
+      "original_program_budgets_modified": false,
+      "passed": true,
+      "returncode": 0,
+      "seconds": 2.2178502879978623,
+      "stderr": {
+        "bytes": 6687,
+        "mode": 420,
+        "sha256": "ce3e375fd006a232cf6c8dc1d57db3759ec5f4c8101fe9da812e0656746ff7c1"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/trnm-root-849732-integration-r2/scripts/ci/test_hia_registry_source_snapshot_current_v48_v63.py",
+        "-v"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "expected_test_executions": 16,
+      "name": "registry",
+      "no_skip_or_expected_failure_footer": true,
+      "observed_test_counts": [
+        16
+      ],
+      "original_program_budgets_modified": false,
+      "passed": true,
+      "returncode": 0,
+      "seconds": 102.48351311200531,
+      "stderr": {
+        "bytes": 3063,
+        "mode": 420,
+        "sha256": "dd1748c8bc92f2b6aacdbf49f0b6ce9af3b9672bd39bd2fad79d919d38cad6c5"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "current_capture": {
+    "bytes": 761510,
+    "mode": 420,
+    "sha256": "903ef288652cee75d31f3d94972f0867b5416bd328fbd8c3b45eed4348c6d6d0"
+  },
+  "current_local_metadata_commands": 8,
+  "exact_committed_current_metadata_qualified": true,
+  "github_actions_hosted_execution_claimed": false,
+  "head": "76b1501f93ad219d105696b381bd338289f99e38",
+  "local_operator_execution": true,
+  "native_matrix_qualified": false,
+  "observed_capture": {
+    "bytes": 1128582,
+    "mode": 420,
+    "sha256": "483ae1d9a8992b89f7a759bfc5b62839eaaf28cf967e57a067a101466c06ec1d"
+  },
+  "observed_metadata_commands": 8,
+  "original_six_reader_test_executions": 290,
+  "root": "/home/qian-qi/trnm-root-849732-integration-r2",
+  "schema": "trnm.v63.exact-committed-complete-reader-controls.v1",
+  "seconds": 661.7119529100019,
+  "source_and_git_interval_unchanged": true,
+  "status": "PASS_EXACT_COMMITTED_V63_METADATA_AND_COMPLETE_SIX_READER_CONTROLS_NOT_NATIVE_MATRIX",
+  "total_test_executions_including_original_repeats": 463,
+  "workflow_unit_test_executions": 88
+}

@@ -65,12 +65,12 @@ CURRENT_CAPTURE_SCHEMA = "trnm.current-v48-reader-source-capture.v63"
 CURRENT_CAPTURE_PATH = "hia/qualification/current-cargo-graph-v63/normalized-graphs.json.gz"
 CURRENT_CAPTURE_INPUTS = {
     CURRENT_CAPTURE_PATH: {
-        "bytes": 522896,
-        "sha256": "1461da62b80083ec9f8ab011f01865cdba5181b739ff5f6e2e9c845a82c3c497",
-        "git_blob": "faa4aa022fbe89dfffbd43b2e0beede1de131899",
+        "bytes": 523100,
+        "sha256": "f02bd44c9d30c043f922d378efb54b4043bf66c9c6d6084ba02b4673ef0b68df",
+        "git_blob": "b72a8f497534e03d5539363f0265ab0ae489db74",
         "git_mode": "100644",
         "physical_mode": "0644"
-    },
+    }
 }
 
 

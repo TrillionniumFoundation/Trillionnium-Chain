@@ -1,0 +1,53 @@
+{
+  "actual_native_calls": 1924,
+  "actual_native_commands": 112,
+  "actual_publication_controls": 9,
+  "actual_registration_tests": 84,
+  "actual_rust_tests": 71,
+  "archive": {
+    "bytes": 171493825,
+    "path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/complete-native-seal-r1/m14-current-r4-rog-native-evidence-r1.tar.gz",
+    "sha256": "47ac02c598ca467e51ee7a4d444fa8a4934fbfa8d2c09fb8834a0ccd88b8d944"
+  },
+  "cfg_controls": 2,
+  "full_source_count": 16141,
+  "inventory": {
+    "bytes": 317981,
+    "path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/complete-native-seal-r1/inventory.json",
+    "sha256": "b48046aaf0f3eaa71fe41d0f64c043fb366dfa2014cd4e05104b06e400653ff2"
+  },
+  "members": 1451,
+  "native_raw_stream_count": 224,
+  "native_rerun_by_sealer": false,
+  "new_owner_tests": 4,
+  "original_downstream_tests": 60,
+  "pipeline": {
+    "bytes": 2060,
+    "path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/pipeline-r2/result.json",
+    "sha256": "f688a27621905a109dd74451a8f112b65a80bc2e77916f27e4a1d6fe7b4595c5"
+  },
+  "production_activation": false,
+  "profile_controls": 13,
+  "protocol_tests": 7,
+  "qualification": {
+    "bytes": 203370,
+    "path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/qualification-r1/result.json",
+    "sha256": "6fd173d2abe69386b3a4aa4ce284b6b4ecb70d992eeffb801b0a0edbfacef15e"
+  },
+  "registration": {
+    "bytes": 4890,
+    "path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/registration-controls-r2/result.json",
+    "sha256": "09293055988eecdd884b273cbd3715c054b739b000deb2b5388e0e15b3fe90e4"
+  },
+  "retained_build_script_elf_count": 8,
+  "retained_cargo_elf_count": 10,
+  "retained_fixture_symlink_observations": 1,
+  "schema": "trnm.m14.complete-current-native-seal.v1",
+  "seconds": 60.28351433301577,
+  "source_interval_unchanged": true,
+  "source_modified": false,
+  "status": "PASS_SEALED_FULL_CURRENT_NATIVE_QUALIFICATION",
+  "strict_clippy_commands": 4,
+  "total_member_bytes": 743461966,
+  "whole_node_qualified": false
+}

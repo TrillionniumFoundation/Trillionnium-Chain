@@ -1,0 +1,110 @@
+{
+  "before_outputs": {
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.hex": null,
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.manifest": null
+  },
+  "changed_paths": [
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.hex",
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.manifest"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "hia.platform.confirmation_query_v1.build_static",
+        "--output",
+        "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/merged-root-production-r1/publication-output",
+        "--compiler",
+        "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/native-compiler",
+        "--install"
+      ],
+      "name": "publication",
+      "returncode": 0,
+      "seconds": 0.41549327498069033,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 17823,
+        "sha256": "8d9349225316e2cdd943865fb80bf263f74658a9f51ec3bf6e9813693c6b7c27"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "hia.platform.confirmation_query_v1.build_static",
+        "--verify-existing"
+      ],
+      "name": "existing-reader",
+      "returncode": 0,
+      "seconds": 0.06480271398322657,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 3932,
+        "sha256": "d5647ba549c23142e5e8e5fba4fcc15b7df69b8d90075fdded46884997d9e9da"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    }
+  ],
+  "compiler": {
+    "bytes": 673903,
+    "mode": 320,
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "complete_existing_reader": {
+    "bytes": 4500,
+    "sha256": "03035d8de5162e44de36e9565a0e83aa9dfccade5d61718696d6b8e5aee5682c"
+  },
+  "git_head_index_stage_flags_refs_unchanged": true,
+  "merged_runtime_qualification_claimed": false,
+  "new_runtime_qualification_claimed": false,
+  "original_native_commands": 7,
+  "other_physical_sources_unchanged": true,
+  "outputs": {
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.hex": {
+      "bytes": 15597,
+      "mode": 420,
+      "sha256": "045b0541d9356c8e5bf1d6619e2cb2d14ab2464cf5ef0af0a1983d6d1c6e9a39"
+    },
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.manifest": {
+      "bytes": 2893,
+      "mode": 420,
+      "sha256": "bb3ff7194eba9b36bbc9a63a37306442a8911b30b85660124865bd4522e7355c"
+    }
+  },
+  "physical_source_count_after": 16189,
+  "physical_source_count_before": 16187,
+  "production_activation": false,
+  "publication": {
+    "bytes": 22433,
+    "sha256": "5a492171ca781a92e536d23ebee6a4af267e395b1131c933f2ce95bd38731414"
+  },
+  "resources": {
+    "free_bytes": 33154048000
+  },
+  "root": "/home/qian-qi/trnm-root-849732-integration-r2",
+  "runtime_qualification_source": "private actual79669 candidate; separate sealed 112-command result",
+  "schema": "trnm.m14.merged-root-original-production.v1",
+  "seconds": 3.078596754989121,
+  "source21_interval_unchanged": true,
+  "source_count": 21,
+  "status": "PASS_ORIGINAL_M14_PRODUCER_ON_MERGED_SOURCE",
+  "toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "umask": "0022",
+  "upstream_manifest": {
+    "bytes": 31252,
+    "sha256": "de6d687b314762bafbce6834e73a59f70dd9d626b2086c0e3615d5b1a2dc5890"
+  },
+  "whole_node_qualified": false
+}

@@ -1,0 +1,150 @@
+{
+  "files": {
+    "hia/qualification/m14-confirmation-query-20261230-849732/README.md": {
+      "bytes": 3120,
+      "mode": 420,
+      "sha256": "14b45e82289f5c327dbd36a3347bea76f16645ab40236eff40f5555d703fabd1"
+    },
+    "hia/qualification/m14-confirmation-query-20261230-849732/complete-native-inventory.json.gz": {
+      "bytes": 32110,
+      "mode": 420,
+      "sha256": "f7642e49550ef151e72f7673383b8b63ff87f0f8b5b22b44fee249278e31a658"
+    },
+    "hia/qualification/m14-confirmation-query-20261230-849732/complete-native-seal.json": {
+      "bytes": 2100,
+      "mode": 420,
+      "sha256": "c53b7b941cfb424cf980fde2aab12101b7043a87329c682e4c0095806f582c7b"
+    },
+    "hia/qualification/m14-confirmation-query-20261230-849732/merged-root-production.json": {
+      "bytes": 3701,
+      "mode": 420,
+      "sha256": "816d64d3a108e0b77c729c1b1f6fafaf9befd28825590afd9aba125a98cfe840"
+    },
+    "hia/qualification/m14-confirmation-query-20261230-849732/merged-source-reader.json": {
+      "bytes": 4500,
+      "mode": 420,
+      "sha256": "03035d8de5162e44de36e9565a0e83aa9dfccade5d61718696d6b8e5aee5682c"
+    },
+    "hia/qualification/m14-confirmation-query-20261230-849732/publication-owner-controls.json": {
+      "bytes": 6554,
+      "mode": 420,
+      "sha256": "4a29e7cef6920d79ce3a1b5655aa6154ede9329cc223cb6e6efd2d080dfd5783"
+    },
+    "hia/qualification/m14-confirmation-query-20261230-849732/qualification-launch.json": {
+      "bytes": 4869,
+      "mode": 420,
+      "sha256": "7012c50744c5ed46aacce88540fc21b0c56b15ae08747cea062a8cf0e8d9b733"
+    },
+    "hia/qualification/m14-confirmation-query-20261230-849732/qualification-pipeline.json": {
+      "bytes": 2060,
+      "mode": 420,
+      "sha256": "f688a27621905a109dd74451a8f112b65a80bc2e77916f27e4a1d6fe7b4595c5"
+    },
+    "hia/qualification/m14-confirmation-query-20261230-849732/qualification.json.gz": {
+      "bytes": 26723,
+      "mode": 420,
+      "sha256": "a2fd6f6ea791d08e9f910794ac31227430a0065ed8f0a0f3574a59fb8ca4edad"
+    },
+    "hia/qualification/m14-confirmation-query-20261230-849732/registration-controls.json": {
+      "bytes": 4890,
+      "mode": 420,
+      "sha256": "09293055988eecdd884b273cbd3715c054b739b000deb2b5388e0e15b3fe90e4"
+    },
+    "hia/qualification/m14-confirmation-query-20261230-849732/source-manifest18.json": {
+      "bytes": 6667,
+      "mode": 420,
+      "sha256": "63affd4c5d6e95eb80827c1dfc5ff9a2d847a5c82594ca05dbdd907b48675808"
+    }
+  },
+  "full_archive": {
+    "bytes": 171493825,
+    "path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/complete-native-seal-r1/m14-current-r4-rog-native-evidence-r1.tar.gz",
+    "sha256": "47ac02c598ca467e51ee7a4d444fa8a4934fbfa8d2c09fb8834a0ccd88b8d944"
+  },
+  "merged_publication_provenance": "actual76 integration + installed combined source; original production only",
+  "root_source_modified_by_packager": false,
+  "runtime_provenance": "private actual79669 + exact R4 source18",
+  "schema": "trnm.m14.compact-verbatim-index.v1",
+  "upstream_sources": {
+    "complete-native-inventory.json.gz": {
+      "encoding": "gzip-mtime-zero",
+      "original": {
+        "bytes": 317981,
+        "sha256": "b48046aaf0f3eaa71fe41d0f64c043fb366dfa2014cd4e05104b06e400653ff2"
+      },
+      "original_path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/complete-native-seal-r1/inventory.json"
+    },
+    "complete-native-seal.json": {
+      "encoding": "verbatim",
+      "original": {
+        "bytes": 2100,
+        "sha256": "c53b7b941cfb424cf980fde2aab12101b7043a87329c682e4c0095806f582c7b"
+      },
+      "original_path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/complete-native-seal-r1/result.json"
+    },
+    "merged-root-production.json": {
+      "encoding": "verbatim",
+      "original": {
+        "bytes": 3701,
+        "sha256": "816d64d3a108e0b77c729c1b1f6fafaf9befd28825590afd9aba125a98cfe840"
+      },
+      "original_path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/merged-root-production-r1/result.json"
+    },
+    "merged-source-reader.json": {
+      "encoding": "verbatim",
+      "original": {
+        "bytes": 4500,
+        "sha256": "03035d8de5162e44de36e9565a0e83aa9dfccade5d61718696d6b8e5aee5682c"
+      },
+      "original_path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/merged-root-production-r1/complete-existing-reader.json"
+    },
+    "publication-owner-controls.json": {
+      "encoding": "verbatim",
+      "original": {
+        "bytes": 6554,
+        "sha256": "4a29e7cef6920d79ce3a1b5655aa6154ede9329cc223cb6e6efd2d080dfd5783"
+      },
+      "original_path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/owner-fix-controls-r1/result.json"
+    },
+    "qualification-launch.json": {
+      "encoding": "verbatim",
+      "original": {
+        "bytes": 4869,
+        "sha256": "7012c50744c5ed46aacce88540fc21b0c56b15ae08747cea062a8cf0e8d9b733"
+      },
+      "original_path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/qualification-launch-r1/result.json"
+    },
+    "qualification-pipeline.json": {
+      "encoding": "verbatim",
+      "original": {
+        "bytes": 2060,
+        "sha256": "f688a27621905a109dd74451a8f112b65a80bc2e77916f27e4a1d6fe7b4595c5"
+      },
+      "original_path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/pipeline-r2/result.json"
+    },
+    "qualification.json.gz": {
+      "encoding": "gzip-mtime-zero",
+      "original": {
+        "bytes": 203370,
+        "sha256": "6fd173d2abe69386b3a4aa4ce284b6b4ecb70d992eeffb801b0a0edbfacef15e"
+      },
+      "original_path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/qualification-r1/result.json"
+    },
+    "registration-controls.json": {
+      "encoding": "verbatim",
+      "original": {
+        "bytes": 4890,
+        "sha256": "09293055988eecdd884b273cbd3715c054b739b000deb2b5388e0e15b3fe90e4"
+      },
+      "original_path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/registration-controls-r2/result.json"
+    },
+    "source-manifest18.json": {
+      "encoding": "verbatim",
+      "original": {
+        "bytes": 6667,
+        "sha256": "63affd4c5d6e95eb80827c1dfc5ff9a2d847a5c82594ca05dbdd907b48675808"
+      },
+      "original_path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/implementation-r2/manifest.json"
+    }
+  }
+}

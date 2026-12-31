@@ -1,0 +1,200 @@
+{
+  "after": "76b1501f93ad219d105696b381bd338289f99e38",
+  "before": "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
+  "branch": "refs/heads/feature/chain-hia-native",
+  "bundle_sha256": "a8c19b9f25604c0f634fcda35b77ab70c68a89264501c7b5a26bf80ed488f37b",
+  "channel": "HeptaRuntime main existing ProfHepta gh Git credential helper",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "ls-remote",
+        "--exit-code",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+        "refs/heads/feature/chain-hia-native"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "ef8b3d4c758e222b0cc156601f94078e5a90ef65\trefs/heads/feature/chain-hia-native\n"
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "rev-parse",
+        "--is-bare-repository"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "true\n"
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "--filter=blob:none",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+        "refs/heads/feature/chain-hia-native"
+      ],
+      "returncode": 0,
+      "stderr": "From https://github.com/TrillionniumFoundation/Trillionnium-Chain\n * branch            feature/chain-hia-native -> FETCH_HEAD\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "rev-parse",
+        "FETCH_HEAD"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "ef8b3d4c758e222b0cc156601f94078e5a90ef65\n"
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "bundle",
+        "verify",
+        "/private/tmp/trnm-849732-ci-worker-node-publication-r1/chain-hia-current-native.bundle"
+      ],
+      "returncode": 0,
+      "stderr": "/private/tmp/trnm-849732-ci-worker-node-publication-r1/chain-hia-current-native.bundle is okay\n",
+      "stdout": "The bundle contains this ref:\n76b1501f93ad219d105696b381bd338289f99e38 refs/heads/feature/chain-hia-native\nThe bundle requires this ref:\nef8b3d4c758e222b0cc156601f94078e5a90ef65 \nThe bundle uses this hash algorithm: sha1\n"
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "fetch",
+        "--no-tags",
+        "/private/tmp/trnm-849732-ci-worker-node-publication-r1/chain-hia-current-native.bundle",
+        "refs/heads/feature/chain-hia-native:refs/heads/feature/chain-hia-native"
+      ],
+      "returncode": 0,
+      "stderr": "From /private/tmp/trnm-849732-ci-worker-node-publication-r1/chain-hia-current-native.bundle\n   ef8b3d4..76b1501  feature/chain-hia-native -> feature/chain-hia-native\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "rev-parse",
+        "refs/heads/feature/chain-hia-native"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "76b1501f93ad219d105696b381bd338289f99e38\n"
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "rev-parse",
+        "76b1501f93ad219d105696b381bd338289f99e38^{tree}"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "72d79157c5a88350d69bc604e54365dbc05919a7\n"
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "merge-base",
+        "--is-ancestor",
+        "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
+        "76b1501f93ad219d105696b381bd338289f99e38"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "ls-remote",
+        "--exit-code",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+        "refs/heads/feature/chain-hia-native"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "ef8b3d4c758e222b0cc156601f94078e5a90ef65\trefs/heads/feature/chain-hia-native\n"
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "push",
+        "--porcelain",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+        "76b1501f93ad219d105696b381bd338289f99e38:refs/heads/feature/chain-hia-native"
+      ],
+      "returncode": 0,
+      "stderr": "remote: \nremote: GitHub found 49 vulnerabilities on TrillionniumFoundation/Trillionnium-Chain's default branch (5 high, 11 moderate, 33 low). To find out more, visit:        \nremote:      https://github.com/TrillionniumFoundation/Trillionnium-Chain/security/dependabot        \nremote: \n",
+      "stdout": "To https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\n \t76b1501f93ad219d105696b381bd338289f99e38:refs/heads/feature/chain-hia-native\tef8b3d4..76b1501\nDone\n"
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential",
+        "ls-remote",
+        "--exit-code",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+        "refs/heads/feature/chain-hia-native"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "76b1501f93ad219d105696b381bd338289f99e38\trefs/heads/feature/chain-hia-native\n"
+    }
+  ],
+  "expected_parent": "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
+  "force": false,
+  "repository": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+  "source_commit": "76b1501f93ad219d105696b381bd338289f99e38",
+  "source_tree": "72d79157c5a88350d69bc604e54365dbc05919a7",
+  "verified": true
+}

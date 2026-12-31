@@ -40,11 +40,16 @@ class CurrentInputScope(unittest.TestCase):
         before, current = scope.previous.declared_scope(), scope.declared_scope()
         self.assertEqual((len(current["source_sha256"]), len(current["cargo_authority_sha256"]),
                           current["unique_contexts"], len(current["feature_axes"])), (69, 8, 31, 4))
-        for key in ("cargo_authority_sha256", "retained_execution_sources",
+        for key in ("retained_execution_sources",
                     "reader_sources", "feature_axes", "unique_contexts", "common_components",
                     "components", "test_libraries", "required_common_tests"):
             with self.subTest(field=key):
                 self.assertEqual(current[key], before[key])
+        self.assertEqual(set(current["cargo_authority_sha256"]), set(before["cargo_authority_sha256"]))
+        self.assertEqual({name for name in current["cargo_authority_sha256"]
+                          if current["cargo_authority_sha256"][name] != before["cargo_authority_sha256"][name]},
+                         {scope.NODE_MANIFEST})
+        self.assertEqual(current["cargo_authority_sha256"][scope.NODE_MANIFEST], scope.CURRENT_NODE_MANIFEST)
         self.assertEqual(set(current["source_sha256"]), set(before["source_sha256"]))
         self.assertEqual({name for name in current["source_sha256"]
                           if current["source_sha256"][name] != before["source_sha256"][name]},
@@ -160,6 +165,42 @@ class CurrentInputScope(unittest.TestCase):
                      "common_archives", "linked_recovery"):
             with self.subTest(function=name):
                 self.assertIs(getattr(scope, name), getattr(scope.previous, name))
+
+    def test_m14_manifest_preserves_both_complete_preceding_owners(self):
+        raw = scope.ordinary(scope.ROOT, scope.NODE_MANIFEST)
+        prior = scope.previous_node_manifest(raw)
+        self.assertEqual(scope.identity(prior), scope.PREVIOUS_NODE_MANIFEST)
+        records = scope.admit_current_manifests()
+        self.assertEqual(set(records), {"trillionnium/Cargo.toml", scope.NODE_MANIFEST})
+        for name, record in records.items():
+            self.assertEqual(record["retained"], scope.previous.retained.CURRENT_MANIFEST_IDENTITIES[name])
+            self.assertEqual(record["previous"], scope.previous.retained.PRIOR_MANIFEST_IDENTITIES[name])
+        self.assertEqual(records[scope.NODE_MANIFEST]["current"], scope.CURRENT_NODE_MANIFEST)
+
+    def test_m14_inverse_refuses_missing_duplicate_reordered_and_coherently_rehashed_changes(self):
+        raw = scope.ordinary(scope.ROOT, scope.NODE_MANIFEST)
+        addition = scope.NODE_MANIFEST_ADDITION
+        mutants = (raw + b"\n", raw.replace(addition, b"", 1),
+                   raw.replace(addition, addition * 2, 1),
+                   raw.replace(b"default = []", b'default = ["hia-confirmation-query-native"]', 1),
+                   addition + raw.replace(addition, b"", 1))
+        for index, mutant in enumerate(mutants):
+            self.assertNotEqual(mutant, raw)
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                scope.previous_node_manifest(mutant)
+            with self.subTest(coherent_pin=index), patch.object(
+                    scope, "CURRENT_NODE_MANIFEST", scope.identity(mutant)), self.assertRaises(ValueError):
+                scope.previous_node_manifest(mutant)
+
+    def test_current_capture_refuses_a_missing_or_historical_m14_manifest_binding(self):
+        for wrong in (None, scope.PREVIOUS_NODE_MANIFEST, {"bytes": 1, "sha256": "0" * 64}):
+            value = source_fixture()
+            if wrong is None:
+                value["sources"].pop(scope.NODE_MANIFEST)
+            else:
+                value["sources"][scope.NODE_MANIFEST] = wrong
+            with self.subTest(binding=wrong), self.assertRaises(ValueError):
+                scope.capture(value)
 
 class BothCaptureDomains(unittest.TestCase):
     def test_each_entire_old_and_new_capture_is_required(self):

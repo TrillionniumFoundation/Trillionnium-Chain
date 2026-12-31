@@ -1,0 +1,765 @@
+{
+  "status": "GENERATED_V63_EIGHT_ACTUAL_METADATA_GRAPHS_NOT_COMMITTED_QUALIFICATION",
+  "metadata_command_count": 8,
+  "input_base_head": "76b1501f93ad219d105696b381bd338289f99e38",
+  "exact_committed_current_qualified": false,
+  "native_execution_qualified": false,
+  "graph_summaries": {
+    "current_fuzz_all": {
+      "active_registry_packages": 142,
+      "local_resolved_features": {
+        "trnm-crypto-primitives": [
+          "default"
+        ],
+        "trnm-data-availability": [
+          "default"
+        ],
+        "trnm-development-fuzz": [],
+        "trnm-mempool": [
+          "default"
+        ],
+        "trnm-mvcc-fee": [
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default"
+        ],
+        "trnm-protocol": [
+          "default"
+        ],
+        "trnm-release-bundle": [
+          "default"
+        ],
+        "trnm-service-settlement": [
+          "default"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default"
+        ],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default"
+        ],
+        "trnm-verification-profiles": []
+      },
+      "local_targets": 417,
+      "nodes": 155,
+      "packages": 155,
+      "sha256": "34c613cb6cf1cad26510e5a3a790e150961350ee5a96f02a9f030bcbb196694e",
+      "workspace_members": 1
+    },
+    "current_fuzz_default": {
+      "active_registry_packages": 142,
+      "local_resolved_features": {
+        "trnm-crypto-primitives": [
+          "default"
+        ],
+        "trnm-data-availability": [
+          "default"
+        ],
+        "trnm-development-fuzz": [],
+        "trnm-mempool": [
+          "default"
+        ],
+        "trnm-mvcc-fee": [
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default"
+        ],
+        "trnm-protocol": [
+          "default"
+        ],
+        "trnm-release-bundle": [
+          "default"
+        ],
+        "trnm-service-settlement": [
+          "default"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default"
+        ],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default"
+        ],
+        "trnm-verification-profiles": []
+      },
+      "local_targets": 417,
+      "nodes": 155,
+      "packages": 155,
+      "sha256": "34c613cb6cf1cad26510e5a3a790e150961350ee5a96f02a9f030bcbb196694e",
+      "workspace_members": 1
+    },
+    "current_workspace_all": {
+      "active_registry_packages": 162,
+      "local_resolved_features": {
+        "trnm-audit-events": [],
+        "trnm-bench": [
+          "default",
+          "hia-profile-epoch-text-native",
+          "hia-profile-report-native"
+        ],
+        "trnm-checkpoint-store": [],
+        "trnm-checkpoint-types": [],
+        "trnm-control-plane": [],
+        "trnm-crypto-primitives": [
+          "default",
+          "hia-pq-public-verify-native",
+          "pq-native-openssl",
+          "w1-selfhost-transcript"
+        ],
+        "trnm-data-availability": [
+          "default",
+          "hia-manifest-hash32-native",
+          "hia-pq-public-key-id-native",
+          "hia-pq-public-verify-native"
+        ],
+        "trnm-escrow-vault": [],
+        "trnm-executor": [],
+        "trnm-generation-prepare-boundary": [
+          "checked-bulk-fold",
+          "default",
+          "dispatch",
+          "local-mutation",
+          "native",
+          "payment",
+          "settlement",
+          "verify"
+        ],
+        "trnm-governance-guard": [],
+        "trnm-mempool": [
+          "default",
+          "hia-mempool-durable-native",
+          "hia-mempool-qos-native"
+        ],
+        "trnm-mvcc-fee": [
+          "default",
+          "pq-native-openssl"
+        ],
+        "trnm-oracle": [
+          "oracle-deviation-candidate",
+          "oracle-id-candidate",
+          "oracle-policy-candidate",
+          "oracle-snapshot-candidate"
+        ],
+        "trnm-peer-lease": [
+          "candidate-recovery-socket",
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default",
+          "hia-classical-auth-native",
+          "hia-confirmation-query-native",
+          "hia-generation-checked-bulk-fold-native",
+          "hia-generation-dispatch-native",
+          "hia-generation-local-mutation-native",
+          "hia-generation-payment-native",
+          "hia-generation-prepare-native",
+          "hia-generation-settlement-native",
+          "hia-generation-verify-native",
+          "hia-mempool-durable-native",
+          "hia-mempool-qos-native",
+          "hia-node-init-io-native",
+          "hia-research-schedule-precheck-native",
+          "hia-socket-nodelay-native",
+          "hia-socket-nonblocking-native",
+          "hia-socket-peer-addr-native",
+          "hia-socket-timeout-native",
+          "hia-sqlite-reserve-growth-native",
+          "hia-tcp-frame-io-native",
+          "hia-tcp-frame-native",
+          "pq-native-openssl",
+          "pq-root-v3"
+        ],
+        "trnm-pq-public-verify-bridge": [
+          "default",
+          "selfhost-linux-x64-v1"
+        ],
+        "trnm-protocol": [
+          "default",
+          "hia-confirmation-query-native"
+        ],
+        "trnm-release-bundle": [
+          "default",
+          "pq-root-v3"
+        ],
+        "trnm-research-protocol": [],
+        "trnm-service-settlement": [
+          "default",
+          "hia-generation-checked-bulk-fold-native",
+          "hia-generation-dispatch-native",
+          "hia-generation-local-mutation-native",
+          "hia-generation-payment-native",
+          "hia-generation-prepare-native",
+          "hia-generation-settlement-native",
+          "hia-generation-verify-native"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default",
+          "hia-node-init-io-native",
+          "hia-sqlite-reserve-growth-native",
+          "hia-tcp-frame-io-native"
+        ],
+        "trnm-state-import": [],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default",
+          "hia-socket-nodelay-native",
+          "hia-socket-nonblocking-native",
+          "hia-socket-peer-addr-native",
+          "hia-socket-timeout-native",
+          "hia-tcp-frame-native"
+        ],
+        "trnm-types": [
+          "default",
+          "hia-market-reputation-native",
+          "hia-request-status-native"
+        ],
+        "trnm-verification-profiles": [],
+        "trnm-w1-tile-bridge": [],
+        "trnm-worker-agent": [
+          "worker-clock-candidate",
+          "worker-collector-candidate",
+          "worker-decisions-candidate",
+          "worker-group-signal-candidate",
+          "worker-ingress-snapshot-candidate",
+          "worker-journal-append-line-break-candidate",
+          "worker-journal-blank-record-candidate",
+          "worker-journal-byte-extent-candidate",
+          "worker-journal-read-framing-candidate",
+          "worker-journal-record-capacity-candidate",
+          "worker-pidfd-candidate",
+          "worker-pipe-drain-candidate",
+          "worker-proc-children-candidate",
+          "worker-proc-identity-candidate",
+          "worker-shell-program-candidate",
+          "worker-task-lock-candidate",
+          "worker-task-state-candidate",
+          "worker-waitid-candidate"
+        ],
+        "trnm-worker-task-state-boundary": [
+          "clock-candidate",
+          "decisions-candidate",
+          "ingress-snapshot-candidate",
+          "journal-append-line-break-candidate",
+          "journal-blank-record-candidate",
+          "journal-byte-extent-candidate",
+          "journal-read-framing-candidate",
+          "journal-record-capacity-candidate",
+          "shell-program-candidate",
+          "task-lock-candidate"
+        ]
+      },
+      "local_targets": 481,
+      "nodes": 192,
+      "packages": 192,
+      "sha256": "8d1cf6e06dc4468996ab297da43cc269d1e35e3192c7a29976549805922f4a0b",
+      "workspace_members": 30
+    },
+    "current_workspace_default": {
+      "active_registry_packages": 157,
+      "local_resolved_features": {
+        "trnm-audit-events": [],
+        "trnm-bench": [
+          "default"
+        ],
+        "trnm-checkpoint-store": [],
+        "trnm-checkpoint-types": [],
+        "trnm-control-plane": [],
+        "trnm-crypto-primitives": [
+          "default"
+        ],
+        "trnm-data-availability": [
+          "default"
+        ],
+        "trnm-escrow-vault": [],
+        "trnm-executor": [],
+        "trnm-generation-prepare-boundary": [
+          "default"
+        ],
+        "trnm-governance-guard": [],
+        "trnm-mempool": [
+          "default"
+        ],
+        "trnm-mvcc-fee": [
+          "default"
+        ],
+        "trnm-oracle": [],
+        "trnm-peer-lease": [
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default"
+        ],
+        "trnm-pq-public-verify-bridge": [
+          "default"
+        ],
+        "trnm-protocol": [
+          "default"
+        ],
+        "trnm-release-bundle": [
+          "default"
+        ],
+        "trnm-research-protocol": [],
+        "trnm-service-settlement": [
+          "default"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default"
+        ],
+        "trnm-state-import": [],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default"
+        ],
+        "trnm-types": [
+          "default"
+        ],
+        "trnm-verification-profiles": [],
+        "trnm-w1-tile-bridge": [],
+        "trnm-worker-agent": [],
+        "trnm-worker-task-state-boundary": []
+      },
+      "local_targets": 481,
+      "nodes": 187,
+      "packages": 187,
+      "sha256": "45ead4d92d166d848e7fa7f4f3280024643b7b214341d929628a17a94fadf746",
+      "workspace_members": 30
+    },
+    "old_fuzz_all": {
+      "active_registry_packages": 142,
+      "local_resolved_features": {
+        "trnm-crypto-primitives": [
+          "default"
+        ],
+        "trnm-data-availability": [
+          "default"
+        ],
+        "trnm-development-fuzz": [],
+        "trnm-mempool": [
+          "default"
+        ],
+        "trnm-mvcc-fee": [
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default"
+        ],
+        "trnm-protocol": [],
+        "trnm-release-bundle": [
+          "default"
+        ],
+        "trnm-service-settlement": [
+          "default"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default"
+        ],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default"
+        ],
+        "trnm-verification-profiles": []
+      },
+      "local_targets": 416,
+      "nodes": 155,
+      "packages": 155,
+      "sha256": "ee596269584eac1c29e6f3074db10f04be267a5a2012c6cc258224209f56aa6a",
+      "workspace_members": 1
+    },
+    "old_fuzz_default": {
+      "active_registry_packages": 142,
+      "local_resolved_features": {
+        "trnm-crypto-primitives": [
+          "default"
+        ],
+        "trnm-data-availability": [
+          "default"
+        ],
+        "trnm-development-fuzz": [],
+        "trnm-mempool": [
+          "default"
+        ],
+        "trnm-mvcc-fee": [
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default"
+        ],
+        "trnm-protocol": [],
+        "trnm-release-bundle": [
+          "default"
+        ],
+        "trnm-service-settlement": [
+          "default"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default"
+        ],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default"
+        ],
+        "trnm-verification-profiles": []
+      },
+      "local_targets": 416,
+      "nodes": 155,
+      "packages": 155,
+      "sha256": "ee596269584eac1c29e6f3074db10f04be267a5a2012c6cc258224209f56aa6a",
+      "workspace_members": 1
+    },
+    "old_workspace_all": {
+      "active_registry_packages": 162,
+      "local_resolved_features": {
+        "trnm-audit-events": [],
+        "trnm-bench": [
+          "default",
+          "hia-profile-epoch-text-native",
+          "hia-profile-report-native"
+        ],
+        "trnm-checkpoint-store": [],
+        "trnm-checkpoint-types": [],
+        "trnm-control-plane": [],
+        "trnm-crypto-primitives": [
+          "default",
+          "hia-pq-public-verify-native",
+          "pq-native-openssl",
+          "w1-selfhost-transcript"
+        ],
+        "trnm-data-availability": [
+          "default",
+          "hia-manifest-hash32-native",
+          "hia-pq-public-key-id-native",
+          "hia-pq-public-verify-native"
+        ],
+        "trnm-escrow-vault": [],
+        "trnm-executor": [],
+        "trnm-generation-prepare-boundary": [
+          "checked-bulk-fold",
+          "default",
+          "dispatch",
+          "local-mutation",
+          "native",
+          "payment",
+          "settlement",
+          "verify"
+        ],
+        "trnm-governance-guard": [],
+        "trnm-mempool": [
+          "default",
+          "hia-mempool-durable-native",
+          "hia-mempool-qos-native"
+        ],
+        "trnm-mvcc-fee": [
+          "default",
+          "pq-native-openssl"
+        ],
+        "trnm-oracle": [],
+        "trnm-peer-lease": [
+          "candidate-recovery-socket",
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default",
+          "hia-classical-auth-native",
+          "hia-generation-checked-bulk-fold-native",
+          "hia-generation-dispatch-native",
+          "hia-generation-local-mutation-native",
+          "hia-generation-payment-native",
+          "hia-generation-prepare-native",
+          "hia-generation-settlement-native",
+          "hia-generation-verify-native",
+          "hia-mempool-durable-native",
+          "hia-mempool-qos-native",
+          "hia-node-init-io-native",
+          "hia-research-schedule-precheck-native",
+          "hia-socket-nodelay-native",
+          "hia-socket-nonblocking-native",
+          "hia-socket-peer-addr-native",
+          "hia-socket-timeout-native",
+          "hia-sqlite-reserve-growth-native",
+          "hia-tcp-frame-io-native",
+          "hia-tcp-frame-native",
+          "pq-native-openssl",
+          "pq-root-v3"
+        ],
+        "trnm-pq-public-verify-bridge": [
+          "default",
+          "selfhost-linux-x64-v1"
+        ],
+        "trnm-protocol": [],
+        "trnm-release-bundle": [
+          "default",
+          "pq-root-v3"
+        ],
+        "trnm-research-protocol": [],
+        "trnm-service-settlement": [
+          "default",
+          "hia-generation-checked-bulk-fold-native",
+          "hia-generation-dispatch-native",
+          "hia-generation-local-mutation-native",
+          "hia-generation-payment-native",
+          "hia-generation-prepare-native",
+          "hia-generation-settlement-native",
+          "hia-generation-verify-native"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default",
+          "hia-node-init-io-native",
+          "hia-sqlite-reserve-growth-native",
+          "hia-tcp-frame-io-native"
+        ],
+        "trnm-state-import": [],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default",
+          "hia-socket-nodelay-native",
+          "hia-socket-nonblocking-native",
+          "hia-socket-peer-addr-native",
+          "hia-socket-timeout-native",
+          "hia-tcp-frame-native"
+        ],
+        "trnm-types": [
+          "default",
+          "hia-market-reputation-native",
+          "hia-request-status-native"
+        ],
+        "trnm-verification-profiles": [],
+        "trnm-w1-tile-bridge": [],
+        "trnm-worker-agent": [
+          "worker-clock-candidate",
+          "worker-collector-candidate",
+          "worker-decisions-candidate",
+          "worker-group-signal-candidate",
+          "worker-ingress-snapshot-candidate",
+          "worker-journal-append-line-break-candidate",
+          "worker-journal-blank-record-candidate",
+          "worker-journal-byte-extent-candidate",
+          "worker-journal-read-framing-candidate",
+          "worker-journal-record-capacity-candidate",
+          "worker-pidfd-candidate",
+          "worker-pipe-drain-candidate",
+          "worker-proc-children-candidate",
+          "worker-proc-identity-candidate",
+          "worker-shell-program-candidate",
+          "worker-task-lock-candidate",
+          "worker-task-state-candidate",
+          "worker-waitid-candidate"
+        ],
+        "trnm-worker-task-state-boundary": [
+          "clock-candidate",
+          "decisions-candidate",
+          "ingress-snapshot-candidate",
+          "journal-append-line-break-candidate",
+          "journal-blank-record-candidate",
+          "journal-byte-extent-candidate",
+          "journal-read-framing-candidate",
+          "journal-record-capacity-candidate",
+          "shell-program-candidate",
+          "task-lock-candidate"
+        ]
+      },
+      "local_targets": 479,
+      "nodes": 192,
+      "packages": 192,
+      "sha256": "253b52393fc110922f1c1518ec7e67b89f82d7c40d83351effddd5c6c2e76524",
+      "workspace_members": 30
+    },
+    "old_workspace_default": {
+      "active_registry_packages": 157,
+      "local_resolved_features": {
+        "trnm-audit-events": [],
+        "trnm-bench": [
+          "default"
+        ],
+        "trnm-checkpoint-store": [],
+        "trnm-checkpoint-types": [],
+        "trnm-control-plane": [],
+        "trnm-crypto-primitives": [
+          "default"
+        ],
+        "trnm-data-availability": [
+          "default"
+        ],
+        "trnm-escrow-vault": [],
+        "trnm-executor": [],
+        "trnm-generation-prepare-boundary": [
+          "default"
+        ],
+        "trnm-governance-guard": [],
+        "trnm-mempool": [
+          "default"
+        ],
+        "trnm-mvcc-fee": [
+          "default"
+        ],
+        "trnm-oracle": [],
+        "trnm-peer-lease": [
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default"
+        ],
+        "trnm-pq-public-verify-bridge": [
+          "default"
+        ],
+        "trnm-protocol": [],
+        "trnm-release-bundle": [
+          "default"
+        ],
+        "trnm-research-protocol": [],
+        "trnm-service-settlement": [
+          "default"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default"
+        ],
+        "trnm-state-import": [],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default"
+        ],
+        "trnm-types": [
+          "default"
+        ],
+        "trnm-verification-profiles": [],
+        "trnm-w1-tile-bridge": [],
+        "trnm-worker-agent": [],
+        "trnm-worker-task-state-boundary": []
+      },
+      "local_targets": 479,
+      "nodes": 187,
+      "packages": 187,
+      "sha256": "7440c4cb9c527b530d0fd9194a1c58170bf6f10b0a9fe49cb10598a9a0d577e3",
+      "workspace_members": 30
+    }
+  },
+  "source_counts": {
+    "current": {
+      "documents": 34,
+      "extra": 146,
+      "readmes": 24,
+      "targets": 484
+    },
+    "old": {
+      "documents": 34,
+      "extra": 146,
+      "readmes": 24,
+      "targets": 482
+    }
+  },
+  "all_intervals_equal": true,
+  "identities": {
+    "capture.json": {
+      "bytes": 1010449,
+      "sha256": "a942e5704bfa1765cb3d46b032caa93015c258e473696f6b09f1f9be3c027cc0"
+    },
+    "authority.json": {
+      "bytes": 584217,
+      "sha256": "ad8902dc33b4929976c14f4756dbbece3ec6e80aeb3bf5e4e905069017512f30"
+    },
+    "normalized-graphs.json.gz": {
+      "bytes": 523100,
+      "sha256": "f02bd44c9d30c043f922d378efb54b4043bf66c9c6d6084ba02b4673ef0b68df"
+    }
+  },
+  "worker_six": {
+    "paths": [
+      "hia/platform/worker_registry_current_v1/source_history.py",
+      "hia/platform/worker_registry_current_v1/task_binding.py",
+      "hia/platform/worker_registry_current_v1/CONTRACT.md",
+      "hia/platform/worker_registry_current_v1/source-transition-v2.json",
+      "hia/platform/worker_registry_current_v1/task-receipt-fixture-v2.json",
+      "hia/tests/test_worker_registry_current_source_history.py"
+    ],
+    "current_corpus_identity": {
+      "bytes": 994688,
+      "sha256": "9fac5ea298f493b98e6c4e9c3d831e297b3e9aaca08606ff834de5497be29197"
+    },
+    "pinned_count": 3878,
+    "required_count": 3782,
+    "pinned_intersection": [],
+    "required_intersection": [],
+    "actual_current_graph_domain_count": 688,
+    "graph_intersection": []
+  },
+  "commands": [
+    {
+      "key": "cargo-version",
+      "returncode": 0,
+      "timeout_seconds": 15,
+      "elapsed_seconds": 0.003180623985826969
+    },
+    {
+      "key": "rustc-version",
+      "returncode": 0,
+      "timeout_seconds": 15,
+      "elapsed_seconds": 0.07428089599125087
+    },
+    {
+      "key": "old_workspace_default",
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "elapsed_seconds": 0.1051052290131338
+    },
+    {
+      "key": "old_workspace_all",
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "elapsed_seconds": 0.09099542399053462
+    },
+    {
+      "key": "old_fuzz_default",
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "elapsed_seconds": 0.08039052100502886
+    },
+    {
+      "key": "old_fuzz_all",
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "elapsed_seconds": 0.07755211798939854
+    },
+    {
+      "key": "current_workspace_default",
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "elapsed_seconds": 0.07451414200477302
+    },
+    {
+      "key": "current_workspace_all",
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "elapsed_seconds": 0.08466587599832565
+    },
+    {
+      "key": "current_fuzz_default",
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "elapsed_seconds": 0.07631955697434023
+    },
+    {
+      "key": "current_fuzz_all",
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "elapsed_seconds": 0.07233153999550268
+    }
+  ]
+}

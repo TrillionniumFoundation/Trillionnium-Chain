@@ -1,0 +1,55 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_oracle_policy_callable_v1
+fn trnm_oracle_policy_validate_v1(minimum:u64,staleness:u64,deviation:u64,rate:u64) -> (u64) effects() entry(b0)
+block b0(minimum:u64,staleness:u64,deviation:u64,rate:u64)
+  maximum_word:u64 = const() {"value":4294967295}
+  minimum_outside:bool = compare.gt(minimum,maximum_word)
+  branch minimum_outside abi_error() check_deviation_width(minimum,staleness,deviation,rate)
+block check_deviation_width(wm:u64,ws:u64,wd:u64,wr:u64)
+  maximum_deviation_word:u64 = const() {"value":4294967295}
+  deviation_outside:bool = compare.gt(wd,maximum_deviation_word)
+  branch deviation_outside abi_error() check_rate_width(wm,ws,wd,wr)
+block check_rate_width(rm:u64,rs:u64,rd:u64,rr:u64)
+  maximum_rate_word:u64 = const() {"value":4294967295}
+  rate_outside:bool = compare.gt(rr,maximum_rate_word)
+  branch rate_outside abi_error() minimum_guard(rm,rs,rd,rr)
+block minimum_guard(mm:u64,ms:u64,md:u64,mr:u64)
+  minimum_zero:u64 = const() {"value":0}
+  missing_minimum:bool = compare.eq(mm,minimum_zero)
+  branch missing_minimum minimum_error() staleness_guard(mm,ms,md,mr)
+block staleness_guard(sm:u64,ss:u64,sd:u64,sr:u64)
+  staleness_zero:u64 = const() {"value":0}
+  missing_staleness:bool = compare.eq(ss,staleness_zero)
+  branch missing_staleness staleness_error() deviation_guard(sm,ss,sd,sr)
+block deviation_guard(dm:u64,ds:u64,dd:u64,dr:u64)
+  deviation_cap:u64 = const() {"value":10000}
+  excessive_deviation:bool = compare.gt(dd,deviation_cap)
+  branch excessive_deviation deviation_error() rate_guard(dm,ds,dd,dr)
+block rate_guard(um:u64,us:u64,ud:u64,ur:u64)
+  rate_zero:u64 = const() {"value":0}
+  missing_rate:bool = compare.eq(ur,rate_zero)
+  branch missing_rate rate_error() relation_guard(um,us,ud,ur)
+block relation_guard(qm:u64,qs:u64,qd:u64,qr:u64)
+  invalid_relation:bool = compare.gt(qm,qr)
+  branch invalid_relation relation_error() success()
+block success()
+  accepted:u64 = const() {"value":0}
+  ret(accepted)
+block minimum_error()
+  minimum_status:u64 = const() {"value":1}
+  ret(minimum_status)
+block staleness_error()
+  staleness_status:u64 = const() {"value":2}
+  ret(staleness_status)
+block deviation_error()
+  deviation_status:u64 = const() {"value":3}
+  ret(deviation_status)
+block rate_error()
+  rate_status:u64 = const() {"value":4}
+  ret(rate_status)
+block relation_error()
+  relation_status:u64 = const() {"value":5}
+  ret(relation_status)
+block abi_error()
+  invalid_abi_status:u64 = const() {"value":100}
+  ret(invalid_abi_status)
+end

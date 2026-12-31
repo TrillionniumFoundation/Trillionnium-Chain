@@ -44,7 +44,23 @@ class Documents(unittest.TestCase):
         result = graph.validate_documents(self.baseline, self.current)
         self.assertEqual(result["workspace_members"], 30)
         self.assertEqual(result["registry_packages"], 162)
-        self.assertEqual(len(result["feature_declarations"]), 1)
+        self.assertEqual(len(result["feature_declarations"]), 3)
+        expected = {
+            "trillionnium/crates/trnm-oracle/Cargo.toml": {
+                "oracle-id-candidate": ["dep:sha2"],
+                "oracle-policy-candidate": ["dep:sha2"],
+                "oracle-snapshot-candidate": ["dep:sha2"],
+                "oracle-deviation-candidate": ["dep:sha2"],
+            },
+            "trillionnium/crates/trnm-protocol/Cargo.toml": {
+                "default": [], "hia-confirmation-query-native": ["dep:sha2"],
+            },
+            "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+                "hia-confirmation-query-native": ["trnm-protocol/hia-confirmation-query-native"],
+            },
+        }
+        self.assertEqual(set(result["feature_declarations"]), set(expected))
+        self.assertEqual({path: row["added_features"] for path, row in result["feature_declarations"].items()}, expected)
         self.assertTrue(result["retained_generation_feature_definitions_unchanged"])
         self.assertFalse(result["runtime_equivalence_claimed"])
 

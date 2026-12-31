@@ -141,7 +141,7 @@ jobs:
       - name: Admit the current V48 source and G47 test roster
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/test_hia_current_execution_scope_v48.py -v > "$EVIDENCE/v48-source-controls.stdout.raw" 2> "$EVIDENCE/v48-source-controls.stderr.raw"
+          python3 -B scripts/ci/test_hia_current_execution_scope_v48_v63.py -v > "$EVIDENCE/v48-source-controls.stdout.raw" 2> "$EVIDENCE/v48-source-controls.stderr.raw"
       - name: Admit explicit current and historical source coverage
         run: |
           set -euo pipefail
@@ -168,7 +168,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/test_hia_current_execution_scope_v48.py -v > "$EVIDENCE/v48-source-controls-after.stdout.raw" 2> "$EVIDENCE/v48-source-controls-after.stderr.raw"
+          python3 -B scripts/ci/test_hia_current_execution_scope_v48_v63.py -v > "$EVIDENCE/v48-source-controls-after.stdout.raw" 2> "$EVIDENCE/v48-source-controls-after.stderr.raw"
       - name: Recheck explicit current and historical source coverage
         if: always()
         run: |

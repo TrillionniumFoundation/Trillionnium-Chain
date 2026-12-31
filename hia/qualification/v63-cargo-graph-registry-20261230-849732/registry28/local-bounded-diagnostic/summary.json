@@ -1,0 +1,34 @@
+{
+  "finding": "All sampled Python processes were runnable; six stack snapshots are in retained graph JSON decode/semantic replay. All observed Git commands completed; no fetch or promisor child was observed. The bounded interval does not establish behavior after its end.",
+  "git_child_start_events": [],
+  "git_command_names": {
+    "for-each-ref": 2,
+    "ls-files": 4,
+    "ls-tree": 2,
+    "rev-parse": 6,
+    "symbolic-ref": 2
+  },
+  "git_exit_codes": [
+    0
+  ],
+  "git_max_duration_seconds": 0.427874,
+  "observation_seconds": 60.5636819679994,
+  "observed_stack_tops": [
+    "File \"/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v49.py\", line 33 in need",
+    "File \"/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v60.py\", line 155 in graph_transition",
+    "File \"/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v49.py\", line 56 in pairs",
+    "File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py\", line 354 in raw_decode",
+    "File \"/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v51.py\", line 145 in graph_transition",
+    "File \"/workspace/scratch/849732b02e3e/chain-head76-local-r1/scripts/ci/hia_exact_ci_graph_v49.py\", line 59 in pairs"
+  ],
+  "original180_budget_and_failure_preserved": true,
+  "original_result_path": "/workspace/scratch/849732b02e3e/native_registry28_head76_r1/actual-original28-r1/result.json",
+  "process_state_counts": {
+    "R": 30
+  },
+  "qualifications_passed": 0,
+  "schema": "trnm.registry28.current-policy-bounded-diagnostic-summary.v1",
+  "source_and_git_unchanged": true,
+  "source_count": 484,
+  "status": "COMPLETED_OBSERVATION_NOT_QUALIFICATION"
+}

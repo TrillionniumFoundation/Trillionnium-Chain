@@ -24,8 +24,19 @@ PREVIOUS_COMPONENTS = {
     "bytes": 1100655, "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b",
 }
 CURRENT_COMPONENTS = {
-    "bytes": 1101333, "sha256": "ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e",
+    "bytes": 1101573, "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68",
 }
+NODE_MANIFEST = "trillionnium/crates/trnm-pon-node/Cargo.toml"
+PREVIOUS_NODE_MANIFEST = {
+    "bytes": 5359, "sha256": "218c690ce4c93ae1e28fd1d97e1f069315540394a164cceadc26b53081f11ea3",
+}
+CURRENT_NODE_MANIFEST = {
+    "bytes": 5530, "sha256": "cef1cf1a6b1b67b0f0ae5242518a7685f94dbd804859a880297acb035a20d361",
+}
+NODE_MANIFEST_ADDITION = (
+    b"# Explicit bounded M14 query admission; both existing observation owners remain unchanged.\n"
+    b'hia-confirmation-query-native = ["trnm-protocol/hia-confirmation-query-native"]\n'
+)
 SCHEMA = "trnm.generation-current-execution-scope.current-v48-v63"
 REPORT_SCHEMA = "trnm.generation-current-consumers-public-ci.current-v48-v63"
 JOIN_SCHEMA = "trnm.generation-current-consumers-joined.current-v48-v63"
@@ -45,6 +56,44 @@ common_tests = previous.common_tests
 verify_original_test_profile = previous.verify_original_test_profile
 fresh_components, common_archives, linked_recovery = (
     previous.fresh_components, previous.common_archives, previous.linked_recovery)
+
+
+def previous_node_manifest(raw):
+    """Remove only the exact M14 declaration and verify the complete predecessor."""
+    exact(identity(raw), CURRENT_NODE_MANIFEST, "Current M14 Node manifest identity differs")
+    require(raw.count(NODE_MANIFEST_ADDITION) == 1, "The exact M14 Node feature is missing or repeated")
+    prior = raw.replace(NODE_MANIFEST_ADDITION, b"", 1)
+    exact(identity(prior), PREVIOUS_NODE_MANIFEST, "The complete preceding Node manifest differs")
+    anchor = b"default = []\n"
+    require(prior.count(anchor) == 1
+            and prior.replace(anchor, anchor + NODE_MANIFEST_ADDITION, 1) == raw,
+            "The exact M14 Node manifest round trip differs")
+    return prior
+
+
+def admit_current_manifests(root=ROOT):
+    """Retain every original manifest inverse after the explicit M14 inverse."""
+    original = previous.retained
+    exact(original.CURRENT_MANIFEST_IDENTITIES[NODE_MANIFEST], PREVIOUS_NODE_MANIFEST,
+          "The frozen preceding Node manifest identity changed")
+    require(set(original.MANIFEST_INSERTIONS) == {"trillionnium/Cargo.toml", NODE_MANIFEST},
+            "The original manifest inverse roster changed")
+    observed = {}
+    for name, additions in original.MANIFEST_INSERTIONS.items():
+        raw = ordinary(root, name)
+        retained = previous_node_manifest(raw) if name == NODE_MANIFEST else raw
+        exact(identity(retained), original.CURRENT_MANIFEST_IDENTITIES[name],
+              "Current V48 manifest identity differs: " + name)
+        prior = retained
+        for addition in additions:
+            require(prior.count(addition) == 1,
+                    "Current V48 manifest insertion is missing or ambiguous: " + name)
+            prior = prior.replace(addition, b"", 1)
+        exact(identity(prior), original.PRIOR_MANIFEST_IDENTITIES[name],
+              "Original V48.2 manifest bytes differ: " + name)
+        observed[name] = {"current": identity(raw), "retained": identity(retained),
+                          "previous": identity(prior)}
+    return observed
 
 
 def verify_retained_reader(root):
@@ -78,13 +127,18 @@ def _extend(value, root):
     current = copy.deepcopy(value)
     current.update(schema=SCHEMA, cargo_input_schema=INPUT_SCHEMA, cargo_graph_schema=GRAPH_SCHEMA)
     current["source_sha256"][COMPONENTS] = dict(CURRENT_COMPONENTS)
+    exact(value["cargo_authority_sha256"].get(NODE_MANIFEST), PREVIOUS_NODE_MANIFEST,
+          "The complete preceding Node authority differs")
+    current["cargo_authority_sha256"][NODE_MANIFEST] = dict(CURRENT_NODE_MANIFEST)
     current["current_source_transition"] = {
         "schema": "trnm.generation-current-source-transition.v48-v63",
         "reviewed_predecessor": "e982b70904538c1a05288a9573e9b429de08ec61",
         "previous_transition_identity": dict(PREVIOUS_TRANSITION_IDENTITY),
         "previous_transition": copy.deepcopy(value["current_source_transition"]),
         "updates": {"source_sha256": {COMPONENTS: {
-            "previous": dict(PREVIOUS_COMPONENTS), "current": dict(CURRENT_COMPONENTS)}}},
+            "previous": dict(PREVIOUS_COMPONENTS), "current": dict(CURRENT_COMPONENTS)}},
+            "cargo_authority_sha256": {NODE_MANIFEST: {
+                "previous": dict(PREVIOUS_NODE_MANIFEST), "current": dict(CURRENT_NODE_MANIFEST)}}},
         "original_production_path_roster_changed": False,
         "historical_execution_qualifies_current": False,
     }
@@ -109,7 +163,11 @@ def _extend(value, root):
             and {name for name in current["source_sha256"]
                  if current["source_sha256"][name] != value["source_sha256"][name]} == {COMPONENTS},
             "The finite source successor added, removed or changed another production input")
-    for key in ("cargo_authority_sha256", "retained_execution_sources", "reader_sources",
+    require(set(current["cargo_authority_sha256"]) == set(value["cargo_authority_sha256"])
+            and {name for name in current["cargo_authority_sha256"]
+                 if current["cargo_authority_sha256"][name] != value["cargo_authority_sha256"][name]}
+                == {NODE_MANIFEST}, "The finite Node successor changed another Cargo authority")
+    for key in ("retained_execution_sources", "reader_sources",
                 "feature_axes", "unique_contexts", "common_components", "components",
                 "test_libraries", "required_common_tests"):
         exact(current[key], value[key], "Original execution authority changed during V63 admission")
@@ -126,10 +184,10 @@ def capture(source, root=ROOT):
     require(type(source) is dict and type(source.get("sources")) is dict,
             "V63 scope needs the actual triggering source snapshot")
     # Preserve the exact original lock inverses, manifest inverses and common
-    # test declarations. Only the explicit component-registry bytes differ.
+    # test declarations. Only the explicit component-registry and M14 declaration differ.
     original = previous.retained
     original.admit_current_lock(ordinary(root, "trillionnium/Cargo.lock"))
-    original.admit_current_manifests(root)
+    admit_current_manifests(root)
     for group in ("cargo_authority_sha256", "retained_execution_sources", "source_sha256", "reader_sources"):
         for relative, expected in current[group].items():
             exact(identity(ordinary(root, relative)), expected,

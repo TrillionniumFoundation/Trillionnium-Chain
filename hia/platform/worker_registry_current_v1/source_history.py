@@ -17,8 +17,8 @@ from hia.platform.worker_proc_source_v1 import source_history as strict
 ROOT = Path(__file__).resolve().parents[3]
 HERE = "hia/platform/worker_registry_current_v1/"
 SELF = HERE + "source_history.py"
-CONTRACT = HERE + "source-transition.json"
-CONTRACT_SHA256 = '5adddbab2f9a2453814cb495ed3ac67141339ab347daf2d2ae00c81ba52d4c28'
+CONTRACT = HERE + "source-transition-v2.json"
+CONTRACT_SHA256 = 'a5cf3781e36643aeb97e007ebe5c4016fa93a34b3d68fb82ffab3b179587b18e'
 BASE = "ef8b3d4c758e222b0cc156601f94078e5a90ef65"
 BASE_TREE = "bf32eda9cc5a185c8bc6ba7a595b228594a102cf"
 PATHS = ("hia/components.json", "hia/tests/worker_audit_verified_fourteenth_parent.py")
@@ -27,7 +27,8 @@ SOURCES = tuple(sorted((
     HERE + "collector.py", HERE + "arm_history.py", HERE + "arm_decisions.py",
     HERE + "arm_collector.py", HERE + "CONTRACT.md",
     HERE + "task.py", HERE + "task_static_build.py", HERE + "task_binding.py",
-    HERE + "task-receipt-fixture-v1.json",
+    HERE + "task-receipt-fixture-v1.json", HERE + "task-receipt-fixture-v2.json",
+    HERE + "source-transition.json",
     "hia/tests/test_worker_registry_current_source_history.py",
     "hia/tests/worker_audit_arm_source_view_v1.py",
     "hia/platform/worker_proc_source_v1/publish.py",
@@ -37,6 +38,10 @@ ORIGINAL_SOURCES = ('hia/platform/worker_collector_aarch64_v1/publish.py', 'hia/
 DERIVED_SOURCES = ('hia/platform/worker_registry_current_v1/arm_collector.py', 'hia/platform/worker_registry_current_v1/arm_decisions.py', 'hia/platform/worker_registry_current_v1/arm_history.py', 'hia/platform/worker_registry_current_v1/collector.py', 'hia/platform/worker_registry_current_v1/dual_arch.py', 'hia/platform/worker_registry_current_v1/task.py', 'hia/platform/worker_registry_current_v1/task_static_build.py')
 SOURCES = tuple(sorted(set(SOURCES) | set(ORIGINAL_SOURCES) | set(PATHS) | {
     "hia/platform/oracle_id_callable_v1/entry.hepta",
+    "hia/platform/confirmation_query_v1/query.hepta",
+    "hia/platform/oracle_deviation_callable_v1/entry.hepta",
+    "hia/platform/oracle_policy_callable_v1/entry.hepta",
+    "hia/platform/oracle_snapshot_guards_callable_v1/entry.hepta",
     "hia/src/oracle/values.hepta", "hia/src/control_plane/core.hepta",
     "hia/src/codec/json_primitives.hepta",
 }))

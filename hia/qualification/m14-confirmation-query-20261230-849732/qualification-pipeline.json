@@ -1,0 +1,54 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/pipeline-r2/qualification.py"
+  ],
+  "old_attempts_modified": false,
+  "original_methods_and_budgets_changed": false,
+  "prerequisites": {
+    "owner_controls": {
+      "bytes": 6554,
+      "path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/owner-fix-controls-r1/result.json",
+      "sha256": "4a29e7cef6920d79ce3a1b5655aa6154ede9329cc223cb6e6efd2d080dfd5783"
+    },
+    "registration": {
+      "bytes": 4890,
+      "path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/registration-controls-r2/result.json",
+      "sha256": "09293055988eecdd884b273cbd3715c054b739b000deb2b5388e0e15b3fe90e4"
+    },
+    "rust_mirror": {
+      "bytes": 2943,
+      "path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/rust-recovery-r2/result.json",
+      "sha256": "8ae7e4a3ac385d2b7918862628df15187c44947e2dee1005b1759f61a1d1b0e8"
+    },
+    "static_manifest": {
+      "bytes": 6667,
+      "path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/implementation-r2/manifest.json",
+      "sha256": "63affd4c5d6e95eb80827c1dfc5ff9a2d847a5c82594ca05dbdd907b48675808"
+    }
+  },
+  "qualification": {
+    "bytes": 4869,
+    "path": "/home/qian-qi/trnm-m14-confirmation-query-rog-849732-20261230-r4/qualification-launch-r1/result.json",
+    "sha256": "7012c50744c5ed46aacce88540fc21b0c56b15ae08747cea062a8cf0e8d9b733"
+  },
+  "relocation_proof": {
+    "bytes": 2068,
+    "sha256": "683222a43db651d89807582a5053186aa0ceaff899295e4d74692e499637db19"
+  },
+  "returncode": 0,
+  "root_integration_modified": false,
+  "seconds": 1157.8485655770055,
+  "status": "PASS_M14_R4_FULL_CURRENT_NATIVE_AND_EXPLICIT_ALIAS",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 324,
+    "sha256": "a48fe366c497fad5cdf6a14914667c2fe96ccc93f748a9c3379b37eaffbc8cce"
+  },
+  "timed_out": false,
+  "timeout_seconds": 12000
+}

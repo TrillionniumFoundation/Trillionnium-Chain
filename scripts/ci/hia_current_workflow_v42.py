@@ -33,7 +33,7 @@ SCHEMA = "trnm.hia-current-workflow-source-coverage.v42"
 CONTROL_FILES = (
     "test_hia_workflow_source_scope_v42_v63.py",
     "test_hia_current_profiles_v42.py",
-    "test_hia_current_execution_scope_v48.py",
+    "test_hia_current_execution_scope_v48_v63.py",
     "test_hia_generation_current_consumers_v48_v63.py",
     "test_hia_generation_current_join_v48_v63.py",
     "test_hia_generation_current_observation_v48.py",

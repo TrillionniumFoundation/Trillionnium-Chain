@@ -1,0 +1,35 @@
+{
+  "schema": "trnm.v63.actual-eight-metadata-worker-six-domain.v1",
+  "actual_metadata_capture": {
+    "bytes": 1010449,
+    "sha256": "a942e5704bfa1765cb3d46b032caa93015c258e473696f6b09f1f9be3c027cc0"
+  },
+  "actual_authority": {
+    "bytes": 584217,
+    "sha256": "ad8902dc33b4929976c14f4756dbbece3ec6e80aeb3bf5e4e905069017512f30"
+  },
+  "metadata_count": 8,
+  "source_intervals_equal": true,
+  "worker_six": {
+    "paths": [
+      "hia/platform/worker_registry_current_v1/source_history.py",
+      "hia/platform/worker_registry_current_v1/task_binding.py",
+      "hia/platform/worker_registry_current_v1/CONTRACT.md",
+      "hia/platform/worker_registry_current_v1/source-transition-v2.json",
+      "hia/platform/worker_registry_current_v1/task-receipt-fixture-v2.json",
+      "hia/tests/test_worker_registry_current_source_history.py"
+    ],
+    "current_corpus_identity": {
+      "bytes": 994688,
+      "sha256": "9fac5ea298f493b98e6c4e9c3d831e297b3e9aaca08606ff834de5497be29197"
+    },
+    "pinned_count": 3878,
+    "required_count": 3782,
+    "pinned_intersection": [],
+    "required_intersection": [],
+    "actual_current_graph_domain_count": 688,
+    "graph_intersection": []
+  },
+  "root_written": false,
+  "final_native_or_committed_qualification_claimed": false
+}

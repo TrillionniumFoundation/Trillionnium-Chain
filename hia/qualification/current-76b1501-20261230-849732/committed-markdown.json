@@ -1,0 +1,74 @@
+{
+  "base": "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
+  "broken": [],
+  "committed_blobs_from_matching_physical_sources": [],
+  "exact_source_bytes_and_primary_index_unchanged": true,
+  "external_links_not_fetched": 107,
+  "files": [
+    {
+      "bytes": 1994724,
+      "links": 1052,
+      "oid": "c3fce3c83505ef96d2d5a5fc213a0e8224e9b82a",
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "sha256": "40b210dc4baa24baa54ceec44924d4ca94c97f97295344478b7b527ef1307ac9"
+    },
+    {
+      "bytes": 2557,
+      "links": 0,
+      "oid": "7686d0c27f24478da4f4ca2276a0b10f3fcb1534",
+      "path": "hia/platform/oracle_id_callable_v1/CONTRACT.md",
+      "sha256": "49a4e15189b4d33d2313e5c1bb5ec47f1870c2dc10f50bcfc50e32b47289e928"
+    },
+    {
+      "bytes": 4073,
+      "links": 0,
+      "oid": "d53f68414b7f6a1d6ebc79d02f022573c79d08d9",
+      "path": "hia/platform/oracle_id_consumer_v1/CONTRACT.md",
+      "sha256": "b80aa34fff568f839ccee9f000df44087d94eb479498e8a3f357eebbf8994f8b"
+    },
+    {
+      "bytes": 4247,
+      "links": 0,
+      "oid": "ddb22a9669d1728f2f94265b9a89e4b9141b7d15",
+      "path": "hia/platform/worker_registry_current_v1/CONTRACT.md",
+      "sha256": "3bd29b61003ca08dc79858e83ffd9cea8eae30d3288a9958427ad1ce5cc6c7a7"
+    },
+    {
+      "bytes": 1346,
+      "links": 0,
+      "oid": "c8a656a91e0ef5892628a73af71102f97e3c10d9",
+      "path": "hia/qualification/ci-source-contracts-20261230-849732/README.md",
+      "sha256": "6fbe2d0efd99782d7559e6e3c50cfe907135c9a27cbf601e02e26bf7110f74e0"
+    },
+    {
+      "bytes": 3530,
+      "links": 0,
+      "oid": "93d42b361c4461b31b5e1257cbfcfdf7f38d98cf",
+      "path": "hia/qualification/executor-original-current-source-20261230-849732/README.md",
+      "sha256": "34b1044eaba262c5888d3cf538ad5d58d89c9fbfe36a7550317144322a0cbde9"
+    },
+    {
+      "bytes": 3326,
+      "links": 0,
+      "oid": "6a4d274961f4789051591d01ce30a4be0c09c2ed",
+      "path": "hia/qualification/oracle-id-consumer-20261230-849732/README.md",
+      "sha256": "8140d9ab021fbe5ef7589fa65c9c04c2c6a0ce483ae78676606f54009fc46fff"
+    },
+    {
+      "bytes": 7762,
+      "links": 15,
+      "oid": "5e9700b2e1e978a1d14e3034b42e00428f3c73b0",
+      "path": "hia/qualification/worker-current-native-20261230-849732/README.md",
+      "sha256": "7717912245574abfeccca7cc5751945343fbbd5248dde38470679c6eaff29371"
+    }
+  ],
+  "head": "76b1501f93ad219d105696b381bd338289f99e38",
+  "introduced_broken": [],
+  "local_links_checked": 960,
+  "parser": "markdown-it-py 3.0.0",
+  "schema": "trnm.committed-markdown-local-link-check.v2",
+  "scope": "Changed committed Markdown; CommonMark inline, reference, image and HTML href/src links; relative Git tree destinations and Markdown heading anchors. External and site-absolute URLs are enumerated, not network-validated.",
+  "site_absolute_links_not_fetched": 0,
+  "status": "PASS_NO_INTRODUCED_LOCAL_LINK_ERRORS",
+  "unavailable": []
+}

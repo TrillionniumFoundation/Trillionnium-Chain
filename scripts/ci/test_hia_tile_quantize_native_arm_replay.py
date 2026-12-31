@@ -90,4 +90,45 @@ class NativeArmReplayControls(unittest.TestCase):
         self.assertEqual(raw.count("path: ${{ runner.temp }}/hia-tile-quantize-arm64/report.json"),1)
         self.assertIn("cancel-in-progress: false",raw)
 
+    def test_registry_history_preserves_exact_767_entries(self):
+        raw = g.regular(g.ROOT, "hia/components.json")
+        historical = g.checked_registry_history(raw)
+        self.assertEqual(g.ident(historical) | {"git_blob": g.blob(historical)},
+                         g.SOURCE_PINS["hia/components.json"])
+        self.assertEqual(len(g.strict_json(historical)["includes"]), 767)
+        self.assertEqual(g.checked_registry_history(historical), historical)
+
+    def test_registry_drift_order_duplicates_and_original_anchor_refuse(self):
+        raw = g.regular(g.ROOT, "hia/components.json")
+        historical = g.checked_registry_history(raw)
+        known = {name for _, additions in g.COMPONENTS_CURRENT_VERSIONS for name in additions}
+        variants = [raw + b"\n", raw[:-1],
+                    (json.dumps(g.strict_json(raw), sort_keys=True, indent=2) + "\n").encode(),
+                    raw.replace(b'"includes": {', b'"includes": {}, "includes": {', 1)]
+        changed = g.strict_json(raw)
+        changed["includes"]["platform/unreviewed_component/entry.hepta"] = []
+        variants.append((json.dumps(changed, indent=2) + "\n").encode())
+        changed = g.strict_json(raw)
+        retained = next(name for name in changed["includes"] if name not in known)
+        changed["includes"][retained] = [{"source": "src/unreviewed.hepta", "functions": ["unknown"]}]
+        variants.append((json.dumps(changed, indent=2) + "\n").encode())
+        for name in known & set(g.strict_json(raw)["includes"]):
+            changed = g.strict_json(raw)
+            del changed["includes"][name]
+            variants.append((json.dumps(changed, indent=2) + "\n").encode())
+            changed = g.strict_json(raw)
+            changed["includes"][name] = [{"source": "src/unreviewed.hepta", "functions": ["unknown"]}]
+            variants.append((json.dumps(changed, indent=2) + "\n").encode())
+        for value in variants:
+            self.assertNotEqual(value, raw)
+            if value == historical:
+                self.assertEqual(g.checked_registry_history(value), historical)
+                continue
+            with self.subTest(identity=g.ident(value)), self.assertRaises(ValueError):
+                g.checked_registry_history(value)
+        with mock.patch.dict(g.SOURCE_PINS, {"hia/components.json":
+                g.COMPONENTS_HISTORY_PIN | {"sha256": "0" * 64}}):
+            with self.assertRaisesRegex(ValueError, "historical components pin changed"):
+                g.checked_registry_history(raw)
+
 if __name__=="__main__":unittest.main()
