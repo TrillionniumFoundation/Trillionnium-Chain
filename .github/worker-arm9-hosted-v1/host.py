@@ -5,7 +5,7 @@ The hosted runner and image are a new environment; no old image identity or old
 native result is substituted. All writes belong to a fresh task directory.
 """
 from __future__ import annotations
-import argparse, gzip, hashlib, io, json, os, platform, re, shutil, stat
+import argparse, base64, gzip, hashlib, io, json, os, platform, re, shutil, stat
 import subprocess, sys, tarfile, time, traceback
 from pathlib import Path, PurePosixPath
 
@@ -29,13 +29,18 @@ def ident(raw): return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(
 def physical(s):
  return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
 
-def read(path):
+def read(path,*,maximum_bytes=None):
  path=Path(path);before=path.lstat()
  need(stat.S_ISREG(before.st_mode) and before.st_nlink==1,'single-link regular input: '+str(path))
+ if maximum_bytes is not None:
+  need(type(maximum_bytes) is int and maximum_bytes>=0,'nonnegative input byte limit')
+  need(before.st_size<=maximum_bytes,'input exceeds maximum bytes')
  fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
  try:
   need(physical(os.fstat(fd))==physical(before),'input changed before open')
-  with os.fdopen(fd,'rb',closefd=False) as stream: raw=stream.read()
+  with os.fdopen(fd,'rb',closefd=False) as stream:
+   raw=stream.read() if maximum_bytes is None else stream.read(maximum_bytes+1)
+  need(maximum_bytes is None or len(raw)<=maximum_bytes,'input exceeds maximum bytes')
   need(physical(os.fstat(fd))==physical(before) and physical(path.lstat())==physical(before),'input changed during read')
  finally: os.close(fd)
  return raw,stat.S_IMODE(before.st_mode)
@@ -120,30 +125,118 @@ def git_context(source,commands,prefix):
   if label=='status': need(not raw,'prepared checkpoint is dirty')
  result['index']=ident(read(source/'.git/index')[0]);return result
 
-def prepare_source(admission,work,commands):
+
+def required_objects(admission):
+ wanted=admission['git_required_present_objects']
+ need(type(wanted) is list and bool(wanted),'required Git object roster')
+ result={}
+ for row in wanted:
+  need(type(row) is list and len(row)==3,'required Git object row')
+  oid,kind,size=row
+  need(type(oid) is str and re.fullmatch(r'[0-9a-f]{40}',oid)
+       and kind in {'blob','tree','commit','tag'} and type(size) is int and size>=0,
+       'invalid required Git object')
+  need(oid not in result,'duplicate required Git object');result[oid]=(kind,size)
+ return result
+
+def recovery_objects(config,admission):
+ """Admit only reviewed, pinned bytes for blobs already in the frozen roster."""
+ fields=('git_object_recovery_file','git_object_recovery')
+ if not any(field in config for field in fields): return ()
+ need(all(field in config for field in fields),'incomplete Git object recovery configuration')
+ name=canonical(config[fields[0]])
+ need(PurePosixPath(name).name==name,'recovery file must be a sibling')
+ path=HERE/name
+ raw=read(path,maximum_bytes=8*1024*1024)[0]
+ need(ident(raw)==config[fields[1]],'Git object recovery bytes differ')
+ bundle=json.loads(raw,object_pairs_hook=unique)
+ need(type(bundle) is dict and set(bundle)=={
+      'schema','source_checkpoint','source_tree','admission','objects'},
+      'Git object recovery fields')
+ need(bundle['schema']=='trnm.worker-arm9-required-git-blob-recovery.v1'
+      and bundle['source_checkpoint']==admission['head']
+      and bundle['source_tree']==admission['tree']
+      and bundle['admission']==config['admission'],'Git object recovery checkpoint differs')
+ wanted=required_objects(admission);rows=bundle['objects']
+ need(type(rows) is list and 0<len(rows)<=256,'bounded nonempty Git object recovery roster')
+ recovered=[];seen=set();total=0
+ for row in rows:
+  need(type(row) is dict and set(row)=={'oid','type','bytes','sha256','base64','description'},
+       'Git object recovery row fields')
+  oid=row['oid']
+  need(type(oid) is str and oid in wanted and oid not in seen,'foreign or duplicate recovery object')
+  need(row['type']=='blob' and wanted[oid]==('blob',row['bytes'])
+       and type(row['bytes']) is int and 0<=row['bytes']<=4*1024*1024,
+       'recovery object must be an exact required blob')
+  need(type(row['description']) is str and 0<len(row['description'])<=1024,
+       'reviewed recovery description required')
+  need(type(row['base64']) is str,'recovery blob encoding')
+  payload=base64.b64decode(row['base64'],validate=True)
+  need(base64.b64encode(payload).decode()==row['base64'],'noncanonical recovery blob encoding')
+  need(ident(payload)=={key:row[key] for key in ('bytes','sha256')},'recovery blob bytes differ')
+  actual=hashlib.sha1(b'blob '+str(len(payload)).encode()+b'\0'+payload,usedforsecurity=False).hexdigest()
+  need(actual==oid,'recovery Git object identity differs')
+  total+=len(payload);need(total<=4*1024*1024,'bounded total Git object recovery bytes')
+  seen.add(oid);recovered.append((oid,payload))
+ # Nothing has been written to an object database until the entire bundle passes.
+ return tuple(recovered)
+
+def restore_required_objects(recovery,fetch,commands):
+ restored=[]
+ for oid,raw in recovery:
+  label='recover-required-'+oid
+  actual=commands.run(label,['git','hash-object','-t','blob','-w','--stdin'],cwd=fetch,data=raw)
+  need(actual==(oid+'\n').encode(),'recovered Git object identity differs')
+  observed=commands.run(label+'-readback',['git','cat-file','blob',oid],cwd=fetch)
+  need(observed==raw,'recovered Git object readback differs')
+  restored.append({'oid':oid,'type':'blob',**ident(raw)})
+ if restored:
+  put(commands.evidence/'required-object-recovery.json',encoded({
+   'schema':'trnm.worker-arm9-required-git-blob-recovery-receipt.v1',
+   'objects':restored,'all_original_requirements_retained':True,
+   'native_execution':False}))
+
+def fetch_required_objects(missing,wanted,fetch,commands):
+ for start in range(0,len(missing),256):
+  batch=missing[start:start+256];label='fetch-required-'+str(start)
+  need(all(oid in wanted for oid in batch),'foreign required-object fetch request')
+  request={'schema':'trnm.worker-arm9-required-git-fetch-request.v1',
+           'objects':[[oid,*wanted[oid]] for oid in batch]}
+  put(commands.evidence/(label+'-objects.json'),encoded(request))
+  try:
+   commands.run(label,['git','-c','protocol.version=2','fetch','--no-tags',
+       '--filter=blob:none','--no-write-fetch-head','--stdin','origin'],cwd=fetch,timeout=900,
+       data=('\n'.join(batch)+'\n').encode())
+  except Exception:
+   stderr_path=commands.evidence/label/'stderr.raw'
+   stderr=read(stderr_path)[0] if stderr_path.exists() else b''
+   rejected=sorted(set(re.findall(rb'upload-pack: not our ref ([0-9a-f]{40})(?:\r?\n|$)',stderr)))
+   put(commands.evidence/(label+'-failure.json'),encoded({
+    'schema':'trnm.worker-arm9-required-git-fetch-failure.v1',
+    'status':'FAIL_REQUIRED_OBJECT_FETCH','request':request,'stderr':ident(stderr),
+    'remote_unavailable_objects':[
+       [oid.decode(),*wanted[oid.decode()]] for oid in rejected if oid.decode() in batch],
+    'all_original_requirements_retained':True,'native_execution':False}))
+   raise
+
+def prepare_source(admission,work,commands,recovery=()):
  fetch=work/'public-object-fetch';fetch.mkdir()
  commands.run('git-init-fetch',['git','init','--quiet'],cwd=fetch)
  commands.run('git-origin',['git','remote','add','origin',REPOSITORY],cwd=fetch)
  commands.run('git-promisor',['git','config','remote.origin.promisor','true'],cwd=fetch)
  commands.run('git-filter',['git','config','remote.origin.partialclonefilter','blob:none'],cwd=fetch)
- wanted=admission['git_required_present_objects']
- need(len({r[0] for r in wanted})==len(wanted),'duplicate required Git object')
- for oid,kind,size in wanted:
-  need(re.fullmatch(r'[0-9a-f]{40}',oid) and kind in {'blob','tree','commit','tag'}
-       and type(size) is int and size>=0,'invalid required Git object')
+ wanted=admission['git_required_present_objects'];wanted_map=required_objects(admission)
  roots=admission['git_history_roots']
  need(admission['head'] in roots and roots==sorted(set(roots)),'exact history roots')
  for start in range(0,len(roots),64):
   commands.run('fetch-history-'+str(start),['git','-c','protocol.version=2','fetch','--no-tags',
       '--filter=blob:none','--no-write-fetch-head','--stdin','origin'],cwd=fetch,timeout=900,
       data=('\n'.join(roots[start:start+64])+'\n').encode())
+ restore_required_objects(recovery,fetch,commands)
  request=('\n'.join(row[0] for row in wanted)+'\n').encode()
  present=commands.run('required-objects-before',['git','cat-file','--batch-check'],cwd=fetch,data=request)
  missing=[line.split()[0].decode() for line in present.splitlines() if line.endswith(b' missing')]
- for start in range(0,len(missing),256):
-  commands.run('fetch-required-'+str(start),['git','-c','protocol.version=2','fetch','--no-tags',
-      '--filter=blob:none','--no-write-fetch-head','--stdin','origin'],cwd=fetch,timeout=900,
-      data=('\n'.join(missing[start:start+256])+'\n').encode())
+ fetch_required_objects(missing,wanted_map,fetch,commands)
  actual=commands.run('required-objects-complete',['git','cat-file','--batch-check'],cwd=fetch,data=request)
  expected=''.join('%s %s %s\n'%tuple(row) for row in wanted).encode()
  need(actual==expected,'complete required Git object metadata differs')
@@ -184,6 +277,8 @@ def prepare_source(admission,work,commands):
  except BaseException:
   if process.poll() is None: process.terminate();process.wait(timeout=30)
   raise
+ finally:
+  process.stdin.close();process.stdout.close();process.stderr.close()
  actual=actual_files(source)
  expected={name:{k:row[k] for k in ('bytes','sha256','mode')} for name,row in admission['source_files'].items()}
  need({n:r for n,r in actual.items() if not n.startswith('.git/')}==expected,'complete checkpoint materialization differs')
@@ -283,7 +378,9 @@ def main():
   required_host_disk=(6<<30)+2*sum(r['bytes'] for r in admission['source_files'].values())+2*sum(r[2] for r in admission['git_required_present_objects'])+(2<<30)+840548352+67108864
   result['host_disk']={'available':shutil.disk_usage(work).free,'preparation_required':required_host_disk}
   need(shutil.disk_usage(work).free>required_host_disk,'host disk cannot preserve inputs, tools, swap and complete output')
-  source,files=prepare_source(admission,work,commands);archive,extractor=make_capsule(source,files,admission,work,commands)
+  recovery=recovery_objects(config,admission)
+  if recovery: result['git_object_recovery']=config['git_object_recovery']
+  source,files=prepare_source(admission,work,commands,recovery);archive,extractor=make_capsule(source,files,admission,work,commands)
   docker_info=commands.run('docker-info',['docker','info','--format','{{json .}}'],timeout=60);info=json.loads(docker_info)
   need(info['Architecture'] in ('aarch64','arm64') and info['OSType']=='linux','native ARM Linux daemon required')
   put(evidence/'docker-native-info.json',docker_info)
