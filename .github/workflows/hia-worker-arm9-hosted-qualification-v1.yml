@@ -1,0 +1,50 @@
+name: Original Worker ARM nine on a new native hosted environment
+on:
+  push:
+    branches: [feature/chain-hia-native]
+    paths:
+      - .github/workflows/hia-worker-arm9-hosted-qualification-v1.yml
+      - .github/worker-arm9-hosted-v1/**
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: worker-arm9-hosted-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  original-arm-nine:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/worker-arm9-hosted-v1/
+            /.github/workflows/hia-worker-arm9-hosted-qualification-v1.yml
+      - name: Run the unchanged original nine against the fixed source checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Linux aarch64"
+          test "$RUNNER_OS/$RUNNER_ARCH" = "Linux/ARM64"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          source_checkpoint="$(python3 -c 'import json; print(json.load(open(".github/worker-arm9-hosted-v1/route-config.json"))["source_checkpoint"])')"
+          python3 -B .github/worker-arm9-hosted-v1/host.py \
+            --source-checkpoint "$source_checkpoint" \
+            --output "$RUNNER_TEMP/trnm-worker-arm9-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Retain complete original streams, native products and new environment identity
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: worker-original-arm-nine-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/trnm-worker-arm9-${{ github.run_id }}-${{ github.run_attempt }}/evidence/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
