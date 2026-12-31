@@ -71,7 +71,9 @@ class EvidenceBoundaryTests(unittest.TestCase):
                     with self.assertRaises(Invalid):load(path)
     def test_policy_path_alias_is_not_trusted_even_inside_root(self):
         with tempfile.TemporaryDirectory(prefix='trnm-pq-source-') as temporary:
-            root=pathlib.Path(temporary)
+            # macOS temporary roots may use the /var -> /private/var alias.
+            # Canonicalize the fixture root; aliases inside it remain refused.
+            root=pathlib.Path(temporary).resolve()
             policy=root/'policy'
             policy.mkdir()
             canonical=policy/'canonical.json'
@@ -93,6 +95,59 @@ class EvidenceBoundaryTests(unittest.TestCase):
     def test_old_protocol_is_not_supported(self):
         inventory=json.loads((ROOT/'config/portability-inventory-v1.json').read_text())
         self.assertIs(inventory['old_protocol_compatibility'],False)
+
+
+class JsonSourceDiagnosticsTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary=tempfile.TemporaryDirectory(prefix='trnm-json-diagnostics-')
+        self.addCleanup(self.temporary.cleanup)
+        self.path=pathlib.Path(self.temporary.name)/'policy.json'
+    def assert_source_refusal(self,raw,detail):
+        self.path.write_bytes(raw)
+        with self.assertRaises(Invalid) as caught:
+            load(self.path)
+        self.assertIn('invalid JSON source '+str(self.path)+': ',str(caught.exception))
+        self.assertIn(detail,str(caught.exception))
+        self.assertIsInstance(caught.exception.__cause__,ValueError)
+    def test_json_syntax_refusal_identifies_source(self):
+        for raw in (b'',b'{',b'{"claim":}'):
+            with self.subTest(raw=raw):
+                self.assert_source_refusal(raw,'line 1 column')
+    def test_duplicate_key_refusal_identifies_source(self):
+        self.assert_source_refusal(b'{"claim":false,"claim":true}','duplicate key claim')
+    def test_nonfinite_constant_refusal_identifies_source(self):
+        for token in ('NaN','Infinity','-Infinity'):
+            with self.subTest(token=token):
+                self.assert_source_refusal(('{"value":'+token+'}').encode(),
+                                           'nonstandard JSON numeric constant '+token)
+    def test_extreme_float_refusal_identifies_source(self):
+        for token,detail in (('1e309','nonfinite JSON float'),
+                             ('-1e309','nonfinite JSON float'),
+                             ('1e-99999','underflowed JSON float'),
+                             ('-1e-99999','underflowed JSON float')):
+            with self.subTest(token=token):
+                self.assert_source_refusal(('{"value":'+token+'}').encode(),detail)
+    def test_unicode_refusal_identifies_source(self):
+        self.assert_source_refusal(b'{"value":"\xff"}','decode')
+    def test_relative_source_context_is_preserved(self):
+        import os
+        self.path.write_bytes(b'')
+        relative=pathlib.Path(os.path.relpath(self.path))
+        with self.assertRaises(Invalid) as caught:
+            load(relative)
+        self.assertIn('invalid JSON source '+str(relative)+': ',str(caught.exception))
+    def test_symlink_policy_is_unchanged_and_precedes_decoding(self):
+        self.path.write_bytes(b'')
+        alias=self.path.with_name('alias.json')
+        alias.symlink_to(self.path.name)
+        with self.assertRaises(Invalid) as caught:
+            load(alias)
+        self.assertEqual(str(caught.exception),'aliased JSON policy source '+str(alias))
+        self.assertIsNone(caught.exception.__cause__)
+    def test_valid_values_preserve_existing_decode_results(self):
+        raw=b'{"claim":false,"none":null,"values":[1,1.25,1e-8,0e-99999,-0.0,5e-324]}'
+        self.path.write_bytes(raw)
+        self.assertEqual(load(self.path),json.loads(raw))
 
 class DependencyTests(unittest.TestCase):
     def test_acyclic(self):graph_acyclic({'a':{'b'},'b':set()})

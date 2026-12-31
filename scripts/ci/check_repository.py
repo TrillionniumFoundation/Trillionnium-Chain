@@ -53,9 +53,14 @@ def parse_bounded_json_float(token):
     return value
 def load(path):
     require(not path.is_symlink(),'aliased JSON policy source '+str(path))
-    return json.loads(path.read_text(),object_pairs_hook=unique,
-                      parse_constant=reject_nonfinite_json_constant,
-                      parse_float=parse_bounded_json_float)
+    try:
+        return json.loads(path.read_text(),object_pairs_hook=unique,
+                          parse_constant=reject_nonfinite_json_constant,
+                          parse_float=parse_bounded_json_float)
+    except ValueError as error:
+        # JSON syntax, duplicate/numeric-policy and Unicode decoding refusals
+        # must identify their source without changing any intake predicate.
+        raise Invalid('invalid JSON source '+str(path)+': '+str(error)) from error
 def no_promotion(value):
     if isinstance(value,dict):
         for key,item in value.items():
