@@ -327,5 +327,68 @@ class CurrentPairControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Ambiguous current profile inverse"):
             current.transform(before, row)
 
+class CurrentCompleteArchiveCaptureControls(unittest.TestCase):
+    def actual_inputs(self):
+        head = git("rev-parse", "HEAD").decode().strip()
+        captured = {name: current.tracked(ROOT, head, name)
+                    for name in workflow.source_names(ROOT)}
+        actual = current.compat.load_reader(ROOT, head).source_snapshot(ROOT, head)
+        return head, captured, actual
+
+    def test_actual_thirty_five_archive_capture_preserves_complete_current_sources(self):
+        head, captured, actual = self.actual_inputs()
+        original = copy.deepcopy(actual)
+        value = workflow.capture_current_route_archives(ROOT, head, captured, actual)
+        self.assertEqual(actual, original)
+        self.assertEqual(value["schema"], workflow.CURRENT_ROUTE_ARCHIVE_SCHEMA)
+        self.assertEqual(value["source_count"], 35)
+        self.assertEqual(set(value["sources"]), set(workflow.CURRENT_ROUTE_ARCHIVE_INPUTS))
+        self.assertEqual(set(captured) - set(actual["sources"]), set(value["sources"]))
+        self.assertIs(value["all_archives_match_genuine_head"], True)
+        self.assertIs(value["retained_capture_fields_modified"], False)
+        for name, expected in workflow.CURRENT_ROUTE_ARCHIVE_INPUTS.items():
+            self.assertEqual(value["sources"][name], {key: expected[key] for key in ("bytes", "sha256")})
+            self.assertEqual(value["git_bindings"][name],
+                             {"git_blob": expected["git_blob"], "git_mode": "100644"})
+            self.assertEqual(value["physical_modes"][name], "0644")
+        complete = workflow.snapshot(ROOT, head)
+        self.assertEqual(complete["actual_complete_capture"], original)
+        self.assertEqual(complete["retained_archive_capture"], value)
+        self.assertEqual(complete["sources"],
+                         {name: current.identity(raw) for name, raw in captured.items()})
+
+    def test_archive_missing_extra_drift_mode_and_active_source_overlap_are_refused(self):
+        head, captured, actual = self.actual_inputs()
+        archived = next(iter(workflow.CURRENT_ROUTE_ARCHIVE_INPUTS))
+        active = next(name for name in captured if name in actual["sources"])
+        variants = []
+        wrong = dict(captured);del wrong[archived]
+        variants.append(("missing-archive", wrong, actual))
+        wrong = dict(captured);wrong["hia/qualification/unreviewed/archive.txt"] = b"unreviewed"
+        variants.append(("extra-archive", wrong, actual))
+        wrong = dict(captured);wrong[archived] += b"\n"
+        variants.append(("changed-archive", wrong, actual))
+        wrong = copy.deepcopy(actual);wrong["sources"][archived] = current.identity(captured[archived])
+        variants.append(("archive-overlap", captured, wrong))
+        wrong = copy.deepcopy(actual);del wrong["sources"][active]
+        variants.append(("missing-active", captured, wrong))
+        wrong = copy.deepcopy(actual);wrong["sources"][active] = {"bytes": 1, "sha256": "0" * 64}
+        variants.append(("changed-active", captured, wrong))
+        for label, source_map, active_map in variants:
+            with self.subTest(mutation=label), self.assertRaises(ValueError):
+                workflow.capture_current_route_archives(ROOT, head, source_map, active_map)
+        original = current.regular
+        def wrong_mode(root, name):
+            raw, mode = original(root, name)
+            return (raw, stat.S_IFREG | 0o755) if name == archived else (raw, mode)
+        with patch.object(current, "regular", side_effect=wrong_mode):
+            with self.assertRaisesRegex(ValueError, "genuine HEAD bytes or mode"):
+                workflow.capture_current_route_archives(ROOT, head, captured, actual)
+        wrong = copy.deepcopy(workflow.CURRENT_ROUTE_ARCHIVE_INPUTS)
+        wrong[archived]["sha256"] = "0" * 64
+        with patch.object(workflow, "CURRENT_ROUTE_ARCHIVE_INPUTS", wrong):
+            with self.assertRaisesRegex(ValueError, "genuine HEAD bytes or mode"):
+                workflow.capture_current_route_archives(ROOT, head, captured, actual)
+
 if __name__ == "__main__":
     unittest.main()
