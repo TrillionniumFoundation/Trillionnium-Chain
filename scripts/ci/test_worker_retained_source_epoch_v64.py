@@ -1,5 +1,8 @@
 """Source-only controls for the explicit retained Worker current epoch."""
+import ast
 import copy
+import json
+from types import SimpleNamespace
 from pathlib import Path
 import sys
 import unittest
@@ -8,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from hia.platform.worker_current_graph_v64 import retained_source_epoch as epoch
+from hia.platform.worker_current_graph_v64 import contract as current
 
 
 class RetainedCurrentSourceEpochControls(unittest.TestCase):
@@ -120,6 +124,134 @@ class RetainedCurrentSourceEpochControls(unittest.TestCase):
             with self.subTest(field=field):
                 with self.assertRaises(ValueError):
                     epoch.validate_relation(changed)
+
+
+class CurrentCheckoutPreflightControls(unittest.TestCase):
+    W9_STDOUT = (b'{"result": "PASS", "mode": "--audit", "project": "trillionnium-chain", '
+                 b'"packages": 30, "branch": "", "remote_policy_mutated": false}\n')
+
+    @staticmethod
+    def graph_fixture():
+        # Pure rejection data. Only the separate actual-current-graph test
+        # obtains a real producer admission; this fixture establishes none.
+        return {
+            "schema": current.GRAPH_SCHEMA, "producer_head": "a" * 40,
+            "workspace_members": 30, "registry_packages": 162,
+            "production_activation": False, "native_execution_qualified": False,
+            "runtime_equivalence_claimed": False,
+            "current_graph_summaries": {"workspace_default": {
+                "workspace_members": 30, "packages": 187,
+                "active_registry_packages": 157, "local_targets": 481}},
+        }
+
+    def test_frozen_v3_clone_has_only_the_exact_current_admission_substitution(self):
+        raw = current.read(ROOT, current.CURRENT_CHECKOUT_PATH)
+        self.assertEqual(current.identity(raw), current.CURRENT_CHECKOUT_IDENTITY)
+        old = next(node for node in ast.parse(raw).body
+                   if isinstance(node, ast.FunctionDef) and node.name == "clone")
+        old_source = ast.get_source_segment(raw.decode(), old)
+        new_source = current.current_checkout_clone_source(raw).decode()
+        self.assertEqual(new_source.replace(current.CURRENT_CHECKOUT_NEW_PREDICATE,
+                         current.CURRENT_CHECKOUT_OLD_PREDICATE, 1), old_source)
+        self.assertEqual(current.read(ROOT, current.CURRENT_CHECKOUT_PATH), raw)
+        self.assertIn('parsed["packages"] == 28', raw.decode())
+        def original_calls(source):
+            return [ast.dump(node, include_attributes=False) for node in ast.walk(ast.parse(source))
+                    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                    and isinstance(node.func.value, ast.Name)
+                    and node.func.value.id == "commands" and node.func.attr == "run"]
+        self.assertEqual(original_calls(new_source), original_calls(old_source))
+        with self.assertRaises(ValueError):
+            current.current_checkout_clone_source(raw + b"\n")
+        with self.assertRaises(ValueError):
+            current.current_checkout_clone_source(raw.replace(b'== 28', b'== 30', 1))
+
+    def test_both_current_clone_sites_keep_all_existing_native_commands(self):
+        retained = current.retained_bytes("qualify").decode()
+        prior = retained
+        clone_edits = []
+        for old, new in current.DERIVATIONS["qualify"]:
+            if "c.clone_current_checkout(" in new:
+                clone_edits.append((old, new))
+            else:
+                self.assertEqual(prior.count(old), 1)
+                prior = prior.replace(old, new, 1)
+        self.assertEqual(len(clone_edits), 2)
+        actual = current.derived_source("qualify").decode()
+        restored = actual
+        for old, new in reversed(clone_edits):
+            self.assertEqual(restored.count(new), 1)
+            restored = restored.replace(new, old, 1)
+        self.assertEqual(restored, prior)
+        self.assertEqual(actual.count("c.clone_current_checkout("), 2)
+        self.assertNotIn("checkout.clone(", actual)
+        def commands(source):
+            return [ast.dump(node, include_attributes=False) for node in ast.walk(ast.parse(source))
+                    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                    and isinstance(node.func.value, ast.Name)
+                    and node.func.value.id == "commands" and node.func.attr == "run"]
+        self.assertEqual(commands(actual), commands(prior))
+
+    def test_changed_reports_and_foreign_source_authorities_are_refused(self):
+        graph = self.graph_fixture()
+        report = json.loads(self.W9_STDOUT)
+        proof = SimpleNamespace(returncode=0, stdout=self.W9_STDOUT, stderr=b"")
+        self.assertTrue(current.validate_current_checkout_preflight(
+            report, "--audit", proof, graph, "a" * 40, None))
+        for field, value in (("result", "FAIL"), ("mode", "--dev"),
+                             ("project", "another-project"), ("branch", "feature/foreign"),
+                             ("packages", 28), ("packages", 29), ("packages", 30.0),
+                             ("packages", True), ("remote_policy_mutated", True)):
+            changed = copy.deepcopy(report)
+            changed[field] = value
+            with self.subTest(report_field=field, value=value):
+                with self.assertRaises(ValueError):
+                    current.validate_current_checkout_preflight(
+                        changed, "--audit", proof, graph, "a" * 40, None)
+        for field, value in (("schema", "trnm.generation-settlement-producer-graph.v42"),
+                             ("producer_head", "b" * 40), ("workspace_members", 29),
+                             ("workspace_members", 30.0), ("registry_packages", 162.0),
+                             ("production_activation", True), ("native_execution_qualified", True),
+                             ("runtime_equivalence_claimed", True)):
+            changed = copy.deepcopy(graph)
+            changed[field] = value
+            with self.subTest(authority_field=field, value=value):
+                with self.assertRaises(ValueError):
+                    current.validate_current_checkout_preflight(
+                        report, "--audit", proof, changed, "a" * 40, None)
+        for field in ("workspace_members", "packages", "active_registry_packages", "local_targets"):
+            changed = copy.deepcopy(graph)
+            changed["current_graph_summaries"]["workspace_default"][field] -= 1
+            with self.subTest(summary_field=field):
+                with self.assertRaises(ValueError):
+                    current.validate_current_checkout_preflight(
+                        report, "--audit", proof, changed, "a" * 40, None)
+        for failed in (SimpleNamespace(returncode=1, stderr=b""),
+                       SimpleNamespace(returncode=False, stderr=b""),
+                       SimpleNamespace(returncode=0, stderr=b"foreign output")):
+            with self.assertRaises(ValueError):
+                current.validate_current_checkout_preflight(
+                    report, "--audit", failed, graph, "a" * 40, None)
+        with self.assertRaises(ValueError):
+            current.validate_current_checkout_preflight(
+                report, "--dev", proof, graph, "a" * 40, "feature/current-checkout")
+
+    def test_actual_current_graph_checks_the_original_w9_preflight_report(self):
+        self.assertEqual(current.identity(self.W9_STDOUT), {
+            "bytes": 133,
+            "sha256": "07af4f0d2a935b68ce31c6606ce9c3dd28be22fbba15d4aaee2e91353a5e4e67"})
+        admitted, command = current.current_graph(ROOT)
+        self.assertEqual(admitted["source_counts"],
+                         {"documents": 34, "targets": 484, "readmes": 24, "extra": 146})
+        self.assertEqual(command["context"]["root"], str(ROOT))
+        self.assertEqual(command["context"]["head"], admitted["producer_head"])
+        self.assertEqual(command["exit_code"], 0)
+        self.assertIs(command["timed_out"], False)
+        self.assertTrue(current.validate_current_checkout_preflight(
+            json.loads(self.W9_STDOUT), "--audit",
+            SimpleNamespace(returncode=0, stdout=self.W9_STDOUT, stderr=b""),
+            admitted, admitted["producer_head"], None))
+        self.assertIs(admitted["native_execution_qualified"], False)
 
 
 if __name__ == "__main__":

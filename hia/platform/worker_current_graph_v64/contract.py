@@ -8,6 +8,7 @@ source/metadata route does not establish that either native role has passed.
 """
 from __future__ import annotations
 
+import ast
 import copy
 import json
 from pathlib import Path
@@ -91,6 +92,16 @@ RETAINED_FILES = {
 INPUT_SCHEMA = "trnm.hia-public-exact-ci-inputs.current-v48-v64"
 GRAPH_SCHEMA = "trnm.generation-current-producer-graph.v48-v64"
 TRANSFORM_SCHEMA = "trnm.worker-current-v64-donor-transform.v48-v64"
+CURRENT_CHECKOUT_PATH = "hia/platform/worker_private_consumer_v3_qualification/checkout.py"
+CURRENT_CHECKOUT_IDENTITY = {
+    "bytes": 5545,
+    "sha256": "402719e5bb89f6f78ca2ea27e166e523c8f63e9925cd6f6a834636a5ce1b1d56",
+}
+CURRENT_CHECKOUT_OLD_PREDICATE = 'parsed["packages"] == 28'
+CURRENT_CHECKOUT_NEW_PREDICATE = (
+    "_current_preflight(parsed, mode, proof, destination, commit, branch)")
+
+
 INVENTORY = "config/portability-inventory-v1.json"
 CURRENT_INVENTORY = {key: value for key, value in
     worker_lineage.load_relation()["portability"]["relation"]["after"].items()
@@ -173,7 +184,9 @@ DERIVATIONS = {'contract': (('OWN = "hia/platform/worker_ingress_graph_v10/"',
               '            current_producer_graph=admission["current_producer_graph"],\n'
               '            '
               'current_portability_relation=admission["current_portability_relation"],\n')),
- 'qualify': (('def materialize(commands, reference, output, package_directory):',
+ 'qualify': (('    checkout.clone(commands, reference_root, root, parent,\n', '    c.clone_current_checkout(commands, reference_root, root, parent,\n'),
+             ('        checkout.clone(commands, c.ROOT, reference_root, before["context"]["head"])', '        c.clone_current_checkout(commands, c.ROOT, reference_root, before["context"]["head"])'),
+             ('def materialize(commands, reference, output, package_directory):',
               'def materialize(commands, reference, output, package_directory, donor):'),
              ('feature/chain-worker-current-graph-v10-qualified',
               'feature/chain-worker-current-graph-v64-qualified'),
@@ -255,6 +268,142 @@ def current_graph(root):
     admitted, command = cargo_graph.admit_reference_observation(root, module_root=ROOT)
     require(admitted["schema"] == GRAPH_SCHEMA, "Worker V64 requires its exact current graph")
     return admitted, command
+
+
+def current_checkout_clone_source(raw):
+    """Derive only the exact V3 clone's workspace-admission predicate."""
+    require(type(raw) is bytes and identity(raw) == CURRENT_CHECKOUT_IDENTITY,
+            "The complete frozen V3 checkout source changed")
+    text = raw.decode("utf-8")
+    functions = [node for node in ast.parse(text).body
+                 if isinstance(node, ast.FunctionDef) and node.name == "clone"]
+    require(len(functions) == 1, "The frozen checkout clone definition changed")
+    original_source = ast.get_source_segment(text, functions[0])
+    require(original_source.count(CURRENT_CHECKOUT_OLD_PREDICATE) == 1
+            and CURRENT_CHECKOUT_NEW_PREDICATE not in original_source,
+            "The frozen checkout preflight predicate changed")
+    current_source = original_source.replace(
+        CURRENT_CHECKOUT_OLD_PREDICATE, CURRENT_CHECKOUT_NEW_PREDICATE, 1)
+    require(current_source.replace(CURRENT_CHECKOUT_NEW_PREDICATE,
+                                   CURRENT_CHECKOUT_OLD_PREDICATE, 1) == original_source,
+            "The complete checkout clone inverse changed")
+    def calls(source):
+        return [ast.dump(node, include_attributes=False)
+                for node in ast.walk(ast.parse(source))
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                and isinstance(node.func.value, ast.Name)
+                and node.func.value.id == "commands" and node.func.attr == "run"]
+    require(calls(current_source) == calls(original_source),
+            "An original checkout command or deadline changed")
+    return current_source.encode("utf-8")
+
+
+def validate_current_checkout_preflight(parsed, mode, proof, admitted, expected_head, branch):
+    """Check the original report against an already replayed complete V64 graph."""
+    require(type(expected_head) is str and len(expected_head) == 40
+            and all(char in "0123456789abcdef" for char in expected_head),
+            "The checkout needs an exact genuine producer head")
+    require(type(admitted) is dict and admitted.get("schema") == GRAPH_SCHEMA
+            and admitted.get("producer_head") == expected_head
+            and type(admitted.get("workspace_members")) is int
+            and admitted["workspace_members"] == 30
+            and type(admitted.get("registry_packages")) is int
+            and admitted["registry_packages"] == 162
+            and all(admitted.get(name) is False for name in (
+                "production_activation", "native_execution_qualified", "runtime_equivalence_claimed")),
+            "The checkout has no exact current source authority")
+    summary = admitted.get("current_graph_summaries", {}).get("workspace_default", {})
+    fields = ("workspace_members", "packages", "active_registry_packages", "local_targets")
+    require(type(summary) is dict and all(type(summary.get(name)) is int for name in fields)
+            and tuple(summary[name] for name in fields) == (30, 187, 157, 481),
+            "The complete checkout graph denominators changed")
+    require(mode == ("--dev" if branch else "--audit")
+            and (branch is None or type(branch) is str and bool(branch))
+            and type(parsed) is dict and parsed.get("result") == "PASS"
+            and parsed.get("mode") == mode and parsed.get("project") == "trillionnium-chain"
+            and parsed.get("branch") == (branch or "")
+            and type(parsed.get("packages")) is int
+            and parsed["packages"] == admitted["workspace_members"]
+            and parsed.get("remote_policy_mutated") is False
+            and type(proof.returncode) is int and proof.returncode == 0 and proof.stderr == b"",
+            "Actual V64 checkout preflight differs from its complete current graph")
+    return True
+
+
+def clone_current_checkout(commands, source, destination, commit, *, branch=None):
+    """Keep V3 Git operations while binding both real checkouts to current V64."""
+    from hia.platform.worker_private_consumer_v3_qualification import checkout as frozen_checkout
+
+    source, destination = Path(source).resolve(strict=True), Path(destination).resolve()
+    require(Path(frozen_checkout.__file__).resolve(strict=True) == ROOT / CURRENT_CHECKOUT_PATH,
+            "The retained checkout implementation belongs to another module root")
+    raw = read(ROOT, CURRENT_CHECKOUT_PATH)
+    clone_source = current_checkout_clone_source(raw)
+    require(read(source, CURRENT_CHECKOUT_PATH) == raw,
+            "The actual checkout source has another retained V3 implementation")
+
+    def live_graph(root):
+        admitted, observed = current_graph(root)
+        context = observed.get("context", {})
+        require(type(context) is dict and context.get("root") == str(root)
+                and context.get("head") == commit and admitted.get("producer_head") == commit
+                and type(context.get("tree")) is str and len(context["tree"]) == 40
+                and all(char in "0123456789abcdef" for char in context["tree"])
+                and observed.get("action") == "admit" and observed.get("exit_code") == 0
+                and observed.get("timed_out") is False and observed.get("timeout_seconds") == 60,
+                "The current checkout authority belongs to another actual Git context")
+        return admitted, observed
+
+    before_graph, before_command = live_graph(source)
+    save(commands.output / (destination.name + "-current-v64-checkout-before.json"), {
+        "schema": "trnm.worker-current-v64-checkout-source-admission.v1",
+        "status": "OBSERVED_BEFORE_CHECKOUT", "source": str(source),
+        "destination": str(destination), "head": commit, "branch": branch,
+        "retained_checkout": CURRENT_CHECKOUT_IDENTITY,
+        "complete_producer_graph": before_graph, "source_authority_command": before_command,
+        "native_execution_qualified": False,
+    })
+    preflights = []
+
+    def checked_preflight(parsed, mode, proof, actual_destination, actual_commit, actual_branch):
+        require(not preflights and actual_destination == destination and actual_commit == commit
+                and actual_branch == branch,
+                "The current preflight belongs to another checkout invocation")
+        checkout_graph, checkout_command = live_graph(destination)
+        require(cargo_graph.same_json(checkout_graph, before_graph)
+                and checkout_command["context"]["tree"] == before_command["context"]["tree"],
+                "The complete cloned source graph or genuine tree changed")
+        validate_current_checkout_preflight(parsed, mode, proof, checkout_graph, commit, branch)
+        preflights.append({"complete_checkout_graph": checkout_graph,
+                           "checkout_authority_command": checkout_command,
+                           "preflight": parsed, "preflight_stdout": identity(proof.stdout),
+                           "preflight_stderr": identity(proof.stderr)})
+        return True
+
+    namespace = {"Path": Path, "c": frozen_checkout.c,
+                 "alternate_bytes": frozen_checkout.alternate_bytes,
+                 "object_stores": frozen_checkout.object_stores,
+                 "_current_preflight": checked_preflight}
+    exec(compile(clone_source, str(ROOT / PLATFORM / "contract.py")
+                 + " [reviewed frozen V3 clone derivation]", "exec", dont_inherit=True), namespace)
+    namespace["clone"](commands, source, destination, commit, branch=branch)
+    after_graph, after_command = live_graph(source)
+    require(len(preflights) == 1 and cargo_graph.same_json(after_graph, before_graph)
+            and after_command["context"] == before_command["context"]
+            and read(ROOT, CURRENT_CHECKOUT_PATH) == read(source, CURRENT_CHECKOUT_PATH)
+                == read(destination, CURRENT_CHECKOUT_PATH) == raw,
+            "The complete actual checkout source interval changed")
+    save(commands.output / (destination.name + "-current-v64-checkout-after.json"), {
+        "schema": "trnm.worker-current-v64-checkout-source-admission.v1", "status": "PASS",
+        "source": str(source), "destination": str(destination), "head": commit,
+        "tree": before_command["context"]["tree"], "branch": branch,
+        "retained_checkout": CURRENT_CHECKOUT_IDENTITY,
+        "derived_clone": identity(clone_source),
+        "source_authority_after": after_command, **preflights[0],
+        "complete_source_graphs_equal": True, "source_interval_unchanged": True,
+        "original_checkout_commands_and_deadlines_unchanged": True,
+        "frozen_v3_source_modified": False, "native_execution_qualified": False,
+    })
 
 
 def require_current_inputs(prepared):

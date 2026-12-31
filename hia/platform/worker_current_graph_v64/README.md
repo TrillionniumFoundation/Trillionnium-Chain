@@ -64,3 +64,18 @@ within the same 1 MiB arena and 30-second command; this is an explicit behavior
 change, not an unchanged-original claim. Current builders and observer methods
 are not claimed to execute merely because their source provenance passes. All
 original Worker commands, 390/458 suites, deadlines and donor refusals remain.
+
+## Current checkout preflight admission
+
+The original V3 checkout implementation stays byte-identical, including its historical
+28-package predicate. The separate V64 route derives only that predicate for the two
+current reference/candidate checkouts. Each invocation replays the complete current
+V64 source authority in the real producer before checkout, in the real checkout, and
+again in the producer afterward. All three complete graphs, exact heads and Git trees
+must agree. The original project preflight still runs with its 30-second deadline;
+its typed package count must equal the admitted current graph's 30 workspace members.
+The genuine origin, promisor, sparse checkout, flattened object stores and every
+original Git command remain unchanged. The new records retain each full authority
+observation separately from native qualification. W9's actual successful preflight
+and subsequent historical-count refusal remain failed evidence; this source repair
+does not establish the original 390/458 Worker results.
