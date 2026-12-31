@@ -4551,9 +4551,9 @@
           "sha256": "b39eff1dbfbff69d2a31e89f867124fd0f9f1bb585e8bcf63e073eafeb9b2e21"
         },
         "config/hia-migration-additions-v2.json": {
-          "bytes": 408299,
-          "git_blob": "ccbe3273c3dfc98b7028897ee6ba6e32cf5eb2f7",
-          "sha256": "c9dc6775f7e858074eddeda9469ad68c9d574857e24e6a826ff43260656d30f6"
+          "bytes": 410392,
+          "git_blob": "21c322c8deec37aedd87668b20d36d0156f471f3",
+          "sha256": "63c988f558be66acd4f0e062d708936af1bd03f4706db35ac2ccbbdb2684c145"
         },
         "config/systemd/trnmponpublic.slice": {
           "bytes": 325,
@@ -4581,9 +4581,9 @@
           "sha256": "a2b3dd04e238f1adf0ced8946af0a58e164808a476919951d51b79f450eba307"
         },
         "hia/platform/confirmation_query_v1/qualify.py": {
-          "bytes": 41689,
-          "git_blob": "e449f67e59972c8248b64ab5ba1e665d96125178",
-          "sha256": "e9cb87f4211cfce3f896544a511b8064920a030647181d8fe65ef341464876c8"
+          "bytes": 42089,
+          "git_blob": "c14f9c43b2abc7ff3d8c0caf962cc47700734413",
+          "sha256": "334774077ea8ee7d5f31aca7f8b0004a651254cb9323357fcd59620abaa6a9fc"
         },
         "hia/platform/confirmation_query_v1/query.hepta": {
           "bytes": 6517,
@@ -5177,8 +5177,8 @@
         },
         "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.manifest": {
           "bytes": 2893,
-          "git_blob": "ce12a22196cb4c5bc6c32ddc8427c4c236fd08de",
-          "sha256": "bb3ff7194eba9b36bbc9a63a37306442a8911b30b85660124865bd4522e7355c"
+          "git_blob": "4e37a28f26aad4b576c45b517d242e5d800da1eb",
+          "sha256": "437c48c8ab87356ac445fa0469200367fa2a9b6e99af3ed6d0e696ea44f3ca07"
         },
         "trillionnium/crates/trnm-protocol/src/confirmation_query/mod.rs": {
           "bytes": 1535,
@@ -11014,9 +11014,9 @@
     },
     "config/hia-migration-additions-v2.json": {
       "current": {
-        "bytes": 408299,
-        "git_blob": "ccbe3273c3dfc98b7028897ee6ba6e32cf5eb2f7",
-        "sha256": "c9dc6775f7e858074eddeda9469ad68c9d574857e24e6a826ff43260656d30f6"
+        "bytes": 410392,
+        "git_blob": "21c322c8deec37aedd87668b20d36d0156f471f3",
+        "sha256": "63c988f558be66acd4f0e062d708936af1bd03f4706db35ac2ccbbdb2684c145"
       },
       "old": {
         "bytes": 399006,
@@ -11080,9 +11080,9 @@
     },
     "hia/platform/confirmation_query_v1/qualify.py": {
       "current": {
-        "bytes": 41689,
-        "git_blob": "e449f67e59972c8248b64ab5ba1e665d96125178",
-        "sha256": "e9cb87f4211cfce3f896544a511b8064920a030647181d8fe65ef341464876c8"
+        "bytes": 42089,
+        "git_blob": "c14f9c43b2abc7ff3d8c0caf962cc47700734413",
+        "sha256": "334774077ea8ee7d5f31aca7f8b0004a651254cb9323357fcd59620abaa6a9fc"
       },
       "old": null,
       "policy": "added"
@@ -12384,8 +12384,8 @@
     "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.manifest": {
       "current": {
         "bytes": 2893,
-        "git_blob": "ce12a22196cb4c5bc6c32ddc8427c4c236fd08de",
-        "sha256": "bb3ff7194eba9b36bbc9a63a37306442a8911b30b85660124865bd4522e7355c"
+        "git_blob": "4e37a28f26aad4b576c45b517d242e5d800da1eb",
+        "sha256": "437c48c8ab87356ac445fa0469200367fa2a9b6e99af3ed6d0e696ea44f3ca07"
       },
       "old": null,
       "policy": "added"
