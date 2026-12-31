@@ -1,0 +1,56 @@
+{
+  "agent_patch": {
+    "bytes": 219622,
+    "sha256": "ab90058ea8d7abfb56b2152a575b6a4165a18cfbe9a729d36477eb19a51c3c14"
+  },
+  "base": "f7f1de68daa1d201013ad0fd33decbbedeba55fb",
+  "current_16_metadata_observations_qualified": false,
+  "current_31_contexts_qualified": false,
+  "current_v23_native_qualified": false,
+  "function_comparisons": [
+    {
+      "complete_definitions": 9,
+      "explicit_successor_functions": [],
+      "module": "input_reader",
+      "native_qualification": false,
+      "preserved_definitions": 9,
+      "status": "PASS_EXACT_FUNCTION_COMPARISON"
+    },
+    {
+      "complete_definitions": 8,
+      "explicit_successor_functions": [],
+      "module": "input_controls",
+      "native_qualification": false,
+      "preserved_definitions": 8,
+      "status": "PASS_EXACT_FUNCTION_COMPARISON"
+    },
+    {
+      "complete_definitions": 9,
+      "explicit_successor_functions": [
+        "_source_authority",
+        "admit",
+        "verify_retained_current_readers"
+      ],
+      "module": "cargo_graph",
+      "native_qualification": false,
+      "preserved_definitions": 6,
+      "status": "PASS_EXACT_FUNCTION_COMPARISON"
+    },
+    {
+      "complete_definitions": 5,
+      "explicit_successor_functions": [],
+      "module": "cargo_controls",
+      "native_qualification": false,
+      "preserved_definitions": 5,
+      "status": "PASS_EXACT_FUNCTION_COMPARISON"
+    }
+  ],
+  "production_activation": false,
+  "root_patch": {
+    "bytes": 261546,
+    "sha256": "079c419a653cc079c7484f580baa547f0d644ada6c98fd2d3193f4a3e5bd982c"
+  },
+  "schema": "trnm.current-source-successor-v64.independent-review.v1",
+  "source_controls_only": true,
+  "whole_chain_native": false
+}

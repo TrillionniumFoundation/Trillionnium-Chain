@@ -1,0 +1,184 @@
+name: Current V48/V64 V23 typed physical decision unit
+# This additive route executes one complete retained native profile.
+# The original 27-job workflow and every historical route remain unchanged.
+# Its result does not close the other current-profile migration obligations.
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/chain-hia-native]
+permissions:
+  contents: read
+concurrency:
+  group: hia-current-v48-v64-physical-result-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  source-and-current-v48-v64-v23:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Bind fresh current source evidence
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          printf 'EVIDENCE=%s/current-v48-v64-v23-source-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      - name: Checkout complete current source and genuine historical objects
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind the exact producer to its local development branch
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          producer_tree="$(git rev-parse 'HEAD^{tree}')"
+          git switch --create feature/chain-hia-native "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
+          test -z "$(git status --porcelain)"
+          bash scripts/project-preflight.sh --audit
+      - name: Bind all retained routes and the explicit current successor
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$EVIDENCE"
+          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/historical-git-source.json"
+          python3 -B scripts/ci/hia_current_source_successor_v64.py --hydrate-source-git --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/source-successor-git.json"
+          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
+            --phase before --output "$EVIDENCE/source-scope-before.json"
+          python3 -B scripts/ci/hia_current_profile_v48_v64.py --expected-head "$EXPECTED_HEAD" \
+            --phase before --output "$EVIDENCE/current-profile-before.json"
+      - name: Check complete source relations and genuine current input controls
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/test_hia_current_source_successor_v64.py -v > "$EVIDENCE/source-successor-controls.stdout.raw" 2> "$EVIDENCE/source-successor-controls.stderr.raw"
+          python3 -B scripts/ci/test_hia_current_profile_v48_v64.py -v > "$EVIDENCE/profile-controls.stdout.raw" 2> "$EVIDENCE/profile-controls.stderr.raw"
+          python3 -B scripts/ci/test_hia_current_cargo_graph_v48_v64.py -v > "$EVIDENCE/current-graph-controls.stdout.raw" 2> "$EVIDENCE/current-graph-controls.stderr.raw"
+          python3 -B scripts/ci/test_hia_exact_ci_inputs_current_v48_v64.py -v > "$EVIDENCE/current-input-controls.stdout.raw" 2> "$EVIDENCE/current-input-controls.stderr.raw"
+          python3 -B scripts/ci/check_repository.py > "$EVIDENCE/original-repository.stdout.raw" 2> "$EVIDENCE/original-repository.stderr.raw"
+      - name: Close the complete source interval
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
+            --phase after --output "$EVIDENCE/source-scope-after.json"
+          python3 -B scripts/ci/hia_current_profile_v48_v64.py --expected-head "$EXPECTED_HEAD" \
+            --phase after --before "$EVIDENCE/current-profile-before.json" \
+            --output "$EVIDENCE/current-profile-after.json"
+      - name: Retain all current source controls and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: current-v48-v64-v23-source-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.EVIDENCE }}
+          if-no-files-found: error
+          retention-days: 14
+  native-typed-result-v23:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    needs: source-and-current-v48-v64-v23
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Bind fresh runtime and evidence directories
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          {
+            printf 'EVIDENCE=%s/generation-physical-result-v23-current-v48-v64-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'INPUT_RUNTIME=%s/generation-physical-result-v23-current-v48-v64-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_ENV"
+      - name: Checkout exact current native producer source scope
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind the exact producer to its local development branch
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          producer_tree="$(git rev-parse 'HEAD^{tree}')"
+          git switch --create feature/chain-hia-native "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
+          test -z "$(git status --porcelain)"
+          bash scripts/project-preflight.sh --dev
+      - name: Checkout genuine public pinned Hepta source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples/hia_bootstrap
+            docs
+      - name: Admit explicit current and historical source coverage
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$EVIDENCE"
+          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/historical-git-source.json"
+          python3 -B scripts/ci/hia_current_source_successor_v64.py --hydrate-source-git --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/source-successor-git.json"
+          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
+            --phase before --output "$EVIDENCE/source-scope-before.json"
+          python3 -B scripts/ci/hia_current_profile_v48_v64.py --expected-head "$EXPECTED_HEAD" \
+            --phase before --output "$EVIDENCE/current-profile-before.json"
+      - name: Prepare pinned toolchain and ordinary compiler fixed point
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_current_v48_v64.py prepare \
+            --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
+            --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
+            --inputs "$INPUT_RUNTIME"
+      - name: Execute both fresh native backends and every typed decision
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/run_current_profile_v48_v64_generation_physical_result_v23.py \
+            --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
+            --output "$EVIDENCE/physical-result"
+      - name: Recheck explicit current and historical source coverage
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
+            --phase after --output "$EVIDENCE/source-scope-after.json"
+          python3 -B scripts/ci/hia_current_profile_v48_v64.py --expected-head "$EXPECTED_HEAD" \
+            --phase after --before "$EVIDENCE/current-profile-before.json" \
+            --output "$EVIDENCE/current-profile-after.json"
+      - name: Package every retained success and failure observation
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_current_v48_v64.py archive --output "$EVIDENCE"
+      - name: Retain complete exact-source qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: current-v48-v64-generation-physical-result-v23-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.EVIDENCE }}.tar.gz
+            ${{ env.EVIDENCE }}.tar.gz.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

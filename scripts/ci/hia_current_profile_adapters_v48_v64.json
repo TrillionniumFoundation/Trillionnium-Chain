@@ -1,0 +1,108 @@
+{
+  "graph_schema": "trnm.generation-current-producer-graph.v48-v64",
+  "historical_execution_qualifies_current": false,
+  "input_schema": "trnm.hia-public-exact-ci-inputs.current-v48-v64",
+  "metadata_schema": "trnm.generation-current-default-metadata.v48-v64",
+  "profiles": {
+    "generation-physical-result-v23": {
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_physical_result_v23.py",
+      "current_identity": {
+        "bytes": 13011,
+        "sha256": "55ac1dbe9ddcb26a6d0adc9cbb4df021c21bedf5a555e3f7fe60dc5cb6f4e119"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-physical-result-v23.v48-v64",
+      "edits": [
+        {
+          "new": "'Execute the complete retained V23 physical-result unit under actual V48/V64 admission.\\n\\nThe prior V42 driver remains unchanged. Both fresh native backends, all 664 calls,\\nthe complete byte-observation readback and the original 300-second budget remain.\\nHistorical execution and source-only controls do not qualify this current profile.'\n",
+          "occurrences": 1,
+          "old": "'Execute retained generation-physical-result-v23 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'\n"
+        },
+        {
+          "new": "import hia_current_profile_v48_v64 as current_profile\n",
+          "occurrences": 1,
+          "old": "import hia_current_profile_v42 as current_profile\n"
+        },
+        {
+          "new": "'trnm.hia-current-profile.generation-physical-result-v23.v48-v64'",
+          "occurrences": 1,
+          "old": "'trnm.hia-current-profile.generation-physical-result-v23.v42'"
+        }
+      ],
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_physical_result_v23.py",
+      "retained_identity": {
+        "bytes": 12984,
+        "sha256": "3c86b0e65e4ebe798f46949fe63fbed6601794a3d0ebab09bc74742041660e3b"
+      }
+    }
+  },
+  "runtime_obligations_changed": false,
+  "schema": "trnm.hia-current-profile-adapter-relations.v48-v64",
+  "workflow": {
+    "current_identity": {
+      "bytes": 9762,
+      "sha256": "7b8a8b7c73339c7b5e6ee8e6d38142034f655fb117817edebed68dc0e95730e9"
+    },
+    "current_path": ".github/workflows/hia-current-profile-physical-result-v48-v64.yml",
+    "edits": [
+      {
+        "new": "    needs: source-and-current-v48-v64-v23\n",
+        "occurrences": 1,
+        "old": "    needs: source-and-archive-current-v42\n"
+      },
+      {
+        "new": "EVIDENCE=%s/generation-physical-result-v23-current-v48-v64-",
+        "occurrences": 1,
+        "old": "EVIDENCE=%s/generation-physical-result-v23-"
+      },
+      {
+        "new": "INPUT_RUNTIME=%s/generation-physical-result-v23-current-v48-v64-inputs-",
+        "occurrences": 1,
+        "old": "INPUT_RUNTIME=%s/generation-physical-result-v23-inputs-"
+      },
+      {
+        "new": "scripts/ci/hia_exact_ci_inputs_current_v48_v64.py",
+        "occurrences": 2,
+        "old": "scripts/ci/hia_exact_ci_inputs_v42.py"
+      },
+      {
+        "new": "scripts/ci/run_current_profile_v48_v64_generation_physical_result_v23.py",
+        "occurrences": 1,
+        "old": "scripts/ci/run_current_profile_v42_generation_physical_result_v23.py"
+      },
+      {
+        "new": "current-v48-v64-generation-physical-result-v23-",
+        "occurrences": 1,
+        "old": "current-v42-generation-physical-result-v23-"
+      },
+      {
+        "new": "          mkdir -m 700 \"$EVIDENCE\"\n          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head \"$EXPECTED_HEAD\" --output \"$EVIDENCE/historical-git-source.json\"\n          python3 -B scripts/ci/hia_current_source_successor_v64.py --hydrate-source-git --expected-head \"$EXPECTED_HEAD\" --output \"$EVIDENCE/source-successor-git.json\"\n          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head \"$EXPECTED_HEAD\" \\\n            --phase before --output \"$EVIDENCE/source-scope-before.json\"\n          python3 -B scripts/ci/hia_current_profile_v48_v64.py --expected-head \"$EXPECTED_HEAD\" \\\n            --phase before --output \"$EVIDENCE/current-profile-before.json\"\n",
+        "occurrences": 1,
+        "old": "          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head \"$EXPECTED_HEAD\" \\\n            --phase before --output \"$EVIDENCE/source-scope-before.json\"\n"
+      },
+      {
+        "new": "          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head \"$EXPECTED_HEAD\" \\\n            --phase after --output \"$EVIDENCE/source-scope-after.json\"\n          python3 -B scripts/ci/hia_current_profile_v48_v64.py --expected-head \"$EXPECTED_HEAD\" \\\n            --phase after --before \"$EVIDENCE/current-profile-before.json\" \\\n            --output \"$EVIDENCE/current-profile-after.json\"\n",
+        "occurrences": 1,
+        "old": "          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head \"$EXPECTED_HEAD\" \\\n            --phase after --output \"$EVIDENCE/source-scope-after.json\"\n"
+      }
+    ],
+    "native_command_timeout_seconds": 300,
+    "prefix": "name: Current V48/V64 V23 typed physical decision unit\n# This additive route executes one complete retained native profile.\n# The original 27-job workflow and every historical route remain unchanged.\n# Its result does not close the other current-profile migration obligations.\non:\n  workflow_dispatch:\n  push:\n    branches: [feature/chain-hia-native]\npermissions:\n  contents: read\nconcurrency:\n  group: hia-current-v48-v64-physical-result-${{ github.sha }}\n  cancel-in-progress: false\njobs:\n  source-and-current-v48-v64-v23:\n    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'\n    runs-on: ubuntu-24.04\n    timeout-minutes: 30\n    defaults:\n      run:\n        shell: bash\n        working-directory: chain\n    env:\n      EXPECTED_HEAD: ${{ github.sha }}\n      PYTHONDONTWRITEBYTECODE: \"1\"\n    steps:\n      - name: Bind fresh current source evidence\n        working-directory: ${{ github.workspace }}\n        run: |\n          set -euo pipefail\n          printf 'EVIDENCE=%s/current-v48-v64-v23-source-%s-%s\\n' \"$RUNNER_TEMP\" \"$GITHUB_RUN_ID\" \"$GITHUB_RUN_ATTEMPT\" >> \"$GITHUB_ENV\"\n      - name: Checkout complete current source and genuine historical objects\n        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262\n        with:\n          ref: ${{ env.EXPECTED_HEAD }}\n          path: chain\n          fetch-depth: 0\n          persist-credentials: false\n      - name: Bind the exact producer to its local development branch\n        run: |\n          set -euo pipefail\n          test \"$(git rev-parse HEAD)\" = \"$EXPECTED_HEAD\"\n          test -z \"$(git status --porcelain)\"\n          producer_tree=\"$(git rev-parse 'HEAD^{tree}')\"\n          git switch --create feature/chain-hia-native \"$EXPECTED_HEAD\"\n          test \"$(git rev-parse HEAD)\" = \"$EXPECTED_HEAD\"\n          test \"$(git rev-parse 'HEAD^{tree}')\" = \"$producer_tree\"\n          test -z \"$(git status --porcelain)\"\n          bash scripts/project-preflight.sh --audit\n      - name: Bind all retained routes and the explicit current successor\n        run: |\n          set -euo pipefail\n          mkdir -m 700 \"$EVIDENCE\"\n          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head \"$EXPECTED_HEAD\" --output \"$EVIDENCE/historical-git-source.json\"\n          python3 -B scripts/ci/hia_current_source_successor_v64.py --hydrate-source-git --expected-head \"$EXPECTED_HEAD\" --output \"$EVIDENCE/source-successor-git.json\"\n          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head \"$EXPECTED_HEAD\" \\\n            --phase before --output \"$EVIDENCE/source-scope-before.json\"\n          python3 -B scripts/ci/hia_current_profile_v48_v64.py --expected-head \"$EXPECTED_HEAD\" \\\n            --phase before --output \"$EVIDENCE/current-profile-before.json\"\n      - name: Check complete source relations and genuine current input controls\n        run: |\n          set -euo pipefail\n          python3 -B scripts/ci/test_hia_current_source_successor_v64.py -v > \"$EVIDENCE/source-successor-controls.stdout.raw\" 2> \"$EVIDENCE/source-successor-controls.stderr.raw\"\n          python3 -B scripts/ci/test_hia_current_profile_v48_v64.py -v > \"$EVIDENCE/profile-controls.stdout.raw\" 2> \"$EVIDENCE/profile-controls.stderr.raw\"\n          python3 -B scripts/ci/test_hia_current_cargo_graph_v48_v64.py -v > \"$EVIDENCE/current-graph-controls.stdout.raw\" 2> \"$EVIDENCE/current-graph-controls.stderr.raw\"\n          python3 -B scripts/ci/test_hia_exact_ci_inputs_current_v48_v64.py -v > \"$EVIDENCE/current-input-controls.stdout.raw\" 2> \"$EVIDENCE/current-input-controls.stderr.raw\"\n          python3 -B scripts/ci/check_repository.py > \"$EVIDENCE/original-repository.stdout.raw\" 2> \"$EVIDENCE/original-repository.stderr.raw\"\n      - name: Close the complete source interval\n        if: always()\n        run: |\n          set -euo pipefail\n          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head \"$EXPECTED_HEAD\" \\\n            --phase after --output \"$EVIDENCE/source-scope-after.json\"\n          python3 -B scripts/ci/hia_current_profile_v48_v64.py --expected-head \"$EXPECTED_HEAD\" \\\n            --phase after --before \"$EVIDENCE/current-profile-before.json\" \\\n            --output \"$EVIDENCE/current-profile-after.json\"\n      - name: Retain all current source controls and failures\n        if: always()\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        with:\n          name: current-v48-v64-v23-source-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}\n          path: ${{ env.EVIDENCE }}\n          if-no-files-found: error\n          retention-days: 14\n",
+    "prefix_identity": {
+      "bytes": 4707,
+      "sha256": "1822d8e7310b2956e5a4a25e0b8d0ea56a558529eccd53d33fc804fb89300b59"
+    },
+    "retained_identity": {
+      "bytes": 169465,
+      "sha256": "0cd9ffc25ac2df3d997c49e5560bcd407aef25ef4d8805c8bbd932eadb295bc9"
+    },
+    "retained_job": "native-typed-result-v23",
+    "retained_job_identity": {
+      "bytes": 4201,
+      "sha256": "6d22f1ba10c08e8722b6c302db232a7394aa785a55ea1d961e9d2a50fdaf43dc"
+    },
+    "retained_native_jobs_unchanged": 27,
+    "retained_path": ".github/workflows/hia-current-profiles-v42.yml",
+    "runtime_job_timeout_minutes": 30,
+    "source_job": "source-and-current-v48-v64-v23"
+  }
+}

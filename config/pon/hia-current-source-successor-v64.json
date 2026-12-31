@@ -1,0 +1,101 @@
+{
+  "actual_current_metadata_required": true,
+  "after_commit": "2565b636c352783d9f23e90856375e1dc4bb6e56",
+  "after_parent": "8feb37bbe0c6289ccb2db910d33dadef442d11d9",
+  "after_tree": "4f88f122302772f7401f05f9ded3e34c984dfe53",
+  "before_commit": "8feb37bbe0c6289ccb2db910d33dadef442d11d9",
+  "before_tree": "9913dfdeb894a8acb67de27b839bd288028d82fc",
+  "changed_source_entries": 2,
+  "changes": {
+    "hia/platform/confirmation_query_v1/qualify.py": {
+      "after": {
+        "bytes": 42089,
+        "git_blob": "c14f9c43b2abc7ff3d8c0caf962cc47700734413",
+        "sha256": "334774077ea8ee7d5f31aca7f8b0004a651254cb9323357fcd59620abaa6a9fc"
+      },
+      "before": {
+        "bytes": 41689,
+        "git_blob": "e449f67e59972c8248b64ab5ba1e665d96125178",
+        "sha256": "e9cb87f4211cfce3f896544a511b8064920a030647181d8fe65ef341464876c8"
+      },
+      "edits": [
+        {
+          "new": "def git_context(env,root=ROOT):\n    root=Path(root);rows={}\n    for name,argv in {\"head\":[\"rev-parse\",\"HEAD\"],\"stage\":[\"ls-files\",\"--stage\",\"-z\"],\"flags\":[\"ls-files\",\"-v\",\"-z\"],\"refs\":[\"show-ref\"]}.items():\n        p=subprocess.run([\"git\",\"--no-replace-objects\",*argv],cwd=root,env=env,capture_output=True,check=True,timeout=60)\n        rows[name]=identity(p.stdout)\n    # Linked worktrees keep their index under the common repository's worktrees\n    # directory. Ask Git for the index selected by this exact cwd/environment.\n    p=subprocess.run([\"git\",\"--no-replace-objects\",\"rev-parse\",\"--path-format=absolute\",\"--git-path\",\"index\"],\n                     cwd=root,env=env,capture_output=True,check=True,timeout=60)\n    index=Path(os.fsdecode(p.stdout.removesuffix(b\"\\n\")))\n    rows[\"index\"]=identity(file_bytes(index)[0]);return rows\n\ndef source_snapshot():\n",
+          "occurrences": 1,
+          "old": "def source_snapshot():\n"
+        },
+        {
+          "new": "    try:\n",
+          "occurrences": 1,
+          "old": "    def git_context(env):\n        rows={}\n        for name,argv in {\"head\":[\"rev-parse\",\"HEAD\"],\"stage\":[\"ls-files\",\"--stage\",\"-z\"],\"flags\":[\"ls-files\",\"-v\",\"-z\"],\"refs\":[\"show-ref\"]}.items():\n            p=subprocess.run([\"git\",\"--no-replace-objects\",*argv],cwd=ROOT,env=env,capture_output=True,check=True,timeout=60)\n            rows[name]=identity(p.stdout)\n        rows[\"index\"]=identity((ROOT/\".git/index\").read_bytes());return rows\n    try:\n"
+        }
+      ],
+      "field": "extra",
+      "git_mode": "100644",
+      "physical_mode": "0644"
+    },
+    "trillionnium/crates/trnm-protocol/native/confirmation_query_selfhost.manifest": {
+      "after": {
+        "bytes": 2893,
+        "git_blob": "4e37a28f26aad4b576c45b517d242e5d800da1eb",
+        "sha256": "437c48c8ab87356ac445fa0469200367fa2a9b6e99af3ed6d0e696ea44f3ca07"
+      },
+      "before": {
+        "bytes": 2893,
+        "git_blob": "ce12a22196cb4c5bc6c32ddc8427c4c236fd08de",
+        "sha256": "bb3ff7194eba9b36bbc9a63a37306442a8911b30b85660124865bd4522e7355c"
+      },
+      "edits": [
+        {
+          "new": "source 42089 334774077ea8ee7d5f31aca7f8b0004a651254cb9323357fcd59620abaa6a9fc 0644 hia/platform/confirmation_query_v1/qualify.py\n",
+          "occurrences": 1,
+          "old": "source 41689 e9cb87f4211cfce3f896544a511b8064920a030647181d8fe65ef341464876c8 0644 hia/platform/confirmation_query_v1/qualify.py\n"
+        }
+      ],
+      "field": "extra",
+      "git_mode": "100644",
+      "physical_mode": "0644"
+    }
+  },
+  "graph_observation_changed": false,
+  "historical_native_qualifies_current": false,
+  "native_execution_qualified": false,
+  "normalized_graph_archive": {
+    "bytes": 523100,
+    "sha256": "f02bd44c9d30c043f922d378efb54b4043bf66c9c6d6084ba02b4673ef0b68df"
+  },
+  "production_activation": false,
+  "retained_authority": {
+    "canonical_sha256": "c4cc31cc77aeca22c1cfc224b83f18b05c6ed75aa9d6f95d54274b5a4fcafa9e",
+    "identity": {
+      "bytes": 584217,
+      "sha256": "5bca1364f9ddf0d1f96920e93734edc3c7c4981cd4d6aa5b152d32d424a4ac9b"
+    },
+    "path": "config/pon/hia-current-cargo-graph-v63.json"
+  },
+  "retained_readers": {
+    "scripts/ci/hia_current_cargo_graph_v48_v63.py": {
+      "bytes": 12969,
+      "sha256": "6f4324bb2b90a00d788f94d680157c5e268d7635cd7c7999539df9a374f75019"
+    },
+    "scripts/ci/hia_current_graph_compat_current_v48_v63.py": {
+      "bytes": 6477,
+      "sha256": "ca01470f722993105e68677182edcfc7afce45dcfe1240df9d5f1d4a41cad976"
+    },
+    "scripts/ci/hia_exact_ci_inputs_current_v48_v63.py": {
+      "bytes": 25437,
+      "sha256": "6f1392f95e953d42177444a2ab0ee15fea825517e671220bcfff64c5f1914fc8"
+    }
+  },
+  "retained_source_entries": 686,
+  "runtime_commands_changed": false,
+  "schema": "trnm.current-source-successor.v64",
+  "source_counts": {
+    "documents": 34,
+    "extra": 146,
+    "readmes": 24,
+    "targets": 484
+  },
+  "source_entry_count": 688,
+  "source_only_successor": true
+}
