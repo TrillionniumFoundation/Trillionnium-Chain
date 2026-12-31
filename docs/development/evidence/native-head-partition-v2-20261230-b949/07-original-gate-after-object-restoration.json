@@ -1,0 +1,9 @@
+{
+  "staged_tree": "472344680d49030ad0501ac5e945df1e2595d8a2",
+  "original_pre_commit_returncode": 2,
+  "stdout": "",
+  "stderr": "project boundary failed: PQ source preflight: committed metadata child requires a clean index\n",
+  "no_commit_or_push": true,
+  "no_guard_changed": true,
+  "sparse_index_operation": "explicit git add --sparse only; sparse definition and original hooks unchanged"
+}

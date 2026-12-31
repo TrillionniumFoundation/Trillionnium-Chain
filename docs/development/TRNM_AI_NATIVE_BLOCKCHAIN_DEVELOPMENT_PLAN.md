@@ -17159,3 +17159,35 @@ Established-library functional and interoperability checks keep their bounded
 scope. No cryptanalytic research or attack-cost claim is added. Work continues
 through new derivations, actual experiments and original-owner integration;
 experiment duration and scheduled task count are not completion evidence.
+
+
+### C27 — 有限 Native Head V2 分区源及普通源码后继边界
+
+本轮只对固定 V26 metadata child `8ec1f0edb1258f0a66386e58aba0ddc1a3df585c`
+增加可审查的普通源码后继。V1–V26 原 manifest/review、历史 document bridge、
+formal/qualification/evidence 原始 pin、provider contract、失败事实与全部 HOLD / false
+qualification 保持原定义。V2 组件不替换旧 formal 或 V1。
+
+有限源码 delta 为已封存的 24 文件 V2 实现/回归/证据，加 V27 checker/test、
+project boundary 的明确 V27 注册及其回归、本计划本节和原 renderer 生成的
+native inventory，共 30 路径。新增 reviewed coverage 为 26 路径，累计 844。
+四个自引用 checker/guard/test 路径通过外供 current-delta 身份与逐路径真实
+source diff 绑定；其余 26 路径必须匹配固定 donor blob。不得扩大为任意源码允许表。
+
+V27 元数据使用独立 schema，并只接受 V26 的直接 source-checkpoint child。
+source-only 对象不得发布；完整路径及 blob/diff 审查后，仅两个 metadata 文件
+`config/pon/pq-current-source-successor-v27.json` 和
+`docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V27.json` 构成直接 child。
+原 pre-commit / pre-push wrapper 不改，实际发布继续 ProfHepta / HeptaRuntime
+本地 Git 通道。未知大于 27 的 marker、任意缺失 marker、错误父节点、额外源码、
+错误 inventory、旧原件替换及资格抬升仍拒绝。
+
+独立审查者必须从外部给出 exact HEAD/tree、manifest/review SHA256 和 exact
+current-delta SHA256；checker 不自行推导这些值作为信任输入，也不在此认证
+审查人身份。结构检查只验证源码/审查绑定，不能冒充完整原私有 validator。
+
+已有 Mac Python 分区回归实际为 18 passed、3 native skipped；源码与原失败日志
+按其原 pin 保留。尚缺同源 Linux head_snapshot_eval 与原 build manifest，不能用
+其他 CLI、合成可执行文件或本源码后继资格替代这三项实际运行。V2 已检验完整
+五角色私有 bytes 与 parent/candidate 合法配对回放；不证明真实 trainer 完整历史、
+统计独立、来源授权、后续生产采用、全系统成本、任务收益、奖励或结算资格。

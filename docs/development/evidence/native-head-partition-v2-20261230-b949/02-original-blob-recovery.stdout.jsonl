@@ -1,0 +1,3 @@
+{"label": "original_dev_preflight", "returncode": 0, "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-native-partition-v2-20261230-b949\", \"remote_policy_mutated\": false}\n", "stderr": ""}
+{"label": "administrator_identity", "returncode": 0, "stdout": "ProfHepta\n", "stderr": ""}
+{"label": "original_pre_commit_attempt_0", "returncode": 2, "stdout": "", "stderr": "fatal: git cat-file ce6accddbe111d43accd85ace3027b35bfdfe284: bad file\nproject boundary failed: Command '['git', '--no-replace-objects', '-c', 'protocol.allow=never', 'cat-file', 'blob', 'ce6accddbe111d43accd85ace3027b35bfdfe284']' returned non-zero exit status 128.\n"}

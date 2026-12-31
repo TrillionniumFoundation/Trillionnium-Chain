@@ -1,0 +1,7 @@
+{"command": ["/bin/bash", "scripts/project-preflight.sh", "--dev"], "returncode": 0, "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-native-partition-v2-20261230-b949\", \"remote_policy_mutated\": false}\n", "stderr": ""}
+{"command": ["/usr/bin/git", "add", "--", "scripts/dev_native_head_partitions_v2.py", "scripts/dev_native_head_evaluation_v2.py"], "returncode": 0, "stdout": "", "stderr": ""}
+{"command": ["/bin/bash", ".githooks/pre-commit"], "returncode": 2, "stdout": "", "stderr": "fatal: git cat-file ce6accddbe111d43accd85ace3027b35bfdfe284: bad file\nproject boundary failed: Command '['git', '--no-replace-objects', '-c', 'protocol.allow=never', 'cat-file', 'blob', 'ce6accddbe111d43accd85ace3027b35bfdfe284']' returned non-zero exit status 128.\n"}
+{"original_pre_commit_observed_exit": 2, "no_commit_attempted": true, "no_guard_changed": true}
+{"command": ["/usr/bin/git", "diff", "--cached", "--name-status"], "returncode": 0, "stdout": "A\tscripts/dev_native_head_evaluation_v2.py\nA\tscripts/dev_native_head_partitions_v2.py\n", "stderr": ""}
+{"command": ["/usr/bin/git", "ls-files", "-v", "--", "docs/development/specs/pon/examples/native_head_admission_v1.json"], "returncode": 0, "stdout": "S docs/development/specs/pon/examples/native_head_admission_v1.json\n", "stderr": ""}
+{"command": ["/usr/bin/git", "config", "--bool", "core.sparseCheckout"], "returncode": 0, "stdout": "true\n", "stderr": ""}

@@ -854,6 +854,108 @@ PQ_V26_EXACT_SOURCE_BLOBS = {'docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOP
  'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/task_delivery/intents.rs': '74025661211827fbf11ae2932a661bda211862a8'}
 
 
+PQ_V27_SUCCESSOR = 'config/pon/pq-current-source-successor-v27.json'
+PQ_V27_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V27.json'
+PQ_V27_CHECK = 'scripts/ci/check_pq_current_source_successor_v27.py'
+PQ_V27_TEST = 'scripts/ci/test_pq_current_source_successor_v27.py'
+PQ_V27_PATHS = (PQ_V27_SUCCESSOR, PQ_V27_REVIEW, PQ_V27_CHECK, PQ_V27_TEST)
+PQ_V27_PREVIOUS = {'commit': '8ec1f0edb1258f0a66386e58aba0ddc1a3df585c',
+ 'current_delta_sha256': 'e4353a7af51fad24695ccc1ca916c8fd68f8747ce2d0fa3143968a9d35f64489',
+ 'exact_entry_count': 818,
+ 'manifest_blob': '3600399f1fcd9af72e477a7adee1ea4ce3c50fe6',
+ 'manifest_sha256': '87d4dae0fe384cf2d0a7c8493040577ab08882226783d86e999fa272ae175206',
+ 'review_blob': 'd5974e422521cf810c33147233d6919cde316b3b',
+ 'review_sha256': '445cd0f56aae9e378f91f523022fb21cbd084e02ee7cbd57d1bfc7a6bc4f3148',
+ 'tree': '3ffd163a4a083887192e5bd7cc45b739eb4bce95'}
+PQ_V27_ENTRY_COUNT = 844
+PQ_V27_DELTA_PATHS = frozenset(['docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/00-admin-identity.status.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/00-admin-identity.stdout.jsonl',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/01-staged-gate.status.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/01-staged-gate.stdout.jsonl',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/02-original-blob-recovery.status.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/02-original-blob-recovery.stderr.log.txt',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/02-original-blob-recovery.stdout.jsonl',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/02b-original-blob-transport-failure.stdout.jsonl',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/03-partition-regression.status.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/03-partition-regression.stdout.jsonl',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/03-partition-regression.unittest.log.txt',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/04-source-roster.stdout.txt',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/05-original-history-restoration.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/05-original-history-restoration.stdout.jsonl',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/06-current-v26-original-restoration.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/07-original-gate-after-object-restoration.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/07-original-gate-after-object-restoration.status.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/07-original-gate-after-object-restoration.stdout.jsonl',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/IMPLEMENTATION_AND_EVIDENCE_ZH.md',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/PUBLISH_GATE_FOLLOWUP_ZH.md',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/SOURCE_MANIFEST.json',
+ 'scripts/ci/check_pq_current_source_successor_v27.py',
+ 'scripts/ci/project_boundary.py',
+ 'scripts/ci/test_pq_current_source_successor_v27.py',
+ 'scripts/ci/test_project_boundary.py',
+ 'scripts/dev_native_head_evaluation_v2.py',
+ 'scripts/dev_native_head_partitions_v2.py',
+ 'scripts/test_dev_native_head_evaluation_v2.py',
+ 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs'])
+PQ_V27_ADDED_SOURCE_PATHS = frozenset(['docs/development/evidence/native-head-partition-v2-20261230-b949/00-admin-identity.status.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/00-admin-identity.stdout.jsonl',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/01-staged-gate.status.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/01-staged-gate.stdout.jsonl',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/02-original-blob-recovery.status.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/02-original-blob-recovery.stderr.log.txt',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/02-original-blob-recovery.stdout.jsonl',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/02b-original-blob-transport-failure.stdout.jsonl',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/03-partition-regression.status.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/03-partition-regression.stdout.jsonl',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/03-partition-regression.unittest.log.txt',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/04-source-roster.stdout.txt',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/05-original-history-restoration.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/05-original-history-restoration.stdout.jsonl',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/06-current-v26-original-restoration.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/07-original-gate-after-object-restoration.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/07-original-gate-after-object-restoration.status.json',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/07-original-gate-after-object-restoration.stdout.jsonl',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/IMPLEMENTATION_AND_EVIDENCE_ZH.md',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/PUBLISH_GATE_FOLLOWUP_ZH.md',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/SOURCE_MANIFEST.json',
+ 'scripts/ci/check_pq_current_source_successor_v27.py',
+ 'scripts/ci/test_pq_current_source_successor_v27.py',
+ 'scripts/dev_native_head_evaluation_v2.py',
+ 'scripts/dev_native_head_partitions_v2.py',
+ 'scripts/test_dev_native_head_evaluation_v2.py'])
+PQ_V27_CYCLIC_SOURCE_PATHS = frozenset(['scripts/ci/check_pq_current_source_successor_v27.py',
+ 'scripts/ci/project_boundary.py',
+ 'scripts/ci/test_pq_current_source_successor_v27.py',
+ 'scripts/ci/test_project_boundary.py'])
+PQ_V27_EXACT_SOURCE_BLOBS = {'docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md': 'eb8dfcf4aea17dca03a16d1b5b4de10fcd3fad0c',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/00-admin-identity.status.json': 'cd403ff51ebc8c88cbed43d648789fc4daf97011',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/00-admin-identity.stdout.jsonl': 'cade04b7d1c0db3d44fb9a9c71cdc1fd355b6cb7',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/01-staged-gate.status.json': '2c17dfd9bec3b6f04676050f280aba95947e2fc2',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/01-staged-gate.stdout.jsonl': '05ae572aad317f54d37de0d808c9a8bdf30aacd9',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/02-original-blob-recovery.status.json': '18683d8aab2abb3d00b97cddab65d90fc2d0d2d7',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/02-original-blob-recovery.stderr.log.txt': '90b0fa2b2edf17c2478282575c1fcc73d1385da6',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/02-original-blob-recovery.stdout.jsonl': 'a0b493c4da408cff7371b24286df6417f4752bec',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/02b-original-blob-transport-failure.stdout.jsonl': 'd371fb702147f269304a9f14635d23e8f02b29fa',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/03-partition-regression.status.json': '3fbb855c30ca3b5d1bad77d3d86a1d2d4f303939',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/03-partition-regression.stdout.jsonl': '37c1f1dbf1a33694bae4932845630db0d7f95c72',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/03-partition-regression.unittest.log.txt': '316383b2b7e048867c00777d7200526a9798279a',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/04-source-roster.stdout.txt': '344b7bd1ab5072d1c553ee11be52b580f645d5f8',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/05-original-history-restoration.json': '6031853eb3667c79d62c1a0de741120b2248b463',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/05-original-history-restoration.stdout.jsonl': '7193fed0fc6a98df62d0d3f9675a85a98cd7f136',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/06-current-v26-original-restoration.json': '3771d6ab6349e215c61a7a8f2d7600fb9cbaa91e',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/07-original-gate-after-object-restoration.json': '6d8c81a021926865908358c8fede53bb9e67dc1a',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/07-original-gate-after-object-restoration.status.json': 'b4624bbb9631219df8b89939b2a94f22ffffa278',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/07-original-gate-after-object-restoration.stdout.jsonl': '331d8b4ba6b6c8a7247401f6752fc2b98b930d23',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/IMPLEMENTATION_AND_EVIDENCE_ZH.md': '5fbdf38f096218f0830e007c51e8cb7417d4bbe4',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/PUBLISH_GATE_FOLLOWUP_ZH.md': '775f376074b33b253399323b6cbb398e740d0c9e',
+ 'docs/development/evidence/native-head-partition-v2-20261230-b949/SOURCE_MANIFEST.json': '1a6000f4d16f04d0f99d85073b53889c3fa0a4d8',
+ 'scripts/dev_native_head_evaluation_v2.py': '359faccd0db284a37f031b001a0285d12114e526',
+ 'scripts/dev_native_head_partitions_v2.py': '5ea68957c4d91e29e35586abc3d89d228c3564af',
+ 'scripts/test_dev_native_head_evaluation_v2.py': '8cbe59cbdd690a9ae06c79aa9e63b1ba8d1fed0c',
+ 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs': '6409ca16625c5409632d7a907e7b52695d197152'}
+
+
 PQ_V3_PREVIOUS = {
     'commit': 'f75653064f39ad954fff69477589c82ded9c86db',
     'tree': '0480ff44b29cea352cc5c528435a3a62d224a89b',
@@ -1109,6 +1211,15 @@ def require_v26_source_base(previous,bridge_previous,bridge,git_bytes,fail_unles
     return {'commit':previous['commit'],'tree':previous['tree']}
 
 
+def require_v27_source_base(previous,bridge_previous,bridge,git_bytes,fail_unless):
+    """The historical document bridge is not the parent of the V27 checkpoint."""
+    historical=require_source_base_bridge(bridge_previous,bridge,git_bytes,fail_unless)
+    fail_unless(git_bytes('rev-parse',previous['commit']+'^{tree}').decode().strip()==previous['tree'],
+                'frozen previous source tree differs')
+    git_bytes('merge-base','--is-ancestor',historical['commit'],previous['commit'])
+    return {'commit':previous['commit'],'tree':previous['tree']}
+
+
 def require_pq_source_pins(mode, head):
     """Check the declared current-source pins against the exact Git publication.
 
@@ -1167,7 +1278,13 @@ def require_pq_source_pins(mode, head):
     marker_pattern=rb'(?:config/pon/pq-current-source-successor-v|docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V|scripts/ci/(?:check|test)_pq_current_source_successor_v)([0-9]+)\.(?:json|py)'
     for path in entries:
         marker=re.fullmatch(marker_pattern,path)
-        fail_unless(marker is None or int(marker[1])<=26,'unsupported future publication marker')
+        fail_unless(marker is None or int(marker[1])<=27,'unsupported future publication marker')
+    current_v27 = any(path.encode() in entries for path in PQ_V27_PATHS)
+    if current_v27:
+        fail_unless(all(path.encode() in entries for path in PQ_V27_PATHS),
+                    'incomplete explicit v27 publication paths')
+        fail_unless(all(path.encode() in entries for path in PQ_V26_PATHS),
+                    'v27 previous v26 publication paths absent')
     current_v26 = any(path.encode() in entries for path in PQ_V26_PATHS)
     if current_v26:
         fail_unless(all(path.encode() in entries for path in PQ_V26_PATHS),
@@ -1597,6 +1714,18 @@ def require_pq_source_pins(mode, head):
         prior=json.loads(old_v25_manifest_raw,object_pairs_hook=unique)
         prior_review=json.loads(old_v25_review_raw,object_pairs_hook=unique)
         version,successor_path,review_path='v26',PQ_V26_SUCCESSOR,PQ_V26_REVIEW
+    if current_v27:
+        fail_unless(regular_oid(PQ_V26_SUCCESSOR)==PQ_V27_PREVIOUS['manifest_blob'] and
+                    regular_oid(PQ_V26_REVIEW)==PQ_V27_PREVIOUS['review_blob'],
+                    'v27 frozen previous v26 manifest/review differs')
+        old_v26_manifest_raw=git_bytes('cat-file','blob',regular_oid(PQ_V26_SUCCESSOR))
+        old_v26_review_raw=git_bytes('cat-file','blob',regular_oid(PQ_V26_REVIEW))
+        fail_unless(hashlib.sha256(old_v26_manifest_raw).hexdigest()==PQ_V27_PREVIOUS['manifest_sha256'] and
+                    hashlib.sha256(old_v26_review_raw).hexdigest()==PQ_V27_PREVIOUS['review_sha256'],
+                    'v27 frozen previous v26 raw identity differs')
+        prior=json.loads(old_v26_manifest_raw,object_pairs_hook=unique)
+        prior_review=json.loads(old_v26_review_raw,object_pairs_hook=unique)
+        version,successor_path,review_path='v27',PQ_V27_SUCCESSOR,PQ_V27_REVIEW
     if current_v3 or regular_oid(PQ_CORPUS) == PQ_PREDECESSOR or PQ_SUCCESSOR.encode() in entries:
         successor = read_json(successor_path)
         fail_unless(successor.get('schema') == 'trnm-pq-current-source-successor-'+version and
@@ -1617,9 +1746,9 @@ def require_pq_source_pins(mode, head):
         fail_unless(type(changes) is dict and type(new) is dict and type(rows) is dict and
                     set(changes) <= set(pins) and not set(new) & set(pins) and
                     set(rows) == set(changes) | set(new), 'invalid successor coverage')
-        if current_v26 or current_v25 or current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11 or current_v10:
+        if current_v27 or current_v26 or current_v25 or current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11 or current_v10:
             current = next(version for version, selected in (
-                (26, current_v26), (25, current_v25), (24, current_v24), (23, current_v23), (22, current_v22), (21, current_v21), (20, current_v20), (19, current_v19), (18, current_v18), (17, current_v17), (16, current_v16), (15, current_v15), (14, current_v14),
+                (27, current_v27), (26, current_v26), (25, current_v25), (24, current_v24), (23, current_v23), (22, current_v22), (21, current_v21), (20, current_v20), (19, current_v19), (18, current_v18), (17, current_v17), (16, current_v16), (15, current_v15), (14, current_v14),
                 (13, current_v13), (12, current_v12), (11, current_v11), (10, current_v10))
                 if selected)
             prior_identity,exact_count,exact_paths,exact_donors = {
@@ -1640,6 +1769,7 @@ def require_pq_source_pins(mode, head):
                 24:(PQ_V24_PREVIOUS,PQ_V24_ENTRY_COUNT,PQ_V24_DELTA_PATHS,PQ_V24_EXACT_SOURCE_BLOBS),
                 25:(PQ_V25_PREVIOUS,PQ_V25_ENTRY_COUNT,PQ_V25_DELTA_PATHS,PQ_V25_EXACT_SOURCE_BLOBS),
                 26:(PQ_V26_PREVIOUS,PQ_V26_ENTRY_COUNT,PQ_V26_DELTA_PATHS,PQ_V26_EXACT_SOURCE_BLOBS),
+                27:(PQ_V27_PREVIOUS,PQ_V27_ENTRY_COUNT,PQ_V27_DELTA_PATHS,PQ_V27_EXACT_SOURCE_BLOBS),
             }[current]
             extra_fields={'previous_v'+str(current-1)}
             if current == 20:
@@ -1658,7 +1788,7 @@ def require_pq_source_pins(mode, head):
                          5:PQ_V6_PREVIOUS,6:PQ_V7_PREVIOUS,7:PQ_V8_PREVIOUS,
                          8:PQ_V9_PREVIOUS,9:PQ_V10_PREVIOUS,10:PQ_V11_PREVIOUS,
                          11:PQ_V12_PREVIOUS,12:PQ_V13_PREVIOUS,13:PQ_V14_PREVIOUS,
-                         14:PQ_V15_PREVIOUS,15:PQ_V16_PREVIOUS,16:PQ_V17_PREVIOUS,17:PQ_V18_PREVIOUS,18:PQ_V19_PREVIOUS,19:PQ_V20_PREVIOUS,20:PQ_V21_PREVIOUS,21:PQ_V22_PREVIOUS,22:PQ_V23_PREVIOUS,23:PQ_V24_PREVIOUS,24:PQ_V25_PREVIOUS,25:PQ_V26_PREVIOUS}
+                         14:PQ_V15_PREVIOUS,15:PQ_V16_PREVIOUS,16:PQ_V17_PREVIOUS,17:PQ_V18_PREVIOUS,18:PQ_V19_PREVIOUS,19:PQ_V20_PREVIOUS,20:PQ_V21_PREVIOUS,21:PQ_V22_PREVIOUS,22:PQ_V23_PREVIOUS,23:PQ_V24_PREVIOUS,24:PQ_V25_PREVIOUS,25:PQ_V26_PREVIOUS,26:PQ_V27_PREVIOUS}
             fail_unless(all(successor.get('previous_v'+str(v))==envelopes[v]
                             for v in range(2,current)),
                         version+' previous frozen envelope identity differs')
@@ -1743,6 +1873,16 @@ def require_pq_source_pins(mode, head):
                             'v26 frozen historical source base bridge differs')
                 fail_unless(not exact_paths & set(PQ_V20_SOURCE_BASE_BRIDGE['added_paths']),
                             'v26 source delta cannot rewrite the frozen document bridge')
+            if current == 27:
+                fail_unless(set(new_map)==set(old_map)|PQ_V27_ADDED_SOURCE_PATHS,
+                            'v27 exact newly reviewed source coverage differs')
+                fail_unless(set(exact_donors)==exact_paths-PQ_V27_CYCLIC_SOURCE_PATHS,
+                            'v27 complete non-cyclic donor roster differs')
+                fail_unless(successor.get('source_base_bridge')==prior.get('source_base_bridge')
+                            ==PQ_V20_SOURCE_BASE_BRIDGE,
+                            'v27 frozen historical source base bridge differs')
+                fail_unless(not exact_paths & set(PQ_V20_SOURCE_BASE_BRIDGE['added_paths']),
+                            'v27 source delta cannot rewrite the frozen document bridge')
             fail_unless(hashlib.sha256(canonical_json(delta)).hexdigest()==successor.get('current_delta_sha256'),
                         version+' exact current delta identities differ')
             fail_unless(not any(p.startswith(('formal/','qualification/','evidence/')) for p in delta),
@@ -1759,7 +1899,7 @@ def require_pq_source_pins(mode, head):
                         all(v is False for v in successor['qualification'].values()),
                         version+' qualification promotion refused')
             require_review_receipts(ledger,prior_review,delta,fail_unless)
-            if current_v26 or current_v25 or current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11:
+            if current_v27 or current_v26 or current_v25 or current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11:
                 executed='scripts/ci/project_boundary.py'
                 raw_executed=(ROOT/executed).read_bytes()
                 executed_oid=hashlib.sha1(b'blob '+str(len(raw_executed)).encode()+b'\0'+raw_executed).hexdigest()
@@ -1794,6 +1934,9 @@ def require_pq_source_pins(mode, head):
                         prior_identity,PQ_V20_PREVIOUS,PQ_V20_SOURCE_BASE_BRIDGE,git_bytes,fail_unless)
                 elif current == 26:
                     checkpoint_previous=require_v26_source_base(
+                        prior_identity,PQ_V20_PREVIOUS,PQ_V20_SOURCE_BASE_BRIDGE,git_bytes,fail_unless)
+                elif current == 27:
+                    checkpoint_previous=require_v27_source_base(
                         prior_identity,PQ_V20_PREVIOUS,PQ_V20_SOURCE_BASE_BRIDGE,git_bytes,fail_unless)
                 require_source_checkpoint(mode,head,successor,ledger,git_bytes,regular_oid,fail_unless,
                                           checkpoint_previous,exact_paths,{successor_path,review_path})

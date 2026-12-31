@@ -1,0 +1,26 @@
+test_actual_noupdate_retains_parent_for_later_use (__main__.ActualPartitionV2NativeTests.test_actual_noupdate_retains_parent_for_later_use) ... skipped 'actual owned collector requires the original Linux host'
+test_actual_retained_training_and_calibration_tampering_refuses (__main__.ActualPartitionV2NativeTests.test_actual_retained_training_and_calibration_tampering_refuses) ... skipped 'actual owned collector requires the original Linux host'
+test_actual_three_cold_arms_and_complete_partition_readback (__main__.ActualPartitionV2NativeTests.test_actual_three_cold_arms_and_complete_partition_readback) ... skipped 'actual owned collector requires the original Linux host'
+test_actual_child_replacement_during_descriptor_read_refuses (__main__.RestoredPartitionV2Tests.test_actual_child_replacement_during_descriptor_read_refuses) ... ok
+test_actual_execute_entry_rejects_overlap_before_any_child (__main__.RestoredPartitionV2Tests.test_actual_execute_entry_rejects_overlap_before_any_child) ... ok
+test_actual_inplace_write_during_descriptor_read_refuses (__main__.RestoredPartitionV2Tests.test_actual_inplace_write_during_descriptor_read_refuses) ... ok
+test_actual_review_entry_checks_training_body_before_archive_claims (__main__.RestoredPartitionV2Tests.test_actual_review_entry_checks_training_body_before_archive_claims) ... ok
+test_all_cross_role_identities_refuse_with_distinct_task_names (__main__.RestoredPartitionV2Tests.test_all_cross_role_identities_refuse_with_distinct_task_names) ... ok
+test_body_digest_size_rows_and_global_bounds_refuse (__main__.RestoredPartitionV2Tests.test_body_digest_size_rows_and_global_bounds_refuse) ... ok
+test_complete_five_role_snapshot_keeps_private_original_bytes (__main__.RestoredPartitionV2Tests.test_complete_five_role_snapshot_keeps_private_original_bytes) ... ok
+test_direct_directory_symlink_and_relative_path_refuse (__main__.RestoredPartitionV2Tests.test_direct_directory_symlink_and_relative_path_refuse) ... ok
+test_empty_calibration_still_checks_digest_bytes_and_rows (__main__.RestoredPartitionV2Tests.test_empty_calibration_still_checks_digest_bytes_and_rows) ... ok
+test_full_training_and_calibration_numeric_rows_are_validated (__main__.RestoredPartitionV2Tests.test_full_training_and_calibration_numeric_rows_are_validated) ... ok
+test_independent_admission_pin_and_exact_roster_are_required (__main__.RestoredPartitionV2Tests.test_independent_admission_pin_and_exact_roster_are_required) ... ok
+test_jsonl_newline_empty_line_long_line_and_duplicate_keys_refuse (__main__.RestoredPartitionV2Tests.test_jsonl_newline_empty_line_long_line_and_duplicate_keys_refuse) ... ok
+test_manifest_returned_to_caller_is_not_live_snapshot_storage (__main__.RestoredPartitionV2Tests.test_manifest_returned_to_caller_is_not_live_snapshot_storage) ... ok
+test_nonempty_calibration_is_verified_but_not_evaluated (__main__.RestoredPartitionV2Tests.test_nonempty_calibration_is_verified_but_not_evaluated) ... ok
+test_parent_candidate_replay_uses_same_verified_evaluation_inputs (__main__.RestoredPartitionV2Tests.test_parent_candidate_replay_uses_same_verified_evaluation_inputs) ... ok
+test_same_role_provenance_and_feature_reuse_is_allowed (__main__.RestoredPartitionV2Tests.test_same_role_provenance_and_feature_reuse_is_allowed) ... ok
+test_symlink_and_hardlinked_partition_files_refuse (__main__.RestoredPartitionV2Tests.test_symlink_and_hardlinked_partition_files_refuse) ... ok
+test_task_reuse_within_and_across_roles_refuses (__main__.RestoredPartitionV2Tests.test_task_reuse_within_and_across_roles_refuses) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.100s
+
+OK (skipped=3)
