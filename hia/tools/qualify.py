@@ -943,6 +943,8 @@ def main():
         suite = route_oracle(suite, ROOT)
         from hia.tools.node_history_persistent_current_route_v2 import route as route_persistent_writer
         suite = route_persistent_writer(suite, ROOT)
+        from hia.tools.node_history_binding_current_route_v3 import route as route_current_reader
+        suite = route_current_reader(suite, ROOT)
         suite, selected_partition = select_suite(suite, args.shard, plan)
         if args.shard == "general-worker":
             from hia.tools.worker_suite import run_parallel_suite

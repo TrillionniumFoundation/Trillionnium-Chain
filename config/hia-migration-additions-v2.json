@@ -114,7 +114,13 @@
       "hia/tests/test_node_history_binding_current_scope_v2.py",
       "hia/tests/test_node_history_native_delta_row_current_v2.py",
       "hia/tools/node_history_binding_current_route_v2.py",
-      "hia/qualification/m15-public-binding-current-serde157-dot/observation.json"
+      "hia/qualification/m15-public-binding-current-serde157-dot/observation.json",
+      "hia/tests/node_history_binding_current_scope_v3.py",
+      "hia/tests/test_node_history_native_delta_row_current_v3.py",
+      "hia/tests/test_node_history_binding_current_scope_v3.py",
+      "hia/tests/test_node_history_delta_row_current_scope_v3.py",
+      "hia/tests/test_node_history_binding_current_route_v3.py",
+      "hia/tools/node_history_binding_current_route_v3.py"
     ],
     "node/persistent-state-merge-head": [
       "hia/tests/node_history_persistent_current_scope_v2.py",

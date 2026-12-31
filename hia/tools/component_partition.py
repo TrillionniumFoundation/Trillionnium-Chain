@@ -421,6 +421,10 @@ def group_for(identifier, plan=LEGACY_PLAN):
     prior = persistent_identity(identifier)
     if prior is not None:
         return group_for(prior, plan)
+    from hia.tools.node_history_binding_current_route_v3 import historical_partition_identity as reader_identity
+    prior = reader_identity(identifier)
+    if prior is not None:
+        return group_for(prior, plan)
     if identifier.startswith("hia.tests.m05_local_pool_policy_current_v2."):
         # Keep the exact successor in the old M05 policy's partition only.
         # The discovered/executed test identity itself remains current.

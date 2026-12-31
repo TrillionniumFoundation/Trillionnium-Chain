@@ -1,3 +1,16 @@
+## 2026-12-31 — Current Node delta-row WAL qualification
+
+The complete V3 current reader gate now passes with the retained V2 native
+method and compiler bodies unchanged. Direct and Selfhost each execute
+66 atomic framing/shape controls and 21 real WAL snapshot/progress cases,
+including the 131,072 retained-row frontier. NULL/empty BLOB separation and
+durable DB/WAL byte preservation pass. The combined run passes 33 tests.
+Formal discovery selects the complete current suite in the original reader
+partition and retains the unchanged binding authority. See the
+[current Node row evidence](../../hia/qualification/current-node-row-20261231-5708/README.md).
+
+Full Node owner and reorganization lifecycle qualification remain open.
+
 ## 2026-12-31 — Native M05 typed metadata decisions
 
 The immutable-observation HIA component now evaluates the original typed
