@@ -17159,3 +17159,120 @@ Established-library functional and interoperability checks keep their bounded
 scope. No cryptanalytic research or attack-cost claim is added. Work continues
 through new derivations, actual experiments and original-owner integration;
 experiment duration and scheduled task count are not completion evidence.
+
+## 2026-12-30: C27 source union, bounded reads and original-owner integration
+
+The current publication predecessor is C26
+`8ec1f0edb1258f0a66386e58aba0ddc1a3df585c`. The separate native engineering
+line ending at `b74784fbf0861b44cf935c9588f5de92aaa5de8d` shares ancestor
+`0b7b9d045542d104f83cbe05db9a0fbc49696448` with that publication. Its source
+improvements are integrated into the current C26 tree; its earlier publication
+guard, metadata, plan and source inventory do not replace the current ones.
+The reviewed native union retains current bounded metadata, result-history,
+task-delivery and delegation modules while adding exact completion binding,
+inline header projections, streaming snapshot comparison and cached read
+statements. The two overlapping module declarations were merged explicitly.
+
+### Bounded original-evidence reads
+
+The new [PNRL1 V2 reader](specs/pon/PNRL1_BOUNDED_READER_V2.md) gives the frozen
+historical business validator an explicit, independently instantiated reader
+boundary. It checks the actual opened regular file, rejects link and identity
+changes, uses bounded reads and applies the resource limit to both the ledger
+and its run metadata. The historical module bytes and old entry point remain
+the historical version. Twenty new file-boundary controls pass. The same 27
+historical business tests pass against both the original implementation and
+the new adapter on Linux and macOS. These are input-integrity and resource
+controls, not new numerical PoN parameters or discharged consensus obligations.
+
+### State and activation costs: precise local improvements
+
+The canonical snapshot reader still fetches the SQLite value, decodes the
+whole State and serializes that decoded State using the same compact JSON
+serializer. Its comparison writer holds only a borrowed suffix of the input
+bytes. After each emitted fragment, that suffix is the unmatched remainder
+if every earlier fragment matched, or a permanent mismatch otherwise. Thus,
+after successful complete serialization, an empty remaining suffix is
+equivalent to exact equality with the old materialized encoding. The writer
+always accepts the full fragment and serialization continues after mismatch;
+a later serialization error keeps its original priority. SQL conversion,
+JSON parsing and local-integrity errors stay at their existing boundaries.
+
+For encoded length B, the comparison writer adds constant storage and avoids
+the old second B-byte encoding buffer, apart from serializer-owned scratch
+space and recursion. The SQLite bytes and decoded State still occupy memory.
+It does not make full-state validation sublinear, bound growing history,
+or establish an activation-time upper bound. Fixed-width header projections
+similarly replace per-field owned vectors with inline 32/64-byte arrays while
+retaining the original SQL conversion and subsequent width-error ordering.
+
+Cell-cache reads cache only the two prepared SQL statements. Every read binds
+the requested key, owns the returned row, releases its cursor and executes the
+existing length, manifest and content-integrity checks. A prior hit or miss
+does not become a cached validation result. External writes, corrupted rows,
+read-only behavior and recovery after invalid rows remain explicit controls.
+
+Earlier ABBA observations remain historical evidence with their signed
+results: 4 MiB chunks reduced repeated manifest-lookup time substantially;
+16 KiB chunks did not show a consistent improvement, and initialization-inclusive
+paths could be slower. Small snapshot serialization observations do not
+establish end-to-end throughput. C27 native checks must use the combined
+source bytes, its locked dependency graph and retained functional tests.
+The 1,674-path build-tree comparison records that union before execution;
+it does not relabel an overlay as an already committed source identity.
+
+### Original-owner consumer integration
+
+The adjacent Hepta integration is an opt-in native packet provider. Its
+intended boundary persists the exact public packet in the same Begin
+transaction as the original authorization decision, binds configuration to
+the provider effect scope, and reconciles the same bytes after an uncertain
+submit. A missing historical payload remains indeterminate. Successful
+`stored_exact` reconciliation describes packet custody; actual task
+consumption, physical metering and original settlement require their own
+owner evidence. A chain reorganization does not erase the local dispatch
+or revocation journal or authorize a replacement dispatch.
+
+This source union supplies Chain completion/readback and delegation components;
+the separately changed Hepta process boundary needs its own compile, migration,
+deadline/cancellation and real CLI interoperability results. Development-store
+interoperability cannot establish independent multi-operator custody or a
+funded production consumer loop.
+
+### Scientific work and cloud recovery
+
+The completed R2 observations above remain the measured cross-category result.
+R3 has a completed audit; R4 external evaluation and the submitted R5 CPU600
+request require original-request recovery before a scientific outcome can be
+reported. The current read-only cloud inspector assumes a legacy private-stage
+protocol; CPU600 jobs expose a concrete protocol-dispatch mismatch. That
+inspection defect is being repaired without changing existing job identity,
+receipt, authorization or effects requirements. Unknown jobs are not replaced
+with a second request. A collected R5 artifact must pass its frozen protocol
+and holdout audit before entering the model-benefit assessment.
+
+The next mathematical target for the constrained readout is a feasible
+fixed-output empirical comparison under its stated optimization assumptions.
+It does not imply a population, new-source or closed-loop benefit theorem.
+Every category-level regression remains in the evaluation and failure record.
+
+### C27 publication boundary and open system gates
+
+C27 keeps the original 50 historical manifest/review documents byte-for-byte,
+adds the exact V27 manifest and review as a separate metadata child, and binds
+the source checkpoint directly to C26. The source roster has 23 paths, with
+14 first-reviewed paths and 832 cumulative reviewed entries. The distributed
+inventory adds the seven new Rust paths and the future V27 manifest pathname;
+no placeholder manifest is accepted. The existing hooks, source-integrity
+negative checks, complete metadata-child checks and normal fast-forward
+publication remain required.
+
+The six system-level gates stay open until their actual evidence is present:
+the PoN parameter/obligation set; stable gains across sources and categories;
+independent operator custody, discovery and on-demand loading; state-growth
+verification and activation cost; real authorized consumption, revocation,
+metering and settlement; and whole-chain post-quantum migration qualification.
+This work advances defensive implementation, functional equivalence and
+established-library interoperability. It supplies no new cryptanalytic or
+algorithm-independent attack-cost result, and every migration qualification
+and activation flag remains false.

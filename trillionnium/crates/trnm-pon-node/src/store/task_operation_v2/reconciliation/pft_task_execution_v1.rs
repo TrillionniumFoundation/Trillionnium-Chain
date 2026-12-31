@@ -411,6 +411,7 @@ fn observation_preimage(
 }
 
 mod bounded_metadata;
+mod completion_readback;
 mod result_history;
 mod task_delivery;
 

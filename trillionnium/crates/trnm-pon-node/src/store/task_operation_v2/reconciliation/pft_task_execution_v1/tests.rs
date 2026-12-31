@@ -1,6 +1,8 @@
 //! Authored local owner-composition tests. No external user, physical metering,
 //! independent-work claim, payment, or Cell/W1 computation proof is produced.
 #[cfg(unix)]
+mod result_completion;
+#[cfg(unix)]
 mod result_history;
 #[cfg(unix)]
 mod task_delivery;
