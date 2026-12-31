@@ -115,6 +115,18 @@ def file_bytes(path):
     signature=lambda s:(s.st_dev,s.st_ino,s.st_nlink,s.st_size,s.st_mode,s.st_mtime_ns,s.st_ctime_ns)
     assert signature(before)==signature(after) and len(raw)==before.st_size
     return raw,{**identity(raw),"mode":stat.S_IMODE(before.st_mode),"links":before.st_nlink}
+def git_context(env,root=ROOT):
+    root=Path(root);rows={}
+    for name,argv in {"head":["rev-parse","HEAD"],"stage":["ls-files","--stage","-z"],"flags":["ls-files","-v","-z"],"refs":["show-ref"]}.items():
+        p=subprocess.run(["git","--no-replace-objects",*argv],cwd=root,env=env,capture_output=True,check=True,timeout=60)
+        rows[name]=identity(p.stdout)
+    # Linked worktrees keep their index under the common repository's worktrees
+    # directory. Ask Git for the index selected by this exact cwd/environment.
+    p=subprocess.run(["git","--no-replace-objects","rev-parse","--path-format=absolute","--git-path","index"],
+                     cwd=root,env=env,capture_output=True,check=True,timeout=60)
+    index=Path(os.fsdecode(p.stdout.removesuffix(b"\n")))
+    rows["index"]=identity(file_bytes(index)[0]);return rows
+
 def source_snapshot():
     result={}
     for folder,dirs,names in os.walk(ROOT,followlinks=False):
@@ -435,12 +447,6 @@ def run(output,settings):
     output.mkdir(mode=0o700);commands=Commands(output);started=time.monotonic()
     report={"schema":"trnm.m14-confirmation-query-native.v2","status":"FAIL","commands":commands.rows,"modes":{},"production_activation":False,"whole_node_qualified":False}
     def save(): (output/"result.json").write_bytes(encoded(report))
-    def git_context(env):
-        rows={}
-        for name,argv in {"head":["rev-parse","HEAD"],"stage":["ls-files","--stage","-z"],"flags":["ls-files","-v","-z"],"refs":["show-ref"]}.items():
-            p=subprocess.run(["git","--no-replace-objects",*argv],cwd=ROOT,env=env,capture_output=True,check=True,timeout=60)
-            rows[name]=identity(p.stdout)
-        rows["index"]=identity((ROOT/".git/index").read_bytes());return rows
     try:
         before=source_snapshot();(output/"source-before.json").write_bytes(encoded(before))
         bound=publish.verify_existing();(output/"publication-before.json").write_bytes(encoded(bound))
