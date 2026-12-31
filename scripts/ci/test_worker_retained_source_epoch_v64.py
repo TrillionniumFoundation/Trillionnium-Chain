@@ -1,10 +1,13 @@
 """Source-only controls for the explicit retained Worker current epoch."""
 import copy
 from pathlib import Path
+import sys
 import unittest
-from hia.platform.worker_current_graph_v64 import retained_source_epoch as epoch
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from hia.platform.worker_current_graph_v64 import retained_source_epoch as epoch
 
 
 class RetainedCurrentSourceEpochControls(unittest.TestCase):
