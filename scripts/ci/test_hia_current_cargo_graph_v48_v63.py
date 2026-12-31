@@ -392,6 +392,8 @@ class ActualMetadata(unittest.TestCase):
         self.assertEqual(result["local_resolved_features"],
                          self.graph["current_graph_summaries"]["workspace_default"]["local_resolved_features"])
         self.assertFalse(result["native_feature_default_enabled"])
+        import hia_current_graph_compat_current_v48_v63 as compat
+        self.assertEqual(compat.metadata_profile(self.graph, result), compat.profile(self.graph))
 
     def test_an_extra_resolved_dispatch_feature_is_refused(self):
         changed = copy.deepcopy(self.metadata)

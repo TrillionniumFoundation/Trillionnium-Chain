@@ -17,8 +17,8 @@ import types
 CURRENT_INPUTS = "scripts/ci/hia_exact_ci_inputs_current_v48_v63.py"
 # Set only after the final V63 graph capture fields are installed.
 CURRENT_READER_IDENTITY = {
-    "bytes": 25438,
-    "sha256": "bf1dcb428f4e6ea1d1e9ce1dfe4c467ba8d8479c8b7a6fad1ffaa6d895da8e84"
+    "bytes": 25437,
+    "sha256": "6f1392f95e953d42177444a2ab0ee15fea825517e671220bcfff64c5f1914fc8"
 }
 PROFILES = {
     "trnm.generation-current-producer-graph.v48-v63": {
@@ -75,7 +75,7 @@ def metadata_profile(graph, observation):
             and observation["active_registry_packages"] == 157
             and observation.get("native_feature_default_enabled") is False
             and observation.get("packages") == 187
-            and observation.get("local_targets") == 480
+            and observation.get("local_targets") == 481
             and observation.get("normalized_graph", {}).get("sha256")
                 == graph["current_graph_summaries"]["workspace_default"]["sha256"]
             and observation.get("local_resolved_features")

@@ -177,13 +177,13 @@ class PairAndReader(unittest.TestCase):
 
     def test_metadata_domain_and_complete_normalized_identity_are_required(self):
         row = {"schema": METADATA_SCHEMA, "workspace_members": 30, "packages": 187,
-               "active_registry_packages": 157, "local_targets": 480, "native_feature_default_enabled": False,
+               "active_registry_packages": 157, "local_targets": 481, "native_feature_default_enabled": False,
                "normalized_graph": {"sha256": "a" * 64},
                "local_resolved_features": {"fixture": []}}
         self.assertEqual(compat.metadata_profile(self.graph, row), compat.profile(self.graph))
         for field, wrong in (
             ("schema", "trnm.generation-settlement-default-metadata.v42"), ("workspace_members", 29),
-            ("packages", 186), ("active_registry_packages", 162), ("local_targets", 479), ("native_feature_default_enabled", True),
+            ("packages", 186), ("active_registry_packages", 162), ("local_targets", 479), ("local_targets", 480), ("native_feature_default_enabled", True),
             ("normalized_graph", {"sha256": "b" * 64}), ("local_resolved_features", {"fixture": ["foreign"]}),
         ):
             with self.subTest(field=field), self.assertRaises(ValueError):
