@@ -1,9 +1,9 @@
 // Generated from the source-bound owned Worker group signal build.
 pub const ARCHIVE_BYTES: u64 = 9614;
 pub const ARCHIVE_SHA256: &str = "212824d7ccb44fff824d5a6c62d29e1a7bbf9fe1437baa658729157cc44e2337";
-pub const MANIFEST_BYTES: u64 = 17436;
+pub const MANIFEST_BYTES: u64 = 18284;
 pub const MANIFEST_SHA256: &str =
-    "1553f3dbe2add837c0b9a37f40ed2ac4788dad6ed70218e82b9d81f00927818d";
+    "e858c5a831396f41912ddcc81d71ae01209a0308f587f94c577df8a40f7968af";
 pub const HEX_BYTES: u64 = 19229;
 pub const HEX_SHA256: &str = "9b1ab5d01ac2fb2f88581243174b91801836e0209f8ece7e50a107f39434948e";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
