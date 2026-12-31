@@ -1,6 +1,6 @@
 // Generated only from actual pinned Selfhost emission.
-pub const MANIFEST_BYTES: usize = 329604;
-pub const MANIFEST_SHA256: &str = "2fb21a8197f4c11c2f08f00eda5581dc196fd10fa6a14e0f698a13642faabf40";
+pub const MANIFEST_BYTES: usize = 329605;
+pub const MANIFEST_SHA256: &str = "2272407704cf626be6f39ff060cbb1cde4870a02f165dd7c255c94427eb451c9";
 pub const ARCHIVE_BYTES: usize = 6338;
 pub const ARCHIVE_HEX_BYTES: usize = 12809;
 pub const ARCHIVE_SHA256: &str = "308b1836478004ab3f0c60b6c9f404b7b08052f20b609ebb5a0762aa9d971694";
@@ -11,11 +11,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     (".github/workflows/hia-worker-proc-identity-v1.yml", 3896, "b39eff1dbfbff69d2a31e89f867124fd0f9f1bb585e8bcf63e073eafeb9b2e21"),
     ("PROJECT_BOUNDARY.json", 2002, "3ba7894e49ab212718bcf4876affc0db931fa33a0d38d8ba0529c6b164a26ae9"),
     ("PROJECT_ID", 19, "67555b51a147a066d333e4290feac768b851affb9ba970973f1555061b8fc9c9"),
-    ("config/hia-migration-additions-v2.json", 408299, "c9dc6775f7e858074eddeda9469ad68c9d574857e24e6a826ff43260656d30f6"),
+    ("config/hia-migration-additions-v2.json", 410392, "63c988f558be66acd4f0e062d708936af1bd03f4706db35ac2ccbbdb2684c145"),
     ("config/pon/hia-current-cargo-graph-v61.json", 497258, "4c47f739a785aa958b0712474666390217b2675ead29ff06d0d5a1db5a4883d5"),
-    ("config/pon/pq-cross-branch-corpus-v1.json", 996523, "d82f5eda5c40392ad4c89abc7c3dcd9fd54f30c78993665392bbffaa787948a9"),
+    ("config/pon/pq-cross-branch-corpus-v1.json", 1003833, "1e3af198c4528f6eba20c80a64c70bde0b3f84c517a3f664c67f65562aa894f9"),
     ("config/portability-inventory-v1.json", 32224, "c26906589c569bcacb0c1a64c94d2a42bb069e2fc65296bf69c0dcacaf1238bb"),
-    ("docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md", 1999620, "31b181a86952331c996bf1709c30169c8932ef1a0a6f325916c5b4505c481a81"),
+    ("docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md", 2002924, "2e87c6dffefbb0e660a5e4193ba8e027025d6952d722288740ea1d20b1e9dc8e"),
     ("hia/components.json", 1101573, "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"),
     ("hia/platform/auth_delta_candidate/bind_prepared_node.py", 5516, "28451b4a0d08e2d33758b22a984f5c2f3df9827ce12ac2eebe666a082f68926a"),
     ("hia/platform/auth_delta_candidate/build.py", 7618, "1bc70acb8614ea9c73c6ede177d857951edc6c220651f015e07c63fa68f9609d"),

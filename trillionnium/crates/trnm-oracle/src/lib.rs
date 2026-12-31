@@ -39,6 +39,19 @@ mod deviation_hia;
 #[cfg(oracle_deviation_hia)]
 use deviation_hia::{deviation_bps, deviation_reaches_boundary};
 
+#[cfg(all(
+    feature = "oracle-observed-outcome-candidate",
+    not(oracle_observed_outcome_hia)
+))]
+compile_error!("oracle-observed-outcome-candidate requires the validated native build profile");
+#[cfg(all(
+    oracle_observed_outcome_hia,
+    not(feature = "oracle-observed-outcome-candidate")
+))]
+compile_error!("oracle_observed_outcome_hia requires oracle-observed-outcome-candidate");
+#[cfg(oracle_observed_outcome_hia)]
+mod observed_outcome_hia;
+
 const MAX_DEVIATION_BPS_CAP: u32 = 10_000;
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -654,6 +667,7 @@ impl OracleValidationReport {
     }
 }
 
+#[cfg(not(oracle_observed_outcome_hia))]
 pub fn validate_snapshot_observed(
     policy: &OraclePolicy,
     snapshot: &OracleSnapshot,
@@ -705,6 +719,31 @@ pub fn validate_snapshot_observed(
         Err(OracleError::UpdateRateExceeded { .. }) => Some("rate".to_string()),
         Err(err) => Some(err.to_string()),
     };
+
+    OracleValidationReport {
+        ok: result.is_ok(),
+        now_ts_ms,
+        metrics: OracleValidationMetrics {
+            oracle_stale_reject_total: observation.stale_reject_total,
+            oracle_quorum_reject_total: observation.quorum_reject_total,
+            oracle_drift_reject_total: observation.drift_reject_total,
+            oracle_source_cardinality: canonical_source_cardinality(snapshot),
+            accepted_total: observation.accepted_total,
+            sample_count: 1,
+        },
+        observation,
+        error,
+    }
+}
+
+#[cfg(oracle_observed_outcome_hia)]
+pub fn validate_snapshot_observed(
+    policy: &OraclePolicy,
+    snapshot: &OracleSnapshot,
+    now_ts_ms: u64,
+) -> OracleValidationReport {
+    let result = policy.validate_snapshot(snapshot, now_ts_ms);
+    let (observation, error) = observed_outcome_hia::classify(&result);
 
     OracleValidationReport {
         ok: result.is_ok(),

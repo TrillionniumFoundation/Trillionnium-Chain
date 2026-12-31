@@ -11,8 +11,8 @@
   "collector_current_source_binding": {
     "collector": {
       "actual_emission_result": {
-        "bytes": 16350,
-        "sha256": "338816a3cc1e25ded6ff1f1674a0d63aa5c490d2aba2ac235ad8ffb9744ac41b"
+        "bytes": 16990,
+        "sha256": "ab1932bded136fbffc0a747ffe4e3f73d9a1db9bd32e24331a0d2910fd71ab90"
       },
       "archive": {
         "bytes": 11216,
@@ -39,8 +39,8 @@
     "historical_evidence_is_current_worker_qualification": false,
     "original_readers_and_producers_changed": false,
     "physical_current_source_map": {
-      "bytes": 305213,
-      "sha256": "78f44d92eefcf8ae90130b04fc37328ac24abb6deec1e4badaa4953074a5f5a2"
+      "bytes": 305214,
+      "sha256": "f650d83120a4a200d7f40b7d2d1dab10d224ea6818e8df32331eb90933748f95"
     },
     "publisher": {
       "bytes": 16076,
@@ -134,16 +134,16 @@
   "proc_children_current_source_binding": {
     "aarch64_execution_claimed": false,
     "actual_prior_view_manifest": {
-      "bytes": 324946,
-      "sha256": "4a31ea835a9f5e61e374749c8a33786277a3bd5f00aa4157607ac90976459a53"
+      "bytes": 324947,
+      "sha256": "03544cdb08c79aa79afbe88d3a67e17d1b6fcfa22e493bdd9ad30fbeb246008c"
     },
     "actual_prior_view_production_result": {
       "bytes": 17219,
-      "sha256": "1a27b008098bd2fc696447c2299a840dcb814f37ab39c79751054f81beec0d41"
+      "sha256": "ad1f4da2406a3d6f378367c4da034850077a6714f9539951bf2adb91f2685801"
     },
     "actual_prior_view_source_map": {
-      "bytes": 305213,
-      "sha256": "78f44d92eefcf8ae90130b04fc37328ac24abb6deec1e4badaa4953074a5f5a2"
+      "bytes": 305214,
+      "sha256": "f650d83120a4a200d7f40b7d2d1dab10d224ea6818e8df32331eb90933748f95"
     },
     "inverse_contract": {
       "bytes": 3919,
@@ -154,8 +154,8 @@
     "ordinary_worker_execution_claimed": false,
     "original_producer_guards_changed": false,
     "physical_current_source_map": {
-      "bytes": 305213,
-      "sha256": "05fa7a4dd78aa19eb8ed3020087f3170934f1b7a6016dd70977c20ebf521c020"
+      "bytes": 305214,
+      "sha256": "6772f21b84bd7c1f5a91bd747a692ccd4a556901029286380c1f7effc9b36b9a"
     },
     "predecessor_proc_source_binding": null,
     "publisher": {
@@ -266,24 +266,24 @@
       "sha256": "67555b51a147a066d333e4290feac768b851affb9ba970973f1555061b8fc9c9"
     },
     "config/hia-migration-additions-v2.json": {
-      "bytes": 408299,
-      "sha256": "c9dc6775f7e858074eddeda9469ad68c9d574857e24e6a826ff43260656d30f6"
+      "bytes": 410392,
+      "sha256": "63c988f558be66acd4f0e062d708936af1bd03f4706db35ac2ccbbdb2684c145"
     },
     "config/pon/hia-current-cargo-graph-v61.json": {
       "bytes": 497258,
       "sha256": "4c47f739a785aa958b0712474666390217b2675ead29ff06d0d5a1db5a4883d5"
     },
     "config/pon/pq-cross-branch-corpus-v1.json": {
-      "bytes": 996523,
-      "sha256": "d82f5eda5c40392ad4c89abc7c3dcd9fd54f30c78993665392bbffaa787948a9"
+      "bytes": 1003833,
+      "sha256": "1e3af198c4528f6eba20c80a64c70bde0b3f84c517a3f664c67f65562aa894f9"
     },
     "config/portability-inventory-v1.json": {
       "bytes": 32224,
       "sha256": "c26906589c569bcacb0c1a64c94d2a42bb069e2fc65296bf69c0dcacaf1238bb"
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-      "bytes": 1999620,
-      "sha256": "31b181a86952331c996bf1709c30169c8932ef1a0a6f325916c5b4505c481a81"
+      "bytes": 2002924,
+      "sha256": "2e87c6dffefbb0e660a5e4193ba8e027025d6952d722288740ea1d20b1e9dc8e"
     },
     "hia/components.json": {
       "bytes": 1101573,

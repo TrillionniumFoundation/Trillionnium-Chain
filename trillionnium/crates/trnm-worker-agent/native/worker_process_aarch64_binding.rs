@@ -2,8 +2,8 @@
 pub const TARGET: &str = "aarch64-unknown-linux-gnu";
 pub const PROFILE: &str = "aarch64-direct";
 pub const OBJECT_COUNT: usize = 8;
-pub const MANIFEST_BYTES: u64 = 156246;
-pub const MANIFEST_SHA256: &str = "1a6d71bd553f8096cdf83a2a3210549db36f97f0a13dbdb17b6a472034e35e35";
+pub const MANIFEST_BYTES: u64 = 157509;
+pub const MANIFEST_SHA256: &str = "aea4dcece1bc212a5924f7c0fc0f9d57522bfcb1f050c25e4a17843a444f9066";
 pub const HEX_BYTES: u64 = 122133;
 pub const HEX_SHA256: &str = "ebccb4d3c25315b022c80bfd1dff96432bb6e2aaba1e4fc18a6e8c700c903bc3";
 pub const ARCHIVE_BYTES: u64 = 61066;
@@ -11,16 +11,20 @@ pub const ARCHIVE_SHA256: &str = "376a059fa8fd95a8d98fa2b0153ffd230ebee45673c2a6
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     (".github/workflows/hia-worker-proc-children-v1.yml", 3896, 0o644, "319af7e7b74459c07f4a6f19364529f4cb63e496becef13060936d8ce006a826"),
     (".github/workflows/hia-worker-proc-identity-v1.yml", 3896, 0o644, "b39eff1dbfbff69d2a31e89f867124fd0f9f1bb585e8bcf63e073eafeb9b2e21"),
-    ("hia/components.json", 1101333, 0o644, "ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e"),
+    ("hia/components.json", 1101573, 0o644, "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"),
     ("hia/platform/bench/main_build.py", 21076, 0o644, "50aa213d6786909c544c0a0d8f24722422831d28bbf65b4a62acb7cd7b25d10e"),
     ("hia/platform/build.py", 11808, 0o644, "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129"),
+    ("hia/platform/confirmation_query_v1/query.hepta", 6517, 0o644, "88449ce9327e02f4da9fc6b288cf9e842398060980c35b1529d5ac5eab9dae3d"),
     ("hia/platform/elf_object_storage.py", 6237, 0o644, "7733dd43eb625a37b2d2f8d690637833f2808daf21a83bd9fcd746ccdf05b82f"),
     ("hia/platform/mempool_durable_batch_v1/build.py", 3225, 0o644, "a5f3ef46b1b60f07367717db57c115e5de9af1a12405b038f05e769e1074f99a"),
     ("hia/platform/mempool_durable_node_v1/publish.py", 15663, 0o644, "3dacd9699632ba2d34b6b20dab2be6f5d906a6a53d7909d2d18933e196c4c3fb"),
     ("hia/platform/mempool_terminal_gc_v1/original_oracle.py", 8929, 0o644, "21b1ba07ec831404990fb94e520d3fe4a0d41fe382c85fa62961dbab2e17621c"),
     ("hia/platform/mempool_terminal_gc_v1/static_build.py", 6560, 0o644, "8541779f5a047d210f4b15c6aae1d7a77a2805fbbb183ea5558bc7db0c60f107"),
     ("hia/platform/model_state_owner/authoring/structured_ssa.py", 12447, 0o644, "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"),
+    ("hia/platform/oracle_deviation_callable_v1/entry.hepta", 9808, 0o644, "bc190b3d2d18232acccf8942c04f48bf353ec6d1a6ffcc0b1c00bf2e413de2fd"),
     ("hia/platform/oracle_id_callable_v1/entry.hepta", 5880, 0o644, "1c9b97152b457b7dd7f16b7f800f41b508be72f26db7cd28431adc2723cbbd87"),
+    ("hia/platform/oracle_policy_callable_v1/entry.hepta", 2522, 0o644, "f98d02ae09f0600f663459d9032f5865270c7eb51b93b16c609c3bfc064db5c2"),
+    ("hia/platform/oracle_snapshot_guards_callable_v1/entry.hepta", 5290, 0o644, "e16873c6d385f675437a7d3c3952565943e6c5eaefecd0a75e85bd22189f190b"),
     ("hia/platform/worker_clock/authoring/generate_emitter.py", 3923, 0o644, "f66d61cf17c73c50e9139d90dc13ffebf76b9d0ec5f2a6619087e7e6813f6c50"),
     ("hia/platform/worker_clock/build.py", 8110, 0o644, "a76dbc2903980c55cc34efef8354456885e1f9b93465a958e86455db103aae91"),
     ("hia/platform/worker_clock/elf_profile.py", 11468, 0o644, "f76c4a728af4c4c7157694053b07af938dcc73c874b8ba68b5843c9b533bc8b1"),
@@ -189,18 +193,20 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ("hia/platform/worker_profiles_successor_v6/record_capacity_producer.py", 5728, 0o644, "e4afb15dbd5376f6252163386e2544c695f528dc3d8b6fef21464cfd7a1d9a05"),
     ("hia/platform/worker_profiles_successor_v6/shell_producer.py", 5687, 0o644, "423c8527ced39547fa01f4b14f058131c15d8891f49012c40c13e98ac3ee9b78"),
     ("hia/platform/worker_profiles_successor_v6/task_lock.py", 13034, 0o644, "83936ea69d48ce6a386344c934f7fc9f9ff4f3d917963ab15575c19fae4dafc3"),
-    ("hia/platform/worker_registry_current_v1/CONTRACT.md", 4247, 0o644, "3bd29b61003ca08dc79858e83ffd9cea8eae30d3288a9958427ad1ce5cc6c7a7"),
+    ("hia/platform/worker_registry_current_v1/CONTRACT.md", 5430, 0o644, "63156671504b56c4ee0a3ce7d99b9970ba721e265a277cb3d4612a106668c5b2"),
     ("hia/platform/worker_registry_current_v1/arm_collector.py", 41582, 0o644, "59b2a84837cc98a99fc1928b0b5986871683fdf7849abb9450796457c8ae2ce6"),
     ("hia/platform/worker_registry_current_v1/arm_decisions.py", 17737, 0o644, "6f2599ba5afa5aaec2108adc3a40affc59cd3e68cac92fa7c925d937754b050a"),
     ("hia/platform/worker_registry_current_v1/arm_history.py", 7776, 0o644, "3f86e786f60d946b8a7437cd14dab92867a5d97c0e3ff3c832eaf54dcbadfde5"),
     ("hia/platform/worker_registry_current_v1/collector.py", 16080, 0o644, "7a0f922e092eed9931feb001e343625202334cdbb4a369703da9fab6739040b7"),
     ("hia/platform/worker_registry_current_v1/derive.py", 3043, 0o644, "1a04cade5bfb960f8b1b048b534c5563d4eb3022d453342e88d307c89f9208a1"),
     ("hia/platform/worker_registry_current_v1/dual_arch.py", 18766, 0o644, "5c562e6cf499ffb5aa436cba5671771af4fecfb5ffaa392cfd5fe71d92174930"),
+    ("hia/platform/worker_registry_current_v1/source-transition-v2.json", 82170, 0o644, "a5cf3781e36643aeb97e007ebe5c4016fa93a34b3d68fb82ffab3b179587b18e"),
     ("hia/platform/worker_registry_current_v1/source-transition.json", 78309, 0o644, "5adddbab2f9a2453814cb495ed3ac67141339ab347daf2d2ae00c81ba52d4c28"),
-    ("hia/platform/worker_registry_current_v1/source_history.py", 15128, 0o644, "c84baa8fcb440695d955e433b501187549cda255b3e1b5c6292935546c7f0441"),
+    ("hia/platform/worker_registry_current_v1/source_history.py", 15447, 0o644, "a58e5ad8809fdc84b805b1be82536d088c89640cabfe7bb39f095025724eef3a"),
     ("hia/platform/worker_registry_current_v1/task-receipt-fixture-v1.json", 49696, 0o644, "5707d04951b6386ec92bee8ddf3f36898d7b2962d98c5e19644c8e236c115d39"),
+    ("hia/platform/worker_registry_current_v1/task-receipt-fixture-v2.json", 50479, 0o644, "0dc2b0e55c97e2e824355a5a4dccb1fe4900978b85a9978e343cd87c9c1ad07a"),
     ("hia/platform/worker_registry_current_v1/task.py", 3994, 0o644, "c0ba430c957e59ff733a6ea488962922f3cb4790e5c0d20f99330221f09628ee"),
-    ("hia/platform/worker_registry_current_v1/task_binding.py", 11469, 0o644, "dd363da6fd403d1c4adaba41e04ceb0b3ac6b5e5cd013dddce9e8b5a2cb8a240"),
+    ("hia/platform/worker_registry_current_v1/task_binding.py", 11469, 0o644, "5ad3668ee2fc2be482e0a878a4f9ecc4a76a0be60f8ce2cb7a2ce098fa533b09"),
     ("hia/platform/worker_registry_current_v1/task_static_build.py", 16509, 0o644, "4d9ba8a3829f06d1973bc39ebc84abd0139f55947f457c4bc5ecb22d9b696528"),
     ("hia/platform/worker_shell_leaf_aarch64_v1/elf_binding.py", 2628, 0o644, "122b5659fb2c29af7e73c75b5dc0ad8ef2c43daa2656a8c00201a1b2278f6e0a"),
     ("hia/platform/worker_shell_leaf_aarch64_v1/static_build.py", 10291, 0o644, "1f8d7f2e576ffb8f1dbd61e7475b56652efca433c7287872070c05d7a10c7779"),
@@ -252,7 +258,7 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ("hia/tests/test_worker_proc_identity_callable.py", 13978, 0o644, "232de4c06d0cfe486beac22225dc5ecd9d52f6e41f94cfb0a6714493b3485c86"),
     ("hia/tests/test_worker_proc_identity_consumer.py", 10739, 0o644, "71d5afe18bcb75066f30983b6162bc194a9df3128876cc86cf223241498d49c8"),
     ("hia/tests/test_worker_proc_source_publication.py", 7037, 0o644, "25a9382a6c7656dbb9aa5272b78279fbbe185c704961fd01a2958dc413f33456"),
-    ("hia/tests/test_worker_registry_current_source_history.py", 20906, 0o644, "f7a9a8e04715a1fc6b239bebc56462f5daf2eb8a11a34fb0e252f6a3e4d6340c"),
+    ("hia/tests/test_worker_registry_current_source_history.py", 22417, 0o644, "d40c1e1b7bea29b3a37a6235a5aac5b26f56e7679ac13bce4fb0c2b004930105"),
     ("hia/tests/worker_active_error_truncate_original.py", 11006, 0o644, "11ddfc5e5b6b9f7d69f68fffb841389db19093583cb2675f790461d73b71c193"),
     ("hia/tests/worker_active_retry_original.py", 13209, 0o644, "ae399563a29b82d5fe638279abd0adc1d0ef100d499e565f1174a44e2213aa89"),
     ("hia/tests/worker_audit_arm_source_view_v1.py", 6573, 0o644, "4e8759e3de00e75324de06939dfd282c1f48bf16b80cf0f0be1d6fb0eb52dc86"),
@@ -296,9 +302,9 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ("trillionnium/crates/trnm-worker-agent/build_worker_process_aarch64.rs", 6080, 0o644, "6538d420a44112516dd3a15c966cc87ce5172ff8d77a0a02ded10935f757db2a"),
     ("trillionnium/crates/trnm-worker-agent/build_worker_waitid.rs", 4693, 0o644, "716d654bf797d6455d66ab1e6e4bf3d1439156cb20d5a5e42dcc8508cab4549b"),
     ("trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.hex", 110060, 0o644, "02ce5c3e91128ef1fcc57471df47af38e2e8bfb70bf8f735032d2274b0ea69b6"),
-    ("trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest", 4176, 0o644, "423aefd613fd035221bd0748c037a7d7b45f3b6609c73a390d4dccb9001f300d"),
+    ("trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest", 4176, 0o644, "3bfa3e6da4fd2f3f572f123a8a52fb1120b1c1224b68d807ba337e897db6b0e6"),
     ("trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.hex", 43420, 0o644, "c3f803df05d5f9955edeb495416e6857e0e6f30c717897aeb189d81c6415784d"),
-    ("trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.manifest", 4057, 0o644, "fc66150d3a5f5d65ff63ccfa8294e75d2088fa9a8b5d7ecd7cf18083a654e256"),
+    ("trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.manifest", 4057, 0o644, "0b044f29d009b13d6c506394c9c326380521b1963955b1d01f7d6bdbbeb0bae1"),
     ("trillionnium/crates/trnm-worker-agent/src/command_runtime.rs", 303, 0o644, "a7f31b4301605795ebb1abb1f5ced23c057312066eff9eed3153bb8d489f30fe"),
     ("trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs", 36569, 0o644, "3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a"),
     ("trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia.rs", 2793, 0o644, "a962d6172eac5101e3c220fdf52f0c9d196d114f36e51483afccecf6808701e3"),

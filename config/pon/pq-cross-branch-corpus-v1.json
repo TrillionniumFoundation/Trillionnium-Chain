@@ -4454,6 +4454,110 @@
     "unchanged_pinned_blob_count": 3875,
     "whole_chain_native_qualification": false
   },
+  "current_source_transition_20261230_oracle_observed_v1": {
+    "added_pinned_blobs": {},
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      "config/hia-migration-additions-v2.json": {
+        "current": {
+          "bytes": 409801,
+          "git_blob": "4acb3e15502f6cc2b40b4c5933135cc8bd50ea11",
+          "sha256": "ee39fb258443e0af8a4c5c8e32e48664c6bc2a9a98a18674a890adf271f07c9a"
+        },
+        "previous": {
+          "bytes": 408299,
+          "git_blob": "ccbe3273c3dfc98b7028897ee6ba6e32cf5eb2f7",
+          "sha256": "c9dc6775f7e858074eddeda9469ad68c9d574857e24e6a826ff43260656d30f6"
+        }
+      },
+      "hia/components.json": {
+        "current": {
+          "bytes": 1101641,
+          "git_blob": "5983b03536c31dd317095c33903c2654e8c8d453",
+          "sha256": "855b64538907ec0eaea20d8edc5ac80b03956a1e5c65e3298d15f7a6cbfd6a35"
+        },
+        "previous": {
+          "bytes": 1101573,
+          "git_blob": "4fe454773746513a42fec7cebc1a6113b29d206e",
+          "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"
+        }
+      }
+    },
+    "exact_required_path_relocation": null,
+    "previous_corpus": {
+      "bytes": 996523,
+      "git_blob": "4d951d35db914200b504eb83339a1707854dbbc1",
+      "sha256": "d82f5eda5c40392ad4c89abc7c3dcd9fd54f30c78993665392bbffaa787948a9"
+    },
+    "previous_required_path_count": 3782,
+    "previous_source_commit": "10cb977cbe800b282ba304f63ddc96b3f181f2ba",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [],
+    "required_path_count": 3782,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "scope": "Two reviewed Oracle registry source bindings; no implementation or acceptance predicate changed",
+    "unchanged_pinned_blob_count": 3876,
+    "whole_chain_native_qualification": false
+  },
+  "current_source_transition_20261230_public577_worker_oracle_v1": {
+    "added_pinned_blobs": {},
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      ".github/workflows/pon-recent-batch-acceptance.yml": {
+        "current": {
+          "bytes": 41832,
+          "git_blob": "fb71d2a574da061a9ae1f7d1c22318fcb1a4b393",
+          "sha256": "c2431958be822f07ae10698ffd35eac8d8b1af6e2cede13f38ad5b17bcdfa869"
+        },
+        "previous": {
+          "bytes": 40796,
+          "git_blob": "537c425d27af4a597bf1b1603065aed3f1a54eb4",
+          "sha256": "794bbc51f70cb4d030a167b3bf5e7291303a723e15cbde44ea3c1cd245899885"
+        }
+      },
+      "config/hia-migration-additions-v2.json": {
+        "current": {
+          "bytes": 417124,
+          "git_blob": "e4919b1a0aa9027ac1a389455a8804421c685d75",
+          "sha256": "14115ed103c152bbf712ef5de691b0089bdf8ca6e3c4a413baa4c74e919711c0"
+        },
+        "previous": {
+          "bytes": 415622,
+          "git_blob": "be09b4fab2818c2a7656860890db5da3ce9c8bb9",
+          "sha256": "18c16fd6a07e431ebd730c8d2a35e5f9485b0343c9c094ffdc36d1317265b624"
+        }
+      },
+      "hia/components.json": {
+        "current": {
+          "bytes": 1101641,
+          "git_blob": "5983b03536c31dd317095c33903c2654e8c8d453",
+          "sha256": "855b64538907ec0eaea20d8edc5ac80b03956a1e5c65e3298d15f7a6cbfd6a35"
+        },
+        "previous": {
+          "bytes": 1101573,
+          "git_blob": "4fe454773746513a42fec7cebc1a6113b29d206e",
+          "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"
+        }
+      }
+    },
+    "exact_required_path_relocation": null,
+    "previous_corpus": {
+      "bytes": 1005661,
+      "git_blob": "29b0f1445c4833a204eca071d7cf082646547872",
+      "sha256": "02021f56894f3dfcfd5b48ca0df01b58deb15faf784726149f80824fac32b94a"
+    },
+    "previous_required_path_count": 3782,
+    "previous_source_commit": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [],
+    "required_path_count": 3782,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "scope": "Exact public577, Worker checkout workflow and Oracle composition; three source identity pins",
+    "unchanged_pinned_blob_count": 3875,
+    "whole_chain_native_qualification": false
+  },
   "current_source_transition_20261230_v29": {
     "added_pinned_blobs": {},
     "cryptographic_acceptance": false,
@@ -4824,6 +4928,39 @@
     "required_path_count": 3782,
     "schema": "trnm-pq-reviewed-current-source-transition-v3",
     "unchanged_pinned_blob_count": 3876,
+    "whole_chain_native_qualification": false
+  },
+  "current_source_transition_20261230_v33": {
+    "added_pinned_blobs": {},
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      ".github/workflows/pon-recent-batch-acceptance.yml": {
+        "current": {
+          "bytes": 41832,
+          "git_blob": "fb71d2a574da061a9ae1f7d1c22318fcb1a4b393",
+          "sha256": "c2431958be822f07ae10698ffd35eac8d8b1af6e2cede13f38ad5b17bcdfa869"
+        },
+        "previous": {
+          "bytes": 40796,
+          "git_blob": "537c425d27af4a597bf1b1603065aed3f1a54eb4",
+          "sha256": "794bbc51f70cb4d030a167b3bf5e7291303a723e15cbde44ea3c1cd245899885"
+        }
+      }
+    },
+    "exact_required_path_relocation": null,
+    "previous_corpus": {
+      "bytes": 996523,
+      "git_blob": "4d951d35db914200b504eb83339a1707854dbbc1",
+      "sha256": "d82f5eda5c40392ad4c89abc7c3dcd9fd54f30c78993665392bbffaa787948a9"
+    },
+    "previous_required_path_count": 3782,
+    "previous_source_commit": "2fc05c3a5dbb92d8bdf4b6739bf1f54a6e007040",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [],
+    "required_path_count": 3782,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "unchanged_pinned_blob_count": 3877,
     "whole_chain_native_qualification": false
   },
   "current_source_transition_20261231_v33": {
@@ -5259,7 +5396,7 @@
     ".github/workflows/pon-original-large-state-cpu.yml": "b304444ad20e6341fae8f977fac8536da78c7eca",
     ".github/workflows/pon-original-workspace-large-state-cpu.yml": "0ff33fe7cc4dff3c54de73531b997168843f664d",
     ".github/workflows/pon-pq-system-continuation.yml": "5f0d4fcd1139c4510ddc0ab98ec363c6b5b2f18c",
-    ".github/workflows/pon-recent-batch-acceptance.yml": "537c425d27af4a597bf1b1603065aed3f1a54eb4",
+    ".github/workflows/pon-recent-batch-acceptance.yml": "fb71d2a574da061a9ae1f7d1c22318fcb1a4b393",
     ".github/workflows/pon-throughput-evidence.yml": "a375e3bd79730b41f3d76930f84ae8cddc0ef1b1",
     ".github/workflows/pon-w1-qrom-closure.yml": "e7a8ac1d01ab7eed1d7f605080e42ff31482c1fc",
     ".github/workflows/pon-w1-qrom-implementation.yml": "eca8b1d4733f452a685894e8e942461f64f74a1e",
@@ -5272,7 +5409,7 @@
     ".github/workflows/worker-current-graph-v11.yml": "6a8a0bb8afafdbb2c259b9bdc55ce268687a84b7",
     ".github/workflows/worker-persisted-v9-qualification.yml": "ac2437befedc72a886e27971afb4e2934a8539bc",
     "config/consensus-mainline.json": "b193c404177350c5e1443104f02bb0ac114f6aeb",
-    "config/hia-migration-additions-v2.json": "be09b4fab2818c2a7656860890db5da3ce9c8bb9",
+    "config/hia-migration-additions-v2.json": "e4919b1a0aa9027ac1a389455a8804421c685d75",
     "config/pon/applicability-v1.json": "3a4eab9a7693c9e0553d7d43463772005ee061f3",
     "config/pon/binary-diverse60-training-v3.json": "4bad08228c9e85570a67a30f5a546b9cf418bd01",
     "config/pon/cpq1-content-commitments-v1.json": "d4a13b2a15338b3e7ab47bfa2565479c1a3bb969",
@@ -7570,7 +7707,7 @@
     "formal/throughput-v1/sqlite_syscall_profile.py": "cda6b0912fd7a20aac5f05b48efedfa2810d51e2",
     "formal/throughput-v1/test_execution_report.py": "19d0ff0825bc93b9e140cb3ee0e5d34894e126fc",
     "formal/throughput-v1/test_sqlite_syscall_profile.py": "738ea23ede28342432a0619f49bdb6e36fa36437",
-    "hia/components.json": "4fe454773746513a42fec7cebc1a6113b29d206e",
+    "hia/components.json": "5983b03536c31dd317095c33903c2654e8c8d453",
     "hia/platform/generation_recovery_digests_v47/README.md": "b20456bc9f03949aa2d0718cec51873a738e1910",
     "hia/platform/generation_recovery_digests_v47/build_static.py": "e46a271db4418263da9c803001cbfb330bf02a11",
     "hia/platform/generation_recovery_digests_v47/native-abi.json": "774e640db8a9e63d75d2a0fd89fd74ae3d26b2f7",

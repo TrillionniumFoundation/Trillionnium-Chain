@@ -23,8 +23,8 @@ MEMBER = "oracle_policy.o"
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 PINS = {
     SOURCE: "f98d02ae09f0600f663459d9032f5865270c7eb51b93b16c609c3bfc064db5c2",
-    "hia/components.json": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68",
-    "hia/platform/oracle_id_callable_v1/static_build.py": "cebe41b9e150ecc71a36646f535306b3e4c4aeea9ff0c70d605eb5eb5c557ef1",
+    "hia/components.json": "855b64538907ec0eaea20d8edc5ac80b03956a1e5c65e3298d15f7a6cbfd6a35",
+    "hia/platform/oracle_id_callable_v1/static_build.py": "33c57405d8071c8ae9c4ee7f0e2ee9632266a61983c0eb966522d61d1c582f4c",
     "hia/tools/toolchain.py": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63",
     "hia/toolchain.lock.json": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
     "hia/tests/rust_oracle_policy_callable.rs": "b897014e120c3233946be14ea54706259d0fc9528e9e35456d7817d163bd78bc",

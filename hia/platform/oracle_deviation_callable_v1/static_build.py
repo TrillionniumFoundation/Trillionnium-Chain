@@ -23,13 +23,13 @@ MEMBER = "oracle_deviation.o"
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 PINS = {
     SOURCE: "bc190b3d2d18232acccf8942c04f48bf353ec6d1a6ffcc0b1c00bf2e413de2fd",
-    "hia/components.json": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68",
-    "hia/platform/oracle_id_callable_v1/static_build.py": "cebe41b9e150ecc71a36646f535306b3e4c4aeea9ff0c70d605eb5eb5c557ef1",
+    "hia/components.json": "855b64538907ec0eaea20d8edc5ac80b03956a1e5c65e3298d15f7a6cbfd6a35",
+    "hia/platform/oracle_id_callable_v1/static_build.py": "33c57405d8071c8ae9c4ee7f0e2ee9632266a61983c0eb966522d61d1c582f4c",
     "hia/tools/toolchain.py": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63",
     "hia/toolchain.lock.json": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
     "hia/tests/rust_oracle_deviation_callable.rs": "e4a2108c4a341887b11dd28a2c012665b73b6f25b97e73d3cc17778a2bccb340",
-    "config/hia-migration-additions-v2.json": "c9dc6775f7e858074eddeda9469ad68c9d574857e24e6a826ff43260656d30f6",
-    "hia/tools/check_migration.py": "2750e76478594a00221af13ad72e17eab27ff73967e6eb393c1b03397b721629",
+    "config/hia-migration-additions-v2.json": "ee39fb258443e0af8a4c5c8e32e48664c6bc2a9a98a18674a890adf271f07c9a",
+    "hia/tools/check_migration.py": "3417c0d6249f7a63b9c63a2afdac9ea5bd37c16d8bf0920d2a32bc6ba737bf7a",
     "hia/tests/test_migration_external_oracle_deviation_witness_paths.py": "fa368b97b0be2c184259b0b913f8c5702bcd9e7cbb1075b983351ecdfb504548",
 }
 INCLUDES = []
