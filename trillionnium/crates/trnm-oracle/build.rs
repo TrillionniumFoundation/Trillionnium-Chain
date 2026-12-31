@@ -11,6 +11,9 @@ mod snapshot_build;
 const DEVIATION_PROFILE: &str = "TRNM_ORACLE_DEVIATION_PROFILE";
 #[cfg(all(unix, feature = "oracle-deviation-candidate"))]
 mod deviation_build;
+const OBSERVED_OUTCOME_PROFILE: &str = "TRNM_ORACLE_OBSERVED_OUTCOME_PROFILE";
+#[cfg(all(unix, feature = "oracle-observed-outcome-candidate"))]
+mod observed_outcome_build;
 
 fn main() {
     println!("cargo::rustc-check-cfg=cfg(oracle_id_hia)");
@@ -89,6 +92,26 @@ fn main() {
         deviation_build::configure();
         #[cfg(not(unix))]
         panic!("Oracle deviation requires Linux x86-64");
+    }
+    println!("cargo::rustc-check-cfg=cfg(oracle_observed_outcome_hia)");
+    println!("cargo::rerun-if-env-changed={OBSERVED_OUTCOME_PROFILE}");
+    let observed_outcome_profile = env::var_os(OBSERVED_OUTCOME_PROFILE);
+    #[cfg(not(feature = "oracle-observed-outcome-candidate"))]
+    assert!(
+        observed_outcome_profile.is_none(),
+        "{OBSERVED_OUTCOME_PROFILE} requires oracle-observed-outcome-candidate"
+    );
+    #[cfg(feature = "oracle-observed-outcome-candidate")]
+    {
+        assert_eq!(
+            observed_outcome_profile.as_deref(),
+            Some(std::ffi::OsStr::new("selfhost")),
+            "oracle-observed-outcome-candidate requires {OBSERVED_OUTCOME_PROFILE}=selfhost without fallback"
+        );
+        #[cfg(unix)]
+        observed_outcome_build::configure();
+        #[cfg(not(unix))]
+        panic!("Oracle observed outcome requires Linux x86-64");
     }
 }
 

@@ -1,0 +1,123 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_oracle_observed_outcome_callable_v1
+fn trnm_oracle_observed_outcome_v1(tag:u64,revision:u64,reserved0:u64,reserved1:u64) -> (u64) effects() entry(b0)
+block b0(tag:u64,revision:u64,reserved0:u64,reserved1:u64)
+  expected_revision:u64 = const() {"value":1}
+  revision_matches:bool = compare.eq(revision,expected_revision)
+  branch revision_matches check_reserved0(tag,reserved0,reserved1) abi_error()
+block check_reserved0(t0:u64,r0:u64,r1:u64)
+  reserved_zero0:u64 = const() {"value":0}
+  reserved0_matches:bool = compare.eq(r0,reserved_zero0)
+  branch reserved0_matches check_reserved1(t0,r1) abi_error()
+block check_reserved1(t1:u64,r2:u64)
+  reserved_zero1:u64 = const() {"value":0}
+  reserved1_matches:bool = compare.eq(r2,reserved_zero1)
+  branch reserved1_matches tag_0(t1) abi_error()
+block tag_0(t2:u64)
+  code_0:u64 = const() {"value":0}
+  matches_0:bool = compare.eq(t2,code_0)
+  branch matches_0 success() tag_1(t2)
+block tag_1(t3:u64)
+  code_1:u64 = const() {"value":1}
+  matches_1:bool = compare.eq(t3,code_1)
+  branch matches_1 quorum() tag_2(t3)
+block tag_2(t4:u64)
+  code_2:u64 = const() {"value":2}
+  matches_2:bool = compare.eq(t4,code_2)
+  branch matches_2 quorum() tag_3(t4)
+block tag_3(t5:u64)
+  code_3:u64 = const() {"value":3}
+  matches_3:bool = compare.eq(t5,code_3)
+  branch matches_3 quorum() tag_4(t5)
+block tag_4(t6:u64)
+  code_4:u64 = const() {"value":4}
+  matches_4:bool = compare.eq(t6,code_4)
+  branch matches_4 quorum() tag_5(t6)
+block tag_5(t7:u64)
+  code_5:u64 = const() {"value":5}
+  matches_5:bool = compare.eq(t7,code_5)
+  branch matches_5 stale() tag_6(t7)
+block tag_6(t8:u64)
+  code_6:u64 = const() {"value":6}
+  matches_6:bool = compare.eq(t8,code_6)
+  branch matches_6 stale() tag_7(t8)
+block tag_7(t9:u64)
+  code_7:u64 = const() {"value":7}
+  matches_7:bool = compare.eq(t9,code_7)
+  branch matches_7 quorum() tag_8(t9)
+block tag_8(t10:u64)
+  code_8:u64 = const() {"value":8}
+  matches_8:bool = compare.eq(t10,code_8)
+  branch matches_8 quorum() tag_9(t10)
+block tag_9(t11:u64)
+  code_9:u64 = const() {"value":9}
+  matches_9:bool = compare.eq(t11,code_9)
+  branch matches_9 quorum() tag_10(t11)
+block tag_10(t12:u64)
+  code_10:u64 = const() {"value":10}
+  matches_10:bool = compare.eq(t12,code_10)
+  branch matches_10 quorum() tag_11(t12)
+block tag_11(t13:u64)
+  code_11:u64 = const() {"value":11}
+  matches_11:bool = compare.eq(t13,code_11)
+  branch matches_11 verbatim_quorum() tag_12(t13)
+block tag_12(t14:u64)
+  code_12:u64 = const() {"value":12}
+  matches_12:bool = compare.eq(t14,code_12)
+  branch matches_12 quorum() tag_13(t14)
+block tag_13(t15:u64)
+  code_13:u64 = const() {"value":13}
+  matches_13:bool = compare.eq(t15,code_13)
+  branch matches_13 verbatim_unclassified() tag_14(t15)
+block tag_14(t16:u64)
+  code_14:u64 = const() {"value":14}
+  matches_14:bool = compare.eq(t16,code_14)
+  branch matches_14 quorum() tag_15(t16)
+block tag_15(t17:u64)
+  code_15:u64 = const() {"value":15}
+  matches_15:bool = compare.eq(t17,code_15)
+  branch matches_15 stale() tag_16(t17)
+block tag_16(t18:u64)
+  code_16:u64 = const() {"value":16}
+  matches_16:bool = compare.eq(t18,code_16)
+  branch matches_16 stale() tag_17(t18)
+block tag_17(t19:u64)
+  code_17:u64 = const() {"value":17}
+  matches_17:bool = compare.eq(t19,code_17)
+  branch matches_17 quorum() tag_18(t19)
+block tag_18(t20:u64)
+  code_18:u64 = const() {"value":18}
+  matches_18:bool = compare.eq(t20,code_18)
+  branch matches_18 drift() tag_19(t20)
+block tag_19(t21:u64)
+  code_19:u64 = const() {"value":19}
+  matches_19:bool = compare.eq(t21,code_19)
+  branch matches_19 quorum() tag_20(t21)
+block tag_20(t22:u64)
+  code_20:u64 = const() {"value":20}
+  matches_20:bool = compare.eq(t22,code_20)
+  branch matches_20 rate() abi_error()
+block success()
+  success_status:u64 = const() {"value":8}
+  ret(success_status)
+block quorum()
+  quorum_status:u64 = const() {"value":514}
+  ret(quorum_status)
+block stale()
+  stale_status:u64 = const() {"value":257}
+  ret(stale_status)
+block verbatim_quorum()
+  verbatim_quorum_status:u64 = const() {"value":1026}
+  ret(verbatim_quorum_status)
+block verbatim_unclassified()
+  verbatim_unclassified_status:u64 = const() {"value":1024}
+  ret(verbatim_unclassified_status)
+block drift()
+  drift_status:u64 = const() {"value":772}
+  ret(drift_status)
+block rate()
+  rate_status:u64 = const() {"value":1280}
+  ret(rate_status)
+block abi_error()
+  invalid_abi_status:u64 = const() {"value":100}
+  ret(invalid_abi_status)
+end
