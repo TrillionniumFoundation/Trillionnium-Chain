@@ -207,8 +207,8 @@
     "hia/platform/worker_current_graph_v64/contract.py": {
       "current_driver": "hia/platform/worker_current_graph_v64/contract.py",
       "current_identity": {
-        "bytes": 41491,
-        "sha256": "47b545495417c398a40b012901d9d7f1b3550ff034d5c5afd7f3f10fef37e0a8"
+        "bytes": 43144,
+        "sha256": "26a1a4184d981c7a53bf892c4d05a25732ba8e38816869c248ec375f2f9d0972"
       },
       "edits": [
         {
@@ -535,6 +535,51 @@
           "new": "\n\ndef bind_selected_worker(root, producer, producer_entries):\n    \"\"\"Keep the complete selected source and all original twenty artifact paths.\"\"\"\n    selected = selection.from_reference(producer)\n    expected = worker_lineage.worker_entries(producer_entries)\n    artifacts = set(transform.ARTIFACT_NAMES)\n    require(not artifacts & (set(expected) | set(selected)),\n            \"Selected Worker artifact collides with a real source\")\n    for name, raw in selected.items():\n        expected[name] = {\"mode\": \"100644\", \"blob\": worker_lineage.identity(raw)[\"git_blob\"]}\n    artifact_states = {}\n    for name in sorted(artifacts):\n        raw, artifact_states[name] = worker_lineage.read_exact(root, name, 0o644)\n        expected[name] = {\"mode\": \"100644\", \"blob\": worker_lineage.identity(raw)[\"git_blob\"]}\n    actual = worker_lineage.worker_entries(original.snapshot.tree_entries(root))\n    require(cargo_graph.same_json(actual, expected),\n            \"Complete actual candidate Worker/types/source/artifact Git map differs\")\n    states, sources = {}, {}\n    for name, row in expected.items():\n        raw, states[name] = worker_lineage.read_exact(root, name, int(row[\"mode\"], 8) & 0o777)\n        sources[name] = worker_lineage.identity(raw)\n        require(sources[name][\"git_blob\"] == row[\"blob\"],\n                \"Actual candidate Worker source differs from its Git blob: \" + name)\n        if name in selected:\n            require(raw == selected[name], \"Actual selected Worker bytes differ: \" + name)\n    for name, state in states.items():\n        require(worker_lineage.file_state((root / name).lstat()) == state,\n                \"Actual candidate Worker source interval changed: \" + name)\n    require(all(states[name] == state for name, state in artifact_states.items()),\n            \"Actual artifact interval changed\")\n    require(selection.inverse(selected)\n            == {name: read(producer, name) for name in selection.ORIGINALS},\n            \"Actual selected Worker inverse differs from its genuine producer\")\n    return {\"entry_count\": len(expected), \"sources\": sources,\n            \"selected_source_count\": len(selected), \"artifact_count\": len(artifacts),\n            \"complete_selected_inverse_verified\": True, \"source_interval_unchanged\": True,\n            \"native_execution_qualified\": False}\n\ndef selected_inverse(payload):\n    \"\"\"Recover the exact current seven preimages; keep historical proof separately.\"\"\"\n    return selection.inverse(payload)\n\n\ndef producer_for(root, current):",
           "occurrences": 1,
           "old": "\n\ndef producer_for(root, current):"
+        },
+        {
+          "new": "from . import current_lineage as worker_lineage, selection\nfrom . import retained_source_epoch as retained_epoch\n",
+          "occurrences": 1,
+          "old": "from . import current_lineage as worker_lineage, selection\n"
+        },
+        {
+          "new": " '.github/workflow-history/exact-source-v1/worker-current-graph-v11.yml',\n 'scripts/ci/test_worker_retained_source_epoch_v64.py')",
+          "occurrences": 1,
+          "old": " '.github/workflow-history/exact-source-v1/worker-current-graph-v11.yml')"
+        },
+        {
+          "new": "    \"generated-source-successor.json\", \"selected-source-relation.json.gz\",\n    \"retained_source_epoch.py\", \"retained-source-epoch-v1.json\")",
+          "occurrences": 1,
+          "old": "    \"generated-source-successor.json\", \"selected-source-relation.json.gz\")"
+        },
+        {
+          "new": "    names, catalogue = source_names(root, donor, historical)\n    epoch_proof = retained_epoch.admit(root, producer, donor, current, historical, admitted,\n        git=original.snapshot.git, cargo_identity=cargo_graph.source_identity,\n        same_json=cargo_graph.same_json, restored=restored)\n",
+          "occurrences": 1,
+          "old": "    names, catalogue = source_names(root, donor, historical)\n"
+        },
+        {
+          "new": "        if name in CARGO_DELTAS or name in retained_epoch.CARGO_FILES:\n",
+          "occurrences": 1,
+          "old": "        if name in CARGO_DELTAS:\n"
+        },
+        {
+          "new": "        elif name in retained_epoch.CHANGED_FILES:\n            require(observed == epoch_proof[\"current_sources\"][name]\n                    and expected == epoch_proof[\"historical_sources\"][name],\n                    \"Current retained source differs from its complete finite epoch: \" + name)\n        elif name != GRAPH:\n",
+          "occurrences": 1,
+          "old": "        elif name != GRAPH:\n"
+        },
+        {
+          "new": "    for name, wanted in epoch_proof[\"support_sources\"].items():\n        require(current[\"sources\"].get(name) == wanted,\n                \"Current support input differs from its actual captured HEAD: \" + name)\n        actual[name] = wanted\n        recovered[name] = identity(restored[name]) if name in restored else wanted\n    for name, wanted in source_proof[\"current_sources\"].items():\n",
+          "occurrences": 1,
+          "old": "    for name, wanted in source_proof[\"current_sources\"].items():\n"
+        },
+        {
+          "new": "            \"donor_source_catalogue\": catalogue, \"complete_worker_lineage\": source_proof,\n            \"current_retained_source_epoch\": epoch_proof,\n",
+          "occurrences": 1,
+          "old": "            \"donor_source_catalogue\": catalogue, \"complete_worker_lineage\": source_proof,\n"
+        },
+        {
+          "new": "              ('            \"donor_source_catalogue\": retained_inputs[\"donor_source_catalogue\"],',\n               '            \"donor_source_catalogue\": retained_inputs[\"donor_source_catalogue\"],\\n            \"current_retained_source_epoch\": retained_inputs[\"current_retained_source_epoch\"],'),\n              ('            \"current_bytes_are_inverse_projection\": False}',\n               '            \"current_bytes_are_inverse_projection\": False,\\n            \"current_retained_source_epoch\": inputs[\"current_retained_source_epoch\"]}'),\n              ('restored = transform.inverse(selected, root)',\n",
+          "occurrences": 1,
+          "old": "              ('restored = transform.inverse(selected, root)',\n"
         }
       ],
       "mode": 420,
@@ -1916,7 +1961,10 @@
         "hia/platform/worker_current_graph_v64/selected-source-relation.json.gz",
         "hia/platform/worker_current_graph_v64/selection.py",
         "hia/platform/worker_current_graph_v64/source-transition-current.json.gz",
-        "hia/platform/worker_current_graph_v64/source-transition-e2ebe.json.gz"
+        "hia/platform/worker_current_graph_v64/source-transition-e2ebe.json.gz",
+        "hia/platform/worker_current_graph_v64/retained_source_epoch.py",
+        "hia/platform/worker_current_graph_v64/retained-source-epoch-v1.json",
+        "scripts/ci/test_worker_retained_source_epoch_v64.py"
       ],
       "historical_execution_qualifies_current": false,
       "mode": 420,
@@ -2032,7 +2080,10 @@
         "hia/platform/worker_current_graph_v64/selected-source-relation.json.gz",
         "hia/platform/worker_current_graph_v64/selection.py",
         "hia/platform/worker_current_graph_v64/source-transition-current.json.gz",
-        "hia/platform/worker_current_graph_v64/source-transition-e2ebe.json.gz"
+        "hia/platform/worker_current_graph_v64/source-transition-e2ebe.json.gz",
+        "hia/platform/worker_current_graph_v64/retained_source_epoch.py",
+        "hia/platform/worker_current_graph_v64/retained-source-epoch-v1.json",
+        "scripts/ci/test_worker_retained_source_epoch_v64.py"
       ],
       "historical_execution_qualifies_current": false,
       "mode": 420,

@@ -18,6 +18,7 @@ from hia.platform.worker_ingress_graph_v10 import contract as legacy
 from scripts.ci import hia_current_graph_compat_current_v48_v64 as compat
 from . import graph as cargo_graph
 from . import current_lineage as worker_lineage, selection
+from . import retained_source_epoch as retained_epoch
 
 ROOT = Path(__file__).resolve().parents[3]
 PLATFORM = "hia/platform/worker_current_graph_v64/"
@@ -29,7 +30,8 @@ CI_FILES = ('scripts/ci/run_current_profile_v48_v64_worker_current_v12.py',
  'scripts/ci/hia_current_profile_adapters_current_v48_v64.json',
  '.github/workflows/hia-current-profiles-v42.yml',
  '.github/workflows/worker-current-graph-v11.yml',
- '.github/workflow-history/exact-source-v1/worker-current-graph-v11.yml')
+ '.github/workflow-history/exact-source-v1/worker-current-graph-v11.yml',
+ 'scripts/ci/test_worker_retained_source_epoch_v64.py')
 GRAPH_FILES = tuple("scripts/ci/" + name for name in (
     "hia_current_graph_compat_current_v48_v64.py", "hia_exact_ci_inputs_current_v48_v64.py",
     "hia_current_cargo_graph_v48_v64.py", "hia_exact_ci_graph_v63.py",
@@ -95,7 +97,8 @@ CURRENT_INVENTORY = {key: value for key, value in
     if key in ("bytes", "sha256")}
 LINEAGE_FILES = ("lineage.py", "current_lineage.py", "epoch.py", "selection.py",
     "source-transition-e2ebe.json.gz", "source-transition-current.json.gz",
-    "generated-source-successor.json", "selected-source-relation.json.gz")
+    "generated-source-successor.json", "selected-source-relation.json.gz",
+    "retained_source_epoch.py", "retained-source-epoch-v1.json")
 CARGO_DELTAS = frozenset(("trillionnium/Cargo.toml", "trillionnium/Cargo.lock",
     "trillionnium/crates/trnm-pon-node/Cargo.toml",
     "trillionnium/crates/trnm-service-settlement/Cargo.toml"))
@@ -128,6 +131,10 @@ DERIVATIONS = {'contract': (('OWN = "hia/platform/worker_ingress_graph_v10/"',
                '    expected_names |= set(data["current_producer_graph"]["producer_manifests"]) | '
                'set(data["current_producer_graph"]["authority_sources"]) | '
                '{"trillionnium/Cargo.lock"}'),
+              ('            "donor_source_catalogue": retained_inputs["donor_source_catalogue"],',
+               '            "donor_source_catalogue": retained_inputs["donor_source_catalogue"],\n            "current_retained_source_epoch": retained_inputs["current_retained_source_epoch"],'),
+              ('            "current_bytes_are_inverse_projection": False}',
+               '            "current_bytes_are_inverse_projection": False,\n            "current_retained_source_epoch": inputs["current_retained_source_epoch"]}'),
               ('restored = transform.inverse(selected, root)',
                'restored = selected_inverse(selected)'),
               ('== historical["sources"][key], "Candidate inverse differs: " + key)',
@@ -376,6 +383,9 @@ def frozen_inputs(root, donor, current, historical, *, restored=None):
     portability_relation(root, donor)
     actual, recovered, historical_inputs = {}, {}, {}
     names, catalogue = source_names(root, donor, historical)
+    epoch_proof = retained_epoch.admit(root, producer, donor, current, historical, admitted,
+        git=original.snapshot.git, cargo_identity=cargo_graph.source_identity,
+        same_json=cargo_graph.same_json, restored=restored)
     for name in names:
         graph.canonical(name)
         require(name in current["sources"] and name in historical["sources"], "Missing retained input: " + name)
@@ -383,7 +393,7 @@ def frozen_inputs(root, donor, current, historical, *, restored=None):
         observed = identity(restored[name]) if name in restored else actual[name]
         if name in frozen["sources"]:
             require(expected == frozen["sources"][name], "The donor changed a fixed private input: " + name)
-        if name in CARGO_DELTAS:
+        if name in CARGO_DELTAS or name in retained_epoch.CARGO_FILES:
             wanted = admitted["producer_lock"] if name.endswith("Cargo.lock") else admitted["producer_manifests"][name]
             actual_raw = restored[name] if name in restored else read(root, name)
             require(cargo_graph.same_json(cargo_graph.source_identity(actual_raw), wanted)
@@ -395,12 +405,21 @@ def frozen_inputs(root, donor, current, historical, *, restored=None):
             wanted = source_proof["current_sources"][name]
             require(observed == {key: wanted[key] for key in ("bytes", "sha256")},
                     "Current retained Worker source differs from its complete lineage: " + name)
+        elif name in retained_epoch.CHANGED_FILES:
+            require(observed == epoch_proof["current_sources"][name]
+                    and expected == epoch_proof["historical_sources"][name],
+                    "Current retained source differs from its complete finite epoch: " + name)
         elif name != GRAPH:
             require(observed == expected, "A retained Worker input changed: " + name)
             if name not in restored:
                 require(current["git_bindings"][name] == historical["git_bindings"][name],
                         "An unchanged Worker input has another Git identity: " + name)
         recovered[name], historical_inputs[name] = observed, expected
+    for name, wanted in epoch_proof["support_sources"].items():
+        require(current["sources"].get(name) == wanted,
+                "Current support input differs from its actual captured HEAD: " + name)
+        actual[name] = wanted
+        recovered[name] = identity(restored[name]) if name in restored else wanted
     for name, wanted in source_proof["current_sources"].items():
         require(name in current["sources"], "Complete current Worker source is absent: " + name)
         actual[name] = current["sources"][name]
@@ -417,6 +436,7 @@ def frozen_inputs(root, donor, current, historical, *, restored=None):
     return {"actual_sources": actual, "observed_current_or_inverse_identities": recovered,
             "historical_sources": historical_inputs, "frozen_manifest": original.MANIFEST_IDENTITY,
             "donor_source_catalogue": catalogue, "complete_worker_lineage": source_proof,
+            "current_retained_source_epoch": epoch_proof,
             "current_bytes_relabelled_as_original": False}
 
 

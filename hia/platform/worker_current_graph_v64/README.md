@@ -51,3 +51,16 @@ the separately reviewed 80-path current lineage and selected-source relation
 must be integrated and actually qualified before a current native result can
 pass. No historical 390/458 execution, ordinary Worker observation, or source
 recovery is relabelled as completion of this current composed Worker gate.
+
+## Explicit retained current source epoch
+
+The current source admission preserves the genuine d762 donor and its complete
+435-input manifest. It separately proves the exact 27 current source differences
+and their full inverses, 54 explicit support files, and the original lock/main Git
+objects. The nine changed Cargo manifests must also match the complete admitted
+current graph. The historical 29-package named audit is not admitted as a current
+30-package audit. Bench payload admission changed from 950272 to 1043920 bytes
+within the same 1 MiB arena and 30-second command; this is an explicit behavior
+change, not an unchanged-original claim. Current builders and observer methods
+are not claimed to execute merely because their source provenance passes. All
+original Worker commands, 390/458 suites, deadlines and donor refusals remain.
