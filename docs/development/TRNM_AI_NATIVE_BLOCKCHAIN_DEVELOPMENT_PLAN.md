@@ -17276,3 +17276,180 @@ This work advances defensive implementation, functional equivalence and
 established-library interoperability. It supplies no new cryptanalytic or
 algorithm-independent attack-cost result, and every migration qualification
 and activation flag remains false.
+
+## 2026-12-31 C28 bounded run manifests and migration-owner preservation controls
+
+This ordinary-source successor starts from the published C27 metadata child
+789696240ca79e80c703f76a939fa8a83385c29a, tree
+7146a8b51caa7650405d82d2c3196a9e8aae8c8d. C27 remains immutable history.
+The V28 source checkpoint has exactly ten changed paths: the four functional
+paths below, this sole plan, the native source inventory, the new V28 checker
+and its tests, and the existing publication guard and its tests.
+
+The PNRL1 run-manifest entry requires a JSON object, both original checkpoint
+objects, and a final-status object with exact bounded integer expenditure and
+start counts. Null or absent checkpoints cannot disable either history binding.
+Booleans, floats and numeric strings cannot stand in for those integers.
+Malformed shape is refused before either history is read. The general reader's
+explicitly optional checkpoint API and the original probability/qualification
+refusals remain unchanged. The versioned reader, its regression tests and its
+specification are the three PNRL1 source paths.
+
+The fourth functional path adds three tests to the original PQ account owner.
+They exercise quota spending followed by the original zero-record cleanup,
+expiry with exactly one refund and retention of the resulting zero record,
+and release expiry while claims and the active-model reference remain.
+These are finite functional lifecycle observations, not a whole-chain state
+preservation theorem. Existing migration refusal, fees, signatures, production
+qualification and activation are unchanged.
+
+V28 preserves all 52 V2-through-V27 manifest/review documents byte-for-byte.
+It extends 832 cumulative reviewed entries to exactly 835. The newly reviewed
+PQ test path is an advancement of its original pinned blob, not a new-only
+path with a null old blob; only the two new V28 helper files add new-only
+coverage. The exact ten-path delta has four cyclic checker/guard paths and
+six explicitly fixed non-cyclic donors. Prior unchanged rows and receipts
+remain byte-equivalent, and the historical document bridge remains separate
+from the current C27 parent.
+
+The native source inventory adds only the future V28 manifest pathname.
+No placeholder manifest, synthetic source commit, fabricated receipt or
+external review identity is publication evidence. A real source checkpoint
+must be a direct C27 child; its exact two-file metadata child contains only
+the V28 manifest and review. The existing normal hooks remain enabled.
+A refusal while attempting the unpublished source-checkpoint phase must be
+retained and resolved through the prescribed workflow, never bypassed with
+a different hook path, Git plumbing or a weakened gate.
+
+The old version-specific validators, AGENTS, PROJECT_BOUNDARY and both hooks
+remain unchanged. All five qualification/activation fields stay false.
+Team-internal source review is not external qualification. This finite
+defensive update supplies no cryptanalytic, hardness or attack-cost result.
+The six system-level blockers listed above remain governed by their own
+actual implementation, owner, scientific and qualification evidence.
+
+
+## CMR1 managed disposable cache root — 2026-12-31 candidate
+
+This candidate closes an ordinary-command ownership gap without assigning a
+quota to an arbitrary directory or asserting operator independence. TCL4 already
+bounds one cache's main image, logical bytes and row counts. The original
+runtime-root owner already provides a private-scope census, an exclusive
+runtime-owner-v1.lock and retained reservations, but the ordinary Cell CLI and
+discovery fetch did not select that owner.
+
+CMR1 is a new, explicitly initialized private root. The caller must supply and
+persist four immutable numbers: maximum registered caches, total reserved TCL4
+main-database bytes, total reserved materialized-output bytes, and the same-owner
+peak-admission byte cap. Every open additionally requires a known outstanding
+held/unlinked/external byte cost and an original operation deadline. No default
+or inferred operator-wide configuration is introduced. Existing directories and
+old databases are never adopted, migrated, deleted or repinned.
+
+The root, its caches directory and its outputs directory are bound to their
+actual device/inode identities. Each cache/output registration persists its
+original directory identity and declared budget before the ordinary operation.
+Cache main files and completed output files receive persisted inode bindings.
+The original runtime scope lock and recursive census are reused. Census counts
+logical length and allocated blocks, while admission conservatively adds full
+registered database/WAL/SHM and output reservations. max_owned_bytes is a
+cooperative owner's census-and-future-cost admission, not an OS filesystem quota,
+a guaranteed physical allocation, or a bound on other roots.
+
+The ordinary pack, fetch and verify commands select this contract with explicit
+managed flags. All original fetch transports retain their existing network and
+authentication paths. Discovery fetch selects the same managed cache/output
+owner in both existing profiles; its separately bounded metadata directory must
+remain outside this root. Unsupported commands reject managed flags. Legacy
+paths keep their original per-cache guarantees.
+
+All root caps, outstanding bytes and operation milliseconds are required. Cache
+and output IDs are bounded basenames. --store must equal the registered
+ROOT/caches/ID/cache.db, and --output must equal
+ROOT/outputs/OPERATION_ID/payload. Fetch reserves its entire original --max-bytes.
+Failed or unknown operations retain their original reservation and any bytes.
+A repeated output operation ID is refused rather than renewing its capacity.
+
+Explicit release is separate from dropping a handle. It first validates the
+original registration, original directory and actual main-file identity, and
+validates every file to be removed. Unknown partials, links, extra files and
+identity substitutions refuse before deletion. The owned directory and parent
+are synced before the registration charge is removed. A crash after durable
+deletion but before final accounting leaves a charged, retryable registration.
+Borrowed cache handles cannot outlive the root lease through the library API.
+External readers must remain in the caller's explicit outstanding-cost input;
+this code does not claim to reclaim held external extents.
+
+Validation is bounded by MANAGED_ROOT_FUNCTIONAL_PLAN_V1.json in the isolated
+candidate artifact directory: nine new functional regressions, the eight
+existing runtime-root regressions, strict package Clippy/format, and one finite
+ordinary CLI exercise using a 10,664-byte payload, 262,144-byte cache caps and an
+8 MiB managed-owner cap. Rejection, immutable reopen, idempotent registration,
+failed materialization, retained partials, lock exclusion, actual inode
+substitution, explicit release/reuse and interrupted-release recovery are
+covered. The CLI exercise includes a cache-hit discovery fetch with no response
+budget. Results are recorded from actual native executions; this section is not
+a declaration that pending gates passed.
+
+This storage candidate does not supply multi-operator independence, production
+deployment evidence, activation qualification, model-use authority, full-chain
+cost bounds or cryptographic qualification.
+
+A dedicated release-only lease validates the same immutable configuration,
+registered directory identities, original lock and bounded census even when
+conservative projected occupancy exceeds admission. It exposes no cache-open,
+registration or materialization methods. Release still deletes only matching
+registered identities and refuses unknown partials. Normal operations retain
+their original budget gate. Its observation reports whether the remaining
+projected occupancy is within the configured limits; an over-cap recovery is
+not mislabeled as admitted. The existing census/outstanding regression covers
+this recovery branch without adding a new broad test suite. Deadlines are
+phase checks; blocking filesystem and network work is not claimed hard-timed.
+
+## 2026-12-31 C28 v2 combined bounded reader, owner preservation and CMR1 source stage
+
+This frozen v2 combines the complete preceding C28 v1 plan addition and the
+complete CMR1 plan addition. The earlier ten-path /835-entry/six-donor counts
+describe retained v1 only. The final v2 source delta is exactly eighteen paths,
+with fourteen fixed donors and the same four cyclic checker/guard paths.
+Its cumulative reviewed roster is 841: the exact 832 C27 entries plus nine
+first-reviewed paths. Of those nine, three retain original corpus pins
+(bin/unix/pq.rs, cell/runtime_root.rs and pq_accounts_v2/tests.rs); six do not.
+Five paths are new Git files; the already-existing trnm-cell-discovery.rs is
+new review coverage with no original corpus pin. These categories remain
+separate in the manifest and review.
+
+All eight CMR business source files retain the exact native-attempt04 and
+actual CLI source bytes. Only the common plan and native inventory are
+integrated. CMR1 is cooperative quota/admission within its explicit managed
+root, not an OS hard quota or a global operator bound. Its nine new and eight
+retained runtime tests and thirty-one verified CLI assertions are retained
+with both original native failures, the original incorrect discovery fixture,
+the failed-output reservation snapshot, and the corrected loopback metadata
+observation. No completed model or native experiment is replayed to fill time.
+
+The original publication workflow already requires an unpushable source
+checkpoint S followed by the exact two-file metadata child C. The missing
+initial source-phase branch is now limited to --staged with HEAD exactly
+789696240ca79e80c703f76a939fa8a83385c29a and its frozen tree. The whole index
+must differ by the exact eighteen paths only; every other mode/blob and all
+52 historical metadata files remain C27-identical. Both new helpers must be
+present, both new metadata files absent, all fourteen donors exact, and all
+eighteen current working files identical to the index. The exact native
+inventory includes the future V28 manifest and the three new CMR Rust files.
+HEAD and index are rechecked after inspection.
+
+The source-only checkpoint remains rejected for push. The complete V28
+metadata-child checks and all historical V2-through-V27 contracts stay in
+place. Targeted controls cover wrong parent/tree, extra/missing index paths,
+old metadata changes, stale working/cyclic bytes, linked or unmerged entries,
+index changes during inspection, and independently incorrect future inventory.
+The original 252 assignments, fourteen unchanged guard functions and 212
+retained boundary methods are preserved. Existing normal hooks, AGENTS and
+PROJECT_BOUNDARY are not edited. No source object is fabricated and no hook
+path, permission or policy is bypassed.
+
+This update creates no qualification, activation, independent operator,
+scientific gain, cryptanalytic or full-chain cost claim. Final committed-byte
+native verification remains after the real two metadata files exist; the
+source-stage inventory deliberately has no placeholder metadata file.

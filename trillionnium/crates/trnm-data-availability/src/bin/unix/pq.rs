@@ -170,6 +170,7 @@ fn serve(args: &mut Args) -> Result<()> {
     Ok(())
 }
 fn fetch(args: &mut Args, started: Instant) -> Result<()> {
+    let managed = crate::cell_managed::Request::take(&mut args.0)?;
     let path = PathBuf::from(args.take("--directory")?);
     let keys = keys(args)?;
     let store = PathBuf::from(args.take("--store")?);
@@ -187,8 +188,18 @@ fn fetch(args: &mut Args, started: Instant) -> Result<()> {
     let limits = args.client_limits()?;
     args.finish()?;
     let original = deadline(started, limits.overall_timeout)?;
+    let managed = managed
+        .map(|request| {
+            request.begin(
+                &store,
+                cache,
+                Some((&output, limits.max_cell_bytes)),
+                Some(&path),
+            )
+        })
+        .transpose()?;
     let directory = CellProviderDirectoryV2::open(&path, request.context, keys)?;
-    let store = CellStoreV1::open(&store, cache)?;
+    let store = crate::cell_managed::open_cache(&managed, &store, cache)?;
     let options = CellDiscoveryOptionsV2 {
         request,
         bootstraps,
@@ -196,6 +207,7 @@ fn fetch(args: &mut Args, started: Instant) -> Result<()> {
     };
     let (_, report) =
         fetch_discovered_cell_to_file_pq(&store, &directory, &options, limits, original, &output)?;
+    crate::cell_managed::finish(&managed)?;
     let f = &report.fetch;
     println!("{{\"schema\":\"trnm.cell.discovery.fetch.v2\",\"profile\":\"{CELL_DISCOVERY_PROFILE_V2}\",\"manifest\":\"{}\",\"bytes\":{},\"received_response_bytes\":{},\"connection_attempts\":{},\"discovery\":{},\"discovered_providers\":{},\"use_authority\":false}}",digest_hex(f.manifest_id),f.payload_bytes,f.received_response_bytes,f.connection_attempts,observation_json(&report.discovery),endpoints_json(report.discovered_providers.iter()));
     Ok(())

@@ -247,6 +247,86 @@ class VersionedIsolationTests(unittest.TestCase):
         self.assertEqual(result["qualification"], "HOLD_NO_GO")
 
 
+class RunManifestBindingTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="pon-risk-run-binding-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name).resolve()
+        self.path = self.root / "run.json"
+        self.manifest = {"schema": "pon-native-risk-ledger-run-v1",
+                         "actual_probability_law_authenticated": False,
+                         "native_conditional_risk_certified": False,
+                         "global_failure_probability": None,
+                         "bank_directory": "bank", "native_directory": "native",
+                         "bank_checkpoint": {"bank_id": "11" * 32,
+                                             "sequence": 0, "record_hash": "22" * 32},
+                         "native_checkpoint": {"journal_id": "33" * 32,
+                                               "sequence": 0, "record_hash": "44" * 32},
+                         "final_status": {"spent_units": 1, "starts_registered": 1}}
+
+    def refused_before_history_read(self, manifest, code):
+        self.path.write_text(json.dumps(manifest))
+        with mock.patch.object(risk, "read_risk_ledger",
+                               return_value={"spent_units": 1, "starts_registered": 1}) as call:
+            with self.assertRaisesRegex(CertificateError, code):
+                risk.read_run(self.path)
+            call.assert_not_called()
+
+    def test_scalar_or_array_manifest_refused_before_history_read(self):
+        for value in (None, False, 1, "run", []):
+            with self.subTest(value=value):
+                self.refused_before_history_read(value, "R_RUN_OBJECT")
+
+    def test_each_manifest_checkpoint_is_required(self):
+        for key in ("bank_checkpoint", "native_checkpoint"):
+            for value in (None, False, 0, []):
+                with self.subTest(key=key, value=value):
+                    changed = dict(self.manifest, **{key: value})
+                    self.refused_before_history_read(changed, "R_RUN_CHECKPOINT")
+            with self.subTest(key=key, missing=True):
+                changed = dict(self.manifest)
+                del changed[key]
+                self.refused_before_history_read(changed, "R_RUN_CHECKPOINT")
+
+    def test_status_integer_types_and_bounds_precede_history_read(self):
+        for key, code in (("spent_units", "R_RUN_STATUS_SPENT"),
+                          ("starts_registered", "R_RUN_STATUS_STARTS")):
+            for value in (True, False, 1.0, "1", -1, 1 << 64, None):
+                with self.subTest(key=key, value=value):
+                    status = dict(self.manifest["final_status"], **{key: value})
+                    self.refused_before_history_read(dict(self.manifest, final_status=status), code)
+            with self.subTest(key=key, missing=True):
+                status = dict(self.manifest["final_status"])
+                del status[key]
+                self.refused_before_history_read(dict(self.manifest, final_status=status), code)
+
+    def test_missing_or_nondictionary_status_is_structured_refusal(self):
+        for value in (None, False, 1, []):
+            with self.subTest(value=value):
+                self.refused_before_history_read(dict(self.manifest, final_status=value),
+                                                 "R_RUN_STATUS_OBJECT")
+        changed = dict(self.manifest)
+        del changed["final_status"]
+        self.refused_before_history_read(changed, "R_RUN_STATUS_OBJECT")
+
+    def test_missing_directory_is_structured_refusal(self):
+        for key in ("bank_directory", "native_directory"):
+            with self.subTest(key=key):
+                changed = dict(self.manifest)
+                del changed[key]
+                self.refused_before_history_read(changed, "R_RUN_PATH")
+
+    def test_null_manifest_checkpoint_cli_refuses_without_output(self):
+        self.path.write_text(json.dumps(dict(self.manifest, bank_checkpoint=None)))
+        output = self.root / "report.json"
+        result = subprocess.run([sys.executable, str(SOURCE / "scripts/pon_native_risk_reader_v2.py"),
+                                 "--run", str(self.path), "--output", str(output)],
+                                capture_output=True, text=True, timeout=5)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["reason"], "R_RUN_CHECKPOINT")
+        self.assertFalse(output.exists())
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 4 and sys.argv[1] == "--race":
         race_child(sys.argv[2], sys.argv[3])

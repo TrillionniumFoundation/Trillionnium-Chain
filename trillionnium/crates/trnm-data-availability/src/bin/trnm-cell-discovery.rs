@@ -2,10 +2,11 @@
 //! An advertisement is not custody, payment, model selection or use authority.
 //! Configured-peer trnm-cell remains separate; both use finite TCL2 cache limits.
 
+mod cell_managed;
 mod cell_pq;
 
 const USAGE: &str = "trnm-cell-discovery: opt-in finite development discovery (Unix)
-Every command requires --profile cell-provider-discovery-dev-v1 OR cell-provider-discovery-pq-v2.
+Every discovery command requires --profile cell-provider-discovery-dev-v1 OR cell-provider-discovery-pq-v2.
 The PQ profile uses CDP2/CDQ2/CDS2 and a fresh SQLite v2 namespace, without fallback.
 PQ init/serve/fetch/announce also require --pq-keys-file LOCAL_CPK2. The immutable host roster must match the directory on reopen.
 PQ key-public requires --spki-output ABSENT_DER. PQ sign additionally requires --owner-generation N [--withdrawn true|false] and produces 3592 bytes.
@@ -37,7 +38,7 @@ fn main() {
     {
         let values: Vec<_> = std::env::args_os().skip(1).collect();
         if values.is_empty() || values == [std::ffi::OsString::from("--help")] {
-            println!("{USAGE}");
+            println!("{USAGE}\n{}", cell_managed::USAGE);
         } else {
             eprintln!("discovery file identity unsupported");
             std::process::exit(1);
@@ -75,7 +76,7 @@ mod unix {
             CELL_PROVIDER_RECORD_BYTES_V1, MAX_DISCOVERY_BOOTSTRAPS,
         },
         parse_digest, CellCacheConfigV4, CellContextV1, CellDigestV1, CellErrorV1,
-        CellPeerLimitsV1, CellStoreV1,
+        CellPeerLimitsV1,
     };
 
     type Result<T> = std::result::Result<T, Box<dyn Error>>;
@@ -99,10 +100,16 @@ mod unix {
             values.push(value);
         }
         if values.is_empty() || values == ["--help"] {
-            println!("{}", super::USAGE);
+            println!("{}\n{}", super::USAGE, crate::cell_managed::USAGE);
             return Ok(());
         }
         let mut args = Args::new(&values[1..])?;
+        if matches!(
+            values[0].as_str(),
+            "managed-init" | "managed-status" | "managed-release-cache" | "managed-release-output"
+        ) {
+            return crate::cell_managed::control(values[0].as_str(), &mut args.0);
+        }
         let profile = args.take("--profile")?;
         if profile == trnm_data_availability::cell::discovery::pq::CELL_DISCOVERY_PROFILE_V2 {
             return pq::run(values[0].as_str(), &mut args, started);
@@ -250,6 +257,7 @@ mod unix {
     }
 
     fn fetch(args: &mut Args, started: Instant) -> Result<()> {
+        let managed = crate::cell_managed::Request::take(&mut args.0)?;
         let path = PathBuf::from(args.take("--directory")?);
         let store = PathBuf::from(args.take("--store")?);
         let cache_config = CellCacheConfigV4 {
@@ -266,8 +274,18 @@ mod unix {
         let limits = args.client_limits()?;
         args.finish()?;
         let original_deadline = deadline(started, limits.overall_timeout)?;
+        let managed = managed
+            .map(|request| {
+                request.begin(
+                    &store,
+                    cache_config,
+                    Some((&output, limits.max_cell_bytes)),
+                    Some(&path),
+                )
+            })
+            .transpose()?;
         let directory = CellProviderDirectoryV1::open(&path, request.context)?;
-        let store = CellStoreV1::open(&store, cache_config)?;
+        let store = crate::cell_managed::open_cache(&managed, &store, cache_config)?;
         let options = CellDiscoveryOptionsV1 {
             request,
             bootstraps,
@@ -283,6 +301,7 @@ mod unix {
             original_deadline,
             &output,
         )?;
+        crate::cell_managed::finish(&managed)?;
         let fetch = &report.fetch;
         println!(
             "{{\"schema\":\"trnm.cell.discovery.fetch.v1\",\"profile\":\"{CELL_DISCOVERY_PROFILE_V1}\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"cached_chunks\":{},\"downloaded_chunks\":{},\"downloaded_bytes\":{},\"received_response_bytes\":{},\"connection_attempts\":{},\"rejected_responses\":{},\"manifest_initial_cache_hit\":{},\"discovery\":{},\"discovered_providers\":{},\"suppliers\":{},\"custody_authority\":false,\"payment_authority\":false,\"use_authority\":false}}",

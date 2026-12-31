@@ -1151,3 +1151,297 @@ fn config_check_parallel_pq_execution_keeps_roots_receipts_and_joins_cancellatio
         assert_eq!(state, preserved);
     }
 }
+
+// These private M06 owner controls use synthetic checkpoint headers. They do
+// not certify signatures, admitted history, registry timing or source exit.
+fn migration_owner_fixture() -> (Config, CheckpointMaterial, TrustedPqPrecommitments) {
+    let (owner, provider) = ([201; 32], [202; 32]);
+    let (a, b) = (Key::public_test_seed(101), Key::public_test_seed(102));
+    let (cfg, mut m, _) = synthetic_legacy_checkpoint(owner, provider);
+    m.state
+        .retain(|k, _| !k.starts_with("task:") && !k.starts_with("reward:"));
+    let issued = pon_executor::funds(&m.state).unwrap();
+    m.state.insert("meta:issued".into(), json!(issued));
+    let registry = synthetic_registry(&cfg, &m, &[(owner, &a), (provider, &b)]);
+    (cfg, m, registry)
+}
+
+fn migration_owner_inventory(
+    cfg: &Config,
+    m: &CheckpointMaterial,
+) -> migration_inventory_v1::CheckpointInventory {
+    let mut bound = m.clone();
+    bound.header.state = pon_executor::root_for_config(&bound.state, cfg).unwrap();
+    let pins = migration_inventory_v1::SourcePins {
+        network: cfg.network,
+        genesis: bound.genesis,
+        checkpoint: bound.header.block_id(bound.trace),
+    };
+    let before = bound.state.clone();
+    let r = migration_inventory_v1::inspect_checkpoint(pins, &bound, cfg).unwrap();
+    assert_eq!(bound.state, before);
+    assert_eq!(pon_executor::funds(&bound.state).unwrap(), r.issued_units);
+    r
+}
+
+fn migration_owner_refusal(
+    cfg: &Config,
+    m: &CheckpointMaterial,
+    registry: &TrustedPqPrecommitments,
+    quota: bool,
+    remaining: u64,
+    error: &'static str,
+) {
+    let before = m.state.clone();
+    let r = migration_owner_inventory(cfg, m);
+    let rows = if quota { &r.quotas } else { &r.releases };
+    assert_eq!(
+        (rows.rows, rows.units, rows.nonzero_rows),
+        (1, remaining, usize::from(remaining != 0))
+    );
+    assert_eq!(
+        r.disposition,
+        migration_inventory_v1::LedgerDisposition::PreservationRequired
+    );
+    assert_eq!(
+        synthetic_repin(registry.clone(), cfg, m.clone()).err(),
+        Some(error)
+    );
+    assert_eq!(m.state, before);
+}
+
+fn migration_owner_quota(cfg: &Config, m: &mut CheckpointMaterial) -> Hash {
+    let (owner, provider) = ([201; 32], [202; 32]);
+    let (units, deadline, nonce) = (4_u64, 13_u64, 8_u64);
+    let q = hash(
+        b"quota-instance-v3",
+        &[
+            &cfg.network,
+            &cfg.parameters,
+            &owner,
+            &nonce.to_le_bytes(),
+            &owner,
+            &provider,
+            &units.to_le_bytes(),
+            &deadline.to_le_bytes(),
+        ],
+    );
+    let payload = [
+        q.as_slice(),
+        &owner,
+        &provider,
+        &units.to_le_bytes(),
+        &deadline.to_le_bytes(),
+    ]
+    .concat();
+    let writes = {
+        let mut v = View::new(&m.state, None);
+        pon_executor::reserve_quota(&mut v, owner, nonce, &payload, m.header.height, cfg).unwrap();
+        v.writes
+    };
+    m.state.extend(writes);
+    q
+}
+
+fn migration_owner_consume(cfg: &Config, m: &mut CheckpointMaterial, q: Hash, units: u64) {
+    let provider = hex::encode([202; 32]);
+    let writes = {
+        let mut v = View::new(&m.state, None);
+        let (key, row) = pon_executor::quota_use_context(
+            &mut v,
+            &provider,
+            q,
+            units,
+            [223; 32],
+            m.header.height,
+        )
+        .unwrap();
+        // Fee zero isolates escrow from the outer fee owner. No verified
+        // command or signature is fabricated in this owner component control.
+        pon_executor::settle_verified_quota(&mut v, &provider, key, row, units, 0, cfg).unwrap();
+        v.writes
+    };
+    m.state.extend(writes);
+}
+
+#[test]
+fn migration_owner_quota_spend_keeps_zero_lifecycle_until_original_cleanup() {
+    let (cfg, mut m, registry) = migration_owner_fixture();
+    let price = cfg.limit("quota_unit_price").unwrap();
+    let q = migration_owner_quota(&cfg, &mut m);
+    let key = format!("quota:{}", hex::encode(q));
+    let original = m.state[&key].clone();
+    migration_owner_refusal(
+        &cfg,
+        &m,
+        &registry,
+        true,
+        4 * price,
+        "PQ2_UNSUPPORTED_SOURCE_LIABILITY",
+    );
+    for units_left in [2, 0] {
+        migration_owner_consume(&cfg, &mut m, q, 2);
+        let row = &m.state[&key];
+        for field in ["owner", "consumer", "provider", "deadline"] {
+            assert_eq!(row[field], original[field], "{field}");
+        }
+        assert_eq!(row["units"], units_left);
+        assert_eq!(row["remaining"], units_left * price);
+        assert_eq!(
+            row["status"],
+            if units_left == 0 { "spent" } else { "reserved" }
+        );
+        migration_owner_refusal(
+            &cfg,
+            &m,
+            &registry,
+            true,
+            units_left * price,
+            if units_left == 0 {
+                "PQ2_UNSUPPORTED_SOURCE_STATE"
+            } else {
+                "PQ2_UNSUPPORTED_SOURCE_LIABILITY"
+            },
+        );
+    }
+    let spent = m.state[&key].clone();
+    m.header.height = 13;
+    assert!(pon_executor::mandatory(&mut m.state, 13, &cfg, None, None)
+        .unwrap()
+        .is_empty());
+    assert_eq!(m.state[&key], spent);
+    migration_owner_refusal(&cfg, &m, &registry, true, 0, "PQ2_UNSUPPORTED_SOURCE_STATE");
+    m.header.height = 14;
+    assert!(pon_executor::mandatory(&mut m.state, 14, &cfg, None, None)
+        .unwrap()
+        .is_empty());
+    assert!(!m.state.contains_key(&key));
+    assert_eq!(migration_owner_inventory(&cfg, &m).quotas.rows, 0);
+    assert!(synthetic_repin(registry, &cfg, m).is_ok());
+}
+
+#[test]
+fn migration_owner_quota_expiry_refunds_once_then_retains_zero_record() {
+    let (cfg, mut m, registry) = migration_owner_fixture();
+    let price = cfg.limit("quota_unit_price").unwrap();
+    let q = migration_owner_quota(&cfg, &mut m);
+    migration_owner_consume(&cfg, &mut m, q, 2);
+    let key = format!("quota:{}", hex::encode(q));
+    let owner = format!("account:{}", hex::encode([201; 32]));
+    let balance = field(&m.state[&owner], "balance").unwrap();
+    let before = m.state[&key].clone();
+    m.header.height = 13;
+    let receipts = pon_executor::mandatory(&mut m.state, 13, &cfg, None, None).unwrap();
+    assert_eq!(receipts.len(), 1);
+    assert_eq!(m.state[&key]["remaining"], 0);
+    assert_eq!(m.state[&key]["status"], "expired");
+    for field in ["owner", "consumer", "provider", "units", "deadline"] {
+        assert_eq!(m.state[&key][field], before[field], "{field}");
+    }
+    assert_eq!(
+        field(&m.state[&owner], "balance").unwrap(),
+        balance + 2 * price
+    );
+    migration_owner_refusal(&cfg, &m, &registry, true, 0, "PQ2_UNSUPPORTED_SOURCE_STATE");
+    let after = m.state.clone();
+    assert!(pon_executor::mandatory(&mut m.state, 13, &cfg, None, None)
+        .unwrap()
+        .is_empty());
+    assert_eq!(m.state, after);
+    m.header.height = 14;
+    assert!(pon_executor::mandatory(&mut m.state, 14, &cfg, None, None)
+        .unwrap()
+        .is_empty());
+    assert!(!m.state.contains_key(&key));
+    assert_eq!(
+        field(&m.state[&owner], "balance").unwrap(),
+        balance + 2 * price
+    );
+    assert!(synthetic_repin(registry, &cfg, m).is_ok());
+}
+
+#[test]
+fn migration_owner_release_expiry_keeps_claims_and_active_model_reference() {
+    for current in [false, true] {
+        let (cfg, mut m, registry) = migration_owner_fixture();
+        let release = hex::encode([224; 32]);
+        let key = format!("release:{release}");
+        let owner = format!("account:{}", hex::encode([201; 32]));
+        let balance = field(&m.state[&owner], "balance").unwrap();
+        m.state.get_mut(&owner).unwrap()["balance"] = json!(balance - 11);
+        // Original release layout with a retained partial claim. Source
+        // creation/adoption history is outside this mandatory-owner control.
+        let claims = json!({ (hex::encode([225; 32])): 8 });
+        let row = json!({
+            "owner":hex::encode([201; 32]),"remaining":11,"budget":19,"total":19,
+            "root":hex::encode([226; 32]),"maturity":11,
+            "bundle":hex::encode([227; 32]),"artifact":hex::encode([228; 32]),
+            "family":hex::encode(cfg.family),"components_root":hex::encode([229; 32]),
+            "parent":hex::encode([0; 32]),"leaf_count":2,"claims":claims,
+            "deadline":13,"status":"open"
+        });
+        m.state.insert(key.clone(), row.clone());
+        if current {
+            m.state.insert("model:current".into(), json!(release));
+        }
+        let before = m.state.clone();
+        m.header.height = 12;
+        assert!(pon_executor::mandatory(&mut m.state, 12, &cfg, None, None)
+            .unwrap()
+            .is_empty());
+        assert_eq!(m.state, before);
+        migration_owner_refusal(
+            &cfg,
+            &m,
+            &registry,
+            false,
+            11,
+            if current {
+                "PQ2_UNSUPPORTED_SOURCE_STATE"
+            } else {
+                "PQ2_UNSUPPORTED_SOURCE_LIABILITY"
+            },
+        );
+        m.header.height = 13;
+        let receipts = pon_executor::mandatory(&mut m.state, 13, &cfg, None, None).unwrap();
+        assert_eq!(receipts.len(), 1);
+        assert_eq!(m.state[&owner]["balance"], balance);
+        let mut expired = row;
+        expired["remaining"] = json!(0);
+        expired["status"] = json!("expired");
+        assert_eq!(m.state[&key], expired);
+        assert_eq!(m.state[&key]["claims"], claims);
+        migration_owner_refusal(
+            &cfg,
+            &m,
+            &registry,
+            false,
+            0,
+            "PQ2_UNSUPPORTED_SOURCE_STATE",
+        );
+        m.header.height = 14;
+        assert!(pon_executor::mandatory(&mut m.state, 14, &cfg, None, None)
+            .unwrap()
+            .is_empty());
+        assert_eq!(m.state[&owner]["balance"], balance);
+        if current {
+            assert_eq!(m.state[&key], expired);
+            assert_eq!(m.state["model:current"], release);
+            let r = migration_owner_inventory(&cfg, &m);
+            assert_eq!((r.releases.rows, r.unclassified_rows), (1, 1));
+            migration_owner_refusal(
+                &cfg,
+                &m,
+                &registry,
+                false,
+                0,
+                "PQ2_UNSUPPORTED_SOURCE_STATE",
+            );
+        } else {
+            assert!(!m.state.contains_key(&key));
+            let r = migration_owner_inventory(&cfg, &m);
+            assert_eq!((r.releases.rows, r.unclassified_rows), (0, 0));
+            assert!(synthetic_repin(registry, &cfg, m).is_ok());
+        }
+    }
+}

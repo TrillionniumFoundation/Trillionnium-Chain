@@ -28,6 +28,14 @@ checkpoint bindings and the final expenditure/start-count checks. This permits
 the original retained native-reader tests to exercise the versioned API without
 changing their assertions or historical source bytes.
 
+The run entry requires a JSON object, two checkpoint objects, and a final-status
+object containing bounded integer expenditure and start counts. JSON booleans,
+finite floats and numeric strings cannot stand in for integers. A null or absent
+checkpoint cannot select the general reader's optional unpinned mode. Each
+checkpoint then receives the original complete field, identity and history
+checks. Invalid manifest shape is refused before either history is read.
+The general `read_risk_ledger` API still permits explicitly optional checkpoints.
+
 ## Selected-source and input checks
 
 Six fixed SHA-256 values bind the original risk reader, its four original local
@@ -61,6 +69,8 @@ symlink replacement, inode replacement with identical bytes, growth, shrinkage,
 hard links and manifest limits. Its frame fixtures are synthetic parser inputs.
 Isolation controls check the old module identity, fixed-source refusal,
 checkpoint forwarding, retained status predicates and the V2 report envelope.
+Manifest controls cover required checkpoint binding, exact status integer types,
+missing fields and structured CLI refusal without creating a successful report.
 
 Historical native output may be replayed by the original assertions against
 this new API. Such a replay is a reader regression over the original bytes;

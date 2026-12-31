@@ -84,6 +84,7 @@ canonical, require, strict_json = _business.canonical, _business.require, _busin
 fields, hx, uint = _business.fields, _business.hx, _business.uint
 MAGIC, DOMAIN = _business.MAGIC, _business.DOMAIN
 MAX_RECORDS, MAX_BYTES, MAX_FRAME = _business.MAX_RECORDS, _business.MAX_BYTES, _business.MAX_FRAME
+MAX_DENOMINATOR = _business.MAX_DENOMINATOR
 read_native_frames = _business.read_native_frames
 
 
@@ -161,19 +162,30 @@ def read_run(path: Path) -> dict:
     path = Path(path)
     value = strict_json(_read_input(path, MAX_BYTES, "R_RUN_FILE",
                                     "R_RUN_FILE_LENGTH").decode("utf-8"))
+    require(type(value) is dict, "R_RUN_OBJECT")
     require(value.get("schema") == "pon-native-risk-ledger-run-v1", "R_RUN_SCHEMA")
     for flag in ("actual_probability_law_authenticated", "native_conditional_risk_certified"):
         require(value.get(flag) is False, "R_RUN_ESCALATION")
     require(value.get("global_failure_probability") is None, "R_RUN_ESCALATION")
-    bank_relative, native_relative = value["bank_directory"], value["native_directory"]
+    bank_relative, native_relative = value.get("bank_directory"), value.get("native_directory")
     for relative in (bank_relative, native_relative):
         require(type(relative) is str and not Path(relative).is_absolute()
                 and ".." not in Path(relative).parts, "R_RUN_PATH")
+    # Run manifests bind both histories. None remains supported by the general
+    # read_risk_ledger API, but must not disable a manifest's checkpoint binding.
+    bank_pin, native_pin = value.get("bank_checkpoint"), value.get("native_checkpoint")
+    require(type(bank_pin) is dict and type(native_pin) is dict, "R_RUN_CHECKPOINT")
+    status = value.get("final_status")
+    require(type(status) is dict, "R_RUN_STATUS_OBJECT")
+    # JSON booleans and floats compare equal to integers in Python. Validate
+    # exact bounded integer types before checking or reading either history.
+    spent = uint(status.get("spent_units"), "R_RUN_STATUS_SPENT", MAX_DENOMINATOR)
+    starts = uint(status.get("starts_registered"), "R_RUN_STATUS_STARTS", MAX_RECORDS)
     checked = read_risk_ledger(path.parent / bank_relative, path.parent / native_relative,
-                              expected_checkpoint=value["bank_checkpoint"],
-                              expected_native_checkpoint=value["native_checkpoint"])
-    require(checked["spent_units"] == value["final_status"]["spent_units"]
-            and checked["starts_registered"] == value["final_status"]["starts_registered"], "R_RUN_STATUS")
+                              expected_checkpoint=bank_pin,
+                              expected_native_checkpoint=native_pin)
+    require(checked["spent_units"] == spent and checked["starts_registered"] == starts,
+            "R_RUN_STATUS")
     return checked
 
 

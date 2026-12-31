@@ -3,6 +3,7 @@
 
 mod cell_bep52;
 mod cell_closure;
+mod cell_managed;
 mod cell_model;
 mod cell_pq;
 
@@ -90,12 +91,15 @@ fn run() -> Result<()> {
         })
         .collect::<std::result::Result<Vec<_>, _>>()?;
     if values.is_empty() || values == ["--help"] {
-        println!("{USAGE}");
+        println!("{USAGE}\n{}", cell_managed::USAGE);
         return Ok(());
     }
     let command = values[0].as_str();
     let mut args = Args::new(&values[1..])?;
     match command {
+        "managed-init" | "managed-status" | "managed-release-cache" | "managed-release-output" => {
+            cell_managed::control(command, &mut args.0)
+        }
         "pq-key-public" => pq_key_public(&mut args),
         "sign-release" => sign_release(&mut args),
         "pack" => pack(&mut args),
@@ -117,6 +121,7 @@ fn run() -> Result<()> {
 }
 
 fn pack(args: &mut Args) -> Result<()> {
+    let managed = cell_managed::Request::take(&mut args.0)?;
     let store = PathBuf::from(args.take("--store")?);
     let cache_config = args.cache_config()?;
     let input = PathBuf::from(args.take("--input")?);
@@ -130,8 +135,12 @@ fn pack(args: &mut Args) -> Result<()> {
     };
     let chunk_bytes = args.optional("--chunk-bytes", "1048576").parse()?;
     args.finish()?;
-    let manifest =
-        CellStoreV1::open(&store, cache_config)?.pack_file(&input, context, chunk_bytes)?;
+    let managed = managed
+        .map(|request| request.begin(&store, cache_config, None, None))
+        .transpose()?;
+    let store = cell_managed::open_cache(&managed, &store, cache_config)?;
+    let manifest = store.pack_file(&input, context, chunk_bytes)?;
+    cell_managed::finish(&managed)?;
     println!(
         "{{\"schema\":\"trnm.cell.pack.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"chunks\":{}}}",
         digest_hex(manifest.id()),
@@ -305,6 +314,7 @@ fn publish_service_ready(listener: &TcpListener) -> trnm_data_availability::cell
 }
 
 fn fetch(args: &mut Args) -> Result<()> {
+    let managed = cell_managed::Request::take(&mut args.0)?;
     let store = PathBuf::from(args.take("--store")?);
     let cache_config = args.cache_config()?;
     let pinned = parse_digest(&args.take("--manifest")?)?;
@@ -363,6 +373,10 @@ fn fetch(args: &mut Args) -> Result<()> {
         max_connections,
         max_response_bytes,
     };
+    peer.validate()?;
+    let managed = managed
+        .map(|request| request.begin(&store, cache_config, Some((&output, max_cell_bytes)), None))
+        .transpose()?;
     if let Some((max_requests, max_requests_per_connection)) = persistent_requests {
         let limits = CellPersistentPeerLimitsV2 {
             peer,
@@ -370,7 +384,7 @@ fn fetch(args: &mut Args) -> Result<()> {
             max_requests_per_connection,
         };
         limits.validate()?;
-        let store = CellStoreV1::open(&store, cache_config)?;
+        let store = cell_managed::open_cache(&managed, &store, cache_config)?;
         let rarest = transport == "persistent-rarest-v3";
         let fetch = if rarest {
             fetch_cell_persistent_rarest_first_to_file
@@ -378,6 +392,7 @@ fn fetch(args: &mut Args) -> Result<()> {
             fetch_cell_persistent_to_file
         };
         let (_, report) = fetch(&store, pinned, &peers, limits, &output)?;
+        cell_managed::finish(&managed)?;
         let fetch = report.fetch;
         let schema = if rarest {
             "trnm.cell.fetch.persistent.rarest.v3"
@@ -401,8 +416,9 @@ fn fetch(args: &mut Args) -> Result<()> {
         );
         return Ok(());
     }
-    let store = CellStoreV1::open(&store, cache_config)?;
+    let store = cell_managed::open_cache(&managed, &store, cache_config)?;
     let (_, report) = fetch(&store, pinned, &peers, peer, &output)?;
+    cell_managed::finish(&managed)?;
     println!(
         "{{\"schema\":\"trnm.cell.fetch.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"cached_chunks\":{},\"downloaded_chunks\":{},\"downloaded_bytes\":{},\"received_response_bytes\":{},\"max_response_bytes\":{},\"connection_attempts\":{},\"rejected_responses\":{},\"suppliers\":{}}}",
         digest_hex(pinned),
@@ -421,13 +437,18 @@ fn fetch(args: &mut Args) -> Result<()> {
 }
 
 fn verify(args: &mut Args) -> Result<()> {
+    let managed = cell_managed::Request::take(&mut args.0)?;
     let store = PathBuf::from(args.take("--store")?);
     let cache_config = args.cache_config()?;
     let pinned = parse_digest(&args.take("--manifest")?)?;
     args.finish()?;
-    let store = CellStoreV1::open(&store, cache_config)?;
+    let managed = managed
+        .map(|request| request.begin(&store, cache_config, None, None))
+        .transpose()?;
+    let store = cell_managed::open_cache(&managed, &store, cache_config)?;
     let manifest = store.manifest(pinned)?.ok_or(CellErrorV1::Unavailable)?;
     store.verify_complete(&manifest)?;
+    cell_managed::finish(&managed)?;
     println!(
         "{{\"schema\":\"trnm.cell.verify.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{}}}",
         digest_hex(pinned),

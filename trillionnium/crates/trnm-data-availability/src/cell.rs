@@ -25,6 +25,8 @@ mod erasure;
 mod historical_tcl3_cache_budget;
 #[cfg(target_os = "linux")]
 mod host_handoff;
+#[cfg(unix)]
+mod managed_root;
 mod manifest;
 mod model_root;
 mod network;
@@ -268,6 +270,11 @@ pub use snapshot_schedule::{
     MAX_CELL_PERIODIC_SNAPSHOTS_V1,
 };
 
+#[cfg(unix)]
+pub use managed_root::{
+    CellManagedCacheV1, CellManagedRootConfigV1, CellManagedRootReleaseV1, CellManagedRootUsageV1,
+    CellManagedRootV1,
+};
 #[cfg(target_os = "linux")]
 pub use residency::{CellSealedLoaderBundleV1, CellSealedLoaderFileV1, CellSealedLoaderLimitsV1};
 pub use retention::{

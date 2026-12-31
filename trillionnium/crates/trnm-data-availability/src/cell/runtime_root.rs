@@ -214,10 +214,30 @@ fn validate_files(
     Ok((payload, metadata))
 }
 
+/// Shared cooperative identity, held through the complete owning operation.
+pub(super) fn scope_lock(scope: &Path) -> CellResultV1<File> {
+    let lock = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .mode(0o600)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+        .open(scope.join("runtime-owner-v1.lock"))?;
+    lock.try_lock()
+        .map_err(|_| CellErrorV1::Invalid("runtime scope owner busy"))?;
+    Ok(lock)
+}
+
 /// Enumerate the entire same-owner scope, including existing CURRENT versions,
 /// DB, WAL, SHM, locks, staging and partials. Count allocated extents as well as
 /// logical lengths. This admission is not a filesystem quota against other writers.
-fn census(path: &Path, uid: u32, entries: &mut u64, deadline: Instant) -> CellResultV1<u64> {
+pub(super) fn census(
+    path: &Path,
+    uid: u32,
+    entries: &mut u64,
+    deadline: Instant,
+) -> CellResultV1<u64> {
     require(Instant::now() <= deadline, "runtime census deadline")?;
     *entries += 1;
     require(*entries <= 131_072, "runtime scope entry bound")?;
@@ -317,16 +337,7 @@ pub fn materialize_runtime_root_v1(
             && store.config.max_logical_bytes <= CACHE_CAP,
         "runtime cache same scope/original cap",
     )?;
-    let lock = OpenOptions::new()
-        .read(true)
-        .write(true)
-        .create(true)
-        .truncate(false)
-        .mode(0o600)
-        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
-        .open(scope.join("runtime-owner-v1.lock"))?;
-    lock.try_lock()
-        .map_err(|_| CellErrorV1::Invalid("runtime scope owner busy"))?;
+    let _lock = scope_lock(&scope)?;
     let baseline = census(&scope, scope_meta.uid(), &mut 0, deadline)?;
     let cache = store
         .config
