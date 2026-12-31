@@ -52,5 +52,15 @@
   "fresh_complete_native_execution_required": true,
   "current_arm_publication_required": true,
   "whole_chain_native": false,
-  "production_activation": false
+  "production_activation": false,
+  "original_guard_probe": {
+    "artifact": "arm9-original-environment-guard-regression.tar.gz",
+    "bytes": 1318,
+    "sha256": "c472623024bf52c6a875becec9a5f3beafd125a7ead510129a38a6e985285d8b",
+    "clean_environment_accepted": true,
+    "old_global_pythonpath_rejected": true,
+    "fresh_subprocesses": true,
+    "original_guard_changed": false,
+    "native_arm_execution": false
+  }
 }

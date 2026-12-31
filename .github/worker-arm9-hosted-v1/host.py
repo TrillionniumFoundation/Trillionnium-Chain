@@ -340,8 +340,28 @@ def create_owned_scope(commands,image,name,token):
       and scope['State']['Running'] is True,'created container ownership differs')
  return actual
 
+
+def route_configuration(filename):
+ """Select another pinned source checkpoint while preserving the image inputs."""
+ filename=canonical(filename)
+ need(PurePosixPath(filename).name==filename,'route configuration must be a sibling')
+ raw=read(HERE/filename,maximum_bytes=65536)[0]
+ config=json.loads(raw,object_pairs_hook=unique)
+ need(type(config) is dict and config.get('schema')=='trnm.worker-arm9-hosted-route-config.v1',
+      'hosted route configuration schema')
+ if filename!='route-config.json':
+  original=json.loads(read(HERE/'route-config.json',maximum_bytes=65536)[0],object_pairs_hook=unique)
+  source_fields={'source_checkpoint','source_tree','admission_file','admission',
+                 'git_object_recovery_file','git_object_recovery'}
+  need(set(config)==set(original)
+       and {k:v for k,v in config.items() if k not in source_fields}
+           == {k:v for k,v in original.items() if k not in source_fields},
+       'current route must preserve all original image and fixture inputs')
+ return config,ident(raw)
+
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--source-checkpoint',required=True)
+ parser.add_argument('--route-config',default='route-config.json')
  parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
  need(platform.system()=='Linux' and platform.machine()=='aarch64' and os.environ.get('RUNNER_OS')=='Linux'
       and os.environ.get('RUNNER_ARCH')=='ARM64','actual hosted native Linux/aarch64 required')
@@ -356,7 +376,8 @@ def main():
   'hosted_job_outer_limit_seconds':21600,'old_H_outer_limit_known':False,'original_native_driver':ORIGINAL_DRIVER,
   'original_native_inner_timeouts_changed':False}
  try:
-  config=json.loads(read(HERE/'route-config.json')[0],object_pairs_hook=unique)
+  config,route_pin=route_configuration(args.route_config)
+  result['route_config']={'file':args.route_config,**route_pin}
   packed=read(HERE/canonical(config['admission_file']))[0]
   need(ident(packed)==config['admission'],'frozen source admission bytes differ')
   with gzip.GzipFile(fileobj=io.BytesIO(packed)) as stream:

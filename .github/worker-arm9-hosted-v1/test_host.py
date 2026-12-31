@@ -322,6 +322,79 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(actual, b"".join(b" ".join(row.split()) + b"\n" for row in rows))
         self.assertEqual(self.git(source, "status", "--porcelain").stdout, b"")
 
+
+    def route_base(self):
+        return {
+            "schema": "trnm.worker-arm9-hosted-route-config.v1",
+            "source_checkpoint": "1" * 40, "source_tree": "2" * 40,
+            "admission_file": "source-admission-old.json.gz",
+            "admission": {"bytes": 123, "sha256": "3" * 64},
+            "git_object_recovery_file": "recovery-old.json",
+            "git_object_recovery": {"bytes": 456, "sha256": "4" * 64},
+            "fixtures": {"bytes": 9198, "sha256": "5" * 64},
+            "ubuntu_base": "ubuntu@sha256:" + "6" * 64,
+            "original_image_identity_claimed": False,
+            "rust_archives": {"rustc": {"url": "https://example.invalid/pinned-rust",
+                                        "sha256": "7" * 64}},
+        }
+
+    def test_default_route_remains_independent_of_current_route(self):
+        config = self.route_base()
+        raw = host.encoded(config)
+        (self.helper / "route-config.json").write_bytes(raw)
+        selected, pin = host.route_configuration("route-config.json")
+        self.assertEqual(selected, config)
+        self.assertEqual(pin, host.ident(raw))
+        self.assertFalse((self.helper / "route-current.json").exists())
+
+    def test_current_route_changes_only_exact_source_checkpoint_inputs(self):
+        original = self.route_base()
+        baseline = host.encoded(original)
+        (self.helper / "route-config.json").write_bytes(baseline)
+        current = copy.deepcopy(original)
+        current.update(source_checkpoint="a" * 40, source_tree="b" * 40,
+                       admission_file="source-admission-current.json.gz",
+                       admission={"bytes": 321, "sha256": "c" * 64},
+                       git_object_recovery_file="recovery-current.json",
+                       git_object_recovery={"bytes": 654, "sha256": "d" * 64})
+        raw = host.encoded(current)
+        (self.helper / "route-current.json").write_bytes(raw)
+        selected, pin = host.route_configuration("route-current.json")
+        self.assertEqual(selected, current)
+        self.assertEqual(pin, host.ident(raw))
+        self.assertEqual((self.helper / "route-config.json").read_bytes(), baseline)
+
+    def test_current_route_rejects_image_fixture_schema_or_roster_drift(self):
+        original = self.route_base()
+        (self.helper / "route-config.json").write_bytes(host.encoded(original))
+        for field in ("schema", "fixtures", "ubuntu_base", "rust_archives",
+                      "original_image_identity_claimed", "extra", "missing"):
+            with self.subTest(field=field):
+                current = copy.deepcopy(original)
+                if field == "extra":
+                    current["extra"] = "undeclared"
+                elif field == "missing":
+                    current.pop("fixtures")
+                else:
+                    current[field] = "changed"
+                (self.helper / "route-current.json").write_bytes(host.encoded(current))
+                with self.assertRaises(ValueError):
+                    host.route_configuration("route-current.json")
+
+    def test_route_configuration_requires_a_bounded_regular_sibling(self):
+        original = host.encoded(self.route_base())
+        (self.helper / "route-config.json").write_bytes(original)
+        for name in ("../route-config.json", "/route-config.json", "nested/route-config.json"):
+            with self.subTest(name=name):
+                with self.assertRaises(ValueError):
+                    host.route_configuration(name)
+        with (self.helper / "oversized.json").open("wb") as stream:
+            stream.truncate(65537)
+        with self.assertRaisesRegex(ValueError, "maximum bytes"):
+            host.route_configuration("oversized.json")
+
+
+
     def test_image_pythonpath_is_limited_to_the_tool_setup_process(self):
         dockerfile = Path(__file__).with_name("Dockerfile").read_text()
         image_environment = {}

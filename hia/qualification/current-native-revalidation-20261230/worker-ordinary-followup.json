@@ -1,0 +1,393 @@
+{
+  "bound_actual_elf_copies": 9,
+  "cargo_inventory_scope": "Executable ELF files only; full Cargo .o/.rlib/cache content is neither included nor claimed complete.",
+  "commands_and_timeouts_unchanged": true,
+  "complete_qualification_output_roots_inventoried": [
+    "/home/qq/chain-hia-worker-ordinary-children-4ad27fd7-r2",
+    "/home/qq/chain-hia-worker-ordinary-children-4ad27fd7-r3",
+    "/home/qq/chain-hia-worker-ordinary-identity-4ad27fd7-r1"
+  ],
+  "external_tool_files_verified": 15,
+  "failure_preserved": {
+    "cause": "Real /usr/bin/python3.12 absent in the host namespace at coexist-pidfd paused_child fixture.",
+    "resolution": "Use actual existing CPython 3.12.16 through a private mount namespace; do not change test source or host tool installation.",
+    "run": "children-r2"
+  },
+  "host": "ai395",
+  "included_content_paths": 1674,
+  "inventory_file_entries": 2005,
+  "native_payload_in_archive": false,
+  "no_chain_source_patch_required": true,
+  "omitted_native_or_binary_paths": 328,
+  "original_command_timeout_seconds": 2400,
+  "original_workflow_timeout_seconds": 7200,
+  "physical_arm64_qualified": false,
+  "physical_worker_suites_executed_sequentially_under_one_uid": true,
+  "production_activation": false,
+  "retained_elf_directory": "/home/qq/chain-hia-worker-ordinary-evidence-4ad27fd7-r2/retained-elf",
+  "runs": {
+    "children-r2": {
+      "actual_loader_accepted": 1,
+      "actual_loader_refused": 13,
+      "all_command_expectations_passed": false,
+      "all_loader_refusals_output_empty": true,
+      "cargo_target_directory": "/home/qq/chain-hia-worker-ordinary-children-target-4ad27fd7-r2",
+      "command_count": 34,
+      "context_path": "/home/qq/chain-hia-worker-ordinary-children-context-4ad27fd7-r2",
+      "elapsed_seconds": 96.7874940749607,
+      "extended_profiles": null,
+      "git_context": {
+        "head": "2565b636c352783d9f23e90856375e1dc4bb6e56",
+        "index": {
+          "bytes": 10648793,
+          "sha256": "cd55cfd75a9fdba8d12911b21ba77b7bdb933806d0b8c21b871c1725afc37ca8"
+        },
+        "status": "M trillionnium/crates/trnm-worker-agent/native/worker_collector_binding.rs\n M trillionnium/crates/trnm-worker-agent/native/worker_collector_manifest.json\n M trillionnium/crates/trnm-worker-agent/native/worker_group_signal_binding.rs\n M trillionnium/crates/trnm-worker-agent/native/worker_group_signal_manifest.json\n M trillionnium/crates/trnm-worker-agent/native/worker_pidfd_binding.rs\n M trillionnium/crates/trnm-worker-agent/native/worker_pidfd_manifest.json\n M trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_binding.rs\n M trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_manifest.json\n M trillionnium/crates/trnm-worker-agent/native/worker_waitid_binding.rs\n M trillionnium/crates/trnm-worker-agent/native/worker_waitid_manifest.json\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ack_append_binding.rs\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ack_append_source.json\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ingress_flush_update_binding.rs\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ingress_flush_update_source.json\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_append_line_break_binding.rs\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_append_line_break_manifest.json\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_blank_record_binding.rs\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_blank_record_manifest.json\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_byte_extent_binding.rs\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_byte_extent_manifest.json\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_record_capacity_binding.rs\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_record_capacity_manifest.json\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/log_append_binding.rs\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/log_append_source.json\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/shell_program_binding.rs\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/shell_program_manifest.json\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/task_lock_binding.rs\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/task_lock_source.json\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_clock_binding.rs\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_clock_source.json\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_decisions_binding.rs\n M trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_decisions_source.json\n M trillionnium/crates/trnm-worker-task-state-boundary/native/journal_read_framing_binding.rs\n M trillionnium/crates/trnm-worker-task-state-boundary/native/journal_read_framing_manifest.json\n M trillionnium/crates/trnm-worker-task-state-boundary/native/shell_leaf_v1/shell_leaf_binding.rs\n M trillionnium/crates/trnm-worker-task-state-boundary/native/shell_leaf_v1/shell_leaf_manifest.json",
+        "tree": "4f88f122302772f7401f05f9ded3e34c984dfe53",
+        "working_diff": {
+          "bytes": 512414,
+          "sha256": "48458f498e22fc4611cfcb51a045749704affac7dc9862bea46227d31aee9b15"
+        }
+      },
+      "physical_arm64_qualified": false,
+      "production_activation": false,
+      "profile_refusals": 4,
+      "python_tests_by_command": {
+        "publication-controls": 10,
+        "retained-callable-native": 9
+      },
+      "report_identity": {
+        "bytes": 79769,
+        "ctime_ns": 1798693319236227680,
+        "device": 66306,
+        "gid": 1000,
+        "inode": 46597684,
+        "kind": "regular",
+        "links": 1,
+        "mode": 420,
+        "mtime_ns": 1798693319236227680,
+        "path": "/home/qq/chain-hia-worker-ordinary-children-4ad27fd7-r2/report.json",
+        "sha256": "769f71021a0203dbae22d06538ab7cda8e576967758198129f9ce9296669ba02",
+        "uid": 1000
+      },
+      "report_path": "/home/qq/chain-hia-worker-ordinary-children-4ad27fd7-r2/report.json",
+      "rust_failed_test_executions": 1,
+      "rust_passed_test_executions": 1038,
+      "rust_test_executions_by_command": {
+        "coexist-collector": {
+          "failed": 0,
+          "passed": 33,
+          "test_result_lines": 1
+        },
+        "coexist-pidfd": {
+          "failed": 1,
+          "passed": 39,
+          "test_result_lines": 1
+        },
+        "coexist-pipe-drain": {
+          "failed": 0,
+          "passed": 37,
+          "test_result_lines": 1
+        },
+        "coexist-proc-identity": {
+          "failed": 0,
+          "passed": 34,
+          "test_result_lines": 1
+        },
+        "default-tests": {
+          "failed": 0,
+          "passed": 447,
+          "test_result_lines": 3
+        },
+        "selected-tests": {
+          "failed": 0,
+          "passed": 448,
+          "test_result_lines": 3
+        }
+      },
+      "status": "FAIL",
+      "successful": false,
+      "whole_worker_qualified": false,
+      "wrapper_command": {
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-m",
+          "hia.platform.worker_proc_children_consumer_v1.qualify",
+          "--output",
+          "/home/qq/chain-hia-worker-ordinary-children-4ad27fd7-r2",
+          "--target-dir",
+          "/home/qq/chain-hia-worker-ordinary-children-target-4ad27fd7-r2",
+          "--extended"
+        ],
+        "elapsed_seconds": 97.00750786799472,
+        "git_and_generated_source_interval_unchanged": true,
+        "returncode": 1,
+        "whole_chain_native": false
+      }
+    },
+    "children-r3": {
+      "actual_loader_accepted": 1,
+      "actual_loader_refused": 13,
+      "all_command_expectations_passed": true,
+      "all_loader_refusals_output_empty": true,
+      "cargo_target_directory": "/home/qq/chain-hia-worker-ordinary-children-target-4ad27fd7-r3",
+      "command_count": 38,
+      "context_path": "/home/qq/chain-hia-worker-ordinary-children-context-4ad27fd7-r3",
+      "elapsed_seconds": 109.77397027297411,
+      "extended_profiles": {
+        "all_six_strict_clippy": true,
+        "cases": 7,
+        "features": [
+          "worker-proc-children-candidate",
+          "worker-proc-identity-candidate",
+          "worker-collector-candidate",
+          "worker-pipe-drain-candidate",
+          "worker-pidfd-candidate",
+          "worker-waitid-candidate",
+          "worker-group-signal-candidate"
+        ],
+        "physical_arm64_qualified": false,
+        "v59_owned_process_features_imported": false
+      },
+      "git_context": {
+        "head": "e2ebe34db54ca9a545afcb2cd71c987d3854073d",
+        "index": {
+          "bytes": 10649983,
+          "sha256": "fd272197901824e1f65bd110f667c4dd4d994125a10c029ce516e3c4ec1e0a1d"
+        },
+        "status": "",
+        "tree": "c1f3edfc1340c14316b16169c4f72215e1101122",
+        "working_diff": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "physical_arm64_qualified": false,
+      "production_activation": false,
+      "profile_refusals": 4,
+      "python_tests_by_command": {
+        "publication-controls": 10,
+        "retained-callable-native": 9
+      },
+      "report_identity": {
+        "bytes": 108735,
+        "ctime_ns": 1798693765521496182,
+        "device": 66306,
+        "gid": 1000,
+        "inode": 48818351,
+        "kind": "regular",
+        "links": 1,
+        "mode": 420,
+        "mtime_ns": 1798693765521496182,
+        "path": "/home/qq/chain-hia-worker-ordinary-children-4ad27fd7-r3/report.json",
+        "sha256": "f8cc60cffc9865512ed06f0ff2042f4f3bc0e681e336fba517b1044670b21d1c",
+        "uid": 1000
+      },
+      "report_path": "/home/qq/chain-hia-worker-ordinary-children-4ad27fd7-r3/report.json",
+      "rust_failed_test_executions": 0,
+      "rust_passed_test_executions": 1174,
+      "rust_test_executions_by_command": {
+        "coexist-all-six": {
+          "failed": 0,
+          "passed": 57,
+          "test_result_lines": 1
+        },
+        "coexist-collector": {
+          "failed": 0,
+          "passed": 33,
+          "test_result_lines": 1
+        },
+        "coexist-group-signal": {
+          "failed": 0,
+          "passed": 39,
+          "test_result_lines": 1
+        },
+        "coexist-pidfd": {
+          "failed": 0,
+          "passed": 40,
+          "test_result_lines": 1
+        },
+        "coexist-pipe-drain": {
+          "failed": 0,
+          "passed": 37,
+          "test_result_lines": 1
+        },
+        "coexist-proc-identity": {
+          "failed": 0,
+          "passed": 34,
+          "test_result_lines": 1
+        },
+        "coexist-waitid": {
+          "failed": 0,
+          "passed": 39,
+          "test_result_lines": 1
+        },
+        "default-tests": {
+          "failed": 0,
+          "passed": 447,
+          "test_result_lines": 3
+        },
+        "selected-tests": {
+          "failed": 0,
+          "passed": 448,
+          "test_result_lines": 3
+        }
+      },
+      "status": "PASS_ORDINARY_WORKER_PROC_CHILDREN_NATIVE",
+      "successful": true,
+      "whole_worker_qualified": false,
+      "wrapper_command": {
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-m",
+          "hia.platform.worker_proc_children_consumer_v1.qualify",
+          "--output",
+          "/home/qq/chain-hia-worker-ordinary-children-4ad27fd7-r3",
+          "--target-dir",
+          "/home/qq/chain-hia-worker-ordinary-children-target-4ad27fd7-r3",
+          "--extended"
+        ],
+        "elapsed_seconds": 109.86734195199097,
+        "git_and_generated_source_interval_unchanged": true,
+        "returncode": 0,
+        "whole_chain_native": false
+      }
+    },
+    "identity-r1": {
+      "actual_loader_accepted": 1,
+      "actual_loader_refused": 13,
+      "all_command_expectations_passed": true,
+      "all_loader_refusals_output_empty": true,
+      "cargo_target_directory": "/home/qq/chain-hia-worker-ordinary-identity-target-4ad27fd7-r1",
+      "command_count": 37,
+      "context_path": "/home/qq/chain-hia-worker-ordinary-identity-context-4ad27fd7-r1",
+      "elapsed_seconds": 98.41946771397488,
+      "extended_profiles": {
+        "all_five_strict_clippy": true,
+        "cases": 6,
+        "features": [
+          "worker-proc-identity-candidate",
+          "worker-collector-candidate",
+          "worker-pipe-drain-candidate",
+          "worker-pidfd-candidate",
+          "worker-waitid-candidate",
+          "worker-group-signal-candidate"
+        ],
+        "physical_arm64_qualified": false,
+        "v59_owned_process_features_imported": false
+      },
+      "git_context": {
+        "head": "e2ebe34db54ca9a545afcb2cd71c987d3854073d",
+        "index": {
+          "bytes": 10649983,
+          "sha256": "fd272197901824e1f65bd110f667c4dd4d994125a10c029ce516e3c4ec1e0a1d"
+        },
+        "status": "",
+        "tree": "c1f3edfc1340c14316b16169c4f72215e1101122",
+        "working_diff": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "physical_arm64_qualified": false,
+      "production_activation": false,
+      "profile_refusals": 4,
+      "python_tests_by_command": {
+        "publication-controls": 9,
+        "retained-callable-native": 8
+      },
+      "report_identity": {
+        "bytes": 103621,
+        "ctime_ns": 1798693920560459857,
+        "device": 66306,
+        "gid": 1000,
+        "inode": 53411290,
+        "kind": "regular",
+        "links": 1,
+        "mode": 420,
+        "mtime_ns": 1798693920560459857,
+        "path": "/home/qq/chain-hia-worker-ordinary-identity-4ad27fd7-r1/report.json",
+        "sha256": "870e01b0ced0dd03c16b70187abaf95ac9b0f9cf9b4039d4cde4ad27449f9e12",
+        "uid": 1000
+      },
+      "report_path": "/home/qq/chain-hia-worker-ordinary-identity-4ad27fd7-r1/report.json",
+      "rust_failed_test_executions": 0,
+      "rust_passed_test_executions": 1139,
+      "rust_test_executions_by_command": {
+        "coexist-all-five": {
+          "failed": 0,
+          "passed": 56,
+          "test_result_lines": 1
+        },
+        "coexist-collector": {
+          "failed": 0,
+          "passed": 33,
+          "test_result_lines": 1
+        },
+        "coexist-group-signal": {
+          "failed": 0,
+          "passed": 39,
+          "test_result_lines": 1
+        },
+        "coexist-pidfd": {
+          "failed": 0,
+          "passed": 40,
+          "test_result_lines": 1
+        },
+        "coexist-pipe-drain": {
+          "failed": 0,
+          "passed": 37,
+          "test_result_lines": 1
+        },
+        "coexist-waitid": {
+          "failed": 0,
+          "passed": 39,
+          "test_result_lines": 1
+        },
+        "default-tests": {
+          "failed": 0,
+          "passed": 447,
+          "test_result_lines": 3
+        },
+        "selected-tests": {
+          "failed": 0,
+          "passed": 448,
+          "test_result_lines": 3
+        }
+      },
+      "status": "PASS_ORDINARY_WORKER_PROC_IDENTITY_NATIVE",
+      "successful": true,
+      "whole_worker_qualified": false,
+      "wrapper_command": {
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-m",
+          "hia.platform.worker_proc_identity_consumer_v1.qualify",
+          "--output",
+          "/home/qq/chain-hia-worker-ordinary-identity-4ad27fd7-r1",
+          "--target-dir",
+          "/home/qq/chain-hia-worker-ordinary-identity-target-4ad27fd7-r1",
+          "--extended"
+        ],
+        "elapsed_seconds": 98.50883267901372,
+        "git_and_generated_source_interval_unchanged": true,
+        "returncode": 0,
+        "whole_chain_native": false
+      }
+    }
+  },
+  "schema": "trnm-worker-current-ordinary-git-evidence-v1",
+  "scope": "Current x64 ordinary Worker proc children and proc identity consumers with original extended composition gates",
+  "source_commit": "e2ebe34db54ca9a545afcb2cd71c987d3854073d",
+  "source_publication_history_is_not_relabelled": true,
+  "source_tree": "c1f3edfc1340c14316b16169c4f72215e1101122",
+  "successful_command_expectations": 75,
+  "successful_rust_test_executions": 2313,
+  "test_counts_are_executions_not_unique_tests": true,
+  "unique_included_content_objects": 276,
+  "whole_chain_native": false,
+  "whole_worker_qualified": false
+}
