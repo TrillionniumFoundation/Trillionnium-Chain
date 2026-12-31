@@ -207,9 +207,40 @@ impl CheckpointPathIdentityV2 {
     }
 }
 
+// Own a successful namespace lock before any fallible journal construction.
+struct NamespaceLockGuardV2 {
+    file: File,
+    owner_pid: u32,
+}
+
+impl NamespaceLockGuardV2 {
+    fn from_acquired(file: File) -> Self {
+        Self {
+            file,
+            owner_pid: process::id(),
+        }
+    }
+}
+
+impl Drop for NamespaceLockGuardV2 {
+    fn drop(&mut self) {
+        // A descriptor alias must not extend this guard's logical ownership.
+        // An inherited child must not unlock its still-live parent's lock.
+        if self.owner_pid == process::id() {
+            let _ = FileExt::unlock(&self.file);
+        }
+    }
+}
+
 /// One process-owned checkpoint authority.  The process lock prevents a
 /// second daemon from serving the same namespace; clients only use the Unix
 /// socket and cannot mutate the journal directly through this API.
+///
+/// Logical lock ownership belongs to the acquiring process, recorded in memory.
+/// A duplicated descriptor does not transfer that ownership. Drop explicitly
+/// unlocks only in the acquiring process; an inherited value with another PID
+/// closes its descriptors without unlocking the parent's authority.
+/// This does not provide a post-fork serving or ownership-transfer API.
 pub struct ExternalCheckpointAuthorityV2 {
     log_path: PathBuf,
     anchor_path: PathBuf,
@@ -219,7 +250,7 @@ pub struct ExternalCheckpointAuthorityV2 {
     directory_identity: CheckpointPathIdentityV2,
     log: File,
     log_identity: CheckpointPathIdentityV2,
-    _lock: File,
+    _lock: NamespaceLockGuardV2,
     lock_identity: CheckpointPathIdentityV2,
     anchor_identity: Option<CheckpointPathIdentityV2>,
     current: BTreeMap<[u8; 32], CheckpointValue>,
@@ -264,6 +295,15 @@ impl ExternalCheckpointAuthorityV2 {
         log_path: impl AsRef<Path>,
         expected: ExternalJournalCheckpointV1,
     ) -> Result<Self, ExternalCheckpointAuthorityErrorV2> {
+        // Reject an impossible external count before any path or lock access.
+        // Include the extra byte used to bound pinned replay and detect a tail.
+        expected
+            .record_count()
+            .checked_mul(LOG_RECORD_BYTES_V2 as u64)
+            .and_then(|length| length.checked_add(1))
+            .ok_or(ExternalCheckpointAuthorityErrorV2::InvalidConfig(
+                "external journal checkpoint length overflow",
+            ))?;
         Self::open_selected_v2(
             log_path.as_ref(),
             AuthorityOpenModeV2::ExistingPinned(expected.into()),
@@ -335,6 +375,7 @@ impl ExternalCheckpointAuthorityV2 {
                 stage: "lock authority namespace",
                 source,
             })?;
+        let lock = NamespaceLockGuardV2::from_acquired(lock);
 
         let mut log = OpenOptions::new()
             .read(true)
@@ -481,7 +522,7 @@ impl ExternalCheckpointAuthorityV2 {
     fn revalidate_base_endpoints_v2(&self) -> Result<(), ExternalCheckpointAuthorityErrorV2> {
         self.validate_directory_identity_v2()?;
         self.validate_file_identity_v2(&self.log_path, &self.log, self.log_identity)?;
-        self.validate_file_identity_v2(&self.lock_path, &self._lock, self.lock_identity)?;
+        self.validate_file_identity_v2(&self.lock_path, &self._lock.file, self.lock_identity)?;
         Ok(())
     }
 
@@ -1893,6 +1934,98 @@ mod tests {
         assert_eq!(reopened.load_checked([1; 32]).unwrap(), Some(second));
     }
 
+    #[cfg(not(target_os = "solaris"))]
+    #[test]
+    fn authority_drop_releases_namespace_with_retained_descriptor_alias() {
+        let directory = private_tempdir();
+        let log = directory.path().join("checkpoint.log");
+        let authority = ExternalCheckpointAuthorityV2::register_new(&log).unwrap();
+        let retained_descriptor = authority._lock.file.try_clone().unwrap();
+
+        let while_live = ExternalCheckpointAuthorityV2::open(&log);
+        assert!(
+            matches!(
+                &while_live,
+                Err(ExternalCheckpointAuthorityErrorV2::Io {
+                    stage: "lock authority namespace",
+                    source,
+                }) if source.kind() == io::ErrorKind::WouldBlock
+            ),
+            "a live authority must exclude another owner: {:?}",
+            while_live.as_ref().err(),
+        );
+
+        drop(authority);
+        let reopened = ExternalCheckpointAuthorityV2::open(&log)
+            .expect("a retained descriptor must not outlive logical namespace ownership");
+        drop(retained_descriptor);
+
+        let while_reopened = ExternalCheckpointAuthorityV2::open(&log);
+        assert!(
+            matches!(
+                &while_reopened,
+                Err(ExternalCheckpointAuthorityErrorV2::Io {
+                    stage: "lock authority namespace",
+                    source,
+                }) if source.kind() == io::ErrorKind::WouldBlock
+            ),
+            "closing the old alias must not release the new owner's lock: {:?}",
+            while_reopened.as_ref().err(),
+        );
+        drop(reopened);
+        ExternalCheckpointAuthorityV2::open(&log)
+            .expect("the namespace must be available after the final owner drops");
+    }
+
+    #[cfg(not(target_os = "solaris"))]
+    #[test]
+    fn namespace_lock_guard_releases_alias_after_constructor_validation_error() {
+        let directory = private_tempdir();
+        let log = directory.path().join("checkpoint.log");
+        fs::write(&log, []).unwrap();
+        fs::set_permissions(&log, fs::Permissions::from_mode(0o644)).unwrap();
+        let rejected = ExternalCheckpointAuthorityV2::open(&log);
+        assert!(matches!(
+            &rejected,
+            Err(ExternalCheckpointAuthorityErrorV2::InvalidConfig(
+                "checkpoint journal"
+            ))
+        ));
+
+        let lock_path = sidecar_path_v2(&log, CheckpointProfile::NodeV2.suffixes().0).unwrap();
+        let lock_file = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(lock_path)
+            .unwrap();
+        lock_file.try_lock_exclusive().unwrap();
+        let retained_descriptor = lock_file.try_clone().unwrap();
+        // Exercise the same validation error before a complete authority exists.
+        // The alias makes bare File cleanup insufficient to release ownership.
+        let early_error = (|| {
+            let _namespace_lock = NamespaceLockGuardV2::from_acquired(lock_file);
+            let journal = OpenOptions::new()
+                .read(true)
+                .append(true)
+                .open(&log)
+                .unwrap();
+            validate_private_file_v2(&journal, "checkpoint journal")?;
+            Ok::<(), ExternalCheckpointAuthorityErrorV2>(())
+        })();
+        assert!(matches!(
+            early_error,
+            Err(ExternalCheckpointAuthorityErrorV2::InvalidConfig(
+                "checkpoint journal"
+            ))
+        ));
+
+        fs::set_permissions(&log, fs::Permissions::from_mode(0o600)).unwrap();
+        let reopened = ExternalCheckpointAuthorityV2::open(&log)
+            .expect("constructor early return must release the lock despite a retained alias");
+        drop(retained_descriptor);
+        drop(reopened);
+    }
+
     #[test]
     fn journal_truncation_and_byte_edit_fail_closed() {
         let directory = private_tempdir();
@@ -1903,18 +2036,28 @@ mod tests {
         drop(authority);
         let original = fs::read(&log).unwrap();
         fs::write(&log, &original[..original.len() - 1]).unwrap();
-        assert!(matches!(
-            ExternalCheckpointAuthorityV2::open(&log),
-            Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(_))
-        ));
+        let reopened = ExternalCheckpointAuthorityV2::open(&log);
+        assert!(
+            matches!(
+                &reopened,
+                Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(_))
+            ),
+            "JOURNAL_DIAGNOSTIC phase=truncated_record unexpected_error={:?}; None means Ok",
+            reopened.as_ref().err(),
+        );
         fs::write(&log, &original).unwrap();
         let mut edited = original;
         edited[100] ^= 0x80;
         fs::write(&log, edited).unwrap();
-        assert!(matches!(
-            ExternalCheckpointAuthorityV2::open(&log),
-            Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(_))
-        ));
+        let reopened = ExternalCheckpointAuthorityV2::open(&log);
+        assert!(
+            matches!(
+                &reopened,
+                Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(_))
+            ),
+            "JOURNAL_DIAGNOSTIC phase=edited_record unexpected_error={:?}; None means Ok",
+            reopened.as_ref().err(),
+        );
     }
 
     #[test]

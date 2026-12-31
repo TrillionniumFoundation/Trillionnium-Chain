@@ -970,6 +970,46 @@ PQ_V3_MM3_BLOBS = {
 PQ_PROJECTION = 'docs/security/public-evidence-redaction-20261224-r004.json'
 PQ_PROJECTION_BLOB = '39a96ca509420cb2c7dd1ed040d38b2d566ba441'
 PQ_PROJECTION_SOURCE = '821b87f24c26478a6a29614a90dbbebe47647d22'
+
+
+# Explicit V28 checkpoint-boundary continuation from published C27 metadata.
+PQ_V28_SUCCESSOR = 'config/pon/pq-current-source-successor-v28.json'
+PQ_V28_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V28.json'
+PQ_V28_CHECK = 'scripts/ci/check_pq_current_source_successor_v28.py'
+PQ_V28_TEST = 'scripts/ci/test_pq_current_source_successor_v28.py'
+PQ_V28_PATHS = (PQ_V28_SUCCESSOR, PQ_V28_REVIEW, PQ_V28_CHECK, PQ_V28_TEST)
+PQ_V28_PREVIOUS = {'commit': '789696240ca79e80c703f76a939fa8a83385c29a',
+ 'current_delta_sha256': '456a7ad0aaa0c516e9f67f770432f0ea5442a4b80080ba2d872ff9bc2941671e',
+ 'exact_entry_count': 832,
+ 'manifest_blob': '3e8c75d756e828a8cd81887a939fd145b743b8f7',
+ 'manifest_sha256': 'ae1c2d17a93cc9c36cf8c1a1ccd9683e25672ccda1a5b57fe0e580b1de29597f',
+ 'review_blob': '4879a4c0fda5bb0b09e6cc00d997457f6b66ff79',
+ 'review_sha256': '23b30351dc1ff66b717f3959a757271551737adfd890acbe2edb0a86f878e1b0',
+ 'tree': '7146a8b51caa7650405d82d2c3196a9e8aae8c8d'}
+PQ_V28_ENTRY_COUNT = 835
+PQ_V28_DELTA_PATHS = frozenset({'scripts/ci/check_pq_current_source_successor_v28.py',
+           'scripts/ci/project_boundary.py',
+           'scripts/ci/test_pq_current_source_successor_v28.py',
+           'scripts/ci/test_project_boundary.py',
+           'trillionnium/crates/trnm-checkpoint-store/Cargo.toml',
+           'trillionnium/crates/trnm-checkpoint-store/src/lib.rs',
+           'trillionnium/crates/trnm-checkpoint-store/tests/cold_recovery.rs',
+           'trillionnium/crates/trnm-checkpoint-store/tests/fork_drop_owner.rs',
+           'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs'})
+PQ_V28_ADDED_SOURCE_PATHS = frozenset({'scripts/ci/check_pq_current_source_successor_v28.py',
+           'scripts/ci/test_pq_current_source_successor_v28.py',
+           'trillionnium/crates/trnm-checkpoint-store/tests/fork_drop_owner.rs'})
+PQ_V28_CYCLIC_SOURCE_PATHS = frozenset({'scripts/ci/check_pq_current_source_successor_v28.py',
+           'scripts/ci/project_boundary.py',
+           'scripts/ci/test_pq_current_source_successor_v28.py',
+           'scripts/ci/test_project_boundary.py'})
+PQ_V28_EXACT_SOURCE_BLOBS = {'trillionnium/crates/trnm-checkpoint-store/Cargo.toml': '6d31c391a59c765b511fae36db100b9a4b7722cb',
+ 'trillionnium/crates/trnm-checkpoint-store/src/lib.rs': '3730250ee6a1ca888eb603ad8e6f48e91b7ede54',
+ 'trillionnium/crates/trnm-checkpoint-store/tests/cold_recovery.rs': 'ab2ce177ea08a81314f7bb0eac5fcb828dd7e3f1',
+ 'trillionnium/crates/trnm-checkpoint-store/tests/fork_drop_owner.rs': '4985b5bce08854b1bba3d9bec9c736599c8049f0',
+ 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs': '65c92c817f425b887f8b6d2c3987274857a7399f'}
+
+
 def require(ok,msg):
     if not ok: raise ValueError(msg)
 def git(*args):
@@ -1195,6 +1235,15 @@ def require_v27_source_base(previous,bridge_previous,bridge,git_bytes,fail_unles
     return {'commit':previous['commit'],'tree':previous['tree']}
 
 
+def require_v28_source_base(previous,bridge_previous,bridge,git_bytes,fail_unless):
+    """The historical document bridge is not the parent of the V28 checkpoint."""
+    historical=require_source_base_bridge(bridge_previous,bridge,git_bytes,fail_unless)
+    fail_unless(git_bytes('rev-parse',previous['commit']+'^{tree}').decode().strip()==previous['tree'],
+                'frozen previous source tree differs')
+    git_bytes('merge-base','--is-ancestor',historical['commit'],previous['commit'])
+    return {'commit':previous['commit'],'tree':previous['tree']}
+
+
 def require_pq_source_pins(mode, head):
     """Check the declared current-source pins against the exact Git publication.
 
@@ -1253,7 +1302,13 @@ def require_pq_source_pins(mode, head):
     marker_pattern=rb'(?:config/pon/pq-current-source-successor-v|docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V|scripts/ci/(?:check|test)_pq_current_source_successor_v)([0-9]+)\.(?:json|py)'
     for path in entries:
         marker=re.fullmatch(marker_pattern,path)
-        fail_unless(marker is None or int(marker[1])<=27,'unsupported future publication marker')
+        fail_unless(marker is None or int(marker[1])<=28,'unsupported future publication marker')
+    current_v28 = any(path.encode() in entries for path in PQ_V28_PATHS)
+    if current_v28:
+        fail_unless(all(path.encode() in entries for path in PQ_V28_PATHS),
+                    'incomplete explicit v28 publication paths')
+        fail_unless(all(path.encode() in entries for path in PQ_V27_PATHS),
+                    'v28 previous v27 publication paths absent')
     current_v27 = any(path.encode() in entries for path in PQ_V27_PATHS)
     if current_v27:
         fail_unless(all(path.encode() in entries for path in PQ_V27_PATHS),
@@ -1701,6 +1756,18 @@ def require_pq_source_pins(mode, head):
         prior=json.loads(old_v26_manifest_raw,object_pairs_hook=unique)
         prior_review=json.loads(old_v26_review_raw,object_pairs_hook=unique)
         version,successor_path,review_path='v27',PQ_V27_SUCCESSOR,PQ_V27_REVIEW
+    if current_v28:
+        fail_unless(regular_oid(PQ_V27_SUCCESSOR)==PQ_V28_PREVIOUS['manifest_blob'] and
+                    regular_oid(PQ_V27_REVIEW)==PQ_V28_PREVIOUS['review_blob'],
+                    'v28 frozen previous v27 manifest/review differs')
+        old_v27_manifest_raw=git_bytes('cat-file','blob',regular_oid(PQ_V27_SUCCESSOR))
+        old_v27_review_raw=git_bytes('cat-file','blob',regular_oid(PQ_V27_REVIEW))
+        fail_unless(hashlib.sha256(old_v27_manifest_raw).hexdigest()==PQ_V28_PREVIOUS['manifest_sha256'] and
+                    hashlib.sha256(old_v27_review_raw).hexdigest()==PQ_V28_PREVIOUS['review_sha256'],
+                    'v28 frozen previous v27 raw identity differs')
+        prior=json.loads(old_v27_manifest_raw,object_pairs_hook=unique)
+        prior_review=json.loads(old_v27_review_raw,object_pairs_hook=unique)
+        version,successor_path,review_path='v28',PQ_V28_SUCCESSOR,PQ_V28_REVIEW
     if current_v3 or regular_oid(PQ_CORPUS) == PQ_PREDECESSOR or PQ_SUCCESSOR.encode() in entries:
         successor = read_json(successor_path)
         fail_unless(successor.get('schema') == 'trnm-pq-current-source-successor-'+version and
@@ -1721,9 +1788,9 @@ def require_pq_source_pins(mode, head):
         fail_unless(type(changes) is dict and type(new) is dict and type(rows) is dict and
                     set(changes) <= set(pins) and not set(new) & set(pins) and
                     set(rows) == set(changes) | set(new), 'invalid successor coverage')
-        if current_v27 or current_v26 or current_v25 or current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11 or current_v10:
+        if current_v28 or current_v27 or current_v26 or current_v25 or current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11 or current_v10:
             current = next(version for version, selected in (
-                (27, current_v27), (26, current_v26), (25, current_v25), (24, current_v24), (23, current_v23), (22, current_v22), (21, current_v21), (20, current_v20), (19, current_v19), (18, current_v18), (17, current_v17), (16, current_v16), (15, current_v15), (14, current_v14),
+                (28, current_v28), (27, current_v27), (26, current_v26), (25, current_v25), (24, current_v24), (23, current_v23), (22, current_v22), (21, current_v21), (20, current_v20), (19, current_v19), (18, current_v18), (17, current_v17), (16, current_v16), (15, current_v15), (14, current_v14),
                 (13, current_v13), (12, current_v12), (11, current_v11), (10, current_v10))
                 if selected)
             prior_identity,exact_count,exact_paths,exact_donors = {
@@ -1745,6 +1812,7 @@ def require_pq_source_pins(mode, head):
                 25:(PQ_V25_PREVIOUS,PQ_V25_ENTRY_COUNT,PQ_V25_DELTA_PATHS,PQ_V25_EXACT_SOURCE_BLOBS),
                 26:(PQ_V26_PREVIOUS,PQ_V26_ENTRY_COUNT,PQ_V26_DELTA_PATHS,PQ_V26_EXACT_SOURCE_BLOBS),
                 27:(PQ_V27_PREVIOUS,PQ_V27_ENTRY_COUNT,PQ_V27_DELTA_PATHS,PQ_V27_EXACT_SOURCE_BLOBS),
+                28:(PQ_V28_PREVIOUS,PQ_V28_ENTRY_COUNT,PQ_V28_DELTA_PATHS,PQ_V28_EXACT_SOURCE_BLOBS),
             }[current]
             extra_fields={'previous_v'+str(current-1)}
             if current == 20:
@@ -1763,7 +1831,7 @@ def require_pq_source_pins(mode, head):
                          5:PQ_V6_PREVIOUS,6:PQ_V7_PREVIOUS,7:PQ_V8_PREVIOUS,
                          8:PQ_V9_PREVIOUS,9:PQ_V10_PREVIOUS,10:PQ_V11_PREVIOUS,
                          11:PQ_V12_PREVIOUS,12:PQ_V13_PREVIOUS,13:PQ_V14_PREVIOUS,
-                         14:PQ_V15_PREVIOUS,15:PQ_V16_PREVIOUS,16:PQ_V17_PREVIOUS,17:PQ_V18_PREVIOUS,18:PQ_V19_PREVIOUS,19:PQ_V20_PREVIOUS,20:PQ_V21_PREVIOUS,21:PQ_V22_PREVIOUS,22:PQ_V23_PREVIOUS,23:PQ_V24_PREVIOUS,24:PQ_V25_PREVIOUS,25:PQ_V26_PREVIOUS,26:PQ_V27_PREVIOUS}
+                         14:PQ_V15_PREVIOUS,15:PQ_V16_PREVIOUS,16:PQ_V17_PREVIOUS,17:PQ_V18_PREVIOUS,18:PQ_V19_PREVIOUS,19:PQ_V20_PREVIOUS,20:PQ_V21_PREVIOUS,21:PQ_V22_PREVIOUS,22:PQ_V23_PREVIOUS,23:PQ_V24_PREVIOUS,24:PQ_V25_PREVIOUS,25:PQ_V26_PREVIOUS,26:PQ_V27_PREVIOUS,27:PQ_V28_PREVIOUS}
             fail_unless(all(successor.get('previous_v'+str(v))==envelopes[v]
                             for v in range(2,current)),
                         version+' previous frozen envelope identity differs')
@@ -1858,6 +1926,16 @@ def require_pq_source_pins(mode, head):
                             'v27 frozen historical source base bridge differs')
                 fail_unless(not exact_paths & set(PQ_V20_SOURCE_BASE_BRIDGE['added_paths']),
                             'v27 source delta cannot rewrite the frozen document bridge')
+            if current == 28:
+                fail_unless(set(new_map)==set(old_map)|PQ_V28_ADDED_SOURCE_PATHS,
+                            'v28 exact newly reviewed source coverage differs')
+                fail_unless(set(exact_donors)==exact_paths-PQ_V28_CYCLIC_SOURCE_PATHS,
+                            'v28 complete non-cyclic donor roster differs')
+                fail_unless(successor.get('source_base_bridge')==prior.get('source_base_bridge')
+                            ==PQ_V20_SOURCE_BASE_BRIDGE,
+                            'v28 frozen historical source base bridge differs')
+                fail_unless(not exact_paths & set(PQ_V20_SOURCE_BASE_BRIDGE['added_paths']),
+                            'v28 source delta cannot rewrite the frozen document bridge')
             fail_unless(hashlib.sha256(canonical_json(delta)).hexdigest()==successor.get('current_delta_sha256'),
                         version+' exact current delta identities differ')
             fail_unless(not any(p.startswith(('formal/','qualification/','evidence/')) for p in delta),
@@ -1874,7 +1952,7 @@ def require_pq_source_pins(mode, head):
                         all(v is False for v in successor['qualification'].values()),
                         version+' qualification promotion refused')
             require_review_receipts(ledger,prior_review,delta,fail_unless)
-            if current_v27 or current_v26 or current_v25 or current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11:
+            if current_v28 or current_v27 or current_v26 or current_v25 or current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11:
                 executed='scripts/ci/project_boundary.py'
                 raw_executed=(ROOT/executed).read_bytes()
                 executed_oid=hashlib.sha1(b'blob '+str(len(raw_executed)).encode()+b'\0'+raw_executed).hexdigest()
@@ -1912,6 +1990,9 @@ def require_pq_source_pins(mode, head):
                         prior_identity,PQ_V20_PREVIOUS,PQ_V20_SOURCE_BASE_BRIDGE,git_bytes,fail_unless)
                 elif current == 27:
                     checkpoint_previous=require_v27_source_base(
+                        prior_identity,PQ_V20_PREVIOUS,PQ_V20_SOURCE_BASE_BRIDGE,git_bytes,fail_unless)
+                elif current == 28:
+                    checkpoint_previous=require_v28_source_base(
                         prior_identity,PQ_V20_PREVIOUS,PQ_V20_SOURCE_BASE_BRIDGE,git_bytes,fail_unless)
                 require_source_checkpoint(mode,head,successor,ledger,git_bytes,regular_oid,fail_unless,
                                           checkpoint_previous,exact_paths,{successor_path,review_path})
