@@ -20,7 +20,11 @@ FLAGS = dict(native.FALSE_FLAGS, prospective_plan_authenticated=False,
 
 
 def _components(admission):
-    rows = admission["evaluation_rows"]
+    return input_components(admission["evaluation_rows"])
+
+
+def input_components(rows, *, check_targets=True):
+    """Shared input grouping; a label-free caller must validate row shapes first."""
     parents = list(range(len(rows)))
 
     def find(index):
@@ -52,8 +56,9 @@ def _components(admission):
             observations.setdefault(key, []).append(row)
         units = []
         for key, aliases in observations.items():
-            native.require(len({row["expected_action_id"] for row in aliases}) == 1,
-                           "same provenance observation has conflicting targets")
+            if check_targets:
+                native.require(len({row["expected_action_id"] for row in aliases}) == 1,
+                               "same provenance observation has conflicting targets")
             units.append(dict(observation_sha256=native.digest(dict(schema=PLAN, observation=key)),
                               task_ids=sorted(row["task_id"] for row in aliases)))
         result.append(dict(

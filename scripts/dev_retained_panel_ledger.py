@@ -33,6 +33,7 @@ from ci_observation import run as owned_run
 
 PROFILE = "trnm-local-native-panel-cluster-join-v1"
 MIXTURE_PROFILE = "trnm-local-native-panel-cluster-join-v2"
+PROSPECTIVE_PROFILE = "trnm-local-native-panel-q24-prospective-join-v1"
 RISK_SCHEMA = "trnm-local-native-panel-mixture-risk-namespace-v1"
 ALLOCATION_SCHEMA = "trnm-local-declared-risk-allocation-v1"
 LOSS_RULE = "future-error-with-candidate-max-loss-on-retention-failure-v1"
@@ -42,6 +43,9 @@ MAX_EXTERNAL_INTEGER = 10**12
 MAX_EXTERNAL_HEX_DIGITS = len(format(MAX_EXTERNAL_INTEGER, "x"))
 SOURCES = ("scripts/dev_retained_panel_ledger.py", "scripts/dev_clustered_usefulness.py",
            "scripts/ci/ci_observation.py", "formal/pon-nakamoto-v1/bounded_process.py")
+PROSPECTIVE_SOURCES = ("scripts/dev_q24_retained_pair.py",
+                       "scripts/dev_native_head_cluster_review.py",
+                       "scripts/dev_native_head_evaluation.py", "scripts/dev_owned_evaluation.py")
 
 
 def digest(raw):
@@ -127,8 +131,9 @@ def save(path, value):
     sync_dir(path.parent)
 
 
-def source_pins():
-    return {name: digest(read(ROOT / name)) for name in SOURCES}
+def source_pins(*, prospective=False):
+    names = SOURCES + (PROSPECTIVE_SOURCES if prospective else ())
+    return {name: digest(read(ROOT / name)) for name in names}
 
 
 def external_fraction(value, *, code="JOIN_RATIONAL"):
@@ -223,7 +228,8 @@ def open_join_ledger(manifest):
     if profile == PROFILE:
         require("risk_namespace" not in manifest, "JOIN_V1_RISK_NAMESPACE")
         return LocalEvidenceLedger(Path(manifest["ledger"]))
-    require(profile == MIXTURE_PROFILE and "risk_namespace" in manifest, "JOIN_PROFILE")
+    require(profile in (MIXTURE_PROFILE, PROSPECTIVE_PROFILE)
+            and "risk_namespace" in manifest, "JOIN_PROFILE")
     binding = mixture_namespace(Path(manifest["risk_namespace"]["root"]))
     require(binding == manifest["risk_namespace"] and manifest["ledger"] == binding["ledger"],
             "JOIN_RISK_MANIFEST_BINDING")
@@ -377,12 +383,21 @@ def checked_spec(spec):
     return cap, cost_weight, net_margin
 
 
-def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mixture_root=None):
+def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mixture_root=None,
+           prospective_raw=None, prospective_sha256=None):
     require(sys.platform == "linux", "JOIN_LINUX_NATIVE_REQUIRED")
     cap, cost_weight, net_margin = checked_spec(spec)
     risk = mixture_namespace(mixture_root) if mixture_root is not None else None
     profile = MIXTURE_PROFILE if risk is not None else PROFILE
     require(risk is None or str(ledger_path) == risk["ledger"], "JOIN_RISK_LEDGER_PATH")
+    prospective = None
+    require((prospective_raw is None) == (prospective_sha256 is None), "JOIN_PROSPECTIVE_PIN_REQUIRED")
+    if prospective_raw is not None:
+        import dev_q24_retained_pair as q24
+        require(risk is not None, "JOIN_PROSPECTIVE_MIXTURE_REQUIRED")
+        prospective = q24.checked_enrollment(prospective_raw, prospective_sha256,
+                                             spec, risk["namespace_sha256"])
+        profile = PROSPECTIVE_PROFILE
     pin(binary_pin)
     require(file_digest(binary) == binary_pin, "JOIN_BINARY_PIN")
     require(run_root.is_absolute() and run_root.parent.resolve(strict=True) == run_root.parent,
@@ -392,8 +407,14 @@ def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mix
     save(run_root / "LOCK", {})
     sync_dir(run_root.parent)
     members = []
+    # Validate all declared input bytes before even the first native status call.
+    prepared = None
+    if prospective is not None:
+        prepared = [describe(Path(row["root"]), binary_pin) for row in spec["members"]]
+        for descriptor, expected in zip(prepared, prospective["members"], strict=True):
+            q24.match_descriptor(descriptor, expected)
     for i, row in enumerate(spec["members"]):
-        descriptor = describe(Path(row["root"]), binary_pin)
+        descriptor = prepared[i] if prepared is not None else describe(Path(row["root"]), binary_pin)
         receipt, status = command(binary, Path(row["root"]), "panel-status", run_root / f"preflight-{i:02d}")
         require(receipt["exit_code"] == 0 and status["commitment"] == descriptor["commitment"]
                 and status["phase"] == "ready" and status["revoked"] is False
@@ -415,12 +436,16 @@ def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mix
     terms_wire = terms.wire()
     trial = identity(terms_wire)
     manifest = dict(profile=profile, ledger=str(ledger_path), run_root=str(run_root),
-                    binary=str(binary), binary_sha256=binary_pin, source_sha256=source_pins(),
+                    binary=str(binary), binary_sha256=binary_pin,
+                    source_sha256=source_pins(prospective=prospective is not None),
                     terms=terms_wire, trial_sha256=trial, members=members,
                     cost_envelopes="caller-supplied conditional assumptions; not physical attestations",
                     evaluation_permission_issued=False, settlement_authorized=False)
     if risk is not None:
         manifest["risk_namespace"] = risk
+    if prospective is not None:
+        manifest["prospective_enrollment"] = prospective
+        manifest["prospective_enrollment_sha256"] = prospective_sha256
     # Complete durable manifest precedes the atomic entire-membership commit.
     save(run_root / "MANIFEST.json", manifest)
     cluster = identity({"profile": profile + "/cluster", "manifest_sha256": identity(manifest),
@@ -499,9 +524,26 @@ class NativePanelJoin:
         raw = read(root / "MANIFEST.json")
         self.manifest = strict_json(raw)
         m = self.manifest
-        require(wire(m) == raw and m["profile"] in (PROFILE, MIXTURE_PROFILE) and m["run_root"] == str(root),
+        require(wire(m) == raw and m["profile"] in (PROFILE, MIXTURE_PROFILE, PROSPECTIVE_PROFILE)
+                and m["run_root"] == str(root),
                 "JOIN_MANIFEST")
-        require(m["source_sha256"] == source_pins(), "JOIN_CONTROLLER_SOURCE_CHANGED")
+        prospective = m["profile"] == PROSPECTIVE_PROFILE
+        require(m["source_sha256"] == source_pins(prospective=prospective), "JOIN_CONTROLLER_SOURCE_CHANGED")
+        if prospective:
+            import dev_q24_retained_pair as q24
+            require("prospective_enrollment" in m and "prospective_enrollment_sha256" in m
+                    and "risk_namespace" in m, "JOIN_PROSPECTIVE_MANIFEST")
+            value = m["prospective_enrollment"]
+            value = q24.checked_enrollment(wire(value), m["prospective_enrollment_sha256"],
+                                           value["spec"], m["risk_namespace"]["namespace_sha256"])
+            require(len(m["members"]) == len(value["members"]), "JOIN_PROSPECTIVE_MEMBERS")
+            for actual, expected in zip(m["members"], value["members"], strict=True):
+                q24.match_descriptor(actual, expected)
+            require([dict(root=row["root"], external_complete_cost_bounds=row["external_complete_cost_bounds"])
+                     for row in m["members"]] == value["spec"]["members"], "JOIN_PROSPECTIVE_COSTS")
+        else:
+            require("prospective_enrollment" not in m and "prospective_enrollment_sha256" not in m,
+                    "JOIN_PROSPECTIVE_PROFILE_REQUIRED")
         self.members = tuple(row["member_sha256"] for row in m["members"])
         require(all(commitment_id(row["commitment"]) == row["member_sha256"] for row in m["members"]),
                 "JOIN_MEMBER_ID_CHANGED")
@@ -562,7 +604,8 @@ class NativePanelJoin:
                     require(file_digest(Path(m["binary"])) == m["binary_sha256"], "JOIN_BINARY_CHANGED")
                     current = describe(Path(member["root"]), m["binary_sha256"])
                     expected = {key: value for key, value in member.items() if key != "external_complete_cost_bounds"}
-                    require(current == expected and source_pins() == m["source_sha256"], "JOIN_ENROLLED_SOURCE_CHANGED")
+                    require(current == expected and source_pins(prospective=m["profile"] == PROSPECTIVE_PROFILE)
+                            == m["source_sha256"], "JOIN_ENROLLED_SOURCE_CHANGED")
                     receipt, actual = command(Path(m["binary"]), Path(member["root"]), "panel-run", stem)
                     # All actual output/cost data is retained before this real exit.
                     crash(stop_at, "after-execute")
@@ -609,7 +652,7 @@ def main():
     create = sub.add_parser("create-mixture-namespace")
     create.add_argument("--namespace", type=Path, required=True)
     create.add_argument("--allocation", type=Path, required=True)
-    for name in ("enroll", "enroll-mixture"):
+    for name in ("enroll", "enroll-mixture", "enroll-prospective-mixture"):
         prepare = sub.add_parser(name)
         prepare.add_argument("--ledger" if name == "enroll" else "--namespace", type=Path, required=True)
         prepare.add_argument("--run", type=Path, required=True)
@@ -617,6 +660,9 @@ def main():
         prepare.add_argument("--binary-sha256", required=True)
         prepare.add_argument("--spec", type=Path, required=True)
         prepare.add_argument("--stop-at", choices=["after-enrollment"])
+        if name == "enroll-prospective-mixture":
+            prepare.add_argument("--prospective", type=Path, required=True)
+            prepare.add_argument("--prospective-sha256", required=True)
     for name in ("run", "status"):
         child = sub.add_parser(name)
         child.add_argument("--run", type=Path, required=True)
@@ -625,11 +671,14 @@ def main():
     args = parser.parse_args()
     if args.action == "create-mixture-namespace":
         result = create_mixture_namespace(args.namespace, strict_json(read(args.allocation)))
-    elif args.action in ("enroll", "enroll-mixture"):
-        mixture_root = args.namespace if args.action == "enroll-mixture" else None
+    elif args.action in ("enroll", "enroll-mixture", "enroll-prospective-mixture"):
+        mixture_root = args.namespace if args.action != "enroll" else None
         ledger = mixture_root / "ledger.sqlite3" if mixture_root is not None else args.ledger
+        prospective = args.action == "enroll-prospective-mixture"
         result = enroll(ledger, args.run, args.binary, args.binary_sha256,
-                        strict_json(read(args.spec)), args.stop_at, mixture_root=mixture_root)
+                        strict_json(read(args.spec)), args.stop_at, mixture_root=mixture_root,
+                        prospective_raw=read(args.prospective) if prospective else None,
+                        prospective_sha256=args.prospective_sha256 if prospective else None)
     else:
         joined = NativePanelJoin(args.run)
         try:
