@@ -5378,6 +5378,31 @@
         "hia/tools/worker_runtime_profile.py",
         "hia/tools/worker_subreaper_current_route_v2.py"
       ]
+    },
+    {
+      "id": "oracle/observed-outcome-callable-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Opt-in four-word HIA classification after one original Oracle validation call; original error payloads, counters and report tail are retained. Full predecessor plus 32 additional Cargo profiles and real negative providers are required; this source handoff is not native qualification.",
+      "sources": [
+        "hia/platform/oracle_observed_outcome_callable_v1/entry.hepta"
+      ],
+      "tests": [
+        "hia/platform/oracle_observed_outcome_callable_v1/CONTRACT.md",
+        "hia/platform/oracle_observed_outcome_callable_v1/static_build.py",
+        "hia/platform/oracle_observed_outcome_consumer_v1/CONTRACT.md",
+        "hia/platform/oracle_observed_outcome_consumer_v1/publish.py",
+        "hia/platform/oracle_observed_outcome_consumer_v1/qualify.py",
+        "hia/tests/rust_oracle_observed_outcome_callable.rs",
+        "hia/tests/test_migration_external_oracle_observed_outcome_witness_paths.py",
+        "hia/tests/test_oracle_observed_outcome_callable.py",
+        "hia/tests/test_oracle_observed_outcome_consumer.py",
+        "trillionnium/crates/trnm-oracle/Cargo.toml",
+        "trillionnium/crates/trnm-oracle/build.rs",
+        "trillionnium/crates/trnm-oracle/observed_outcome_build.rs",
+        "trillionnium/crates/trnm-oracle/src/lib.rs",
+        "trillionnium/crates/trnm-oracle/src/observed_outcome_hia.rs"
+      ]
     }
   ],
   "production_activation": false,

@@ -1,0 +1,71 @@
+{
+  "after_commit": "bd3a1291f3d4d6e5f1f3aee744b8be69fe25b798",
+  "after_parents": [
+    "357ab8ad36cc02eefd38143b27a4af49d367ce35"
+  ],
+  "after_tree": "9eca3e69d60d0db6b71766b5d5c62a618bfeb700",
+  "anchor_relation": "ancestor",
+  "before_commit": "010f1261d7afa6de31965a71b9ad878f9a0c4060",
+  "before_tree": "d23fc83d2cd33a07500fec7100e0ae99324e5d53",
+  "changed_source_entries": 1,
+  "changes": {
+    "config/hia-migration-additions-v2.json": {
+      "after": {
+        "bytes": 410392,
+        "git_blob": "21c322c8deec37aedd87668b20d36d0156f471f3",
+        "sha256": "63c988f558be66acd4f0e062d708936af1bd03f4706db35ac2ccbbdb2684c145"
+      },
+      "before": {
+        "bytes": 408299,
+        "git_blob": "ccbe3273c3dfc98b7028897ee6ba6e32cf5eb2f7",
+        "sha256": "c9dc6775f7e858074eddeda9469ad68c9d574857e24e6a826ff43260656d30f6"
+      },
+      "edits": [
+        {
+          "new": "      \"hia/tests/cell_original_source_v2.py\",\n      \"hia/tests/test_cell_original_source_v2.py\",\n      \"hia/qualification/cell-historical-current-context-v9-dot/observation.json\"\n    ],\n    \"node/legacy-kv-delta-projection\": [\n      \"hia/tests/node_history_legacy_kv_current_scope_v2.py\",\n      \"hia/tests/test_node_history_legacy_kv_delta_projection_current_v2.py\",\n      \"hia/tests/test_node_history_legacy_kv_current_scope_v2.py\",\n      \"hia/tests/test_node_history_legacy_kv_current_route_v2.py\",\n      \"hia/tools/node_history_legacy_kv_current_route_v2.py\"\n    ],\n    \"node/native-delta-row\": [\n      \"hia/tests/node_history_binding_current_scope_v2.py\",\n      \"hia/tests/test_node_history_binding_current_scope_v2.py\",\n      \"hia/tests/test_node_history_native_delta_row_current_v2.py\",\n      \"hia/tools/node_history_binding_current_route_v2.py\",\n      \"hia/qualification/m15-public-binding-current-serde157-dot/observation.json\",\n      \"hia/tests/node_history_binding_current_scope_v3.py\",\n      \"hia/tests/test_node_history_native_delta_row_current_v3.py\",\n      \"hia/tests/test_node_history_binding_current_scope_v3.py\",\n      \"hia/tests/test_node_history_delta_row_current_scope_v3.py\",\n      \"hia/tests/test_node_history_binding_current_route_v3.py\",\n      \"hia/tools/node_history_binding_current_route_v3.py\"\n    ],\n    \"node/persistent-state-merge-head\": [\n      \"hia/tests/node_history_persistent_current_scope_v2.py\",\n      \"hia/tests/test_node_history_persistent_current_scope_v2.py\",\n      \"hia/tests/test_node_history_persistent_state_merge_head_current_v2.py\",\n      \"hia/tests/test_node_history_persistent_current_route_v2.py\",\n      \"hia/tools/node_history_persistent_current_route_v2.py\"\n    ],\n    \"node/resource-snapshot-projection\": [\n      \"hia/tests/node_resource_snapshot_live_pair_current_v2.py\",\n      \"hia/tests/test_node_resource_snapshot_fold_live_pair_current_v2.py\",\n",
+          "occurrences": 1,
+          "old": "      \"hia/tests/cell_original_source_v2.py\",\n      \"hia/tests/test_cell_original_source_v2.py\",\n      \"hia/qualification/cell-historical-current-context-v9-dot/observation.json\"\n    ],\n    \"node/native-delta-row\": [\n      \"hia/tests/node_history_binding_current_scope_v2.py\",\n      \"hia/tests/test_node_history_binding_current_scope_v2.py\",\n      \"hia/tests/test_node_history_native_delta_row_current_v2.py\",\n      \"hia/tools/node_history_binding_current_route_v2.py\",\n      \"hia/qualification/m15-public-binding-current-serde157-dot/observation.json\"\n    ],\n    \"node/resource-snapshot-projection\": [\n      \"hia/tests/node_resource_snapshot_live_pair_current_v2.py\",\n      \"hia/tests/test_node_resource_snapshot_fold_live_pair_current_v2.py\",\n"
+        },
+        {
+          "new": "        \"trillionnium/crates/trnm-protocol/src/confirmation_query/mod.rs\",\n        \"trillionnium/crates/trnm-protocol/src/confirmation_query/selected.rs\",\n        \"trillionnium/crates/trnm-protocol/src/confirmation_query/tests.rs\"\n      ]\n    },\n    {\n      \"id\": \"mempool/typed-metadata-v1\",\n      \"node_integration_complete\": false,\n      \"retirement_accepted\": false,\n      \"scope\": \"Native immutable-observation evaluation of TypedAdmissionGate metadata and exact duplicate decisions, preserving all original adapter errors, digest/signer identity, body/nonce/resource policy and full u128 fee equality. Actual Direct and Selfhost machines are compared with the complete unchanged original default M05 public API. Ordinary mutable-callback phase integration, Cargo selection, package retirement and whole-chain activation remain separate gates.\",\n      \"sources\": [\n        \"hia/src/mempool/typed_metadata_v1.hepta\"\n      ],\n      \"tests\": [\n        \"hia/src/mempool/typed_metadata_v1_abi.json\",\n        \"hia/src/mempool/TYPED_METADATA_V1.md\",\n        \"hia/tests/test_mempool_typed_metadata_v1.py\",\n        \"hia/tests/rust_mempool_typed_metadata_v1_reference.rs\"\n      ]\n    }\n  ],\n  \"production_activation\": false,\n  \"schema\": \"trnm.hia.migration.additions.v2\",\n",
+          "occurrences": 1,
+          "old": "        \"trillionnium/crates/trnm-protocol/src/confirmation_query/mod.rs\",\n        \"trillionnium/crates/trnm-protocol/src/confirmation_query/selected.rs\",\n        \"trillionnium/crates/trnm-protocol/src/confirmation_query/tests.rs\"\n      ]\n    }\n  ],\n  \"production_activation\": false,\n  \"schema\": \"trnm.hia.migration.additions.v2\",\n"
+        }
+      ],
+      "field": "extra",
+      "git_mode": "100644",
+      "physical_mode": "0644"
+    }
+  },
+  "current_source_map": {
+    "bytes": 148835,
+    "sha256": "254627cf88a6d34ab04d113c350dcb8df62520fa5771abf0891d4593b93256fc"
+  },
+  "graph_observation_changed": false,
+  "historical_native_qualifies_current": false,
+  "preserved_source_authorities": {
+    "config/pon/hia-current-source-successor-v64.json": {
+      "bytes": 4980,
+      "sha256": "b3f74b2db6119bc3eee9a819aa2927bf9e6e91cfc0b256a1727c19fe775af1bd"
+    },
+    "scripts/ci/hia_current_source_successor_v64.py": {
+      "bytes": 17071,
+      "sha256": "dbc9b9bdb658ba51b8b83c10c2b0aac51eb5dfe591f8da703b30e965070049b0"
+    }
+  },
+  "prior_source_map": {
+    "bytes": 148835,
+    "sha256": "ed9a15697f4aedc6556698902cfb4eef4ec902f4174653da07e5cbaadf5ce458"
+  },
+  "retained_source_entries": 687,
+  "runtime_commands_changed": false,
+  "schema": "trnm.current-registry-source-successor.v64",
+  "source_counts": {
+    "documents": 34,
+    "extra": 146,
+    "readmes": 24,
+    "targets": 484
+  },
+  "source_entry_count": 688,
+  "source_only_successor": true
+}

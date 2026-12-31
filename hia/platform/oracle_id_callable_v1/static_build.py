@@ -23,7 +23,7 @@ MEMBER = "oracle_id.o"
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 PINS = {
     SOURCE: "1c9b97152b457b7dd7f16b7f800f41b508be72f26db7cd28431adc2723cbbd87",
-    "hia/components.json": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68",
+    "hia/components.json": "855b64538907ec0eaea20d8edc5ac80b03956a1e5c65e3298d15f7a6cbfd6a35",
     "hia/src/oracle/values.hepta": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed",
     "hia/src/control_plane/core.hepta": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8",
     "hia/src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",

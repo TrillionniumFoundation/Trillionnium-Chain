@@ -235,6 +235,18 @@ _ORACLE_DEVIATION_TEST_WITNESSES = {
 }
 
 
+# Exact ordinary Oracle observed-outcome callers, retained as Rust/build witnesses.
+_ORACLE_OBSERVED_OUTCOME_TEST_WITNESSES = {
+    "oracle/observed-outcome-callable-v1": frozenset({
+        "trillionnium/crates/trnm-oracle/Cargo.toml",
+        "trillionnium/crates/trnm-oracle/build.rs",
+        "trillionnium/crates/trnm-oracle/observed_outcome_build.rs",
+        "trillionnium/crates/trnm-oracle/src/observed_outcome_hia.rs",
+        "trillionnium/crates/trnm-oracle/src/lib.rs",
+    }),
+}
+
+
 _MEMPOOL_DURABLE_CALLERS = frozenset({
     "trillionnium/crates/trnm-mempool/Cargo.toml",
     "trillionnium/crates/trnm-mempool/build.rs",
@@ -278,6 +290,7 @@ def external_test_witnesses(records):
                    **_WORKER_PROC_CHILDREN_TEST_WITNESSES, **_ORACLE_ID_TEST_WITNESSES,
                    **_ORACLE_POLICY_TEST_WITNESSES, **_ORACLE_SNAPSHOT_TEST_WITNESSES,
                    **_ORACLE_DEVIATION_TEST_WITNESSES,
+                   **_ORACLE_OBSERVED_OUTCOME_TEST_WITNESSES,
                    **_CONFIRMATION_QUERY_TEST_WITNESSES}
     expected = {(owner, path) for owner, paths in authorities.items()
                 if owner in present for path in paths}
