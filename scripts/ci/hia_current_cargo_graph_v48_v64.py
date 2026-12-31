@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Current V48/V64 source admission over the complete observed V63 graph.
 
-Only the two published M14 Git-index source leaves have an exact successor.
+The complete two-leaf M14 successor runs before the one-registry source epoch.
 Every other source, graph, historical replay and actual metadata comparison
 remains required. No historical native qualification is transferred.
 """
@@ -15,6 +15,7 @@ import hia_exact_ci_graph_v42 as retained
 import hia_exact_ci_graph_v63 as observed
 import hia_current_v61_history_v1 as history
 import hia_current_source_successor_v64 as source_successor
+import hia_current_registry_successor_v64 as registry_successor
 
 SCHEMA = "trnm.generation-current-producer-graph.v48-v64"
 METADATA_SCHEMA = "trnm.generation-current-default-metadata.v48-v64"
@@ -30,6 +31,7 @@ SUCCESSOR_READERS = (
     'scripts/ci/hia_current_consumers_source_successor_v64.py',
     '.github/workflows/generation-current-consumers-v48-v64.yml',
     source_successor.SELF, source_successor.RELATION,
+    registry_successor.SELF, registry_successor.RELATION,
     "scripts/ci/hia_current_cargo_graph_v48_v63.py",
     SELF, "scripts/ci/hia_exact_ci_inputs_current_v48_v64.py",
     "scripts/ci/hia_current_graph_compat_current_v48_v64.py",
@@ -123,7 +125,7 @@ def _reviewed_document(root):
 
 
 def _source_authority(root, expected_head, document):
-    maps, successor_binding = source_successor.admit(root, expected_head, document)
+    maps, successor_binding = registry_successor.admit(root, expected_head, document)
     require(set(maps) == set(SOURCE_COUNTS)
             and {key: len(value) for key, value in maps.items()} == SOURCE_COUNTS,
             "reviewed current source roster differs")
