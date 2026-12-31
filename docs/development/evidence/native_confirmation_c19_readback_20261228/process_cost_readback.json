@@ -1,0 +1,154 @@
+[
+  {
+    "observation": "disabled",
+    "phase": "attack-free-baseline",
+    "cost": null
+  },
+  {
+    "observation": "disabled",
+    "phase": "from-zero-pressure",
+    "cost": null
+  },
+  {
+    "observation": "enabled",
+    "phase": "attack-free-baseline",
+    "scope": "all threads of this test process, including setup, failed/cancelled/retried calls, independent replay, joined workers, service shutdown and state/observation readback; includes nested actor/dispatch/Host clocks, never add them again; excludes child processes, this cost record's serialization and the final report write",
+    "whole_phase": {
+      "cpu_state": "observed",
+      "from": "before_setup",
+      "process_cpu_ns": 365064449,
+      "to": "after_state_and_observation_readback",
+      "wall_ns": 4087898818
+    },
+    "intervals": [
+      {
+        "cpu_state": "observed",
+        "from": "before_setup",
+        "process_cpu_ns": 6374288,
+        "to": "before_service_spawn",
+        "wall_ns": 71878814
+      },
+      {
+        "cpu_state": "observed",
+        "from": "before_service_spawn",
+        "process_cpu_ns": 344926226,
+        "to": "after_workers_and_service_join",
+        "wall_ns": 4002255974
+      },
+      {
+        "cpu_state": "observed",
+        "from": "after_workers_and_service_join",
+        "process_cpu_ns": 13763935,
+        "to": "after_state_and_observation_readback",
+        "wall_ns": 13764030
+      }
+    ],
+    "samples": [
+      {
+        "boundary": "before_setup",
+        "elapsed_ns": 0,
+        "process_cpu_counter_ns": 37215473
+      },
+      {
+        "boundary": "before_service_spawn",
+        "elapsed_ns": 71878814,
+        "process_cpu_counter_ns": 43589761
+      },
+      {
+        "boundary": "after_workers_and_service_join",
+        "elapsed_ns": 4074134788,
+        "process_cpu_counter_ns": 388515987
+      },
+      {
+        "boundary": "after_state_and_observation_readback",
+        "elapsed_ns": 4087898818,
+        "process_cpu_counter_ns": 402279922
+      }
+    ],
+    "retained_files_before": {
+      "error": null,
+      "logical_file_bytes": 0,
+      "regular_files": 0,
+      "state": "absent"
+    },
+    "retained_files_after": {
+      "error": null,
+      "logical_file_bytes": 1907192,
+      "regular_files": 8,
+      "state": "observed"
+    },
+    "energy_joules": null,
+    "physical_network_bytes": null
+  },
+  {
+    "observation": "enabled",
+    "phase": "from-zero-pressure",
+    "scope": "all threads of this test process, including setup, failed/cancelled/retried calls, independent replay, joined workers, service shutdown and state/observation readback; includes nested actor/dispatch/Host clocks, never add them again; excludes child processes, this cost record's serialization and the final report write",
+    "whole_phase": {
+      "cpu_state": "observed",
+      "from": "before_setup",
+      "process_cpu_ns": 947964021,
+      "to": "after_state_and_observation_readback",
+      "wall_ns": 4275343368
+    },
+    "intervals": [
+      {
+        "cpu_state": "observed",
+        "from": "before_setup",
+        "process_cpu_ns": 5833480,
+        "to": "before_service_spawn",
+        "wall_ns": 21916618
+      },
+      {
+        "cpu_state": "observed",
+        "from": "before_service_spawn",
+        "process_cpu_ns": 878782419,
+        "to": "after_workers_and_service_join",
+        "wall_ns": 4009531859
+      },
+      {
+        "cpu_state": "observed",
+        "from": "after_workers_and_service_join",
+        "process_cpu_ns": 63348122,
+        "to": "after_state_and_observation_readback",
+        "wall_ns": 243894891
+      }
+    ],
+    "samples": [
+      {
+        "boundary": "before_setup",
+        "elapsed_ns": 0,
+        "process_cpu_counter_ns": 404203497
+      },
+      {
+        "boundary": "before_service_spawn",
+        "elapsed_ns": 21916618,
+        "process_cpu_counter_ns": 410036977
+      },
+      {
+        "boundary": "after_workers_and_service_join",
+        "elapsed_ns": 4031448477,
+        "process_cpu_counter_ns": 1288819396
+      },
+      {
+        "boundary": "after_state_and_observation_readback",
+        "elapsed_ns": 4275343368,
+        "process_cpu_counter_ns": 1352167518
+      }
+    ],
+    "retained_files_before": {
+      "error": null,
+      "logical_file_bytes": 0,
+      "regular_files": 0,
+      "state": "absent"
+    },
+    "retained_files_after": {
+      "error": null,
+      "logical_file_bytes": 1907192,
+      "regular_files": 8,
+      "state": "observed"
+    },
+    "energy_joules": null,
+    "physical_network_bytes": null
+  }
+]

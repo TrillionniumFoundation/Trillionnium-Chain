@@ -7,6 +7,7 @@ The database parent must already be canonical, owned by this user and mode 0700.
 Every command except init also requires --recovery-floor INDEPENDENT_FLOOR_JSON.
 init
 status
+receipt --request-id HEX32
 observe --candidate TCV1 [--parent-commitment HEX64] [--evidence-file JSON]
 decide --request-id HEX32 --expected-snapshot FLOOR_JSON --action adopt|defer|retain|rollback --version-commitment HEX64 --local-review HEX64
 retain-proposal --request-id HEX32 --expected-snapshot FLOOR_JSON --proposal-commitment HEX64 --proposal-parent HEX64 --proposal-evidence HEX64 --local-review HEX64
@@ -36,7 +37,12 @@ child proposal and its exact evidence reference. Preserve the complete original
 request for cold-recovery retry; the stored review commitment cannot recover it.
 This records a local choice, not a training NoUpdate or verified model improvement.
 An old request may replay a historical receipt: recovery_floor always describes the
-current observed journal. Verification scans actual cached bytes under the choice guard.
+current observed journal. Receipt queries recover a committed decision from its request
+ID without resubmitting it. The lookup and its recovery_floor share one audit snapshot.
+An absent receipt is only a snapshot observation, not
+cancellation of an in-flight request or permission to use a different request ID.
+Keep the original request ID while resolving an uncertain outcome.
+Verification scans actual cached bytes under the choice guard.
 No command changes the policy, software, consensus, fees or Root; no command grants
 FinalUse, authenticates an evaluator, confirms a chain event or proves model quality.";
 
@@ -92,7 +98,13 @@ mod unix {
         let command = values[0].as_str();
         if !matches!(
             command,
-            "init" | "status" | "observe" | "decide" | "retain-proposal" | "verify-selected"
+            "init"
+                | "status"
+                | "receipt"
+                | "observe"
+                | "decide"
+                | "retain-proposal"
+                | "verify-selected"
         ) {
             return Err(invalid("unknown local adoption command; use --help"));
         }
@@ -114,6 +126,7 @@ mod unix {
                 let mut owner = common.open(&setup.policy)?;
                 output(command, &owner.snapshot()?, Value::Null)
             }
+            "receipt" => query_receipt(args, &common)?,
             "observe" => observe(args, &common)?,
             "decide" => decide(args, &common)?,
             "retain-proposal" => retain_proposal(args, &common)?,
@@ -125,6 +138,25 @@ mod unix {
         writeln!(stdout)?;
         stdout.flush()?;
         Ok(())
+    }
+
+    fn query_receipt(mut args: Args<'_>, common: &Common) -> Result<Value> {
+        let request = parse_hex::<32>(args.take("--request-id")?)?;
+        args.finish()?;
+        let setup = common.setup()?;
+        let mut owner = common.open(&setup.policy)?;
+        let view = owner.query_receipt_view(request)?;
+        // Lookup and recovery floor come from one committed read snapshot.
+        // A historical receipt never lowers that floor or reauthorizes use.
+        Ok(output(
+            "receipt",
+            view.observed_snapshot(),
+            json!({
+                "request_id": hex(&request),
+                "found": view.receipt().is_some(),
+                "receipt": view.receipt().map(receipt_json),
+            }),
+        ))
     }
 
     fn observe(mut args: Args<'_>, common: &Common) -> Result<Value> {

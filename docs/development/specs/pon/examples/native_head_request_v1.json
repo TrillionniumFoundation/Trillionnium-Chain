@@ -1,0 +1,53 @@
+{
+  "feature_schema_digest": "a45323c556709a09b79fad9425c25ea200e2b8c980d771940ab350f8e4c66de7",
+  "head": {
+    "abstain_threshold_q24": 16777216,
+    "action_ids": [
+      "read",
+      "search"
+    ],
+    "action_width": 2,
+    "bias_q24": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cell_id": "cell:controlled-tool-protocol-example",
+    "encoder_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+    "generation": 2,
+    "head_digest": "d39c32f9a3ab0057edd6c5d00896c6bc884b34a177d709f44b88f326f00996ac",
+    "input_width": 2,
+    "weights_q24": [
+      0,
+      0,
+      16777216,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "normalization_digest": "57cec296bce1be7c2b3403ae0b48c8aad56d4bc6b1255923d0c75d35787b56cf",
+  "profile": "hepta.cell-head.snapshot-evaluation.request.v1",
+  "queries": [
+    {
+      "feature_digest": "c0a2bf1fee2d554a7d3645a369ce6a3b8a66ed52d8d122210e4568be328414a2",
+      "features_q24": [
+        16777216,
+        16777216
+      ],
+      "task_id": "future:example-1"
+    },
+    {
+      "feature_digest": "6fe3354ec2069ccd4e7d5e855042ad268418a564e808c6b2cde5824c5dae3326",
+      "features_q24": [
+        -16777216,
+        16777216
+      ],
+      "task_id": "retention:example-1"
+    }
+  ],
+  "target_units_digest": "4096bd6c9c6d51f81a8f0b6bd5795dae2b7ca2a2382745e980cbd2d9b307efe1"
+}

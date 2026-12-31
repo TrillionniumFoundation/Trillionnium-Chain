@@ -1,0 +1,228 @@
+name: PoN original confirmation process cost diagnostic
+on:
+  pull_request:
+    paths:
+      - .github/workflows/pon-confirmation-process-cost-diagnostic.yml
+      - docs/development/specs/pon/CONFIRMATION_PROCESS_COST_DIAGNOSTIC_V1.md
+      - scripts/ci/run_from_zero_host.py
+      - scripts/ci/test_from_zero_host_ci.py
+      - scripts/ci/from_zero_phase_cost.py
+      - scripts/ci/test_from_zero_phase_cost.py
+      - trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/phase_cost.rs
+permissions:
+  contents: read
+concurrency:
+  group: pon-confirmation-process-cost-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+env:
+  CI: "true"
+  CARGO_INCREMENTAL: "0"
+  CARGO_BUILD_JOBS: "2"
+  RUST_TEST_THREADS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  TRNM_EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+jobs:
+  original-process-cost:
+    name: Original process cost (${{ matrix.observation }}, diagnostic only)
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        observation: [disabled, enabled]
+    env:
+      PHASE_COST_OBSERVATION: ${{ matrix.observation }}
+    steps:
+      - name: Checkout the exact candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind source and isolated output
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          export TRNM_CI_RECEIPT_DIR="$RUNNER_TEMP/original-process-cost"
+          mkdir -p "$TRNM_CI_RECEIPT_DIR"
+          printf 'TRNM_CI_RECEIPT_DIR=%s\n' "$TRNM_CI_RECEIPT_DIR" >> "$GITHUB_ENV"
+          printf 'CARGO_HOME=%s/process-cost-cargo\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s/process-cost-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$TRNM_CI_RECEIPT_DIR/source.json"
+          bash scripts/project-preflight.sh --audit
+          python3 scripts/ci/test_from_zero_host_ci.py
+          python3 scripts/ci/test_from_zero_phase_cost.py
+      - name: Retain hardware context without resource authority
+        shell: bash
+        run: |
+          set -euo pipefail
+          lscpu --json > "$TRNM_CI_RECEIPT_DIR/lscpu.json"
+          uname -srmo > "$TRNM_CI_RECEIPT_DIR/kernel.txt"
+      - name: Install the pinned compiler and formatter
+        id: toolchain
+        run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt
+      - name: Execute one unchanged original five-test campaign
+        id: native
+        if: ${{ !cancelled() && steps.source.outcome == 'success' && steps.toolchain.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$PHASE_COST_OBSERVATION" in
+            disabled) unset TRNM_CONFIRMATION_PHASE_PROCESS_COST ;;
+            enabled) export TRNM_CONFIRMATION_PHASE_PROCESS_COST=1 ;;
+            *) exit 2 ;;
+          esac
+          python3 scripts/ci/run_from_zero_host.py -- python3 scripts/ci/run_from_zero_native.py --out "$TRNM_CI_RECEIPT_DIR/from-zero-native"
+      - name: Read actual whole-process observations without reclassifying failures
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts/ci")
+          import run_from_zero_native as native
+          from from_zero_phase_cost import read_phase_process_cost
+          from run_from_zero_host import PHASE_PROCESS_COST_ENV, require_phase_process_cost_child
+
+          root = Path(os.environ["TRNM_CI_RECEIPT_DIR"])
+          folder = root / "from-zero-native"
+          host = root / "from-zero-native-host"
+          requested = os.environ["PHASE_COST_OBSERVATION"]
+          expected_source = os.environ["TRNM_EXPECTED_SOURCE_SHA"]
+          result = {
+              "schema": "trnm-original-confirmation-process-cost-diagnostic-v1",
+              "requested_observation": requested,
+              "expected_source": expected_source,
+              "state": "unavailable",
+              "error": None,
+              "phases": [],
+              "original_native_passed": None,
+              "original_native_child_exit": None,
+              "original_controller_exit": None,
+              "exact_original_window_cpu_ns": None,
+              "business_acceptance_authority": False,
+              "production_activation": False,
+              "resource_fairness_qualified": False,
+              "independent_accepted": False,
+              "scope": (
+                  "Two isolated hosted jobs, one original five-test campaign per job. "
+                  "Hardware may differ. This is measurement wiring, not a paired performance claim. "
+                  "Whole-process phase CPU includes nested actor/Host CPU and joined cleanup; "
+                  "it is not allocated to successful work or an exact four-second window."
+              ),
+          }
+
+          def document(path, limit=native.REPORT_LIMIT):
+              return native.json_load(native.read_format_file(path, limit))
+
+          def canonical(value):
+              return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+          try:
+              native.require(requested in ("disabled", "enabled"), "PROCESS_COST_OBSERVATION")
+              controller = document(host / "controller-result.json")
+              child = document(host / "child-result.json")
+              result.update(
+                  original_native_child_exit=child.get("native_child_exit"),
+                  original_controller_exit=controller.get("systemd_run_exit"),
+              )
+              diagnostic = {PHASE_PROCESS_COST_ENV: "1"} if requested == "enabled" else {}
+              require_phase_process_cost_child(diagnostic, controller)
+              require_phase_process_cost_child(diagnostic, child)
+              native.require(controller.get("schema") == "trnm-ci-original-public-host-controller-v2"
+                             and child.get("schema") == "trnm-ci-original-public-host-child-v1",
+                             "PROCESS_COST_HOST_RECEIPT_SCHEMA")
+              native.require(child["host_errors"] == [] and controller["final_host_errors"] == [],
+                             "PROCESS_COST_ACTUAL_HOST_REQUIRED")
+
+              prepared = document(host / "prepare-build.json")
+              manifest = document(folder / "manifest.json")
+              result["original_native_passed"] = manifest.get("passed")
+              native.require(prepared.get("schema") == "trnm-ci-original-native-build-preparation-v1"
+                             and manifest.get("schema") == "trnm-from-zero-native-execution-v3"
+                             and type(manifest.get("passed")) is bool,
+                             "PROCESS_COST_NATIVE_RECEIPT_SCHEMA")
+              native.require(manifest.get("production_activation") is False
+                             and prepared.get("consensus_or_model_authority") is False
+                             and controller.get("consensus_or_model_authority") is False
+                             and child.get("consensus_or_model_authority") is False,
+                             "PROCESS_COST_AUTHORITY")
+              sources = [prepared["source_before"], prepared["source_after"],
+                         manifest["source_before"], manifest["source_after"]]
+              native.require(all(type(source) is dict for source in sources)
+                             and len({canonical(source) for source in sources}) == 1,
+                             "PROCESS_COST_SOURCE_BINDING")
+              native.require(sources[0]["commit"] == expected_source
+                             == subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                             "PROCESS_COST_EXPECTED_SOURCE")
+              current_tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip()
+              native.require(sources[0]["tree"] == current_tree, "PROCESS_COST_EXPECTED_TREE")
+              native.require(prepared["completed"] is True and manifest["source_recompiled"] is True,
+                             "PROCESS_COST_ACTUAL_BUILD")
+              binary = native.read_format_file(folder / native.TARGET, 64 * 1024 * 1024)
+              native.require(prepared["binary_sha256"] == manifest["binary_sha256_before"]
+                             == manifest["binary_sha256_after"] == native.digest(binary),
+                             "PROCESS_COST_BINARY_BINDING")
+
+              report_path = folder / "confirmation/report.json"
+              raw = native.read_format_file(report_path, native.REPORT_LIMIT)
+              retained = manifest["terminal"]["acceptance_stages"]["confirmation_report"]["retained_report"]
+              native.require(retained == {"state": "present", "bytes": len(raw),
+                                          "sha256": native.digest(raw)},
+                             "PROCESS_COST_RETAINED_REPORT")
+              result["report_sha256"] = native.digest(raw)
+              result["binary_sha256"] = native.digest(binary)
+              result["source"] = sources[0]
+              result["original_observation"] = native.summarize_confirmation_report(
+                  report_path, observation_version=2)
+              native.require(native.read_format_file(report_path, native.REPORT_LIMIT) == raw,
+                             "PROCESS_COST_REPORT_CHANGED_DURING_READBACK")
+              report = native.json_load(raw)
+              native.require(len(report["phases"]) == 2, "PROCESS_COST_PHASES")
+              for phase, mode in zip(report["phases"], ("attack-free-baseline", "from-zero-pressure")):
+                  native.require(phase["mode"] == mode
+                                 and phase["requested_window_ns"] == 4_000_000_000,
+                                 "PROCESS_COST_ORIGINAL_WINDOW")
+                  present = "phase_process_cost" in phase
+                  native.require(present == (requested == "enabled"), "PROCESS_COST_OPT_IN_READBACK")
+                  result["phases"].append({
+                      "mode": mode,
+                      "process_cost": read_phase_process_cost(phase["phase_process_cost"]) if present else None,
+                  })
+              if requested == "enabled":
+                  costs = [row["process_cost"] for row in result["phases"]]
+                  native.require(len({cost["process_id"] for cost in costs}) == 1, "PROCESS_COST_PROCESS_ID")
+                  native.require(all(cost["whole_phase"]["cpu_state"] == "observed"
+                                     and all(row["cpu_state"] == "observed" for row in cost["intervals"])
+                                     for cost in costs), "PROCESS_COST_CPU_UNAVAILABLE")
+              result["state"] = "observed" if requested == "enabled" else "disabled_observed"
+          except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+              result["error"] = str(error)
+          root.mkdir(parents=True, exist_ok=True)
+          with (root / "process-cost-readback.json").open("x") as stream:
+              json.dump(result, stream, indent=2, sort_keys=True)
+              stream.write("\n")
+          print(json.dumps({"state": result["state"], "error": result["error"],
+                            "original_native_passed": result["original_native_passed"],
+                            "business_acceptance_authority": False}, sort_keys=True))
+          raise SystemExit(1 if result["error"] else 0)
+          PY
+      - name: Reverify exact source after every terminal
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$TRNM_CI_RECEIPT_DIR/source-after.json"
+      - name: Preserve both observations including failed and incomplete attempts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: original-process-cost-${{ matrix.observation }}-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/original-process-cost
+          if-no-files-found: error
+          retention-days: 30

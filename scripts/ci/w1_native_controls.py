@@ -75,6 +75,8 @@ SUITES = {'legal-native-controls': {'passed': ['tests::exact_shards_reject_unfro
                                  'ingress::history_import::tests::history_w1_original_deadline_precedes_resource_and_complete_work'],
                       'ignored': {}},
  'history-import-tests': {'passed': ['ingress::history_import::tests::actual_detached_m06_cannot_continue_after_original_cpu_account_is_fenced',
+                                     'ingress::history_import::tests::admission_attribution_controls::actual_admission_observation_keeps_callback_sequence_and_cancellation_rollback',
+                                     'ingress::history_import::tests::admission_attribution_controls::actual_admission_unwind_remains_rollback_and_never_reports_commit_success',
                                      'ingress::history_import::tests::committed_history_keeps_original_deadline_inside_native_activation',
                                      'ingress::history_import::tests::concurrent_false_product_wrong_root_and_honest_history_share_one_account',
                                      'ingress::history_import::tests::deadline_controls::final_resource_completion_preserves_error_priority_and_original_deadline',

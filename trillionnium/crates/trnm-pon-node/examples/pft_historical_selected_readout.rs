@@ -10,12 +10,16 @@ use std::time::{Duration, Instant};
 
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
+use trnm_checkpoint_store::cell_adoption_floor_v1::{
+    CellAdoptionFloorNamespaceV1, UnixCellAdoptionFloorStoreV1,
+};
 use trnm_data_availability::cell::{
-    CellAdoptionActionV1, CellAdoptionOwnerV1, CellAdoptionPolicyV1, CellAdoptionSnapshotV1,
-    CellAdoptionUseV1, CellCacheConfigV4, CellCandidateEvidenceV1, CellExecutionBoundaryV1,
-    CellFileRoleV1, CellModelUpdateBoundaryV1, CellStoreV1, CellVersionManifestV1,
+    CellAdoptionActionV1, CellAdoptionOwnerV1, CellAdoptionPolicyV1, CellAdoptionUseV1,
+    CellCacheConfigV4, CellCandidateEvidenceV1, CellExecutionBoundaryV1, CellFileRoleV1,
+    CellModelUpdateBoundaryV1, CellStoreV1, CellVersionManifestV1,
 };
 use trnm_pon_node::{
+    cell_adoption_floor_v1::{CellAdoptionFloorBindingV1, PftAdoptionUseV1},
     pft_native_loader_v1 as loader, pft_readout_f64_v1 as core,
     pft_selected_readout_v1::{
         predict_selected_pft, PftResidentSelectedReadoutV1, MAX_RESIDENT_PFT_WEIGHT_BYTES,
@@ -102,25 +106,17 @@ fn expectations(document: &Value) -> Result<loader::PftNativeExpectationsV1> {
 
 fn run() -> Result<Value> {
     let args: Vec<_> = std::env::args().collect();
-    if args.len() < 5
+    if args.len() < 6
         || !matches!(
             args[1].as_str(),
-            "init" | "predict" | "predict-repeat" | "predict-resident"
+            "init" | "reconcile" | "predict" | "predict-repeat" | "predict-resident"
         )
     {
-        return Err("usage: pft_historical_selected_readout init|predict|predict-repeat|predict-resident BUNDLE STATE EXPECTED_SHA256 [EXTERNAL_FLOOR_HEX] [REPETITIONS]".into());
+        return Err("usage: pft_historical_selected_readout init|reconcile|predict|predict-repeat|predict-resident BUNDLE STATE EXPECTED_SHA256 PROVISIONED_FLOOR_SOCKET [REPETITIONS]".into());
     }
     let initialize = args[1] == "init";
     let repeated = matches!(args[1].as_str(), "predict-repeat" | "predict-resident");
-    if args.len()
-        != if initialize {
-            5
-        } else if repeated {
-            7
-        } else {
-            6
-        }
-    {
+    if args.len() != if repeated { 7 } else { 6 } {
         return Err("exact mode arguments required".into());
     }
     let repetitions = if repeated {
@@ -179,7 +175,13 @@ fn run() -> Result<Value> {
         pin(p, "scope")?,
         boundary,
     )?;
+    let namespace = CellAdoptionFloorNamespaceV1::new(pin(p, "scope")?, policy.digest())?;
+    let floor_client = UnixCellAdoptionFloorStoreV1::new(PathBuf::from(&args[5]))?;
+    let recovery = CellAdoptionFloorBindingV1::new(namespace, floor_client.clone());
     if initialize {
+        if floor_client.load_checked(namespace)?.is_some() {
+            return Err("init requires an explicitly provisioned empty custodian namespace".into());
+        }
         fs::create_dir(&state)?;
         #[cfg(unix)]
         {
@@ -221,6 +223,7 @@ fn run() -> Result<Value> {
     if initialize {
         let mut owner = CellAdoptionOwnerV1::create(&owner_path, &policy)?;
         owner.observe_candidate(&version, None, CellCandidateEvidenceV1::default())?;
+        recovery.enroll_initial(&mut owner)?;
         let before = owner.snapshot()?;
         let selected = owner
             .decide(
@@ -232,6 +235,7 @@ fn run() -> Result<Value> {
             )?
             .after()
             .clone();
+        recovery.reconcile_committed(&mut owner, pin(&document, "request_id")?)?;
         return Ok(json!({
             "phase":"init", "pid":std::process::id(),
             "external_recovery_floor_hex":hex::encode(selected.encode()),
@@ -243,8 +247,17 @@ fn run() -> Result<Value> {
             "consensus_credit_authorized":false
         }));
     }
-    let floor = CellAdoptionSnapshotV1::decode(&hex::decode(&args[5])?)?;
+    let floor = recovery.load_recovery_floor()?;
     let mut owner = CellAdoptionOwnerV1::open(&owner_path, &policy, &floor)?;
+    if args[1] == "reconcile" {
+        let snapshot = recovery.reconcile_committed(&mut owner, pin(&document, "request_id")?)?;
+        return Ok(
+            json!({"phase":"reconcile", "selection_revision":snapshot.revision(),
+            "external_recovery_floor_hex":hex::encode(snapshot.encode()),
+            "native_selected_readout_executed":false,"final_use_verified":false,
+            "consensus_credit_authorized":false,"research_only":true}),
+        );
+    }
     if owner.snapshot()? != floor {
         return Err("retained selection changed".into());
     }
@@ -277,10 +290,13 @@ fn run() -> Result<Value> {
     let mut last = None;
     let mut original_bytes = None;
     for _ in 0..repetitions {
-        let choice = CellAdoptionUseV1 {
-            owner: &mut owner,
-            snapshot: &floor,
-            execution: &execution,
+        let choice = PftAdoptionUseV1 {
+            selection: CellAdoptionUseV1 {
+                owner: &mut owner,
+                snapshot: &floor,
+                execution: &execution,
+            },
+            recovery: &recovery,
         };
         let check_current = || {
             checks += 1;

@@ -40,6 +40,25 @@ struct Audit {
     receipts: BTreeMap<CellDigestV1, CellAdoptionReceiptV1>,
 }
 
+/// Receipt lookup and recovery floor observed in the same committed snapshot.
+/// This owned view is historical after return: it does not reserve selection,
+/// cancel an in-flight request or grant current execution authority.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CellAdoptionReceiptViewV1 {
+    snapshot: CellAdoptionSnapshotV1,
+    receipt: Option<CellAdoptionReceiptV1>,
+}
+
+impl CellAdoptionReceiptViewV1 {
+    pub fn observed_snapshot(&self) -> &CellAdoptionSnapshotV1 {
+        &self.snapshot
+    }
+
+    pub fn receipt(&self) -> Option<&CellAdoptionReceiptV1> {
+        self.receipt.as_ref()
+    }
+}
+
 /// Durable local selection owner. It accepts only explicit local calls; it has
 /// no network listener, provider-selected policy or automatic adoption loop.
 /// The caller owns the private directory and preserves recovery-floor custody.
@@ -117,6 +136,46 @@ impl CellAdoptionOwnerV1 {
         self.lease.check()?;
         transaction.commit()?;
         Ok(audit.snapshot)
+    }
+
+    /// Look up one retained decision after auditing the complete current
+    /// journal and the independently supplied recovery floor. This allows a
+    /// caller that retained only its request ID to recover a lost reply.
+    ///
+    /// None means the ID is absent from the audited committed snapshot. It
+    /// cannot cancel or exclude a concurrent commit; the caller must keep the
+    /// original request ID when resolving an uncertain outcome. Policy, lease,
+    /// corruption and recovery-floor failures remain errors. This read does
+    /// not append an event, spend a revision or select a version. A returned
+    /// historical receipt never grants current use and must not lower the
+    /// caller's retained floor to its older after-state.
+    pub fn query_receipt(
+        &mut self,
+        request_id: CellDigestV1,
+    ) -> CellResultV1<Option<CellAdoptionReceiptV1>> {
+        Ok(self.query_receipt_view(request_id)?.receipt)
+    }
+
+    /// Return the lookup and observed recovery floor from one audited read
+    /// transaction. No second audit or post-lookup snapshot is mixed into it.
+    /// An absent ID may still commit later; preserve the original request ID.
+    pub fn query_receipt_view(
+        &mut self,
+        request_id: CellDigestV1,
+    ) -> CellResultV1<CellAdoptionReceiptViewV1> {
+        require(request_id != [0; 32], "adoption receipt request identity")?;
+        self.lease.check()?;
+        let transaction =
+            Transaction::new_unchecked(&self.connection, TransactionBehavior::Deferred)?;
+        let audit = audit(&transaction, &self.policy, &self.floor)?;
+        self.floor = audit.snapshot.clone();
+        let receipt = audit.receipts.get(&request_id).cloned();
+        self.lease.check()?;
+        transaction.commit()?;
+        Ok(CellAdoptionReceiptViewV1 {
+            snapshot: audit.snapshot,
+            receipt,
+        })
     }
 
     /// Record exact complete-version metadata and external evidence references.
@@ -324,6 +383,8 @@ impl CellAdoptionOwnerV1 {
                 receipt.after.encode()
             ],
         )?;
+        #[cfg(test)]
+        super::tests::after_decision_insert();
         let changed = transaction.execute(
             "UPDATE adoption_state SET snapshot=?1 WHERE singleton=1 AND policy=?2 AND snapshot=?3",
             params![

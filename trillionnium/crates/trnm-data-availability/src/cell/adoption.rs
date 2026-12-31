@@ -21,7 +21,7 @@ mod files;
 mod store;
 mod types;
 
-pub use store::CellAdoptionOwnerV1;
+pub use store::{CellAdoptionOwnerV1, CellAdoptionReceiptViewV1};
 pub use types::{
     CellAdoptionActionV1, CellAdoptionPolicyV1, CellAdoptionReceiptV1, CellAdoptionSnapshotV1,
     CellCandidateEvidenceV1, CellCandidateObservationV1, CellProposalRetentionReceiptV1,

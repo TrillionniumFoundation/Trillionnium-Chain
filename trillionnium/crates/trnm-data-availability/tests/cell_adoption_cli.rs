@@ -163,6 +163,12 @@ impl Fixture {
         command
     }
 
+    fn receipt_query(&self, floor: &Path, request: u8) -> Command {
+        let mut command = self.command("receipt", Some(floor));
+        command.arg("--request-id").arg(hex(&[request; 32]));
+        command
+    }
+
     fn verification(&self, floor: &Path, expected: &Path, candidate: &Path) -> Command {
         let mut command = self.command("verify-selected", Some(floor));
         command
@@ -730,6 +736,84 @@ fn cli_historical_request_replay_exports_current_floor_and_conflicts_refuse() {
 }
 
 #[test]
+fn cli_receipt_query_recovers_old_result_without_request_payload_and_keeps_current_floor() {
+    let f = Fixture::new(51);
+    let (_, floor0) = f.init();
+    f.observe_anchor(&floor0);
+    let first = good(&mut f.decision(&floor0, &floor0, 1, "adopt", &f.anchor));
+    let floor1 = f.save_floor("first-query", &first);
+    let second = good(&mut f.decision(&floor1, &floor1, 2, "retain", &f.anchor));
+    let floor2 = f.save_floor("current-query", &second);
+    fs::remove_file(&floor0).unwrap();
+    fs::remove_file(&floor1).unwrap();
+
+    // This fresh process receives only the operation ID, current policy and
+    // external floor: no action, prior snapshot, candidate or review payload.
+    let queried = good(&mut f.receipt_query(&floor2, 1));
+    assert_eq!(queried["command"], "receipt");
+    assert_eq!(queried["result"]["request_id"], hex(&[1; 32]));
+    assert_eq!(queried["result"]["found"], true);
+    assert_eq!(queried["result"]["receipt"], first["result"]);
+    assert_eq!(queried["result"]["receipt"]["after"]["revision"], 1);
+    assert_eq!(queried["snapshot"], second["snapshot"]);
+    assert_eq!(queried["recovery_floor"], second["recovery_floor"]);
+
+    let missing = good(&mut f.receipt_query(&floor2, 99));
+    assert_eq!(missing["result"]["found"], false);
+    assert!(missing["result"]["receipt"].is_null());
+    assert_eq!(missing["snapshot"], second["snapshot"]);
+    assert_eq!(missing["recovery_floor"], second["recovery_floor"]);
+    assert_eq!(
+        good(&mut f.command("status", Some(&floor2)))["snapshot"],
+        second["snapshot"]
+    );
+}
+
+#[test]
+fn cli_receipt_query_refuses_corrupt_history_before_known_or_unknown_lookup() {
+    let f = Fixture::new(51);
+    let floor = f.adopt_anchor();
+    let connection = rusqlite::Connection::open(&f.owner).unwrap();
+    connection
+        .execute(
+            "UPDATE adoption_decisions SET request_id=?1 WHERE revision=1",
+            rusqlite::params![[99u8; 32].as_slice()],
+        )
+        .unwrap();
+    drop(connection);
+    for request in [1, 88, 99] {
+        bad(
+            &mut f.receipt_query(&floor, request),
+            "adoption ordered decision history",
+        );
+    }
+}
+
+#[test]
+fn cli_receipt_query_requires_floor_request_identity_and_exact_arguments() {
+    let f = Fixture::new(51);
+    let floor = f.adopt_anchor();
+    bad(
+        f.command("receipt", None)
+            .arg("--request-id")
+            .arg(hex(&[1; 32])),
+        "required argument --recovery-floor",
+    );
+    bad(
+        &mut f.command("receipt", Some(&floor)),
+        "required argument --request-id",
+    );
+    bad(
+        &mut f.receipt_query(&floor, 0),
+        "adoption receipt request identity",
+    );
+    bad(
+        f.receipt_query(&floor, 1).arg("--action").arg("adopt"),
+        "unknown local adoption argument",
+    );
+}
+
+#[test]
 fn cli_latest_independent_floor_rejects_a_rolled_back_database() {
     let f = Fixture::new(51);
     let (_, floor0) = f.init();
@@ -739,6 +823,8 @@ fn cli_latest_independent_floor_rejects_a_rolled_back_database() {
     let floor1 = f.save_floor("separately-retained-latest", &chosen);
     fs::write(&f.owner, old_database).unwrap();
     bad(&mut f.command("status", Some(&floor1)), "recovery");
+    bad(&mut f.receipt_query(&floor1, 1), "recovery");
+    bad(&mut f.receipt_query(&floor1, 99), "recovery");
     bad(
         &mut f.verification(&floor1, &floor1, &f.anchor_file),
         "recovery",

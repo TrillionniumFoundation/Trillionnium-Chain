@@ -222,6 +222,200 @@ fn bounded_arena_chunk_read_checks_requested_actual_bytes_without_using_valid_ca
     assert_eq!(row.repair_bytes, 0);
 }
 
+fn chunk_read_checkpoint_count(
+    arena: &mut CellRetentionStoreV1,
+    contract: &CellRetentionContractV1,
+) -> usize {
+    let mut calls = 0;
+    arena
+        .read_chunk_controlled(
+            contract.operation,
+            contract.manifest.id(),
+            0,
+            deadline(),
+            &mut || {
+                calls += 1;
+                Ok(())
+            },
+        )
+        .unwrap();
+    assert!(calls > 0);
+    calls
+}
+
+#[test]
+fn bounded_arena_chunk_read_refuses_final_callback_metadata_changes() {
+    for mutation in ["checksum", "retirement", "schema"] {
+        let dir = tempfile::tempdir().unwrap();
+        let (mut arena, cache, contract, _) = fixture(dir.path());
+        arena
+            .acknowledge(contract.operation, &cache, deadline())
+            .unwrap();
+        let total = chunk_read_checkpoint_count(&mut arena, &contract);
+        let mut retired = arena.required_row(contract.operation).unwrap();
+        retired.status = 2;
+        let database = dir.path().join("retained/retention.sqlite");
+        let mut calls = 0;
+        let result = arena.read_chunk_controlled(
+            contract.operation,
+            contract.manifest.id(),
+            0,
+            deadline(),
+            &mut || {
+                calls += 1;
+                if calls == total {
+                    let connection = Connection::open(&database).unwrap();
+                    match mutation {
+                        "checksum" => {
+                            connection
+                                .execute(
+                                    "UPDATE obligations SET checksum=zeroblob(32) WHERE operation=?1",
+                                    [contract.operation.as_slice()],
+                                )
+                                .unwrap();
+                        }
+                        "retirement" => {
+                            connection
+                                .execute(
+                                    "UPDATE obligations SET status=2,checksum=?2 WHERE operation=?1",
+                                    params![contract.operation.as_slice(), row_checksum(&retired)],
+                                )
+                                .unwrap();
+                        }
+                        "schema" => {
+                            connection.execute("CREATE TABLE extra(value INTEGER)", []).unwrap();
+                        }
+                        _ => unreachable!(),
+                    }
+                }
+                Ok(())
+            },
+        );
+        assert_eq!(calls, total);
+        let expected = match mutation {
+            "checksum" => "retention row integrity",
+            "retirement" => "retention unavailable",
+            "schema" => "retention schema",
+            _ => unreachable!(),
+        };
+        assert!(
+            matches!(result, Err(CellErrorV1::Invalid(reason)) if reason == expected),
+            "final {mutation} must refuse already-read chunk bytes"
+        );
+    }
+}
+
+#[test]
+fn bounded_arena_chunk_read_refuses_final_callback_physical_capacity_change() {
+    let dir = tempfile::tempdir().unwrap();
+    let (mut arena, cache, contract, _) = fixture(dir.path());
+    arena
+        .acknowledge(contract.operation, &cache, deadline())
+        .unwrap();
+    let total = chunk_read_checkpoint_count(&mut arena, &contract);
+    let path = dir.path().join("retained/payload.arena");
+    let mut calls = 0;
+    let result = arena.read_chunk_controlled(
+        contract.operation,
+        contract.manifest.id(),
+        0,
+        deadline(),
+        &mut || {
+            calls += 1;
+            if calls == total {
+                OpenOptions::new()
+                    .write(true)
+                    .open(&path)
+                    .unwrap()
+                    .set_len(0)
+                    .unwrap();
+            }
+            Ok(())
+        },
+    );
+    assert_eq!(calls, total);
+    assert!(matches!(
+        result,
+        Err(CellErrorV1::Invalid("retention physical capacity"))
+    ));
+}
+
+#[cfg(unix)]
+#[test]
+fn bounded_arena_chunk_read_refuses_final_callback_arena_replacement() {
+    let dir = tempfile::tempdir().unwrap();
+    let (mut arena, cache, contract, _) = fixture(dir.path());
+    arena
+        .acknowledge(contract.operation, &cache, deadline())
+        .unwrap();
+    let total = chunk_read_checkpoint_count(&mut arena, &contract);
+    let path = dir.path().join("retained/payload.arena");
+    let previous = dir.path().join("retained/original.arena");
+    let mut calls = 0;
+    let result = arena.read_chunk_controlled(
+        contract.operation,
+        contract.manifest.id(),
+        0,
+        deadline(),
+        &mut || {
+            calls += 1;
+            if calls == total {
+                fs::rename(&path, &previous).unwrap();
+                let replacement = OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .open(&path)
+                    .unwrap();
+                FileExt::allocate(&replacement, 65_536).unwrap();
+                replacement.set_len(65_536).unwrap();
+                replacement.sync_all().unwrap();
+            }
+            Ok(())
+        },
+    );
+    assert_eq!(calls, total);
+    assert!(matches!(
+        result,
+        Err(CellErrorV1::Invalid("retention arena identity"))
+    ));
+}
+
+#[test]
+fn bounded_arena_chunk_read_refuses_deadline_crossed_inside_final_callback() {
+    let dir = tempfile::tempdir().unwrap();
+    let (mut arena, cache, contract, _) = fixture(dir.path());
+    let initial = arena
+        .acknowledge(contract.operation, &cache, deadline())
+        .unwrap();
+    let total = chunk_read_checkpoint_count(&mut arena, &contract);
+    let end = Instant::now() + Duration::from_millis(250);
+    let mut calls = 0;
+    let result = arena.read_chunk_controlled(
+        contract.operation,
+        contract.manifest.id(),
+        0,
+        end,
+        &mut || {
+            calls += 1;
+            if calls == total {
+                std::thread::sleep(
+                    end.saturating_duration_since(Instant::now()) + Duration::from_millis(1),
+                );
+            }
+            Ok(())
+        },
+    );
+    assert_eq!(calls, total);
+    assert!(matches!(
+        result,
+        Err(CellErrorV1::Invalid("retention deadline"))
+    ));
+    assert_eq!(
+        arena.verify(contract.operation, deadline()).unwrap(),
+        initial
+    );
+}
+
 #[test]
 fn bounded_arena_read_refuses_pending_retired_and_missing_obligations() {
     let dir = tempfile::tempdir().unwrap();

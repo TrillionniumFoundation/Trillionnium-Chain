@@ -10,6 +10,7 @@ pub mod authenticated_migration;
 pub(crate) mod authenticated_state;
 #[cfg(test)]
 mod canonical_row_reuse_tests;
+mod canonical_snapshot;
 pub mod capacity_observation;
 #[cfg(test)]
 mod confirmation_chainwork_tests;
@@ -19,6 +20,8 @@ pub mod evaluation_round_observation;
 mod funding;
 pub(crate) mod growth;
 pub mod growth_reference;
+#[cfg(test)]
+mod header_projection_inline_tests;
 mod historical_commitment;
 #[cfg(test)]
 mod historical_commitment_tests;
@@ -991,33 +994,61 @@ struct StoredHeaderLink {
     record: Record,
     parent_work: Work,
 }
+// Only these fixed-width header projections use inline storage. SQL types are
+// still converted in the original column order before any shape validation.
+// Retain the actual BLOB length separately: a truncated prefix never makes an
+// oversized value valid. Every query reads current bytes; no row/verdict is cached.
+struct InlineHeaderBlob<const WIDTH: usize> {
+    bytes: [u8; WIDTH],
+    raw_len: usize,
+}
+impl<const WIDTH: usize> rusqlite::types::FromSql for InlineHeaderBlob<WIDTH> {
+    fn column_result(value: rusqlite::types::ValueRef<'_>) -> rusqlite::types::FromSqlResult<Self> {
+        let raw = value.as_blob()?;
+        let mut bytes = [0; WIDTH];
+        let copied = raw.len().min(WIDTH);
+        bytes[..copied].copy_from_slice(&raw[..copied]);
+        Ok(Self {
+            bytes,
+            raw_len: raw.len(),
+        })
+    }
+}
+impl<const WIDTH: usize> InlineHeaderBlob<WIDTH> {
+    fn into_exact(self, error: &'static str) -> Result<[u8; WIDTH]> {
+        if self.raw_len != WIDTH {
+            return Err(error.into());
+        }
+        Ok(self.bytes)
+    }
+}
 struct HeaderProjection {
-    parent: Option<Vec<u8>>,
+    parent: Option<InlineHeaderBlob<32>>,
     height: u64,
-    work: Vec<u8>,
-    root: Vec<u8>,
+    work: InlineHeaderBlob<64>,
+    root: InlineHeaderBlob<32>,
     prefix: Option<Vec<u8>>,
     trace: Option<Vec<u8>>,
     length: Option<usize>,
     parent_height: Option<u64>,
-    parent_work: Option<Vec<u8>>,
-    parent_parent: Option<Vec<u8>>,
-    parent_root: Option<Vec<u8>>,
+    parent_work: Option<InlineHeaderBlob<64>>,
+    parent_parent: Option<InlineHeaderBlob<32>>,
+    parent_root: Option<InlineHeaderBlob<32>>,
 }
 impl HeaderProjection {
     fn read(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
         Ok(Self {
-            parent: optional_fixed_blob::<32>(row, 0)?,
+            parent: row.get(0)?,
             height: row.get(1)?,
-            work: fixed_blob::<64>(row, 2)?,
-            root: fixed_blob::<32>(row, 3)?,
+            work: row.get(2)?,
+            root: row.get(3)?,
             prefix: row.get(4)?,
             trace: row.get(5)?,
             length: row.get(6)?,
             parent_height: row.get(7)?,
-            parent_work: optional_fixed_blob::<64>(row, 8)?,
-            parent_parent: optional_fixed_blob::<32>(row, 9)?,
-            parent_root: optional_fixed_blob::<32>(row, 10)?,
+            parent_work: row.get(8)?,
+            parent_parent: row.get(9)?,
+            parent_root: row.get(10)?,
         })
     }
 }
@@ -3753,10 +3784,13 @@ impl Node {
         // All failures below describe retained local data, not a new peer packet.
         (|| {
             let row = Record {
-                parent: projection.parent.map(bytes32).transpose()?,
+                parent: projection
+                    .parent
+                    .map(|value| value.into_exact("STORAGE_HASH"))
+                    .transpose()?,
                 height: projection.height,
-                work: Work::from_bytes(bytes64(projection.work)?),
-                root: bytes32(projection.root)?,
+                work: Work::from_bytes(projection.work.into_exact("STORAGE_WORK")?),
+                root: projection.root.into_exact("STORAGE_HASH")?,
             };
             ensure(
                 (self.settings.packet_header_length() + 2 + pon_work::PROOF_BYTES..=1_048_576)
@@ -3787,12 +3821,22 @@ impl Node {
                     == Some(row.height),
                 "ANCESTRY_HEIGHT",
             )?;
-            let parent_work =
-                Work::from_bytes(bytes64(projection.parent_work.ok_or("UNKNOWN_PARENT")?)?);
+            let parent_work = Work::from_bytes(
+                projection
+                    .parent_work
+                    .ok_or("UNKNOWN_PARENT")?
+                    .into_exact("STORAGE_WORK")?,
+            );
             // Preserve the complete parent-record shape checks, including at genesis
             // where the ancestry loop stops without reading another header.
-            let _ = projection.parent_parent.map(bytes32).transpose()?;
-            let _ = bytes32(projection.parent_root.ok_or("UNKNOWN_PARENT")?)?;
+            let _ = projection
+                .parent_parent
+                .map(|value| value.into_exact("STORAGE_HASH"))
+                .transpose()?;
+            let _ = projection
+                .parent_root
+                .ok_or("UNKNOWN_PARENT")?
+                .into_exact("STORAGE_HASH")?;
             Ok(StoredHeaderLink {
                 header,
                 record: row,
@@ -4026,7 +4070,7 @@ impl Node {
             if let Some(bytes) = snapshot {
                 let state: State = serde_json::from_slice(&bytes)
                     .map_err(|error| Error::from(error).local_integrity())?;
-                ensure(canonical(&state)? == bytes, "STATE_BYTES")
+                ensure(canonical_snapshot::matches(&state, &bytes)?, "STATE_BYTES")
                     .map_err(Error::local_integrity)?;
                 continuity_v1::check_state(&state, row.height, &self.settings.app)
                     .map_err(|error| Error::from(error).local_integrity())?;
@@ -9373,17 +9417,40 @@ mod fixed_blob_read_tests {
         let sql = "SELECT ?1,1,?1,?1,NULL,NULL,NULL,0,?1,?1,?1";
         let large = vec![8_u8; 4 * 1024 * 1024];
         let row = db.query_row(sql, [&large], HeaderProjection::read).unwrap();
-        assert_eq!(row.parent.unwrap().len(), 33);
-        assert_eq!(row.work.len(), 65);
-        assert_eq!(row.root.len(), 33);
-        assert_eq!(row.parent_work.unwrap().len(), 65);
-        assert_eq!(row.parent_parent.unwrap().len(), 33);
-        assert_eq!(row.parent_root.unwrap().len(), 33);
+        let fields = [
+            (
+                row.parent.as_ref().unwrap().bytes.as_slice(),
+                row.parent.as_ref().unwrap().raw_len,
+                32,
+            ),
+            (row.work.bytes.as_slice(), row.work.raw_len, 64),
+            (row.root.bytes.as_slice(), row.root.raw_len, 32),
+            (
+                row.parent_work.as_ref().unwrap().bytes.as_slice(),
+                row.parent_work.as_ref().unwrap().raw_len,
+                64,
+            ),
+            (
+                row.parent_parent.as_ref().unwrap().bytes.as_slice(),
+                row.parent_parent.as_ref().unwrap().raw_len,
+                32,
+            ),
+            (
+                row.parent_root.as_ref().unwrap().bytes.as_slice(),
+                row.parent_root.as_ref().unwrap().raw_len,
+                32,
+            ),
+        ];
+        for (bytes, raw_len, width) in fields {
+            assert_eq!(bytes, &large[..width]);
+            assert_eq!(bytes.len(), width);
+            assert_eq!(raw_len, large.len());
+        }
         let empty = Vec::<u8>::new();
         let row = db.query_row(sql, [&empty], HeaderProjection::read).unwrap();
-        assert_eq!(row.parent, Some(vec![]));
-        assert_eq!(row.parent_root, Some(vec![]));
-        assert!(row.work.is_empty());
+        assert!(row.parent.is_some_and(|value| value.raw_len == 0));
+        assert!(row.parent_root.is_some_and(|value| value.raw_len == 0));
+        assert_eq!(row.work.raw_len, 0);
         for column in [0, 2, 3, 8, 9, 10] {
             let mut fields = [
                 "NULL",

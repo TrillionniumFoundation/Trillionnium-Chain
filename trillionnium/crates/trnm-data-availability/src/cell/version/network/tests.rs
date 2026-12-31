@@ -683,3 +683,6 @@ fn failed_partial_response_retry_spends_original_attempt_and_byte_budgets() {
         assert!(receiver.manifest(member.id()).unwrap().is_none());
     }
 }
+
+#[cfg(unix)]
+mod process;

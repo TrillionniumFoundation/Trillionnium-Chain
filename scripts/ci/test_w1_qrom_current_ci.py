@@ -98,7 +98,7 @@ class CurrentCiTests(unittest.TestCase):
                              ('historical-drift.json', self.drift)]:
             ci.write_once(out / name, report)
         # Isolated named cases create fixture receipts only; the real workflow
-        # executes the original eight historical and sixteen current controls.
+        # executes the original eight historical and all reviewed current controls.
         supplemental_out = out / 'supplemental'
         supplemental_out.mkdir()
         manifest, retained = ci.supplemental.load_roster(ROOT)
@@ -114,6 +114,53 @@ class CurrentCiTests(unittest.TestCase):
                 ci.write_once(supplemental_out / ci.supplemental.OUTPUTS[row['suite']], receipt)
         steps = {name: {'outcome': 'success', 'conclusion': 'success'} for name in ci.REQUIRED_STAGES}
         return out, steps
+
+    def test_versioned_rosters_preserve_every_original_id_and_historical_suite(self):
+        for collector, before_count, after_count in ((ci, 77, 85), (ci.supplemental, 24, 30)):
+            with self.subTest(collector=collector.__name__):
+                old_raw = (ROOT / collector.PREVIOUS_ROSTER).read_bytes()
+                self.assertEqual(ci.sha(old_raw), collector.PREVIOUS_ROSTER_SHA256)
+                previous = collector.strict_json(old_raw)
+                current, _ = collector.load_roster(ROOT)
+                collector.verify_roster_continuation(previous, current)
+                self.assertEqual(previous['expected_tests'], before_count)
+                self.assertEqual(current['expected_tests'], after_count)
+                for before, after in zip(previous['suites'], current['suites']):
+                    self.assertEqual(before['module'], after['module'])
+                    self.assertLessEqual(set(before['tests']), set(after['tests']))
+                if collector is ci.supplemental:
+                    self.assertEqual(previous['suites'][0], current['suites'][0])
+
+    def test_versioned_rosters_refuse_prior_tamper_and_unreviewed_additions(self):
+        for collector in (ci, ci.supplemental):
+            with self.subTest(collector=collector.__name__):
+                root = self.temp / collector.__name__
+                root.mkdir()
+                for name in (collector.PREVIOUS_ROSTER, collector.ROSTER):
+                    path = root / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes((ROOT / name).read_bytes())
+                previous = collector.strict_json((ROOT / collector.PREVIOUS_ROSTER).read_bytes())
+                current, _ = collector.load_roster(root)
+                old_path = root / collector.PREVIOUS_ROSTER
+                old_path.write_bytes(old_path.read_bytes() + b'\n')
+                with self.assertRaisesRegex(ValueError, 'preceding .* roster changed'):
+                    collector.load_roster(root)
+                for mode in ('remove_original', 'unreviewed_name', 'historical_name', 'qualification', 'qualification_zero'):
+                    changed = deepcopy(current)
+                    if mode in ('qualification', 'qualification_zero'):
+                        changed['qualification']['production_qualified'] = True if mode == 'qualification' else 0
+                    else:
+                        row = changed['suites'][0 if mode == 'historical_name' else -1]
+                        if mode == 'remove_original':
+                            original = previous['suites'][-1]['tests'][0]
+                            row['tests'].remove(original)
+                        else:
+                            row['tests'][0] = row['module'] + '.Unreviewed.test_replacement'
+                        row['tests'].sort(); row['expected_tests'] = len(row['tests'])
+                        changed['expected_tests'] = sum(item['expected_tests'] for item in changed['suites'])
+                    with self.assertRaises(ValueError):
+                        collector.verify_roster_continuation(previous, changed)
 
     def test_actual_current_mapping_and_original_refusal_are_separate(self):
         ci.validate_historical_job(
@@ -199,7 +246,7 @@ class CurrentCiTests(unittest.TestCase):
 
     def test_mapping_rejects_scope_escalation_and_unknown_budget_changes(self):
         for mutation in ('qualification', 'budget', 'budget_bool', 'native', 'historical',
-                         'historical_bool', 'closure'):
+                         'historical_bool', 'prior_continuation', 'closure'):
             with self.subTest(mutation=mutation):
                 report = deepcopy(self.mapping)
                 if mutation == 'qualification':
@@ -214,6 +261,8 @@ class CurrentCiTests(unittest.TestCase):
                     report['historical_v1']['workflow_passed'] = True
                 elif mutation == 'historical_bool':
                     report['historical_v1']['workflow_passed'] = 0
+                elif mutation == 'prior_continuation':
+                    report['preceding_source_continuation_contract_sha256'] = '0' * 64
                 else:
                     report['local_path_closure']['source_files_checked'] -= 1
                 with self.assertRaises(ci.ObservationError):

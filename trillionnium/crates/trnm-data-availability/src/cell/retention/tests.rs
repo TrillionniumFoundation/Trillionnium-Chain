@@ -11,6 +11,8 @@ use std::{
 use super::*;
 use crate::cell::{fetch_cell, serve_cells, CellContextV1, CellPeerLimitsV1};
 
+mod layout_cost;
+
 fn deadline() -> Instant {
     Instant::now() + Duration::from_secs(10)
 }

@@ -1,6 +1,8 @@
 //! Experimental native composition; never imports Python or activates production.
 #![forbid(unsafe_code)]
 mod ancestry_index;
+/// Independently retained TAS1 floor required by actual selected PFT computation.
+pub mod cell_adoption_floor_v1;
 /// Explicit bounded native Cell replay; never installs a consensus work rule.
 pub mod cell_native_v1;
 pub mod consensus;
@@ -36,6 +38,8 @@ pub(crate) mod operator_pq_auth;
 pub mod operator_pq_startup;
 pub mod operator_task_policy;
 pub mod peer_polling;
+/// Experimental actual selected-readout to original M12 receipt composition.
+pub mod pft_consumption_binding_v1;
 #[cfg(test)]
 mod pft_fresh_current_tests;
 /// Pinned research JSON loader; no execution or settlement authority.
@@ -46,6 +50,8 @@ pub mod pft_readout_f64_v1;
 pub mod pft_selected_inspection_v1;
 /// Bounded research readout under the real selected-owner fence.
 pub mod pft_selected_readout_v1;
+/// Explicit original native Task computation and local target delivery caller.
+pub mod pft_task_delegate_v1;
 pub mod pq_application_v6;
 pub mod pq_rollback_witness;
 /// Absolute kernel CPU ceiling for an explicitly disposable process only.

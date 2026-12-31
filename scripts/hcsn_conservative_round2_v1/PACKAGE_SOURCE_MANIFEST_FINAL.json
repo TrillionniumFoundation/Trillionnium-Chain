@@ -1,0 +1,127 @@
+{
+  "added_after_science": [
+    "README.md",
+    "run_round2.py",
+    "make_private_manifest_round2.py"
+  ],
+  "created_at": "2026-12-30T17:36:56.740470+00:00",
+  "exact_executed_bundle_copies": [
+    "frozen_cloud_sources/COLAB_SELECTION_SOURCE_V1.py",
+    "frozen_cloud_sources/COLAB_EVALUATION_SOURCE_V1.py"
+  ],
+  "files": {
+    "EVALUATION_BINDING.json": {
+      "bytes": 636,
+      "sha256": "2baadf7847bc4b3ddc1b555c23aed99403f1455f785a47474b36e0451ac4edbc"
+    },
+    "HOLDOUT_ROSTER_ROUND2.json": {
+      "bytes": 3496,
+      "sha256": "f1db87c6b7550ea0af8b8c9718f9511042252dfcb1cd9ca514670a913a1fdfe5"
+    },
+    "LICENSE.upstream.txt": {
+      "bytes": 10926,
+      "sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc"
+    },
+    "MATHEMATICAL_SCOPE_ROUND2.md": {
+      "bytes": 4658,
+      "sha256": "8afd670294a165ade727c1a841dfb31b32fa90b187609ff37133a12fca56ba8e"
+    },
+    "PROTOCOL_ROUND2.md": {
+      "bytes": 7425,
+      "sha256": "214865d355a287687970d221f8ac380501414a6f37113ac25cfc6f1868b39441"
+    },
+    "README.md": {
+      "bytes": 20574,
+      "sha256": "36a04abb2f48dd4390c50e0bb52a22711e4552bd00906e271cd025d5d5f0c644"
+    },
+    "UPSTREAM_PROVENANCE.json": {
+      "bytes": 2836,
+      "sha256": "8dab03293de2afd61fb3638f1182c8cdcd61208ea0b8c887e5c55a6f6ca21ed5"
+    },
+    "acquire_kth_round2.py": {
+      "bytes": 7143,
+      "sha256": "0a891157ce1e9a16907772312ba73b36905744fff14989ff42eaf44af2c98fde"
+    },
+    "calibrate_output_v2.py": {
+      "bytes": 15983,
+      "sha256": "debbbc94ce19df1da5f61daee78492db6f19a437acb5a8e196ec3e520eb212dd"
+    },
+    "correction_diagnostics_v2.py": {
+      "bytes": 1970,
+      "sha256": "a90d75e581989edbba34b79b64bdfca92a023ab71716c9b63e7ad34fcaea95a8"
+    },
+    "decode_kth_round2.py": {
+      "bytes": 7860,
+      "sha256": "c2b97894375b97418f8d34e2615cd3d9b03a3d330b490360f141e9309aedf780"
+    },
+    "evaluate_round2.py": {
+      "bytes": 7385,
+      "sha256": "e6c2f1aeaf4cada8c91c691b94530404d4b3749044f9da05a04ce2e403e21e57"
+    },
+    "evaluation_aggregates_v2.py": {
+      "bytes": 2782,
+      "sha256": "eec56890d6a255841665b074363388be036a63aef04746683910beb5cb50b98c"
+    },
+    "evaluation_inputs_v2.py": {
+      "bytes": 3491,
+      "sha256": "0e655cdfa7d77a1b35bdfd64cbf47e07c6ea0e4762d96434afd9eb807cecad89"
+    },
+    "frozen_cloud_sources/COLAB_EVALUATION_SOURCE_V1.py": {
+      "bytes": 132365,
+      "sha256": "f54a537fb7ebf82489670ecb05e003b3e6fb5fba3dd007122057884700facad8"
+    },
+    "frozen_cloud_sources/COLAB_SELECTION_SOURCE_V1.py": {
+      "bytes": 92036,
+      "sha256": "b08f5a5ef513532d020a0bd208356f18698e0336ae69847ca00bcf8aafa924b5"
+    },
+    "input_io.py": {
+      "bytes": 4103,
+      "sha256": "90eb297d3cb1f16adf1765e26264a18bc58bc5f8524340f508403d838d47cf74"
+    },
+    "make_private_manifest_round2.py": {
+      "bytes": 2325,
+      "sha256": "2901588d1753a79ad22fa087d8ffc40cb489c687cd76334653f2c59792b4e3ba"
+    },
+    "patch_models.py": {
+      "bytes": 6121,
+      "sha256": "41972e4cddc30cf28c394f92e5c223ae2365b1e1842b9bf00b91fd9a0f2a267b"
+    },
+    "pinned_upstream/config.py": {
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    },
+    "pinned_upstream/model.py": {
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    },
+    "plan_kth_round2.py": {
+      "bytes": 5514,
+      "sha256": "eaed609cd6165d680bb8c8d64085b96faefd1b7a6e4a682e60e1647cb23d3dc6"
+    },
+    "run_round2.py": {
+      "bytes": 1766,
+      "sha256": "4c661a31500da6ea9855b09881309e6e5ec6948f042fe1d4a314e9c6144dd183"
+    },
+    "video_metrics.py": {
+      "bytes": 10690,
+      "sha256": "859de12b858342211d28ad1da3e9b9adc77beb2cc6714c5d9344b8b40b852633"
+    }
+  },
+  "payload_files": 24,
+  "private_media_weights_or_inputs_included": false,
+  "recommended_repository_directory": "scripts/hcsn_conservative_round2_v1",
+  "schema": "hepta.conservative-round2-pure-source-manifest.v1",
+  "scientific_round": 2,
+  "scientific_source_freezes": {
+    "EVALUATION_SOURCE_FREEZE_V1.json": {
+      "all_scientific_files_unchanged": true,
+      "bytes": 2239,
+      "sha256": "c8e8ec61e91170dbe4fce73b1ca7ad6cfb4c0c790ef86592e26224a324ea6931"
+    },
+    "SOURCE_FREEZE_V1.json": {
+      "all_scientific_files_unchanged": true,
+      "bytes": 1354,
+      "sha256": "f3f23069c509a953cf4000d0201f32f3c0ddbb4c8df1a1867b81adb4f86c2e94"
+    }
+  }
+}

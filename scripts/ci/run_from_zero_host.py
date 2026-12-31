@@ -50,6 +50,11 @@ ENVIRONMENT = (
     'TRNM_ARCHITECTURE_COMPARE_DIR',
     'EVALUATION_SYNC_OBSERVATION_EVIDENCE_DIR',
 )
+PHASE_PROCESS_COST_ENV = 'TRNM_CONFIRMATION_PHASE_PROCESS_COST'
+PHASE_PROCESS_COST_RUNNERS = frozenset((
+    'scripts/ci/run_from_zero_native.py',
+    'scripts/ci/run_w1_fresh_service_v1.py',
+))
 
 
 def require(condition, message):
@@ -98,9 +103,29 @@ def environment_arguments(environment: dict[str, str]) -> list[str]:
             for key in ENVIRONMENT if key in environment]
 
 
+def phase_process_cost_environment(command: list[str], environment: dict[str, str]) -> dict[str, str]:
+    """Forward one explicit diagnostic only; it grants no Host or native authority."""
+    if PHASE_PROCESS_COST_ENV not in environment:
+        return {}
+    require(type(environment[PHASE_PROCESS_COST_ENV]) is str
+            and environment[PHASE_PROCESS_COST_ENV] == '1', 'PHASE_PROCESS_COST_OPT_IN_VALUE')
+    validate_command(command)
+    require(command[1] in PHASE_PROCESS_COST_RUNNERS, 'PHASE_PROCESS_COST_ORIGINAL_RUNNER')
+    return {PHASE_PROCESS_COST_ENV: '1'}
+
+
+def require_phase_process_cost_child(expected: dict[str, str], child: dict) -> None:
+    require(type(child) is dict, 'PHASE_PROCESS_COST_CHILD_ENVIRONMENT')
+    observed = child.get('phase_process_cost_environment', {})
+    require(type(observed) is dict and observed == expected,
+            'PHASE_PROCESS_COST_CHILD_ENVIRONMENT')
+
+
 def service_command(service: str, receipts: Path, command: list[str],
                     uid: int, gid: int, environment: dict[str, str],
                     *, format_handoff: tuple[str, str] | None = None) -> list[str]:
+    phase_arguments = ['--setenv=' + key + '=' + value for key, value in
+                       phase_process_cost_environment(command, environment).items()]
     format_arguments = []
     if format_handoff is not None:
         require(command[1] == 'scripts/ci/run_from_zero_native.py', 'FORMAT_HANDOFF_ORIGINAL_RUNNER')
@@ -116,6 +141,7 @@ def service_command(service: str, receipts: Path, command: list[str],
         '--property=KillMode=control-group', '--property=TimeoutStopSec=20s',
         '--property=Delegate=no', '--property=NoNewPrivileges=yes',
         '--property=CapabilityBoundingSet=', *environment_arguments(environment), *format_arguments,
+        *phase_arguments,
         sys.executable, str(Path(__file__).resolve()), '--inside', str(receipts), service,
         str(uid), str(gid), '--', *command,
     ]
@@ -304,12 +330,15 @@ def bind_command(command: list[str], prepared: dict, output: Path) -> dict:
 
 def inside(receipts: Path, service: str, uid: int, gid: int, command: list[str]) -> int:
     validate_command(command)
+    diagnostic = phase_process_cost_environment(command, os.environ)
     before = capture('inside-before-native', service)
     errors = validate(before, inside=True, uid=uid, gid=gid, cwd=str(ROOT))
     write_new(receipts / 'inside-before.json', before)
     result = {'schema': 'trnm-ci-original-public-host-child-v1', 'command_argv': command,
               'native_child_exit': None, 'host_errors': errors,
               'host_readiness_only': True, 'consensus_or_model_authority': False}
+    if diagnostic:
+        result['phase_process_cost_environment'] = diagnostic
     try:
         if not errors:
             result['native_child_exit'] = subprocess.run(command, cwd=ROOT).returncode
@@ -338,6 +367,7 @@ def exit_status(result: dict) -> int:
 
 def outer(command: list[str]) -> int:
     validate_command(command)
+    phase_process_cost_environment(command, os.environ)
     require(os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('CI') == 'true',
             'HOSTED_CI_ONLY_NO_LOCAL_PROVISION')
     require(Path.cwd().resolve() == ROOT and os.getuid() != 0,
@@ -390,6 +420,7 @@ def prepare_parent(command: list[str], output: Path, receipts: Path, result: dic
 
 def outer_owned(command: list[str]) -> int:
     output = validate_command(command)
+    diagnostic = phase_process_cost_environment(command, os.environ)
     require(os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('CI') == 'true',
             'HOSTED_CI_ONLY_NO_LOCAL_PROVISION')
     require(Path.cwd().resolve() == ROOT, 'ORIGINAL_WORKING_DIRECTORY')
@@ -407,6 +438,8 @@ def outer_owned(command: list[str]) -> int:
               'cwd': str(ROOT), 'systemd_run_exit': None, 'failure': None,
               'cleanup': None, 'passed': False, 'host_readiness_only': True,
               'consensus_or_model_authority': False}
+    if diagnostic:
+        result['phase_process_cost_environment'] = diagnostic
     owned_service = False
     provisioned = None
 
@@ -435,6 +468,7 @@ def outer_owned(command: list[str]) -> int:
         require((receipts / 'child-load-state.log').read_text().strip() == 'not-found',
                 'CHILD_SERVICE_ALREADY_EXISTS')
         environment = {key: os.environ[key] for key in ENVIRONMENT if key in os.environ}
+        environment.update(diagnostic)
         if 'RUSTUP_HOME' not in environment:
             environment['RUSTUP_HOME'] = subprocess.check_output(
                 ['rustup', 'show', 'home'], text=True, timeout=30).strip()
@@ -447,6 +481,7 @@ def outer_owned(command: list[str]) -> int:
                                 format_handoff=format_handoff),
                 stdout=stream, stderr=subprocess.STDOUT).returncode
         child = json.loads((receipts / 'child-result.json').read_text())
+        require_phase_process_cost_child(diagnostic, child)
         require(child['command_argv'] == command and not child['host_errors'],
                 'ACTUAL_CHILD_HOST_VALIDATION_FAILED')
         for name in ('inside-before.json', 'inside-after.json'):

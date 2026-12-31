@@ -21,6 +21,10 @@ ROOT = Path(__file__).resolve().parents[2]
 CI_CONTRACT_METHODS = (
     'test_actual_merged_lanes_keep_all_original_controls',
     'test_independent_literals_keep_original_neighbors_and_unique_commands',
+    'test_original_attempt_and_artifact_races_cannot_skip_duplicate_move_or_swallow_failure',
+    'test_original_circuit_dataflow_readback_cannot_skip_duplicate_move_or_swallow_failure',
+    'test_original_paired_loop_identity_cannot_skip_duplicate_move_or_swallow_failure',
+    'test_recovered_current_frozen_head_pft_guards_cannot_skip_duplicate_move_or_swallow_failure',
     'test_credit_commands_cannot_change_position_multiplicity_or_failure_policy',
     'test_pq_effect_root_commands_cannot_change_position_multiplicity_or_failure_policy',
     'test_native_observation_guard_commands_cannot_change_position_multiplicity_or_failure_policy',
@@ -44,9 +48,9 @@ CI_CONTRACT_METHODS = (
 TESTS = (
     ("adoption-controls", "scripts/test_cell_adoption_readback.py", 26, ()),
     ("iteration-controls", "scripts/test_cell_learning_iteration_join.py", 25, ()),
-    ("completion-controls", "scripts/test_cell_learning_completion_join.py", 13, ()),
+    ("completion-controls", "scripts/test_cell_learning_completion_join.py", 23, ()),
     ("economics-controls", "scripts/test_cell_learning_business_economics.py", 29, ()),
-    ("business-controls", "scripts/test_cell_learning_business_join.py", 26, ()),
+    ("business-controls", "scripts/test_cell_learning_business_join.py", 29, ()),
     ("trainer-no-update-controls", "scripts/test_cell_learning_training_no_update_join.py", 17, ()),
     ("ci-contract-controls", "scripts/ci/test_ci_contract.py", len(CI_CONTRACT_METHODS),
      ("MergedQualificationLaneTests",)),
@@ -54,6 +58,8 @@ TESTS = (
 SOURCE_FILES = (
     "scripts/cell_adoption_readback.py", "scripts/cell_learning_iteration_join.py",
     "scripts/cell_learning_completion_join.py", "scripts/cell_learning_business_economics.py",
+    "scripts/cell_learning_completion_redacted_view.py",
+    "scripts/test_cell_learning_completion_redacted_view.py",
     "scripts/cell_learning_scope_join.py", "evidence/heplcp03-interop-20261111/native-fixture.json",
     "scripts/cell_learning_business_join.py", *(item[1] for item in TESTS),
     "scripts/ci/check_ci_contract.py", "scripts/ci/ci_job.sh",

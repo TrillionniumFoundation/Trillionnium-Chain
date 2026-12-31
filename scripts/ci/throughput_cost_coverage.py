@@ -148,9 +148,16 @@ def bounded_report_shape(report):
     require(type(phase_rows) is list and len(phase_rows) == 3
             and all(type(row) is dict for row in phase_rows), 'three original phase objects required')
     for phase in phase_rows:
-        if phase.get('startup_or_campaign_error') is not None:
+        failed = phase.get('startup_or_campaign_error') is not None
+        if failed:
             require(type(phase['startup_or_campaign_error']) is str,
                     'original startup failure text required')
+        if not failed or 'confirmations' in phase:
+            rounds = phase.get('confirmations')
+            require(type(rounds) is list and len(rounds) <= phases.ROUNDS
+                    and all(type(row) is dict for row in rounds),
+                    'bounded confirmation round objects required')
+        if failed:
             continue
         observer, history = phase.get('receiver_observation'), phase.get('history')
         require(type(observer) is dict and type(observer.get('records')) is list
@@ -159,9 +166,6 @@ def bounded_report_shape(report):
                 'bounded receiver record objects required')
         require(type(history) is list and len(history) <= 64
                 and all(type(row) is dict for row in history), 'bounded History call objects required')
-        rounds = phase.get('confirmations')
-        require(type(rounds) is list and len(rounds) <= phases.ROUNDS
-                and all(type(row) is dict for row in rounds), 'bounded confirmation round objects required')
         for row in history:
             require(row.get('client_import') is None or type(row['client_import']) is dict,
                     'original client import object required')
@@ -334,14 +338,19 @@ def finite_business_observation(original, derived, epoch):
 
     A retained native flag is not by itself a transaction observation. This
     finite workload is deliberately sparse; its rate is never a capacity or
-    sustained-throughput claim. Failed and unobserved scheduled slots remain
-    separate, and all timing is local to this one original phase.
+    sustained-throughput claim. Failed, unknown and unobserved scheduled slots
+    remain separate, and all timing is local to this one original phase.
     """
-    available = derived['observations_available']
+    phase_available = derived['observations_available']
+    rounds = original.get('confirmations', [])
+    # A failed phase can retain useful partial rounds without restoring the
+    # receiver/request observations or earning a confirmed-rate claim.
+    available = phase_available or bool(rounds)
     window_ns = number(original['duration_seconds']) * 1_000_000_000 if available else None
-    rounds = original['confirmations'] if available else []
     reasons = [] if rounds else ['no-retained-confirmation-rounds' if available
                                  else 'phase-observations-unavailable']
+    if original.get('startup_or_campaign_error') is not None:
+        reasons.append('phase-startup-or-campaign-error')
     observed_ids, confirmed_ids, records = set(), set(), []
     observation_fields = ('transaction', 'included_block', 'observed_tip', 'confirmed',
         'reorged', 'finalized', 'execution_authority', 'depth', 'included_height',
@@ -349,7 +358,10 @@ def finite_business_observation(original, derived, epoch):
     for row in rounds:
         index = number(row['round'])
         claimed = row.get('confirmed_inside_pressure_window')
-        require(type(claimed) is bool, 'native confirmation flag boolean required')
+        require(claimed is None or type(claimed) is bool,
+                'native confirmation flag boolean or unknown required')
+        if claimed is None:
+            reasons.append(f'round-{index}:unknown-native-confirmation-outcome')
         scheduled = (1 + 4 * index) * 1_000_000_000
         start, end = (optional_number(row.get(key)) for key in ('started_ns', 'ended_ns'))
         if start is not None:
@@ -364,7 +376,7 @@ def finite_business_observation(original, derived, epoch):
         else:
             observed_ids.add(digest(transaction))
         verified = False
-        if claimed:
+        if claimed is True:
             observation = row.get('observation')
             require(observation is None or type(observation) is dict,
                     'independent confirmation observation object required')
@@ -403,16 +415,19 @@ def finite_business_observation(original, derived, epoch):
             'scheduled_to_terminal_ns': end - scheduled if end is not None else None})
     complete_identity = available and bool(rounds) and not reasons
     confirmed = len(confirmed_ids) if complete_identity else None
-    failed_rounds = sum(not row['native_confirmed_inside_pressure_window'] for row in records)
-    return {'schema': 'pon-finite-confirmed-business-observation-v1', 'epoch': epoch,
+    failed_rounds = sum(row['native_confirmed_inside_pressure_window'] is False for row in records)
+    unknown_rounds = sum(row['native_confirmed_inside_pressure_window'] is None for row in records)
+    return {'schema': 'pon-finite-confirmed-business-observation-v2', 'epoch': epoch,
         'window_ns': window_ns, 'scheduled_confirmation_rounds': phases.ROUNDS,
         'observed_confirmation_rounds': len(records),
-        'native_confirmed_rounds': sum(row['native_confirmed_inside_pressure_window'] for row in records)
+        'native_confirmed_rounds': sum(row['native_confirmed_inside_pressure_window'] is True
+                                      for row in records)
                                   if available else None,
         'native_unconfirmed_rounds': failed_rounds if available else None,
+        'native_unknown_outcome_rounds': unknown_rounds if available else None,
         'unobserved_scheduled_rounds': phases.ROUNDS - len(records),
         'observed_round_nonconfirmation_fraction': {'numerator': failed_rounds,
-            'denominator': len(records)} if records else None,
+            'denominator': len(records)} if records and unknown_rounds == 0 else None,
         'observed_transaction_ids': sorted(observed_ids),
         'independently_checked_confirmed_transaction_ids': sorted(confirmed_ids),
         'observed_unique_confirmed_transactions': confirmed,
@@ -422,17 +437,23 @@ def finite_business_observation(original, derived, epoch):
         'confirmed_round_wall_ns': phases.stats([row['round_wall_ns'] for row in records
             if row['independent_confirmation_fields_verified']]),
         'unconfirmed_round_wall_ns': phases.stats([row['round_wall_ns'] for row in records
-            if not row['native_confirmed_inside_pressure_window']]),
+            if row['native_confirmed_inside_pressure_window'] is False]),
+        'unknown_outcome_round_wall_ns': phases.stats([row['round_wall_ns'] for row in records
+            if row['native_confirmed_inside_pressure_window'] is None]),
         'all_observed_scheduled_to_terminal_ns': phases.stats(
             [row['scheduled_to_terminal_ns'] for row in records]),
         'request_attempts': {'submit': derived['submissions'], 'history': derived['history']}
-                            if available else None,
+                            if phase_available else None,
         'scope': {'rate_is_capacity_estimate': False, 'production_qualification': False,
             'acknowledgments_are_confirmations': False, 'repeated_transaction_ids_count_once': True,
             'unobserved_slots_are_failed_samples': False, 'cross_phase_clocks_are_joined': False,
+            'unknown_outcomes_are_failed_samples': False,
+            'nonconfirmation_fraction_requires_all_observed_outcomes_known': True,
             'statement': 'original sparse three-round, thirty-second phase only; unique retained '
                          'independent transaction confirmations, including all failed and unobserved '
-                         'scheduled denominators; elapsed failure durations are not success latencies; '
+                         'scheduled denominators; unknown outcomes remain separate and suppress '
+                         'the observed nonconfirmation fraction; elapsed failure durations are not '
+                         'success latencies; copied original phase declarations are not new acceptance; '
                          'reader validates retained fields, not signatures or execution attestation'}}
 
 

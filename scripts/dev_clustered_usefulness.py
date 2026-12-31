@@ -228,6 +228,12 @@ class LocalEvidenceLedger:
     def state_observation(self, trial):
         return {}
 
+    def commit_stratum(self, trial, cluster_id, stratum, *, new):
+        require(stratum is None, "CLUSTER_STRATUM_UNSUPPORTED")
+
+    def advance_cluster_wealth(self, trial, terms, lower, cluster):
+        return self.advance_wealth(trial, terms, lower)
+
     def reserve(self, terms):
         record = terms.wire()
         self.validate_terms(record)
@@ -247,7 +253,7 @@ class LocalEvidenceLedger:
             self.db.execute("UPDATE budget SET next_trial=?", (j + 1,))
         return trial_id
 
-    def commit_cluster(self, trial_id, cluster_id, member_ids):
+    def commit_cluster(self, trial_id, cluster_id, member_ids, *, stratum=None):
         """Commit the complete cluster before revealing any member outcomes."""
         pin(trial_id)
         pin(cluster_id)
@@ -264,6 +270,7 @@ class LocalEvidenceLedger:
             if prior is not None:
                 require(prior["trial"] == trial_id and prior["members"] == encoded,
                         "CLUSTER_COMMIT_CONFLICT")
+                self.commit_stratum(t, cluster_id, stratum, new=False)
                 return prior["ordinal"]
             require(t["status"] == "open", "CLUSTER_TRIAL_TERMINAL")
             require(self.db.execute("SELECT 1 FROM clusters WHERE trial=? AND state='pending'",
@@ -273,6 +280,7 @@ class LocalEvidenceLedger:
             ordinal = t["closed"] + 1
             self.db.execute("INSERT INTO clusters VALUES(?,?,?,?,'pending',NULL,NULL,NULL)",
                             (cluster_id, trial_id, ordinal, encoded))
+            self.commit_stratum(t, cluster_id, stratum, new=True)
             for member in member_ids:
                 require(self.db.execute("SELECT 1 FROM members WHERE id=?", (member,)).fetchone() is None,
                         "CLUSTER_EXPOSED_MEMBER")
@@ -305,7 +313,7 @@ class LocalEvidenceLedger:
             scale = 1 + rho * cap
             require(-scale <= lower <= upper <= scale, "CLUSTER_NET_BOUND")
             # Conservative bound: true cluster net gain is >= lower.
-            wealth = self.advance_wealth(t, terms, lower)
+            wealth = self.advance_cluster_wealth(t, terms, lower, c)
             n = t["closed"] + 1
             alpha = unpair(json.loads(t["alpha"]))
             crossed = n >= terms["minimum_clusters"] and wealth >= 1 / alpha
@@ -442,3 +450,162 @@ class MixtureEvidenceLedger(LocalEvidenceLedger):
                     exact_component_capitals=json.loads(state["capitals"]),
                     exact_score_sum=json.loads(state["score_sum"]),
                     next_predictable_bet=pair(predictable_mixture_bet(state["updates"], total)))
+
+
+STRATIFIED_SCHEMA = "trnm-conditional-source-category-net-usefulness-v3"
+MAX_STRATUM_AXIS = 8
+
+
+def checked_strata(strata):
+    """A frozen complete Cartesian roster; labels do not authenticate sources."""
+    require(type(strata) is tuple and 4 <= len(strata) <= MAX_STRATUM_AXIS**2,
+            "STRATUM_ROSTER_BOUND")
+    for item in strata:
+        require(type(item) is tuple and len(item) == 2, "STRATUM_PAIR")
+        for value in item:
+            pin(value)
+    sources = sorted({item[0] for item in strata})
+    categories = sorted({item[1] for item in strata})
+    require(2 <= len(sources) <= MAX_STRATUM_AXIS
+            and 2 <= len(categories) <= MAX_STRATUM_AXIS, "STRATUM_AXIS_BOUND")
+    require(strata == tuple((source, category) for source in sources for category in categories),
+            "STRATUM_COMPLETE_CANONICAL_CARTESIAN_ROSTER")
+    return strata
+
+
+@dataclass(frozen=True)
+class StratifiedTerms(MixtureTerms):
+    """V3 tests every frozen source/category cell against the same parent.
+
+    The complete roster is fixed with the candidate before any observations.
+    Minimum clusters applies to each cell; maximum clusters bounds the trial.
+    """
+    strata: tuple[tuple[str, str], ...] = ()
+
+    def wire(self):
+        result = super().wire()
+        checked_strata(self.strata)
+        require(len(self.strata) * self.minimum_clusters <= self.maximum_clusters,
+                "STRATUM_INSUFFICIENT_TOTAL_CAPACITY")
+        result.update(schema=STRATIFIED_SCHEMA, strata=[list(item) for item in self.strata],
+                      minimum_clusters_scope="each-frozen-source-category",
+                      composition="all-strata-intersection-union-no-pooled-substitution",
+                      stratum_alpha="same-candidate-alpha-for-conjunction-only")
+        return result
+
+
+class StratifiedEvidenceLedger(LocalEvidenceLedger):
+    """Reuse the cluster, exposure and risk transactions for a V3 conjunction.
+
+    Each stratum reuses the exact V2 mixture and is stopped at its first valid
+    crossing. The stored trial wealth is the MINIMUM stopped stratum evidence,
+    without asserting a common supermartingale. The all-strata claim uses an
+    intersection-union test: under
+    its union null, a fixed null stratum must cross for the conjunction to pass.
+    Individual stratum decisions are not simultaneously calibrated statements.
+    A fresh local database still needs separately allocated external risk.
+    """
+    schema = STRATIFIED_SCHEMA
+    additional_schema = """
+        CREATE TABLE stratum_state(trial TEXT NOT NULL REFERENCES trials(id),
+            source TEXT NOT NULL, category TEXT NOT NULL, capitals TEXT NOT NULL,
+            score_sum TEXT NOT NULL, updates INTEGER NOT NULL CHECK(updates >= 0),
+            first_crossing INTEGER, PRIMARY KEY(trial, source, category));
+        CREATE TABLE cluster_strata(cluster TEXT PRIMARY KEY REFERENCES clusters(id),
+            trial TEXT NOT NULL, source TEXT NOT NULL, category TEXT NOT NULL,
+            FOREIGN KEY(trial, source, category) REFERENCES stratum_state(trial, source, category));
+    """
+
+    def validate_terms(self, record):
+        super().validate_terms(record)
+        require(record["betting"] == mixture_betting_wire(), "MIXTURE_TERMS_PROFILE")
+        checked_strata(tuple(tuple(item) for item in record["strata"]))
+        require(record["minimum_clusters_scope"] == "each-frozen-source-category"
+                and record["composition"] == "all-strata-intersection-union-no-pooled-substitution"
+                and record["stratum_alpha"] == "same-candidate-alpha-for-conjunction-only",
+                "STRATUM_TERMS_PROFILE")
+
+    def initialize_trial(self, trial_id):
+        terms = json.loads(self.db.execute("SELECT terms FROM trials WHERE id=?", (trial_id,)).fetchone()[0])
+        initial = canonical([pair(Fraction(1)) for _ in range(MIXTURE_ACCOUNTS)])
+        for source, category in terms["strata"]:
+            self.db.execute("INSERT INTO stratum_state VALUES(?,?,?,?,?,0,NULL)",
+                            (trial_id, source, category, initial, canonical(pair(Fraction(0)))))
+
+    def commit_stratum(self, trial, cluster_id, stratum, *, new):
+        require(type(stratum) is tuple and len(stratum) == 2, "STRATUM_PRECOMMIT_REQUIRED")
+        for value in stratum:
+            pin(value)
+        source, category = stratum
+        if not new:
+            prior = self.db.execute("SELECT trial,source,category FROM cluster_strata WHERE cluster=?",
+                                    (cluster_id,)).fetchone()
+            require(prior is not None and tuple(prior) == (trial["id"], source, category),
+                    "STRATUM_COMMIT_CONFLICT")
+            return
+        state = self.db.execute("SELECT first_crossing FROM stratum_state WHERE trial=? AND source=? AND category=?",
+                                (trial["id"], source, category)).fetchone()
+        require(state is not None, "STRATUM_UNREGISTERED")
+        require(state["first_crossing"] is None, "STRATUM_ALREADY_CROSSED")
+        self.db.execute("INSERT INTO cluster_strata VALUES(?,?,?,?)",
+                        (cluster_id, trial["id"], source, category))
+
+    def states(self, trial, terms):
+        rows = self.db.execute("SELECT * FROM stratum_state WHERE trial=? ORDER BY source,category",
+                               (trial["id"],)).fetchall()
+        require([[row["source"], row["category"]] for row in rows] == terms["strata"],
+                "STRATUM_STATE_ROSTER")
+        return rows
+
+    def minimum_evidence(self, rows, terms):
+        values = []
+        for row in rows:
+            capitals = tuple(unpair(value) for value in json.loads(row["capitals"]))
+            require(len(capitals) == MIXTURE_ACCOUNTS and all(value >= 0 for value in capitals),
+                    "STRATUM_STATE_CAPITALS")
+            wealth = sum(capitals, Fraction(0)) / MIXTURE_ACCOUNTS
+            # An undersampled cell cannot contribute a crossing, even if its
+            # few favorable observations already raised its raw capital.
+            values.append(wealth if row["updates"] >= terms["minimum_clusters"] else min(wealth, Fraction(1)))
+        return min(values)
+
+    def advance_cluster_wealth(self, trial, terms, lower, cluster):
+        binding = self.db.execute("SELECT * FROM cluster_strata WHERE cluster=?", (cluster["id"],)).fetchone()
+        require(binding is not None and binding["trial"] == trial["id"], "STRATUM_BINDING_MISSING")
+        row = self.db.execute("SELECT * FROM stratum_state WHERE trial=? AND source=? AND category=?",
+                              (trial["id"], binding["source"], binding["category"])).fetchone()
+        require(row is not None and row["first_crossing"] is None, "STRATUM_COMPLETION_TERMINAL")
+        capitals = tuple(unpair(value) for value in json.loads(row["capitals"]))
+        cap, rho, margin = (unpair(terms[key]) for key in ("cost_cap", "cost_weight", "net_margin"))
+        updated, total, wealth = advance_mixture_capital(
+            capitals, row["updates"], unpair(json.loads(row["score_sum"])),
+            (lower - margin) / (1 + rho * cap + margin))
+        count = row["updates"] + 1
+        crossed = count >= terms["minimum_clusters"] and wealth >= 1 / unpair(json.loads(trial["alpha"]))
+        self.db.execute("UPDATE stratum_state SET capitals=?,score_sum=?,updates=?,first_crossing=? "
+                        "WHERE trial=? AND source=? AND category=?",
+                        (canonical([pair(value) for value in updated]), canonical(pair(total)), count,
+                         count if crossed else None, trial["id"], binding["source"], binding["category"]))
+        return self.minimum_evidence(self.states(trial, terms), terms)
+
+    def state_observation(self, trial):
+        terms = json.loads(trial["terms"])
+        self.validate_terms(terms)
+        rows = self.states(trial, terms)
+        require(sum(row["updates"] for row in rows) == trial["closed"], "STRATUM_STATE_COUNT")
+        require(self.minimum_evidence(rows, terms) == unpair(json.loads(trial["wealth"])),
+                "STRATUM_STATE_WEALTH")
+        observed = []
+        for row in rows:
+            capitals = tuple(unpair(value) for value in json.loads(row["capitals"]))
+            observed.append(dict(source=row["source"], category=row["category"],
+                                 closed_clusters=row["updates"], first_crossing=row["first_crossing"],
+                                 exact_wealth=pair(sum(capitals, Fraction(0)) / MIXTURE_ACCOUNTS),
+                                 exact_score_sum=json.loads(row["score_sum"]),
+                                 conditional_status="crossed" if row["first_crossing"] is not None else "unproved"))
+        return dict(betting_profile=BETTING_PROFILE, stratum_results=observed,
+                    exact_wealth_semantics="minimum-stopped-stratum-evidence",
+                    conditional_claim="all-frozen-source-category-conditional-mean-nulls-rejected",
+                    all_strata_crossed=all(row["first_crossing"] is not None for row in rows),
+                    simultaneous_individual_stratum_claims=False,
+                    source_category_authenticity_verified=False, future_drift_stability_verified=False)

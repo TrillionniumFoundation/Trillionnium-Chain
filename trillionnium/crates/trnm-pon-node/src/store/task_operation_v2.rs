@@ -236,6 +236,35 @@ impl Node {
             .map_err(Error::local_integrity)
     }
     fn validate_task_operation_history_v1(&self, pins: &BTreeMap<Hash, Pin>) -> Result<()> {
+        self.validate_task_operation_history_with_delivery_reader_v1(
+            pins,
+            Self::read_delivery_for_contract_v2,
+        )
+    }
+    // The caller owns the existing Node read/write transaction. The complete
+    // original history checks are shared with the ordinary reader below.
+    fn validate_task_operation_history_in_snapshot_v1(
+        &self,
+        pins: &BTreeMap<Hash, Pin>,
+    ) -> Result<()> {
+        ensure(
+            !self.db.is_autocommit(),
+            "TASK_OPERATION_READ_TRANSACTION_REQUIRED",
+        )?;
+        self.validate_task_operation_history_with_delivery_reader_v1(
+            pins,
+            Self::read_delivery_for_contract_in_snapshot_v2,
+        )
+    }
+    fn validate_task_operation_history_with_delivery_reader_v1(
+        &self,
+        pins: &BTreeMap<Hash, Pin>,
+        read_delivery: fn(
+            &Node,
+            &NativeTaskOperationBindingV2,
+            NativeTaskContractObservationV2,
+        ) -> Result<NativeTaskDeliveryObservationV2>,
+    ) -> Result<()> {
         for pin in pins.values() {
             ensure(
                 matches!(
@@ -275,7 +304,7 @@ impl Node {
                     &binding,
                     delivery.observed_anchor.native(),
                 )?;
-                let actual = self.read_delivery_for_contract_v2(&binding, contract)?;
+                let actual = read_delivery(self, &binding, contract)?;
                 ensure(
                     actual.contract.output == Some(delivery.output)
                         && actual.receipt_operation == delivery.receipt_operation
@@ -290,7 +319,8 @@ impl Node {
         (|| {
             let pins = self.task_operation_pins_v1()?;
             self.validate_task_operation_history_v1(&pins)?;
-            self.validate_task_operation_reconciliations_v2(&pins)
+            self.validate_task_operation_reconciliations_v2(&pins)?;
+            self.validate_native_pft_task_results_v1(&pins)
         })()
         .map_err(Error::local_integrity)
     }
@@ -624,6 +654,41 @@ impl Node {
             .ok_or("TASK_OPERATION_NOT_DELIVERED")?;
         let output = contract.output.ok_or("TASK_OPERATION_NOT_DELIVERED")?;
         let read = self.db.unchecked_transaction()?;
+        let (actual, selected) =
+            self.read_delivery_for_contract_snapshot_v2(binding, contract, receipt_height, output)?;
+        read.rollback()?;
+        self.namespace()?;
+        ensure(self.active()? == selected, "STALE_VIEW")?;
+        Ok(actual)
+    }
+    fn read_delivery_for_contract_in_snapshot_v2(
+        &self,
+        binding: &NativeTaskOperationBindingV2,
+        contract: NativeTaskContractObservationV2,
+    ) -> Result<NativeTaskDeliveryObservationV2> {
+        let receipt_height = contract
+            .receipt_height
+            .ok_or("TASK_OPERATION_NOT_DELIVERED")?;
+        let output = contract.output.ok_or("TASK_OPERATION_NOT_DELIVERED")?;
+        let (actual, selected) =
+            self.read_delivery_for_contract_snapshot_v2(binding, contract, receipt_height, output)?;
+        self.namespace()?;
+        ensure(self.active()? == selected, "STALE_VIEW")?;
+        Ok(actual)
+    }
+    // No transaction is opened or closed here. Both callers run exactly the
+    // same ancestry, original transition, namespace and selected-head checks.
+    fn read_delivery_for_contract_snapshot_v2(
+        &self,
+        binding: &NativeTaskOperationBindingV2,
+        contract: NativeTaskContractObservationV2,
+        receipt_height: u64,
+        output: Hash,
+    ) -> Result<(NativeTaskDeliveryObservationV2, (Hash, u64))> {
+        ensure(
+            !self.db.is_autocommit(),
+            "TASK_OPERATION_READ_TRANSACTION_REQUIRED",
+        )?;
         self.namespace()?;
         self.storage_context()?;
         let selected = self.active()?;
@@ -679,14 +744,14 @@ impl Node {
         self.namespace()?;
         self.storage_context()?;
         ensure(self.active()? == selected, "STALE_VIEW")?;
-        read.rollback()?;
-        self.namespace()?;
-        ensure(self.active()? == selected, "STALE_VIEW")?;
-        Ok(NativeTaskDeliveryObservationV2 {
-            contract,
-            receipt_operation,
-            receipt_anchor,
-        })
+        Ok((
+            NativeTaskDeliveryObservationV2 {
+                contract,
+                receipt_operation,
+                receipt_anchor,
+            },
+            selected,
+        ))
     }
 }
 

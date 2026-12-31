@@ -13,6 +13,8 @@ on:
       - scripts/cell_adoption_readback.py
       - scripts/cell_learning_iteration_join.py
       - scripts/cell_learning_completion_join.py
+      - scripts/cell_learning_completion_redacted_view.py
+      - scripts/test_cell_learning_completion_redacted_view.py
       - scripts/cell_learning_scope_join.py
       - scripts/cell_learning_business_economics.py
       - scripts/cell_learning_business_join.py

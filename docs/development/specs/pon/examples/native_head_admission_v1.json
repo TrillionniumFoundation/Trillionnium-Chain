@@ -1,0 +1,144 @@
+{
+  "candidate": {
+    "abstain_threshold_q24": 16777216,
+    "action_ids": [
+      "read",
+      "search"
+    ],
+    "action_width": 2,
+    "bias_q24": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cell_id": "cell:controlled-tool-protocol-example",
+    "encoder_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+    "generation": 2,
+    "head_digest": "d39c32f9a3ab0057edd6c5d00896c6bc884b34a177d709f44b88f326f00996ac",
+    "input_width": 2,
+    "weights_q24": [
+      0,
+      0,
+      16777216,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "evaluation_rows": [
+    {
+      "cluster_id": "future:example-family",
+      "expected_action_id": "search",
+      "feature_digest": "c0a2bf1fee2d554a7d3645a369ce6a3b8a66ed52d8d122210e4568be328414a2",
+      "features_q24": [
+        16777216,
+        16777216
+      ],
+      "outcome_receipt_sha256": "1681b0d73b9ce77336bcf8c642ef545e946d40bbe4bcad463c6693362a25fbf9",
+      "partition": "future",
+      "source_event_sha256": "bfe0ca02866e23ac4e70f3de67779b251e5fef29eb4421c388826e03fbe549d4",
+      "task_id": "future:example-1"
+    },
+    {
+      "cluster_id": "retention:example-family",
+      "expected_action_id": "read",
+      "feature_digest": "6fe3354ec2069ccd4e7d5e855042ad268418a564e808c6b2cde5824c5dae3326",
+      "features_q24": [
+        -16777216,
+        16777216
+      ],
+      "outcome_receipt_sha256": "45cc1977f8905de06f3d1e6b151ff905a5458e876399a2c432cb30e959eb413c",
+      "partition": "retention",
+      "source_event_sha256": "9163ffd1fb9c4d9865247ef1360c574bb6a6f2243015f0b8a8d519e7b10fef6c",
+      "task_id": "retention:example-1"
+    }
+  ],
+  "execution_limits": {
+    "cleanup_grace_ms": 3000,
+    "cpu_limit_ns": 5000000000,
+    "max_log_bytes": 1048576,
+    "max_processes": 64,
+    "wall_limit_ns": 10000000000
+  },
+  "native_build_manifest_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+  "native_executable": "/ABSOLUTE/PATH/TO/head_snapshot_eval",
+  "native_executable_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+  "next_use_rows": [
+    {
+      "cluster_id": "next-use:example-family",
+      "expected_action_id": "search",
+      "feature_digest": "35b6b40bc2ef38949f94de143f1b47ac20b04812b0f430057011b56b8aa9a3ea",
+      "features_q24": [
+        33554432,
+        16777216
+      ],
+      "outcome_receipt_sha256": "d49c8f999d603d753faf4c20b1286504e55c2e05953c5f8d072c499cd22ba5cc",
+      "source_event_sha256": "90ca31e104c416cb6f4040e4277476802a96fe8b5f201f73a627fca51f70f8c5",
+      "task_id": "next-use:example-1"
+    }
+  ],
+  "operation_id": "native-head:protocol-example",
+  "parent": {
+    "abstain_threshold_q24": 16777216,
+    "action_ids": [
+      "read",
+      "search"
+    ],
+    "action_width": 2,
+    "bias_q24": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cell_id": "cell:controlled-tool-protocol-example",
+    "encoder_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+    "generation": 1,
+    "head_digest": "c7a80c7bf512bd1bfcb4d63c6534a7a65bf7a3f85054d19b4df5011871116bd8",
+    "input_width": 2,
+    "weights_q24": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "schema": "trnm-native-head-learning-admission-v1",
+  "scope": "local-operator-controlled-feature-evaluation",
+  "selection_rule": {
+    "candidate_max_cpu_over_parent_ns": 1000000000,
+    "candidate_max_wall_over_parent_ns": 1000000000,
+    "maximum_retention_regressions": 0,
+    "minimum_future_correct_gain": 1
+  },
+  "semantic_pins": {
+    "feature_schema_digest": "a45323c556709a09b79fad9425c25ea200e2b8c980d771940ab350f8e4c66de7",
+    "normalization_digest": "57cec296bce1be7c2b3403ae0b48c8aad56d4bc6b1255923d0c75d35787b56cf",
+    "target_units_digest": "4096bd6c9c6d51f81a8f0b6bd5795dae2b7ca2a2382745e980cbd2d9b307efe1"
+  },
+  "source_pair": {
+    "chain": {
+      "commit": "3333333333333333333333333333333333333333",
+      "tree": "4444444444444444444444444444444444444444"
+    },
+    "hepta": {
+      "commit": "1111111111111111111111111111111111111111",
+      "tree": "2222222222222222222222222222222222222222"
+    }
+  },
+  "training_rows": [
+    {
+      "cluster_id": "training:example-family",
+      "outcome_receipt_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "source_event_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "task_id": "training:example-1"
+    }
+  ]
+}

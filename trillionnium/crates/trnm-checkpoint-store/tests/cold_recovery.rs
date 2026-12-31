@@ -333,6 +333,19 @@ fn impossible_external_count_is_rejected_without_replay_or_repair() {
     ));
     assert_eq!(fs::read(log).unwrap(), before_log);
     assert_eq!(fs::read(anchor).unwrap(), before_anchor);
+
+    // The count is invalid independently of whether the storage path exists.
+    let absent_parent = directory.path().join("not-enrolled");
+    assert!(matches!(
+        ExternalCheckpointAuthorityV2::reopen_with_external_checkpoint(
+            absent_parent.join("checkpoint.log"),
+            oversized,
+        ),
+        Err(ExternalCheckpointAuthorityErrorV2::InvalidConfig(
+            "external journal checkpoint length overflow"
+        ))
+    ));
+    assert!(!absent_parent.exists());
 }
 
 #[test]

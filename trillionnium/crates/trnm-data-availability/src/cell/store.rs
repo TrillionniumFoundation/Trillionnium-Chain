@@ -22,6 +22,9 @@ mod discard;
 #[path = "cache_manifest_chunk_batch_tests.rs"]
 mod manifest_chunk_batch_tests;
 #[cfg(test)]
+#[path = "cache_read_statement_tests.rs"]
+mod read_statement_tests;
+#[cfg(test)]
 #[path = "cache_wal_tests.rs"]
 mod wal_tests;
 // One short FULL transaction retains at most 32 MiB of already received bytes.
@@ -224,15 +227,19 @@ impl CellStoreV1 {
         deadline: Option<Instant>,
     ) -> CellResultV1<Option<CellManifestV1>> {
         check_data_deadline(deadline)?;
-        let wire: Option<Option<Vec<u8>>> = self
-            .connection
-            .query_row(
+        // Reuse only the SQL plan. The owned row and the original byte checks
+        // remain fresh on every call; no query cursor outlives this block.
+        let wire: Option<Option<Vec<u8>>> = {
+            let mut statement = self.connection.prepare_cached(
                 "SELECT CASE WHEN length(wire) <= ?2 THEN wire ELSE NULL END
              FROM cell_manifests_v1 WHERE id = ?1",
-                params![pinned.as_slice(), MAX_MANIFEST_BYTES as i64],
-                |r| r.get(0),
-            )
-            .optional()?;
+            )?;
+            statement
+                .query_row(params![pinned.as_slice(), MAX_MANIFEST_BYTES as i64], |r| {
+                    r.get(0)
+                })
+                .optional()?
+        };
         check_data_deadline(deadline)?;
         match wire {
             None => Ok(None),
@@ -415,15 +422,19 @@ impl CellStoreV1 {
         deadline: Option<Instant>,
     ) -> CellResultV1<Option<Vec<u8>>> {
         check_data_deadline(deadline)?;
-        let row: Option<Option<Vec<u8>>> = self
-            .connection
-            .query_row(
+        // End the statement borrow before checking bytes or entering the
+        // original writer-side concurrent-repair recheck below.
+        let row: Option<Option<Vec<u8>>> = {
+            let mut statement = self.connection.prepare_cached(
                 "SELECT CASE WHEN length(bytes) BETWEEN 1 AND ?2 THEN bytes ELSE NULL END
              FROM cell_chunks_v1 WHERE hash = ?1",
-                params![hash.as_slice(), i64::from(MAX_CHUNK_BYTES)],
-                |r| r.get(0),
-            )
-            .optional()?;
+            )?;
+            statement
+                .query_row(params![hash.as_slice(), i64::from(MAX_CHUNK_BYTES)], |r| {
+                    r.get(0)
+                })
+                .optional()?
+        };
         check_data_deadline(deadline)?;
         let Some(row) = row else {
             return Ok(None);

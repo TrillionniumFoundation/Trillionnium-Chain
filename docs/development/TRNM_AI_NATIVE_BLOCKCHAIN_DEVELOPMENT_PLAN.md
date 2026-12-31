@@ -15971,3 +15971,1308 @@ open and four new controls remain outside this tested commit and NOT_RUN here.
 The [signed W1 receipt-origin reader](../research/PON_W1_EXECUTION_RECEIPT_BRIDGE_V1.md) retains its exact original pinned scalar/accounting source and negative controls; it authenticates only the statement of the pinned signing key, not physical execution, native admission, signer independence, payment, adoption or production. Its original donor is `34e3d8b9550c46708c2b62a5e7145922f68a7d6f`.
 
 The [joint lifetime/service finite-law checker](../protocol/pon-nakamoto-v1/details/JOINT_LIFETIME_SERVICE_V1.md) retains exact original source and tests from `aba692750bfc5c7dc1a840a885ef0ceca2018859`. It composes declared target/time/credit, entry debt, adaptive starts, complete service and non-refundable lifetime spending; actual environmental laws, all-strategy coverage, CP/CG/CQ, six-successor and lifetime risk remain open. Original frozen formal documents retain their historical identity; these two opt-in research continuations are separately registered in the original CI test lanes.
+
+
+### 2026-12-27: Cell paired next-use and sequential utility continuation
+
+The business readback collector retains fixed suite identities: 29 business controls, 25 CI-contract methods, and the existing 23 completion controls. Missing, extra, duplicated, skipped, or substituted tests remain refusals. The original failed job is retained separately.
+
+The new [paired next-use module](specs/pon/NATIVE_HEAD_NEXT_USE_PAIR_V1.md) adds a parent next-use cold process to the retained three-arm native archive. It compares the frozen parent and selected candidate on the same later, disjoint task rows, preserving source components, exact paired quality, and whole-batch owned CPU/wall costs. Batch costs are not fabricated as independent per-component measurements.
+
+V16 is a finite ordinary-source successor of the exact V15 metadata child. Previous V2-V15 metadata and historical evidence remain immutable; current source checkpoints require their complete metadata child before publication. This entry does not grant private historical qualification, production activation, independent-user evidence, or whole-chain usefulness. Actual build and execution outcomes are retained with their exact source identities.
+
+
+### 2026-12-27: native history roster and exact V17 source continuation
+
+The original four factorial jobs on candidate
+`1abac952215f75b797f7310232481ec464a22efd` actually ran 45 named
+history-import controls: 44 passed and the existing SIGKILL child was ignored.
+Both fixed readers still expected 42 passed plus that one ignored child. They
+omitted the two already implemented admission-attribution controls,
+`actual_admission_observation_keeps_callback_sequence_and_cancellation_rollback`
+and `actual_admission_unwind_remains_rollback_and_never_reports_commit_success`.
+The original x64/arm64 head/prospective failures remain retained; their job IDs
+are 161339484007, 161339483920, 161339483900 and 161339483884 in the
+[original workflow run](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/52162508465).
+
+The [native control registry](../../scripts/ci/w1_native_controls.py) and
+[fixed JSON roster](../../scripts/ci/w1_native_rosters_v1.json) now require both
+exact names, all 44 passes and the sole original ignored child. The
+[gate controls](../../scripts/ci/test_w1_factorial_native_gate.py) verify all
+three registered source child modules and reject missing, duplicate, renamed,
+extra, failed or newly ignored controls, including a forged old 42-plus-one
+transcript. The eleven native CPU controls and eleven factorial example
+controls are retained. The reviewed three-file donor
+`ad61ccdad67ad0ac39dfc86cf4a38a48a55fb24c` is preserved on its local
+feature branch; the V17 source stage uses exactly those bytes.
+
+Actual verification of the donor comprised 25 gate and six roster methods,
+all passing without skips. Four projections of the complete original native
+harnesses were rejected by the old registry and accepted by the corrected
+registry. Projection only removes the recorded GitHub per-line timestamp
+prefix and selects the original complete 45-case harness; the complete
+original logs remain archived. This is readback of actual old native
+execution, not a new native compilation or a new green result for those
+failed jobs. An initial Mac temporary-directory alias refusal is retained;
+the rerun used a canonical temporary path without relaxing the source reader.
+
+V17 advances only nine ordinary source paths from the exact V16 metadata
+child `9453465cff62b0c150a0738eb2ecef1d688e94ef`. The cumulative reviewed
+roster grows from 675 to 677 through the two new V17 checker/test paths.
+All 60 V2-V16 manifest, review, checker and test files remain byte-identical.
+The exact native/config inventory grows from 1693 to 1694 solely for the
+new V17 manifest. The Cargo workspace, lockfile and M00-M17 package ownership
+inventory remain unchanged. The new source checkpoint must be a direct V16
+child; publication requires its direct child containing only the V17
+manifest and review ledger. The source checkpoint alone cannot pass push
+preflight.
+
+The sealed original-C audit verified all 704 historical source bindings.
+Of 43 manifest evidence files, 37 match and six retain digest differences
+between expected original bytes and the available projected bytes.
+The real pressure failures still include independent local replay refusing
+the original four-second deadline after successful History RPCs. The long
+history server still reaches its original 1800-second lifetime before all
+4105 one-packet paid pages complete. The missing retained artifact
+11531476198 from run 37730166589 is not replaced by later success.
+These failures, incomplete costs and missing original materials are open;
+source correspondence does not promote historical qualification,
+cryptographic acceptance, reward authority or production activation.
+
+
+### 2026-12-27: original confirmation process cost wiring and finite V18 diagnostic
+
+The four-second confirmation failures and the original 1800-second history
+lifetime failure remain unresolved. This continuation makes an existing optional
+process-cost observation reach the actual hosted native child and gives it a
+strict source/report readback; it does not change the work, resource limits,
+acceptance predicates or deadlines.
+
+The [Host controller](../../scripts/ci/run_from_zero_host.py) forwards only the
+exact TRNM_CONFIRMATION_PHASE_PROCESS_COST=1 diagnostic to the existing original
+five-test runner or existing fresh-service runner. Absence preserves the old
+default and receipt shape. Other values, unrelated commands, a missing actual
+child marker or a changed child marker are refused. The generic environment
+allowlist, exact native selectors, checked-in parent unit, actual calling-thread
+membership checks, fresh resource checks and ordinary failure exits are retained.
+The [seven new controls](../../scripts/ci/test_from_zero_host_ci.py) compare the
+entire original service argv after removing the one explicit diagnostic argument.
+
+The [preregistered specification](specs/pon/CONFIRMATION_PROCESS_COST_DIAGNOSTIC_V1.md)
+and [finite workflow](../../.github/workflows/pon-confirmation-process-cost-diagnostic.yml)
+select two fresh Ubuntu 24.04 jobs, one disabled and one enabled. Each job runs
+one complete original five-test campaign with the original 0.25 CPU parent,
+2 GiB memory, pids.max=256, zero burst/swap and four-second confirmation window.
+The jobs can use different hardware, so they are not a paired speed comparison.
+There is no scheduler, manual dispatch or automatic retry. Every original failure,
+timeout, cancellation, skip and missing record remains a separate retained result.
+
+The readback binds preparation/execution source, the retained ELF and report,
+the controller request and actual child environment. It verifies the report
+again after reading the existing observations. Missing or reversed CPU clocks
+remain unavailable. A whole-phase process envelope includes joined work and
+cleanup but excludes child processes and final report serialization; it is not
+an exact four-second cost or an allocation among successful work units. All
+business, activation, resource-fairness and independent-qualification authority
+flags remain false. Complete training cost, useful-work rewards and a runtime
+performance improvement are not established.
+
+Actual precommit validation retained these distinct outcomes:
+
+- On desktop Linux, the unchanged full Host suite passed 96 methods with zero
+  skips; the existing phase-cost reader passed six methods with zero skips.
+  The four final business-source hashes equal the frozen preregistration.
+- The complete Mac Host run retained its Linux-only /proc, pidfd, ELF and
+  temporary-directory group-ownership failures. The seven new portable controls
+  and the six existing cost-reader methods passed on Mac.
+- Seven readback controls used the archived original synthetic native artifact.
+  Its original failed business result remained false. Missing enabled markers,
+  wrong source, changed report, markers without measurements, inconsistent
+  preparation source and a wrong controller schema were all refused.
+- Initial sparse-import and exported-input failures remain retained. The actual
+  published Git bytes of missing dependencies were restored without changing
+  the tests. No native campaign or fixed Host service was started by these
+  functional regressions. The new workflow has not been executed at source
+  preparation time.
+
+The frozen four-file business patch has SHA256
+c1953a007a2fc19f60d96f972ece2f63daeb3f796c9eb3ea9699268aae33e93c.
+The Linux evidence archive, including prior failed attempts, has SHA256
+1b039a78422d46ba75c9ead594e056fcdd75eec9b2b6bf676500303a68f0f419.
+Precommit receipts use tested_source_commit=null and identify the V17 base plus
+the exact overlay; they are not retrospectively relabelled as an execution on S.
+
+V18 extends the exact published V17 metadata child
+dff42661ea5b12c2e3dc17c5418c1f2bec6e9e3e with ten ordinary source paths and
+six newly covered rows, for exactly 683 reviewed current paths. The six include
+the existing Host/controller test files, which were previously outside this
+source ledger, and four newly added files. The
+[source checker](../../scripts/ci/check_pq_current_source_successor_v18.py) and
+[its refusal controls](../../scripts/ci/test_pq_current_source_successor_v18.py)
+retain all 32 raw V2-V17 metadata envelopes and all 64 old package-file bytes.
+Only the future V18 manifest raises the exact native/config inventory from 1694
+to 1695 entries; the new workflow is included in the explicit source coverage.
+A direct ordinary source checkpoint S and a direct two-file metadata child C
+are required before publication. No historical evidence digest is updated, no
+public projection replaces a private original, and no cryptographic, provider,
+historical or production qualification is promoted.
+
+
+### 2026-12-27: V19 source-receipt handoff repair after both V18 wiring failures
+
+The published V18 child
+277feaf7e65620ce7a9f57bc1177176681fd96d7 reached two natural failures in diagnostic
+run 52227763218. Disabled job 161508249037 and enabled job 161508249314 both
+failed before native preparation: the workflow wrote source-before.json, while
+the existing Host lease controller requires source.json. The following readback
+also lacked controller-result.json. Both lanes retain state=unavailable,
+original_native_passed=null and empty phase observations. Neither lane ran the
+original native campaign, so these are source-receipt wiring failures, not new
+observations of the original four-second business goal.
+
+Both original artifact ZIPs were downloaded and matched their GitHub digests:
+disabled artifact 18025070215 has SHA256
+8d54c40b759de733f00227fcf821fa58cbad786b6da4043bfc50ac5e59710d34;
+enabled artifact 18024812176 has SHA256
+bb057801a3e67713ad3cd251044b338799fdc8ca9a98a78a2552cf66e1a0cd5b.
+The private raw-log/archive binding has SHA256
+a3f517098587d259b2df65ed517cdccc478b1d4e55e17acf257a88e5c80cacb5.
+Their source-before/source-after receipts bind the same exact C18 source.
+No failed archive, log, digest or original outcome is overwritten.
+
+The [workflow](../../.github/workflows/pon-confirmation-process-cost-diagnostic.yml)
+now writes its initial receipt at the existing canonical source.json path.
+The entire remaining workflow is byte-identical to V18. The four-second window,
+0.25 CPU parent, 2 GiB memory, pids.max=256, zero burst/swap, original five-test
+campaign, deadlines, exact native selectors and independent two-job design are
+unchanged. There is no manual dispatch, retry, additional campaign or production
+activation in source preparation.
+
+Four new [Host entry controls](../../scripts/ci/test_from_zero_host_ci.py)
+read the actual workflow producer command, execute the original source CLI in a
+real isolated Git fixture, and pass through the actual Host outer, parent_lock,
+context, workflow_source and Git-byte verifier. An explicit effect boundary
+stops before sudo lock creation. No fixture source verifier is replaced and
+no real parent, lease, native build or native campaign is created by these
+controls. Both opt-in modes reach that next boundary. Missing or legacy-named
+receipts, changed receipt/source identity, wrong expected commit and changed
+tracked bytes refuse before the boundary. Root test users skip these four
+unprivileged-entry controls, and a skip is not a pass.
+
+The old workflow was actually run through this control and failed at its
+missing source.json read in both modes. After the one-line repair the four
+controls passed. Combined with the unchanged seven opt-in controls, the actual
+Mac scoped result is 11 passed, zero skipped, zero failed. Initial sparse
+contract-wire and architecture import failures remain retained; unchanged
+dependencies were restored from exact C18 Git blobs. The desktop read-only
+follow-up probe retained launch_unknown and an expired SSH read deadline,
+so no Linux execution of this repair is claimed. Precommit receipts remain
+tested_source_commit=null with exact overlay hashes. These controls do not
+replace the still-required hosted native diagnostic.
+
+The independent reviewer completed the 9646-byte two-file repair patch
+62be77c075c83835c5ebb338eade958a990d7ce908779f4120b1789adeb2cd62 and its original
+red/green evidence. V19 extends the immutable C18 source ledger by exactly eight
+ordinary paths, including two new source-checker/refusal-control files, for 685
+reviewed paths. All 34 raw V2-V18 metadata envelopes and all 68 old package-file
+bytes remain unchanged. The native/config inventory gains only the future V19
+manifest and reaches 1696 entries. The source checkpoint S must be a direct C18
+child; C must be its direct two-file metadata child. Normal hooks and source-only
+publication refusal remain required.
+
+Separately, C18 business readback job 161508248759 completed its seven Python
+control suites (174 methods) and two original-material readbacks successfully.
+Its qualification stays HOLD_NO_GO, authority stays DENY_ALL, and the old
+readbacks remain retrospective with source_execution_authenticated=false.
+This result does not establish new online training, complete costs, independent
+users, positive net useful work, reward authority or a new foundation model.
+The original four-second pressure failures, 1800-second lifetime failure,
+missing original artifact and private-original evidence gaps remain open.
+
+
+### 2026-12-29: TCA1 recovery and PFT/M12 composition
+
+The retained TCA1 owner now returns receipt and observed recovery snapshot from
+one complete audit in one Deferred transaction. The ordinary CLI uses that pair.
+None is snapshot absence, not cancellation of a live writer; uncertain callers
+retain their original request ID. Returning an older receipt preserves the
+freshly audited floor. The frozen b5 overlay passed 34 owner and 16 CLI tests,
+including real subprocess SIGKILL, cold reopen and live-writer None-to-Some
+controls. A separate experimental PFT/M12 composition passed 13 native tests.
+It binds actual selected output into the existing bilateral receipt/admission
+path, drops the read transaction before signing and retains exact retry bytes.
+Its bounded 70 KiB preimage can use the existing Cell CAS. Computation-time
+execution identity is not yet carried into the M12 task context; task-to-compute
+provenance remains an explicit integration requirement.
+
+The source-aligned model ran on a Colab CPU through HeptaRuntime and exhausted
+380,739 states / 3,538,185 transitions for two owners, three fixed-chain versions
+and at most five decisions. Its original runtime was collected and released.
+The [joint specification](specs/pon/CELL_RECOVERY_AND_PFT_RECEIPT_V1.md) records
+source/result digests, recovery assumptions and remaining external-floor,
+FinalUse, independent-usefulness and network boundaries.
+
+V20 preserves valid V19 head 9ba0a3103fa9459869c774d0821e5491d46ab20d and
+explicitly binds its exact four-document direct child
+b5a8c4b0008c5edbda7e9388089b24716eccae2d. It reviews 25 changed paths and
+18 newly covered rows, for 703 rows. The source checkpoint must directly follow
+b5; the final child changes exactly the V20 manifest and ledger. All 36 frozen
+metadata files and 72 V2-V19 package files retain their original bytes. The
+native source inventory uses its original renderer. Overlay observations retain
+their actual b5-plus-patch identities; joint tests bind their actual tested
+commit separately. Existing campaign failures and private-evidence gaps remain
+retained. All qualification and activation flags remain false; complete PoN,
+Hepta evolution, rewards and public-network throughput remain unclosed.
+
+### 2026-12-29: V21 external adoption floor and native task-to-PFT continuation
+
+This continuation starts from published V20 metadata child
+`121e975a631f57f26fae733a11f3610d17c2e389` (tree
+`3f196096a5bf04d30ac13dcc3df71f47f27e397d`). The earlier plan, source receipts,
+failed observations and V2-V20 qualification decisions remain intact. This
+section records an implementation increment and its bounded evidence; it does
+not replace the sole development plan or certify a deployed network.
+
+#### Concrete owners and execution boundaries
+
+The [external-floor specification](specs/pon/CELL_ADOPTION_EXTERNAL_FLOOR_V1.md)
+binds the existing TCA1 adoption snapshot to an explicit typed namespace in the
+existing checkpoint owner. The new carrier and real Unix client/store reuse
+the retained checkpoint persistence engine. Original Node V2 APIs, wire
+formats, journal profiles and retained-pin semantics remain separate and
+unchanged. No whole-node checkpoint roots are invented for adoption. A missing
+namespace requires explicit initial registration; recovery does not bootstrap
+a new owner or regenerate its expected pin from an untrusted current head.
+
+The local adoption decision commits before the external floor advances. An
+uncertain caller keeps the original request ID and reconciles the existing
+durable receipt against the current audited snapshot. The external floor may
+equal that receipt's `before` state for one exact CAS, or already equal its
+`after` state for an idempotent observation. A receipt behind the current local
+state, an unrelated external floor or a multi-decision gap is refused. There is
+no speculative advance to an uncommitted local state, multi-step catch-up or
+rewind of local operation/revocation history. Until this reconciliation is
+confirmed, it does not authorize a dependent selected-model computation.
+
+Cold and resident selected PFT entry points require the concrete floor binding.
+They observe the real external owner before computation and again before
+returning the readout, while retaining the original SQLite selected-manifest
+guard. A second process with a legitimate copied local history can advance the
+same external floor; return-time mismatch therefore refuses the readout. The
+original resource/currentness callback runs again after the final blocking
+Unix request, and resident refusal clears the retained cache. These are entry
+and return observations, not a global lease over all writers or authority for
+an arbitrary later physical effect.
+
+The [native task entry](../../trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1.rs)
+connects the original native TSC1 `Begin` owner to that concrete selected PFT
+path. Its [fixed request](../../trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/task_execution.rs)
+binds the complete version commitment, execution/model/input expectations,
+source scope and existing native task contract. Deterministic input and
+currentness checks precede the original begin gate. Only a real `New` begin
+dispatches the computation. Existing or partially persisted begin states
+return `Pending`/no-dispatch; retry or cold recovery does not recalculate the
+task, reset the begin gate or silently allocate a replacement operation ID.
+Failure after `New`, including a process kill or later floor mismatch, leaves
+the original operation pending for reconciliation.
+
+This path issues no cost, completion, delivery, payment or reward command.
+Native TSC1 and the separate portable M12 receipt kernel do not gain automatic
+mutual recognition. A historical PFT readout, chain confirmation, adoption
+receipt or external-floor observation is not `FinalUse`, settlement authority
+or proof of independent useful work.
+
+#### Retained functional evidence
+
+The following observations bind their exact retained source overlays and logs.
+They are separate executions, not a single joint-source acceptance count.
+
+| Execution scope | Actual observation | Evidence boundary |
+| --- | --- | --- |
+| Frozen external-floor increment over C | 86 passed: 2 carrier, 46 checkpoint-store and 38 selected Node tests; scoped strict Clippy and source identity checks passed | Real local files, cold reopen, Unix owner, copied-history writer and SIGKILL controls; no public-network or production durability qualification |
+| Native TSC1-to-PFT increment over C plus the frozen floor | 19 passed; strict Node library Clippy and unchanged tested source identity | Real native begin owner and concrete floor; only `New` calculates and pending retries do not calculate; no completion or payment |
+| External-custodian test across two distinct Linux hosts, with an independently controlled SSH forwarding path | One exact test passed: actual SIGKILL signal 9, same-ID cold recovery, in-place old local DB refusal and successful saved-current restoration; closing only the owned second forwarding process made cold/resident entry refuse with zero callbacks and zero cached payload | Distinct observed machine and boot identities; bounded temporary processes and directories, not power-loss injection or deployment |
+| Custodian cold recovery with its full live pin retained and fsynced on the separate controller before rollback | Reopening the saved old custodian image refused with `external journal checkpoint mismatch`; restoring the byte-preserved current image allowed original reopen and live-pin readback equal to that independently retained pin | Two records and local adoption revision one; negative exit is the expected refusal, and successful recovery is conditional on the preserved current bytes and retained pin |
+
+The independent pin was captured while the legitimate custodian was live. Its
+bytes were retained before the custodian rollback; no expected pin was derived
+from the restored old head. All original failed build/test observations,
+diagnostic limits and the prior source-checking fixture failure remain retained
+in their evidence bundles. Source-only checks are not substituted for native
+executions, and prior overlay results are not relabelled as a later committed
+joint-source test.
+
+#### Explicit remaining conditions and work
+
+Custodian CAS verifies namespace, predecessor and stored transition identity;
+it does not independently prove that an arbitrary remote caller performed a
+valid local TCA1 commit. The caller must be the protected actual TCA1 owner with
+the correct scope authorization. The newest full custodian journal pin must
+remain available in an independent trusted retention domain. A crash after a
+custodian CAS but before retaining its new pin can leave an unknown newer tail;
+reopen with the old pin refuses. This is an unresolved availability/recovery
+window, not permission to accept an older floor or manufacture an expected pin.
+The two-host experiment demonstrates bounded process and file-recovery
+behavior; it does not establish independent power failure tolerance, hardware
+durability or a production pin-custody service.
+
+In-flight advancement of the native task/source head across the complete
+compute-to-effect lifecycle remains an integration boundary. Currentness
+callbacks and before/after external-floor observations do not constitute one
+atomic distributed transaction or reserve all future effects. Actual task
+completion, authenticated independent evaluation, `FinalUse` and settlement
+must retain their own owners and exact operation identities. None is enabled
+by this increment. The guarded path also performs real owner/history reads;
+bounded fixture success does not establish amortized production cost.
+
+Performance work remains a separate experimental lane. No qualified TPS,
+useful-compute throughput, sustained model-training/evolution result or
+public-network scaling result is asserted here. Earlier native pressure,
+lifetime, private-original evidence and whole-system completion blockers are
+not cleared by these functional observations.
+
+#### Explicit V21 source-publication contract
+
+V21 reviews the exact finite joint-source delta from C: the frozen 21-path floor
+increment, five native task paths, the two-host test overlay (one path overlaps
+the floor increment), this append-only plan update, the original-renderer native
+inventory and four V21 gate paths. This is 33 distinct changed paths, including
+23 paths newly added to reviewed coverage, for 726 cumulative reviewed rows.
+Newly reviewed coverage is not the same as newly created Git files.
+
+The next source checkpoint must be a direct child of C. Its metadata child may
+change only the V21 manifest and review ledger. The historical exact V19
+four-document bridge remains independently checked, and cannot substitute for
+C as the current source parent. All 38 V2-V20 raw metadata envelopes, inherited
+source rules, historical/formal/private-evidence pins and original
+`require_source_checkpoint` function remain unchanged. The inventory must
+include every actual new native file and the future V21 manifest using the
+existing exact renderer; incomplete source tables or missing metadata refuse.
+The future-version rejection sample advances from 21 to 22, while partial V21
+markers, changed V20 raw bytes, wrong parents, unreviewed deltas and extra
+metadata-child source changes retain explicit negative controls.
+
+Final review metadata is generated only after the complete source checkpoint
+is frozen, with per-path review and actual test/source receipts. Normal
+preflight, review and publication hooks remain required. Source-only push is
+still refused. Every inherited historical, whole-chain PQ, cryptographic,
+public-projection and production-activation qualification remains false.
+Complete PoN, decentralized Hepta evolution, reward eligibility and network
+throughput remain outside the accepted claims of this source continuation.
+
+## 2026-12-29 — bounded V22 continuation: complete TCV acquisition across provider processes
+
+This increment starts from the published V21 metadata child
+`7bcb488fbf7971a3d8571ea2fa5987e30a42ca23` (tree
+`1bd48aee8f0a18eb23fa367017a46d92f212c3a6`). It adds two functional
+controls around the existing complete-version network resolver. It does not
+change a product protocol, manifest encoding, durable owner, execution grant,
+settlement rule or production qualification.
+
+### Existing implementation reused, with a narrower remaining verification gap
+
+The existing `CellVersionManifestV1` binds the TMR1 model root, TCD1 environment
+closure and exact canonical TCM1 union. The original `fetch_complete_version`
+checks independent model/environment owner pins and the whole resource budget,
+fetches and compares every actual manifest, then acquires payloads and performs
+a complete readback under its original session deadline. The cache is still
+disposable; a completed readback is not a retained-storage duty or execution
+permission.
+
+The existing unit test
+`complete_version_recovers_split_model_and_environment_from_real_tcp_peers`
+already placed four manifests and twelve chunks in three separate SQLite
+databases and recovered the entire version over real TCP for four transport
+profiles. No single source database held the whole version. Those providers
+were threads in one test process. The BEP52 CLI tests are a distinct path:
+their multiple endpoints share the original source database. Neither finding
+should be generalized beyond the relevant fixture.
+
+The new Unix-only module is
+`trillionnium/crates/trnm-data-availability/src/cell/version/network/tests/process.rs`.
+Its parent adds only the module declaration. Both new tests reuse the original
+four-member Fixture, `fetch_complete_version` and
+`serve_cells_persistent_with_ready`. The child entry owns its listener, stop
+pipe, readiness record and bounded process lifetime; all serving and content
+verification remain in the existing implementation.
+
+### Actual process and version-composition observations
+
+`independent_processes_recover_complete_version_then_disk_reopen_reads_all_content`
+places model base/tokenizer and environment libraries/runtime in two different
+SQLite databases. Each database independently fails the complete TCV check.
+Two actual child processes serve those databases. Their PID, SocketAddr and
+SQLite file identities (device/inode pairs) must differ. A new empty receiver must obtain
+content from both exact endpoints and complete the original full-version
+readback. Both sources then terminate normally; the receiver is closed and
+reopened read-only, and a new complete disk readback must equal the earlier
+checked result.
+
+`valid_version_b_cannot_replace_missing_a_member_from_separate_processes`
+constructs a second independently valid complete TCV using the original
+constructors, a changed model parent/generation and actual changed base bytes.
+Both A and B pass complete local readback under their respective independent
+owner pins. Each provider remains individually incomplete. Across the two
+providers, B is genuinely complete and is first recovered over real TCP into
+its own empty receiver. The mixed stock includes A's metadata and other
+dependencies but only B's base material, not A's exact base chunks.
+
+A different empty receiver then checks two separate refusals. A valid B
+descriptor with independent A owner pins refuses before connections, requests
+or cache writes. A correct A descriptor with correct A pins enters the real
+network resolver, but the missing exact A dependency remains unavailable. It
+cannot complete A or silently select B as a fallback. This is a normal
+content-addressed mixed-inventory control; it is not a provider deliberately
+substituting B bytes in an A wire response.
+
+The accepted test overlay was exactly the following two files over C21:
+
+- Parent `src/cell/version/network/tests.rs`: 25,110 bytes,
+  SHA256 `06cfd171ff6b51a0c5634708e5ba6a4228c7bdc8c9d8561fcdf64338162999d5`.
+- Child `src/cell/version/network/tests/process.rs`: 18,967 bytes,
+  SHA256 `31ef3db57e1701069440c7711e9ebbb767ad70c73e1f4817c74055bc5820a74c`.
+
+All paths above are under
+`trillionnium/crates/trnm-data-availability/`. The actual invocation was:
+
+```text
+cargo test --release --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-data-availability --lib cell::version::network::tests:: -- --nocapture --test-threads=1
+```
+
+Actual job `1a2c5bb4b43-49c7-1e4c4` completed with exit 0, durable complete
+logs and no automatic retry. The selected run reported **14 passed, 0 failed,
+1 ignored, 1111 filtered out**. The ignored item is the exact child-process
+entry invoked by the two top-level tests; it is not counted again as an
+ordinary top-level success. Test runtime was 1.17 seconds, not a throughput
+measurement. Strict library/tests Clippy, the original preflight, the
+26-member Cargo graph, changed-file formatting and source-before/source-after
+identity checks also passed.
+
+For complete A, distinct child PIDs 1938736/1938740 supplied twelve chunks and
+131,076 payload bytes from distinct endpoints and distinct database inodes.
+Source responses totalled 132,633 bytes, matching the receiver's observed
+application-response count. After both sources stopped, the disk reopen
+readback remained exact. For the mixed-inventory control, legal B cold
+acquisition completed twelve chunks; the wrong-A-pin case used zero
+connections, while the correct-A-pin case used five connection attempts,
+fifteen requests and 67,041 response bytes before refusing the absent A
+dependency.
+
+The exact archive is
+`Trillionnium_Chain_TCV_Provider_Process_Evidence_20261229.zip`, 97,531 bytes,
+SHA256 `9f9ee67d1b1e6cc0473cb95a84eff95ccc780307ecf7a18ebd292556434597ae`.
+It retains all seven command logs, complete original runtime records, exact
+source/patch identities, initial checkout failure and a separately fenced
+launch-unknown observation. The historical unknown remains unknown and is
+not counted as either a passed or a failed native run. The accepted native
+binary was 22,669,336 bytes with SHA256
+`e027b3073b2d3dcdf879727de4f43ef791d5c3e92e0b7f295be1f25a5c5b8c4e`.
+The raw native stdout SHA256 is
+`eb5748879fe53712914ca89d249d528b5b293bf497f10a1d41a888dc6a855703`;
+the execution result SHA256 is
+`6dae6d818897d62362b8a08c6d4af031a2a673b85e68d27247bb9c952acb55a0`.
+These are observations of C21 plus the exact two-file test overlay. They must
+not be relabelled as executions of a later source or metadata commit.
+
+### Explicit finite publication continuation
+
+V22 is limited to eight source paths: these two tests, this sole-plan append,
+the original native inventory renderer's output, the new V22 checker and
+checker tests, and the existing boundary checker/test integration. The four
+non-cyclic donor paths are fixed by their actual bytes. Coverage extends from
+726 to 730: both V22 Python files, the previously existing but previously
+unlisted parent network-test file, and the new process-test file are the four
+new review entries. This coverage count is distinct from the number of new
+Git files.
+
+The fixed V2–V21 raw metadata, historical document bridge, earlier refusal
+rules, source-checkpoint rule and retained review/receipt rows remain intact.
+The next source checkpoint must be the direct child of the actual C21 commit;
+its publishable child may change only the two V22 metadata files. A
+source-only object is not publishable. Normal metadata commit/push hooks and
+exact independently supplied source/delta identities remain required. Only
+structural source verification is exercised in this continuation; it supplies
+no new historical, mathematical-work, private-overlay or cryptographic
+qualification evidence.
+
+### Remaining limits
+
+The payloads are small opaque fixtures, not actual large-model weights or
+evidence of model quality, training or useful intelligence throughput. Two
+local processes and two SQLite files do not establish distinct physical
+hosts, authenticated operators or independent failure domains. The original
+ordinary transport identifies peers by SocketAddr; no authenticated node
+identity was added. Peer lists are explicit, so this increment does not claim
+new DHT discovery, open-network reachability, BEP52 interoperability or
+long-term retention coverage.
+
+Complete readback is a bounded sequential observation of a disposable cache.
+Future availability and retained-storage responsibilities remain with the
+existing retention owner and its original independently retained anchors and
+funding/lease conditions. Undeclared runtime dependencies cannot be detected
+from a jointly incomplete inventory. Content acquisition does not grant
+selection, typed loading, execution, FinalUse, settlement, payment or
+production activation. Qualified TPS remains unestablished. Every existing
+qualification flag remains false; this increment does not close all project
+blockers.
+
+The separate material-binding reuse performance experiment is not part of
+this source delta. Its paired observations include negative speedup in five
+of eight conditions and do not support a general performance improvement;
+the production optimization remains outside this continuation.
+
+## 2026-12-29 — bounded V23 continuation: retained native PFT result recovery
+
+This continuation starts from the published V22 metadata child
+`0073ecd7a54b91f8135fdf4f25be1e5a9dcd134a` (tree
+`73af5f311bcfad541d5ebfdf6692d1b09da155bb`). The exact C22 commit separately
+passed its fourteen complete-version network tests, strict DA library/tests
+Clippy, compilation of the actual inventory consumer, forty V22 structural
+controls, 101 boundary controls and original publication gates. Its normal
+push and remote readback completed. Those observations remain C22 evidence;
+they are not a native execution of the following result-retention increment.
+
+### The remaining result-loss boundary and existing owners
+
+The existing native TSC1-to-PFT path consumes the original Node/journal Begin
+before computation. Only a New dispatch computes; Pending does not authorize
+recomputation. A lost in-memory readout therefore cannot be recovered merely
+by retrying Begin, and clearing its operation history would break the existing
+at-most-once boundary.
+
+The frozen ten-file increment adds bounded historical result retention to
+the original Node WAL and exclusive owner. The complete interface and limits
+are specified in
+`docs/development/specs/pon/NATIVE_PFT_TASK_RESULT_HISTORY_V1.md`. The fresh
+namespace is `pon-native-pft-task-result-history-v1`; the original task Pin,
+six journal event encodings and original memory-only execution API stay
+unchanged. No result database, replacement task owner, successful stub or
+imported execution-grant constructor is introduced.
+
+The recorded wrapper first queries the existing owners for retained history.
+An exact hit compares the original claim/journal binding, complete request
+preimage and actual candidate/input through the original pinned loader. It
+returns `Recovered` historical data without calling the live selection or
+resource callback. Absence is only absence in that audited snapshot. The
+wrapper then calls the original execution method; only its actual `Computed`
+branch can retain a result and return `Stored`. Its other outcomes remain
+`NoDispatch(Pending/Done)` under the original owner rules.
+
+`NativePftTaskHistoricalResultV1` has private fields and read-only accessors.
+Its captured binding, contract, payer, Begin, retained journal checkpoint,
+request, revision/generation, shape, output and original observation preimage
+are data about an earlier observation. They do not reconstruct
+`NativePftTaskReadoutV1` or grant current selection, task, target, resource,
+FinalUse or settlement authority. A clone copies that historical data only.
+
+### Durable local transition and observation scope
+
+The original Immediate Node transaction checks actual active state, anchor,
+task pins, reconciliation and journal material, writes the result row and
+CAS-protected sorted-set head, and reads the complete result set back before
+COMMIT. Exact same-claim bytes are idempotent; different bytes are refused.
+The private write path rebuilds the unchanged original observation preimage.
+A failed acknowledgement after COMMIT cannot clear Begin or permit a second
+computation.
+
+The namespace permits at most 128 records of at most 96 KiB each. The 12 MiB
+bound concerns logical observation payload, not physical SQLite or WAL size.
+Strict decoding retains the original domains, profiles, complete version,
+all 26 pins, four dimensions, canonical request/binding, exact lengths and
+output shape, finite binary64 values and original task scope. Namespace audit
+rejects malformed or unknown rows, non-text/BLOB keys, mismatching or absent
+heads, oversized values and excess records. This is consistency checking of
+retained bytes, not recomputation or authenticated proof of numerical work.
+
+The public query captures the Node result rows, head, native context and
+generation in one Deferred snapshot, then releases that snapshot before the
+separate original journal-prefix and operation observations. It retains the
+namespace and storage-context checks. These are ordered observations, not an
+atomic snapshot across independent owners or a grant of synchronous global
+freshness. A later conflict under an original owner must still be refused.
+
+The existing public delivery observer normally opens its own Deferred
+transaction. An explicit private borrowed-snapshot path shares its original
+ancestry, transition, namespace and head checks within the result owner's
+already-open transaction; it rejects calls without that transaction. The
+normal public observer retains its original transaction behavior. This avoids
+nested BEGIN while still checking a prior delivered Task when a second Task
+is computed. It does not add a delivery, cost, Complete or payment command.
+
+| Actual cut or loss | Bounded recovery meaning |
+| --- | --- |
+| Original Begin consumed, result not committed | Original Pending/reconciliation; no automatic redispatch |
+| Result row and head committed, acknowledgement lost | Cold query can recover the exact retained history; matching retry returns Recovered |
+| Partial result/head loss, malformed value or incompatible owner material | Integrity refusal, not absence or permission to retry under a new identity |
+| Entire result namespace and head absent | No retained result observed; original Begin and owners still determine Pending, Done or refusal |
+| Local owners and recovery evidence roll back together | Common-rollback limitation remains open |
+
+The existing TCA1 adoption floor covers its selection history, not this new
+result namespace. This increment does not create an independent result floor
+or make local operation/revocation history follow a chain reorganization.
+
+### Exact prior implementation evidence
+
+The accepted implementation was tested on C21 plus the ten-file result
+overlay, not on a future V23 source or metadata commit. Its source manifest
+SHA256 is
+`74269d45c79ec3397eac69aac19ab1744966e033aecbc0577f0a85b0a4934e6c`.
+The exact 95,337-byte C22-applicable patch has SHA256
+`cef60d7b774355c14dda86215a23ec60667bb0eb64a0af093d35f14f46ba3154`.
+Independent index validation confirmed that C22 retains the same four old
+blobs and lacks the six new paths, and that applying the patch produces all
+ten already-tested final blobs. That compatibility check is not a new native
+test execution.
+
+The final actual acceptance compiled the ordinary Node library test binary
+with `--release --offline --locked`, then ran only
+`store::task_operation_v2::reconciliation::pft_task_execution_v1::tests::`
+with `--nocapture --test-threads=1`. It reported **33 passed, zero failed and
+two ignored child-control entry points**. The children are explicitly invoked
+by parent controls; they are not counted again as ordinary top-level tests.
+The selected invocation took 2.9690432269708253 seconds including its process
+overhead; it is not a throughput measurement. Strict Node library/tests
+Clippy, changed-file formatting, original preflight and source-before/after
+identity checks also passed.
+
+The controls use real original Node/TSC1/journal owners, actual PFT and a real
+Unix floor process. They cover exact cold retry, changed request/input,
+strict record decoding, BLOB-key and partial-namespace damage, whole-namespace
+loss, storage-context changes and an older legitimate journal prefix. Real
+child processes pause before or after WAL COMMIT and receive SIGKILL. An
+independent SQLite reader observes neither result row nor head before COMMIT,
+and both after COMMIT; cold recovery then distinguishes Pending from exact
+retained history without recomputation. The control pipe carries a phase
+byte, not an alternative source of recovery output.
+
+The later-payment fixture follows the pre-existing authored native
+NoGain/cost/target-receipt path. Its physical-cost, authenticated-target,
+actual-use and learning-bonus flags remain false. The additional two-Task
+control and borrowed-versus-ordinary delivery-reader control preserve that
+declared fixture boundary; they do not prove that future settlement
+authenticates the retained numerical output.
+
+The accepted binary is 95,830,536 bytes with SHA256
+`e0dd30653a0505c951a8779a9627bd20997f27a7ab7275fd98a57a36e652b615`.
+Native stdout SHA256 is
+`d19f95aa7f6e7df9a6fb7e99df33bae963e1003f2df36ac10d2a459b83e1d3d2`.
+The complete archive
+`Native_PFT_Historical_Result_Recovery_Evidence_20261229.zip` is 386,173 bytes,
+SHA256 `e29853835d2c07bfebc108d9d70e6c6d0b27339e0f015c8254147affec593877`.
+It preserves the initial syntax and nested-transaction failures, transport
+and quota observations, corrected frozen source, and final actual acceptance.
+An unobserved or interrupted run is not relabelled as a pass.
+
+### Finite publication scope and still-open work
+
+V23 is limited to sixteen source paths: the frozen ten-file result increment,
+this append to the sole development plan, the exact native inventory update,
+two new V23 structural helpers and bounded integration in the original
+boundary checker/test. Twelve non-cyclic donor blobs are fixed by actual
+bytes. Six new product/doc paths and the two new structural helpers extend
+review coverage from 730 to 738. Earlier product bytes, all 42 V2–V22 raw
+metadata files, prior receipt history and the historical document bridge
+remain retained.
+
+The new non-publishable source checkpoint must be the direct child of actual
+C22. Its publishable metadata child may change only the two V23 metadata
+files and must pass the original normal hooks. An explicit unsupported
+future version still refuses. Only structural publication verification is
+used here. Final native validation must bind the actual new commit and must
+be recorded separately from the earlier C21 overlay evidence.
+
+Pre-result Pending liveness and authorized abort/requeue, independent result
+retention under common rollback, authenticated targets, physical cost,
+actual consumer use, evaluation/utility, distributed result availability,
+settlement eligibility and production activation remain separate open work.
+The independent-pin Pending barrier and both performance research overlays
+are outside these sixteen paths. No new qualified TPS, model-training quality,
+decentralized evolution or whole-system qualification follows. All existing
+qualification flags remain false.
+
+
+## 2026-12-30 — V24 finite retention, stratified usefulness and conditional-delivery continuation
+
+This research-only source continuation starts from actual C23
+115d6d21ed4e047a4558652e279da16e9a588ed6, tree
+428428cee477ff2c22a969f072827a90a547d16a. C23's normal metadata hook,
+structure-only check and original push preflight passed. Its native
+verification was still in progress when this append was frozen; no completed
+native result is inferred here.
+
+### Component changes and bounded evidence
+
+- Retention keeps the complete physical payload reads, decoding and
+  conservation checks. Its per-audit operation-to-payload-size index removes
+  the repeated linear repair-to-obligation lookup. Exact trace controls retain
+  the original four baseline failures and the corrected component's **68
+  passing tests**. At 4096 obligations/repairs the recorded local median was
+  **32.177648 ms before / 27.259559 ms after**. The first small-layout run had
+  added overhead. These observations do not establish a uniform latency bound,
+  a complete service curve, arbitrary-state scalability or activation cost.
+- Stratified net-usefulness V3 freezes the full source-by-category Cartesian
+  roster and requires every cell's conditional-mean null test to cross.
+  Candidate risk is consumed once, missing/undersampled cells cannot pass,
+  and stopped minimum evidence is distinguished from a common supermartingale.
+  The component's local and retained Colab CPU runs each reported **45 passing
+  tests**. Its reanalysis of **64 retained real model forwards** found both
+  generations always chose 'no', with **16/32 correct per generation**. No
+  new training, forward run or cross-source/category stable gain is claimed.
+  See [the V3 method](specs/pon/STRATIFIED_NET_USEFULNESS_V3.md).
+- The complete-delivery reference derives a conditional FIFO-stage service
+  bound, composes the dependency DAG and recomputes its critical path while
+  finding a state/admission cap. Its finite exact checks cover **8559 FIFO
+  traces, 2400 DAGs and 52800 state/admission comparisons**. Queue/work,
+  pause, service and normalized clock bounds remain external unknown inputs;
+  the reference does not turn an assumed affine service model into a guarantee
+  about current Rust execution. See [the delivery bound](specs/pon/COMPLETE_DELIVERY_SERVICE_BOUND_V1.md).
+
+The measurements above belong to their retained component runs before the
+V24 publication chain. They are not relabelled as tests of a future V24
+checkpoint. The original failed observations, declared measurement limits
+and all existing qualification refusals remain retained.
+
+### Exact continuation scope
+
+Actual source-tree comparison gives nineteen changed source paths: thirteen
+component files, this sole-plan append, the native inventory, two new V24
+structural helpers and the original boundary checker/test. Eight new
+component paths and two new helpers are new Git files. Three pre-existing
+retention files still used original predecessor pins and now enter the
+successor advancement roster for the first time. Thirteen newly reviewed
+paths extend cumulative coverage from 738 to 751. Fifteen non-cyclic blobs
+are frozen before binding the four cyclic validation sources. All forty-four V2–V23 raw metadata files, historical
+review rows and the historical document bridge stay unchanged.
+
+The native inventory includes the new retention/tests/layout_cost.rs and
+the exact future config/pon/pq-current-source-successor-v24.json path. This
+declares the metadata child's real source path; no placeholder manifest or
+review is created. The source checkpoint must be C23's direct child, followed
+by a direct metadata-only child through the existing normal hooks. Unknown
+V25 remains refused. Committed-source native checks and publication checks
+must be recorded on the actual resulting identities.
+
+### Six core blockers remain open
+
+| Blocker | Status after this finite source increment |
+|---|---|
+| PoN's 18 unknown parameters and 13 proof obligations | Open; conditional delivery accounting supplies no fabricated parameter values or completed protocol obligations. |
+| Stable model gain across sources and categories | Open; V3 supplies a conditional test and retained failure diagnosis, not demonstrated stable gain. |
+| Multi-operator weight custody, discovery and on-demand loading | Open. |
+| Verification and activation cost under state growth | Open; one real lookup hotspot and finite local measurements do not close the global bound. |
+| Real Hepta consumption, authorization, revocation and settlement | Open. |
+| Whole-chain post-quantum migration qualification | Open; ordinary source correspondence grants no cryptographic qualification. |
+
+No production activation, qualified TPS, model efficacy, settlement authority
+or whole-system qualification follows. Existing qualification flags stay
+false.
+
+## 2026-12-30 — V25 linked artifact delivery, residency work and frozen head editing
+
+This continuation advances reusable components on the exact C24 integration
+candidate. Its four results are: a concrete local artifact receiver, bounded
+cross-version result/target consistency, an adaptive residency eviction path,
+and an actual trained-checkpoint head-edit experiment with a new-source
+evaluation. A separate conditional scheduling argument accounts for declared
+shared-resource contention. The six original completion criteria remain open;
+elapsed runtime and source correspondence are not completion evidence.
+
+### Concrete artifact delivery and retained owner state
+
+The [native PFT artifact-target specification](specs/pon/NATIVE_PFT_ARTIFACT_TARGET_V1.md)
+defines the exact original `Computed` to local byte receipt to original-journal
+`Complete` composition. The target uses a real SQLite file, exact schema and
+configuration, bounded history, effective WAL/FULL checks, two current-owner
+checks around its insertion, post-commit readback and idempotent completion.
+Actual cost retention remains a prerequisite supplied by the original cost
+owner. A target receipt establishes local retained bytes; it does not establish
+remote user consumption, physical metering or payment.
+
+The original Node fixes the complete target configuration before the target
+effect. New target-delivery results use the fresh
+`pon-native-pft-task-result-history-v2` namespace. Its aggregate binds the full
+result set and the retained target-intent head. Intent rows/head and the V2
+witness/head advance in the same original Node transaction. The original
+independent `execute_selected_pft_task_recorded_v1` keeps its V1 encoding and
+head semantics. V1 and V2 together admit at most 128 result records and reject
+duplicate claims; existing V1 history is not migrated into delivery authority.
+Cold reads and live delivery both check the retained cross-link. Joint loss or
+rollback of both histories remains outside this local cross-check; the
+original consumed Begin continues to forbid a fresh dispatch after uncertainty.
+
+The component evidence retains the earlier failed observations, including
+target selection, post-callback owner state, memory/URI storage, extra metadata
+and effective durability mode. A further pre-revision storage-consistency
+failure is retained without replaying its target-side experiment. The revised
+implementation is checked through four pure malformed-state/compatibility
+controls and the existing real Node/target functional and process-loss suites.
+Actual component validation on these worktree bytes passed **44 PFT tests**
+(3 ignored subprocess entries), **12 artifact-target tests** (1 ignored entry),
+strict Clippy for both affected crates, changed-file formatting and diff checks.
+The parent tests execute their declared SIGKILL children; ignored entries are
+not counted as extra passes. All **2,597** native/config/script inputs were
+unchanged between the recorded before/after snapshots. These are worktree
+results; committed-child validation remains a separate publication requirement.
+
+### Residency eviction work and measured tradeoffs
+
+The [residency-cost specification](specs/pon/CELL_RESIDENCY_EVICTION_COST_V1.md)
+retains the final sparse/dense hybrid and its earlier baseline observations.
+Per-chunk verified keys let a sparse removal use explicit lookups; a dense
+removal retains the bounded single-pass path. Removal still occurs only when
+the original closure loses its last `Arc` owner. Duplicate references are
+accounted for, and rollback restores the original residency/accounting state.
+For `V` closures, `U` unique retained chunks and `R` references in the removed
+closure, the conditional amortized work is
+`O(log V + R + min(U, R log(U+1)))`. The added logical metadata is 36 bytes per
+reference. Neither expression is a physical wall-time or whole-activation bound.
+
+Final component validation passed **68 residency tests** with two performance
+entries ignored in the ordinary suite, plus their explicit recorded benchmark
+runs and strict Clippy. The independent cost analysis retained all **720** raw
+rounds: 496 state-size rounds and 224 shape rounds. Recomputing 24 table rows,
+136 numeric cells and 960 stage statistics matched the source evidence. p95
+uses nearest rank `ceil(0.95*n)`; stage medians are not summed to obtain the
+whole-cycle median.
+
+For 4,096 resident closures, removing and reloading one 8 KiB closure changed
+the ext4 whole-cycle median from **25.849 to 14.809 microseconds (-42.71%)**;
+tmpfs changed from **26.869 to 14.519 microseconds (-45.96%)**. The ext4
+64-closure case changed by **+0.26%**. Initial ext4 admission observations rose
+by **3.35%, 3.41%, 5.35% and 4.62%** at the four sizes; these are single initial
+loads, not 31-round medians. Dense-unshared ext4 eviction rose from **84.667 to
+105.336 microseconds (+24.41%)**, while its whole cycle changed by **+0.39%**.
+The tmpfs medium-shared whole cycle rose **7.81%**. Eight of sixteen
+shape/filesystem whole-cycle comparisons regressed, and all remain in the
+evidence. These are sequential, warm-OS-cache, shared-host byte fixtures,
+without WAN retrieval, tensor installation, model forward or real consumption.
+
+### Conditional delivery under declared resource contention
+
+The [resource-reservation derivation](specs/pon/COMPLETE_DELIVERY_RESOURCE_RESERVATIONS_V1.md)
+extends the existing complete-delivery service model. Each stage declares its
+complete set of exclusive resources, and every resource has an explicit order
+containing every user exactly once. Original target ancestry is checked before
+resource-order edges are added. Cyclic or incomplete orders are rejected.
+On the augmented DAG, the conservative recurrence is
+`F_i = d_i(N) + max(F_j : j precedes i)` and `S_i = F_i - d_i(N)`.
+
+The argument proves nonoverlap on the declared resources and bounds actual
+completion by `F_i` when the stated queue, service, clock and owner commitments
+hold. With fixed orders, the resulting bound is nondecreasing and piecewise
+affine in state size, so the finite state cap can be found by exact binary
+search. This does not optimize the resource orders or create a hardware
+reservation. Actual owners must still implement and measure the commitments.
+
+The independent event checker covered **2,048** candidate orders, **856**
+feasible orders, **1,192** rejected cycles, **2,568** worst-duration event runs,
+**20,544** shorter-duration event runs, **9,416** state comparisons, **856**
+fractional-clock checks and **23** negative controls. The synthetic contention
+example changes a deadline-100 state cap from 42 to 26; state 42 requires 147
+declared ticks once the shared CPU order is respected. These numbers come from
+declared synthetic service assumptions, not a measured production capacity.
+No PoN unknown parameter or proof obligation is marked complete by this result.
+
+### Frozen trained-model experiment: selection, external outcome and cost
+
+The [reproduction package](../../scripts/hcsn_head_edit_v1/README.md) contains
+18 source/protocol/provenance/license files and no pixels or weights.
+The original frozen 18-file package remains in the evidence. This repository's
+README corrects only the cloud reproduction command after a separate R2 plan
+explicitly rejected a reserved automatically generated attestation name; no R1
+scientific script, protocol, model, score or execution count changes. The
+private CPU600 route adds both attestation files itself, so callers declare
+only scientific artifacts. Its four upstream source files are pinned to hepta-private-ci commit
+`be766499be4916d068cc7e3b0e7f64b881433ef4`. The actual weights are the retained
+DAVIS V2 HCSN checkpoints, seed 2993 step 400 and seed 2995 step 200, with the
+two original MLP checkpoints retained as comparators. These are small trained
+video models, not a newly qualified foundation model or a native Chain adapter.
+
+For each seed, the method fixes the original rollout features, including the
+bias column, and solves a 33-by-33 ridge system for the terminal head change.
+The [mathematical scope](../../scripts/hcsn_head_edit_v1/MATHEMATICAL_SCOPE.md)
+proves the unique real-arithmetic minimizer and nonincrease along the selected
+alpha interpolation for the fixed-design penalized surrogate. It does not
+identify that surrogate with the edited nonlinear closed-loop rollout loss.
+F64 conditioning and solve residuals, F32 rounding, clipped residual targets
+and all actual validation candidate scores remain in the evidence. No gradient
+or optimizer steps were used in this experiment.
+
+Selection used 21 original train captures and seven validation captures. Both
+seeds selected index 1, lambda `0.0001`, alpha `0.25`, from 13 candidates
+including the unchanged model, and sealed the choices before KTH decoding.
+The selection performed 714 design windows and 3,094 candidate-validation
+forward windows. The external evaluation used the preregistered 36 KTH
+captures, six actions, six people, scenario d1, the first 24 RGB frames per
+capture resized to 32-by-32, and 17 overlapping prediction windows per capture.
+All samples and failed comparisons were retained.
+
+Seed-averaged external MSE was **0.001737720699** for the edited HCSN,
+**0.001745246787** for the original HCSN, **0.001778276359** for the original
+MLP and **0.001818786622** for copy-last. The pooled reductions were **0.431%,
+2.281% and 4.457%**, respectively. Against original HCSN, boxing and
+handclapping regressed, with 26 improving and 10 worsening captures. Against
+MLP, four categories regressed and only 11 of 36 captures improved. Against
+copy-last, boxing, handclapping and handwaving regressed, with 18 improving and
+18 worsening captures. The complete category table and constant-velocity
+comparator remain in the package and evidence. The stable benefit criterion is
+**not passed**.
+
+The external run retained **19,584** horizon MSE values. Independent
+reaggregation matched every stored score within floating-point summation
+error. Windows overlap within captures; six people form the environmental
+clusters, and two seeds are model replications. KTH's six-category slice is not
+a full source-by-category Cartesian experiment. MLP did not receive an equal
+additional head-search budget in this round, so this comparison does not
+establish architectural superiority under equal tuning effort.
+
+The scientific selection took 2.61 seconds, 3.39 seconds including startup;
+external science took 1.869 seconds, 2.715 including startup. Per-model scoring
+of 612 windows took about 0.389–0.430 seconds for HCSN and 0.079–0.082 seconds
+for MLP in this single sequential pass. Peak external RSS was 300,252 KiB.
+These timings do not establish a controlled latency benchmark or net utility.
+
+HeptaRuntime Colab was attempted first. Its original execution outcome remained
+unknown after provider/path failures, so no cloud scientific result is claimed.
+The bounded local CPU fallback produced the retained selection and evaluation.
+A separate initial external launch had an unknown outcome while the worker
+metadata disk was full. After reversible relocation of 22,985,642 bytes of the
+current operator's old pip download cache, the original launch was explicitly
+retired as unobserved and future original launch was fenced. Only then was the
+new external request executed. This does not retrospectively prove the old
+request never ran. Private operational receipts retain the original identities;
+public source contains no credentials, runtime secrets, pixels or checkpoints.
+
+### Remaining completion requirements
+
+| Core blocker | C25 evidence and remaining requirement |
+| --- | --- |
+| PoN 18 unknown parameters / 13 proof obligations | Their unresolved status is preserved. The new conditional resource schedule is a bounded implementation/math result, not a completed consensus or cryptographic-cost premise. |
+| Stable cross-source/category benefit | Two real checkpoints and a new-source evaluation are complete. Category failures and higher measured HCSN scoring cost keep the stable net-benefit gate open. A later round must use separately frozen selection and prospective data. |
+| Independent multioperator weight custody, discovery and loading | Residency metadata and eviction work improve. Independent administrative custody, live discovery, WAN retrieval, tensor installation and actual activated model use still require end-to-end evidence. |
+| State growth, verification and activation cost | Native residency measurements and conditional shared-resource bounds are retained. Production service envelopes, queue/admission commitments, storage growth and whole-activation cost remain unmeasured. |
+| Real Hepta consumption, authorization, revocation and settlement | Concrete local byte receipt and original-journal completion are implemented with exact owner checks. The real authorized caller, effect-owner fence, physical metering, provider delivery and payment loop remain open. |
+| Whole-chain postquantum migration | Prior source envelopes and all false qualification flags remain. Named established-library correctness/interoperability tests may be rerun on the final child; source review and those component tests do not qualify the entire chain. |
+
+The source checkpoint and its exact metadata child must retain ordinary
+preflight/hooks, the direct C24 ancestry, previous raw envelopes, unchanged
+review rows and all false qualification flags. Final committed-child checks
+must run before the normal non-force integration-branch push. Source identity
+review is not independent deployment approval. No running service, deployed
+key, protected-main policy or production activation is changed by this entry.
+
+## 2026-12-30 C26: checked namespace reads, native caller and completed R2 evidence
+
+C25 was published through the original non-force integration route at
+`b2c9d0204d3f5cfd1f2a9e9d5d4f27adaba01180`. The remote integration head was
+read back at that exact commit; protected main remained
+`660e56ddb933c9a30740599d86ea932d07dc6f5e`. Its final committed-child validation
+passed 139 scoped native test entries, with six declared subprocess/performance
+entries ignored in the ordinary filters, strict Clippy, original preflight,
+source correspondence controls and unchanged before/after source identities.
+The original push retained a negotiation timeout warning before the same Git
+command completed successfully; the remote readback, not the warning, fixes
+the publication result. This entry continues that actual C25 source.
+
+### Same-snapshot bounded namespace materialization
+
+The [checked-reader specification](specs/pon/PFT_NATIVE_METADATA_NAMESPACE_READER_V1.md)
+replaces only the low-level reads for original V1 result history, V2 result
+history and target intents. In a UTF-8 database with the original validated
+BINARY primary-key index, a scalar BLOB range probe rejects invalid matching
+BLOB keys, and a separate ordered TEXT range returns the namespace rows.
+Both statements use one read snapshot. The helper creates a Deferred
+transaction only for an autocommit caller; an existing Deferred or Immediate
+caller retains ownership of its transaction. No nested commit is introduced.
+
+SQL guards check storage type and byte length before returning key/value
+payloads. The per-namespace retained-row limits are 129, 130 and 129;
+key-byte limits are 108, 108 and 107; value-byte limits are 98,304, 98,304
+and 4,096. A single overflow row detects excess capacity. Legal canonical
+records, ordering, stored bytes, shared claim limits and existing owner
+semantics remain unchanged. Invalid-record error precedence may differ,
+while invalid records remain refused. In a non-UTF-8 database the exact
+original predicate preserves the empty-history case; matching records are
+rejected without projecting their values.
+
+For the verified UTF-8 range plans, logical index operations have the
+conditional model `O(log(U+M) + C)` for unrelated rows U, namespace rows M
+and capacity C. Retained payload bytes are at most `C(K+V)` plus bounded
+tuple and allocator overhead. These statements do not bound global SQLite
+allocation, B-tree overflow-key reads, physical I/O, page-cache behavior or
+whole activation time. The non-UTF-8 probe still scans global keys and may
+convert a whole key; that remaining cost is explicit.
+
+The actual pinned SQLite 3.54.1 statement counters below were identical across
+all three namespaces with three fixed namespace records. All nine observations
+and the original failed exact-endpoint assertion are retained.
+
+| Unrelated rows | Original VM steps | Original fullscan steps | Original sorts | Candidate BLOB + TEXT VM steps | Candidate fullscan / sorts |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 0 | 110 | 2 | 1 | 174 | 0 / 0 |
+| 4,096 | 20,590 | 4,098 | 1 | 175 | 0 / 0 |
+| 65,536 | 327,790 | 65,538 | 1 | 175 | 0 / 0 |
+
+The single additional VM step at larger U is an upper-bound endpoint check;
+the final control permits only this documented difference. At U=0 the
+candidate adds 58.2% SQL VM work before transaction/PRAGMA overhead. Invalid
+matching BLOBs take 25 probe VM steps in these fixtures. These counters are
+not latency or total-byte measurements. The final component run passed 13
+new tests, one selected existing legal cold-history test, strict Clippy,
+formatting, locked dependency metadata and unchanged source snapshots.
+Coverage includes all three legal-row shapes/capacities, invalid types and
+encodings, guarded projections, actual query plans, WAL interleaving and
+caller-owned transaction/error behavior. It uses temporary synthetic metadata
+databases, with no deployment or target dispatch.
+
+### Public native caller with original owner boundaries
+
+The [native delegate](specs/pon/PFT_NATIVE_TASK_DELEGATE_V1.md) is now a public
+`trnm_pon_node::pft_task_delegate_v1` module. It borrows an existing original
+Node, operation journal, artifact target and selected-model/recovery material.
+It compares the complete binding, journal and target configurations and
+request commitment, requires a caller-supplied currentness guard, and invokes
+the existing native compute and delivery APIs. It creates no funded task,
+authorization, meter record or payment authority.
+
+Existing Begin semantics still produce `NoDispatch` without a target call.
+A possible post-Begin error explicitly requires original-owner reconciliation.
+Delivery uncertainty preserves the original non-cloneable opaque Computed
+value; there is no automatic redispatch, replacement target or historical
+bytes-to-live constructor. A successful local artifact receipt remains byte
+acceptance, distinct from useful consumer behavior and physical accounting.
+The added journal snapshot is a real replay/capacity cost. Recorded monotonic
+intervals are diagnostics, not CPU usage, billable units or issuer receipts.
+
+Native component validation built the actual Node library, passed six pure
+comparison tests covering 29 cases, three compile-fail doctests and strict
+Clippy. An external positive public-API consumer compiled; the three negative
+probes failed specifically with E0061 (missing guard), E0277 (historical/live
+type separation) and E0599 (no live-output clone). Missing imports did not
+qualify these checks. No live Task/target effect was executed by this new
+component's comparison/type validation.
+
+The inspected hepta-private-ci main snapshot is
+`db55ef2e792dd03a86b890ce6ad3e177fbaa083f`. Existing operations, automation
+grant, protected effect, final-use authorization, feature Worker and AuthBus
+settlement APIs are real interfaces. Their availability in source is not a
+supplied native Task instance. `AgentdIntelligenceInvocationProviderV1::build`
+assembles synchronous host inputs and is not an effect-dispatch boundary.
+The Q24/NeuronFeaturePlanV2 feature path does not authorize the native binary64
+PFT/TSC1 task profile. Concrete owner inputs still need to supply the RunStart
+mapping, funded/reserved original task, exact selected model and feature
+material, current revocation/resource checks, actual consumer, physical
+meter units and original settlement contract. Limited nonsecret projection
+is reported as an unknown mapping, not global absence.
+
+### Completed prospective R2: useful gate, stable-gain failure retained
+
+The [R2 reproduction source](../../scripts/hcsn_conservative_round2_v1/README.md)
+contains exactly 24 frozen source/protocol/provenance/license files plus their
+manifest. It adds no weights, pixels, credentials or private runtime inputs.
+The pure-source ZIP SHA256 is
+`57d959612b307116e3d457d1ebebcec5517fceba5ff3f9eaab81e612d86c9470`;
+the complete completed-stage evidence ZIP SHA256 is
+`73d60d3b1c3133405570fec85b08b3e0b78ce79a854050635e0543af3bc703e5`.
+This integration does not rerun or retroactively alter that experiment.
+
+All six original/edited HCSN and original MLP seed models received the same
+nine R2 policy candidates on the original 21 train/seven validation captures.
+Every selected policy was candidate 5: full residual scale 1 when past motion
+exceeded the train-derived threshold 0.00020128143867531318, otherwise copy-last.
+No new weight edit or nontrivial residual shrinkage was selected. The output
+mix is applied after the original completed rollout and never fed back into it.
+The fixed-output quadratic argument therefore has its stated scope; it is
+not a closed-loop or population nondegradation proof.
+
+Actual HeptaRuntime Colab selection was collected and released under its
+original request. It performed 3,390 neural windows, took 26.864787 seconds
+of scientific execution and peaked at 662,356 KiB RSS. The policy seal
+`831b6907522a45f9c2f9478ea8fa535b4fe13829774e642350e5bb0d1c5ac4f4`
+was fixed before the new external images were acquired or decoded.
+
+External evaluation used all 60 frozen KTH captures: six actions, people
+01/04/09/10/22, scenarios d1/d4, first 24 RGB frames at 32-by-32, 17 overlapping
+windows per capture. Colab external planning returned no ready account/busy;
+Kaggle returned an HTTP error without a ready allocation. One explicitly
+recorded ROG CPU fallback executed the same frozen source. Scientific elapsed
+time was 8.566309 seconds, 9.494998 including startup, RSS 1,071,384 KiB, one
+thread. Raw and gated paths made 8,952 neural-window calls in total; each
+gated model used 472 of 1,020 windows and skipped 53.7255%. This is inference
+call reduction with resident weights, not a cold-loading or energy result.
+
+| External seed-averaged model/policy | MSE |
+| --- | ---: |
+| Original HCSN | 0.002205781482581155 |
+| Edited HCSN | 0.0021921404621345936 |
+| Original MLP | 0.002164873393978797 |
+| Gated original HCSN | 0.0021507617522065372 |
+| Gated edited HCSN | 0.0021459783089221307 |
+| Gated MLP | 0.002150222275286269 |
+| Copy-last | 0.0022759048997261565 |
+| Constant velocity | 0.0042776935718744635 |
+
+Gated edited HCSN reduced pooled MSE by 5.7088% against copy-last, 2.1058%
+against its raw edited model and 0.1974% against gated MLP. The signed category
+results prevent treating those pooled means as stable benefit:
+
+| Action | Gain against copy-last | Gain against gated MLP |
+| --- | ---: | ---: |
+| Boxing | -1.7338% | +1.1011% |
+| Handclapping | -9.1629% | -1.8139% |
+| Handwaving | -0.5443% | -2.8153% |
+| Jogging | +8.6286% | -2.0463% |
+| Running | +6.0021% | +4.1515% |
+| Walking | +9.7054% | -5.6098% |
+
+The three hand-action categories regress against copy-last in both scenarios.
+Against gated MLP, there are 11 winning, 35 losing and 14 tied captures, and
+nine of twelve action/scenario cells regress. KTH was already observed in R1;
+this is new-capture evidence, not a third independent source. Historical
+search effort remains unequal even though this R2 candidate budget is equal.
+
+An independent no-forward audit reconciled 57,120 horizon errors, 4,270 scores,
+688 family rows and 1,479 comparisons, with maximum summation difference
+1.39e-17. Its first failure on a 1.7347e-18 near-zero gain and the resulting
+original-versus-fsum win/tie distinction remain in the evidence; no scientific
+score was rewritten. Target-dependent residual diagnostics are labeled
+post-hoc and do not select an external policy. The stable cross-source and
+cross-category benefit gate is still open.
+
+### Combined publication and remaining owners
+
+C26 combines the reviewed native components and unchanged completed R2 source.
+The shared inventory is regenerated for the actual native files and the next
+metadata pathname, without a placeholder manifest. Exact C25 ancestry, all
+48 earlier raw metadata files, existing review rows and every false migration
+qualification flag are retained. Source-only object construction remains
+non-publishable until the separate exact two-file metadata child, original
+hooks, combined native checks and source controls pass. A source ledger is
+not independent production approval.
+
+All six full blockers remain open. These changes close concrete implementation
+and reproduction gaps; they do not fill the 18 unknown parameters or discharge
+the 13 PoN obligations, establish independent operator custody or complete
+whole-activation physical bounds, provide the real consumer/authorization/
+metering/settlement loop, or qualify whole-chain postquantum migration.
+Established-library functional and interoperability checks keep their bounded
+scope. No cryptanalytic research or attack-cost claim is added. Work continues
+through new derivations, actual experiments and original-owner integration;
+experiment duration and scheduled task count are not completion evidence.
+
+## 2026-12-30: C27 source union, bounded reads and original-owner integration
+
+The current publication predecessor is C26
+`8ec1f0edb1258f0a66386e58aba0ddc1a3df585c`. The separate native engineering
+line ending at `b74784fbf0861b44cf935c9588f5de92aaa5de8d` shares ancestor
+`0b7b9d045542d104f83cbe05db9a0fbc49696448` with that publication. Its source
+improvements are integrated into the current C26 tree; its earlier publication
+guard, metadata, plan and source inventory do not replace the current ones.
+The reviewed native union retains current bounded metadata, result-history,
+task-delivery and delegation modules while adding exact completion binding,
+inline header projections, streaming snapshot comparison and cached read
+statements. The two overlapping module declarations were merged explicitly.
+
+### Bounded original-evidence reads
+
+The new [PNRL1 V2 reader](specs/pon/PNRL1_BOUNDED_READER_V2.md) gives the frozen
+historical business validator an explicit, independently instantiated reader
+boundary. It checks the actual opened regular file, rejects link and identity
+changes, uses bounded reads and applies the resource limit to both the ledger
+and its run metadata. The historical module bytes and old entry point remain
+the historical version. Twenty new file-boundary controls pass. The same 27
+historical business tests pass against both the original implementation and
+the new adapter on Linux and macOS. These are input-integrity and resource
+controls, not new numerical PoN parameters or discharged consensus obligations.
+
+### State and activation costs: precise local improvements
+
+The canonical snapshot reader still fetches the SQLite value, decodes the
+whole State and serializes that decoded State using the same compact JSON
+serializer. Its comparison writer holds only a borrowed suffix of the input
+bytes. After each emitted fragment, that suffix is the unmatched remainder
+if every earlier fragment matched, or a permanent mismatch otherwise. Thus,
+after successful complete serialization, an empty remaining suffix is
+equivalent to exact equality with the old materialized encoding. The writer
+always accepts the full fragment and serialization continues after mismatch;
+a later serialization error keeps its original priority. SQL conversion,
+JSON parsing and local-integrity errors stay at their existing boundaries.
+
+For encoded length B, the comparison writer adds constant storage and avoids
+the old second B-byte encoding buffer, apart from serializer-owned scratch
+space and recursion. The SQLite bytes and decoded State still occupy memory.
+It does not make full-state validation sublinear, bound growing history,
+or establish an activation-time upper bound. Fixed-width header projections
+similarly replace per-field owned vectors with inline 32/64-byte arrays while
+retaining the original SQL conversion and subsequent width-error ordering.
+
+Cell-cache reads cache only the two prepared SQL statements. Every read binds
+the requested key, owns the returned row, releases its cursor and executes the
+existing length, manifest and content-integrity checks. A prior hit or miss
+does not become a cached validation result. External writes, corrupted rows,
+read-only behavior and recovery after invalid rows remain explicit controls.
+
+Earlier ABBA observations remain historical evidence with their signed
+results: 4 MiB chunks reduced repeated manifest-lookup time substantially;
+16 KiB chunks did not show a consistent improvement, and initialization-inclusive
+paths could be slower. Small snapshot serialization observations do not
+establish end-to-end throughput. C27 native checks must use the combined
+source bytes, its locked dependency graph and retained functional tests.
+The 1,674-path build-tree comparison records that union before execution;
+it does not relabel an overlay as an already committed source identity.
+
+### Original-owner consumer integration
+
+The adjacent Hepta integration is an opt-in native packet provider. Its
+intended boundary persists the exact public packet in the same Begin
+transaction as the original authorization decision, binds configuration to
+the provider effect scope, and reconciles the same bytes after an uncertain
+submit. A missing historical payload remains indeterminate. Successful
+`stored_exact` reconciliation describes packet custody; actual task
+consumption, physical metering and original settlement require their own
+owner evidence. A chain reorganization does not erase the local dispatch
+or revocation journal or authorize a replacement dispatch.
+
+This source union supplies Chain completion/readback and delegation components;
+the separately changed Hepta process boundary needs its own compile, migration,
+deadline/cancellation and real CLI interoperability results. Development-store
+interoperability cannot establish independent multi-operator custody or a
+funded production consumer loop.
+
+### Scientific work and cloud recovery
+
+The completed R2 observations above remain the measured cross-category result.
+R3 has a completed audit; R4 external evaluation and the submitted R5 CPU600
+request require original-request recovery before a scientific outcome can be
+reported. The current read-only cloud inspector assumes a legacy private-stage
+protocol; CPU600 jobs expose a concrete protocol-dispatch mismatch. That
+inspection defect is being repaired without changing existing job identity,
+receipt, authorization or effects requirements. Unknown jobs are not replaced
+with a second request. A collected R5 artifact must pass its frozen protocol
+and holdout audit before entering the model-benefit assessment.
+
+The next mathematical target for the constrained readout is a feasible
+fixed-output empirical comparison under its stated optimization assumptions.
+It does not imply a population, new-source or closed-loop benefit theorem.
+Every category-level regression remains in the evaluation and failure record.
+
+### C27 publication boundary and open system gates
+
+C27 keeps the original 50 historical manifest/review documents byte-for-byte,
+adds the exact V27 manifest and review as a separate metadata child, and binds
+the source checkpoint directly to C26. The source roster has 23 paths, with
+14 first-reviewed paths and 832 cumulative reviewed entries. The distributed
+inventory adds the seven new Rust paths and the future V27 manifest pathname;
+no placeholder manifest is accepted. The existing hooks, source-integrity
+negative checks, complete metadata-child checks and normal fast-forward
+publication remain required.
+
+The six system-level gates stay open until their actual evidence is present:
+the PoN parameter/obligation set; stable gains across sources and categories;
+independent operator custody, discovery and on-demand loading; state-growth
+verification and activation cost; real authorized consumption, revocation,
+metering and settlement; and whole-chain post-quantum migration qualification.
+This work advances defensive implementation, functional equivalence and
+established-library interoperability. It supplies no new cryptanalytic or
+algorithm-independent attack-cost result, and every migration qualification
+and activation flag remains false.
