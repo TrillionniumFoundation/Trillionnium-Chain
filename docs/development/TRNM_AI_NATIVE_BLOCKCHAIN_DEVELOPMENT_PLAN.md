@@ -1,3 +1,16 @@
+## 2026-12-31 — Current legacy KV attach/detach comparison
+
+The current legacy KV successor preserves the original complete read/apply
+regions, reference reconstruction and every original differential assertion.
+Both native backends pass 274 framing controls and eight real WAL transactions
+each, including staged refusal, rollback and cold reopen: 30 linked HIA row
+projections share the original trace. The native run passes twelve tests; all
+thirteen source/route controls pass after formal runner integration. See the
+[current legacy KV evidence](../../hia/qualification/current-legacy-kv-20261231-5708/README.md).
+
+The full original owner and reorganization lifecycle remain under their separate
+qualification requirements. No owner package is retired by this comparison.
+
 ## 2026-12-31 — Current Node delta-row WAL qualification
 
 The complete V3 current reader gate now passes with the retained V2 native

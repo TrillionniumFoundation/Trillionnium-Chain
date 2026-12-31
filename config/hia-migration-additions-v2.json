@@ -109,6 +109,13 @@
       "hia/tests/test_cell_original_source_v2.py",
       "hia/qualification/cell-historical-current-context-v9-dot/observation.json"
     ],
+    "node/legacy-kv-delta-projection": [
+      "hia/tests/node_history_legacy_kv_current_scope_v2.py",
+      "hia/tests/test_node_history_legacy_kv_delta_projection_current_v2.py",
+      "hia/tests/test_node_history_legacy_kv_current_scope_v2.py",
+      "hia/tests/test_node_history_legacy_kv_current_route_v2.py",
+      "hia/tools/node_history_legacy_kv_current_route_v2.py"
+    ],
     "node/native-delta-row": [
       "hia/tests/node_history_binding_current_scope_v2.py",
       "hia/tests/test_node_history_binding_current_scope_v2.py",

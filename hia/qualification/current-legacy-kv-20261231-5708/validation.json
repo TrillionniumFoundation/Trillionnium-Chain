@@ -1,0 +1,84 @@
+{
+  "common_trace_sha256": "13c0b4b91b7a99e03970479ce27fe0909eb33c224a1c86d930b2c25998b331c7",
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "complete_reconstructed_reference_bytes": 3737,
+  "execution_host": "rog",
+  "final_source_route_run": {
+    "elapsed_seconds": 0.335,
+    "exit_code": 0,
+    "tests_passed": 13
+  },
+  "frame_controls_per_backend": 274,
+  "integration_parent_commit": "ead73692d5ccbf34400a5ea5b83597f4c9dec2c9",
+  "job_id": "1a2cb7525ba-13a23-30f8",
+  "linked_hia_row_projections_total": 30,
+  "native_backends": [
+    "direct",
+    "selfhost"
+  ],
+  "native_run": {
+    "elapsed_seconds": 53.484,
+    "exit_code": 0,
+    "tests_passed": 12
+  },
+  "node_integration_complete": false,
+  "original_commit": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "preserved_original_apply_bytes": 1476,
+  "preserved_original_read_bytes": 796,
+  "production_activation": false,
+  "raw_logs": {
+    "kv.stderr.raw": {
+      "bytes": 2669,
+      "sha256": "70b78d000b5038268f4c172e1dcdebe6da0697f814f9287846eb430e5fcc9a67"
+    },
+    "kv.stdout.raw": {
+      "bytes": 256,
+      "sha256": "9ad3019f3d12d34174e07ccaf0823cf7bd2a91dfe20f9fb1e7c0428d415d82b2"
+    },
+    "route.stderr.raw": {
+      "bytes": 2839,
+      "sha256": "8074f1fd3d1e90ccee9d0b6e497dffa22b72933be52f39cec6ae3b3b30c1146a"
+    },
+    "route.stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "real_wal_transactions_per_backend": 8,
+  "retirement_accepted": false,
+  "rust_toolchain": "1.95.0",
+  "schema": "trnm.hia.legacy-kv-current-validation.v2",
+  "source_base_commit": "010f1261d7afa6de31965a71b9ad878f9a0c4060",
+  "sources": {
+    "hia/tests/node_history_legacy_kv_current_scope_v2.py": {
+      "bytes": 5386,
+      "sha256": "8ee1511f0fd061719b5a51bb5ad40d6467fb3eedfb8062874a3ed1b3846bfea2"
+    },
+    "hia/tests/test_node_history_legacy_kv_current_route_v2.py": {
+      "bytes": 5589,
+      "sha256": "8214614a98a29be5a1d25d40deea206da23870602015c54232a0f427a0433240"
+    },
+    "hia/tests/test_node_history_legacy_kv_current_scope_v2.py": {
+      "bytes": 6167,
+      "sha256": "95b47dae21c526960b8ded9cf8be4b9f07bf68a7b7761794ad76ac1b1cdd0227"
+    },
+    "hia/tests/test_node_history_legacy_kv_delta_projection_current_v2.py": {
+      "bytes": 9801,
+      "sha256": "5fc4610187a5963578540fb0587fc8b8c8ca5c5f481a8bd5beecd6bf347ff3ad"
+    },
+    "hia/tools/component_partition.py": {
+      "bytes": 39492,
+      "sha256": "b32c3a4d4035b89f1f7e5b195ed1dae65f74d800f07d06c6ee67900d3cf0065c"
+    },
+    "hia/tools/node_history_legacy_kv_current_route_v2.py": {
+      "bytes": 3452,
+      "sha256": "6f9bb840d804ed6d1efea8b53b84c769274fd2f8b9e0df25918c33ce1080a29e"
+    },
+    "hia/tools/qualify.py": {
+      "bytes": 63262,
+      "sha256": "7bc5d089fc3ec889b68529c1fbc036bf0d38175f6f3e27ec150870e01a875448"
+    }
+  },
+  "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "whole_chain_native": false
+}
