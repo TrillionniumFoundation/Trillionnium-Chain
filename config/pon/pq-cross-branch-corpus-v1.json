@@ -4907,6 +4907,39 @@
     "unchanged_pinned_blob_count": 3873,
     "whole_chain_native_qualification": false
   },
+  "current_source_transition_20261230_v39": {
+    "added_pinned_blobs": {},
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      ".github/workflows/pon-recent-batch-acceptance.yml": {
+        "current": {
+          "bytes": 41320,
+          "git_blob": "f25a4f888d6f68fdb42998abf44df04a6bcddf0d",
+          "sha256": "dbef9b79e0eed205807e43e59a7c8f14f02b86e31fe146737192e810e991121a"
+        },
+        "previous": {
+          "bytes": 40796,
+          "git_blob": "537c425d27af4a597bf1b1603065aed3f1a54eb4",
+          "sha256": "794bbc51f70cb4d030a167b3bf5e7291303a723e15cbde44ea3c1cd245899885"
+        }
+      }
+    },
+    "exact_required_path_relocation": null,
+    "previous_corpus": {
+      "bytes": 1008974,
+      "git_blob": "5502955a338566b0799fd17908abd6cf69ceadaa",
+      "sha256": "16b2573d71703f314592156e9f2c48ff54c77faff24eae5662230bad04f4b5f3"
+    },
+    "previous_required_path_count": 3782,
+    "previous_source_commit": "3667d2c5fe728be2bdb6ce2a5fecd361d6a516b2",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [],
+    "required_path_count": 3782,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "unchanged_pinned_blob_count": 3877,
+    "whole_chain_native_qualification": false
+  },
   "current_source_transition_20261231_v33": {
     "added_pinned_blobs": {},
     "cryptographic_acceptance": false,
@@ -5340,7 +5373,7 @@
     ".github/workflows/pon-original-large-state-cpu.yml": "b304444ad20e6341fae8f977fac8536da78c7eca",
     ".github/workflows/pon-original-workspace-large-state-cpu.yml": "0ff33fe7cc4dff3c54de73531b997168843f664d",
     ".github/workflows/pon-pq-system-continuation.yml": "5f0d4fcd1139c4510ddc0ab98ec363c6b5b2f18c",
-    ".github/workflows/pon-recent-batch-acceptance.yml": "537c425d27af4a597bf1b1603065aed3f1a54eb4",
+    ".github/workflows/pon-recent-batch-acceptance.yml": "f25a4f888d6f68fdb42998abf44df04a6bcddf0d",
     ".github/workflows/pon-throughput-evidence.yml": "a375e3bd79730b41f3d76930f84ae8cddc0ef1b1",
     ".github/workflows/pon-w1-qrom-closure.yml": "e7a8ac1d01ab7eed1d7f605080e42ff31482c1fc",
     ".github/workflows/pon-w1-qrom-implementation.yml": "eca8b1d4733f452a685894e8e942461f64f74a1e",
