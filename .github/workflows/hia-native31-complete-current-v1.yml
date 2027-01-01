@@ -1,0 +1,1207 @@
+name: HIA complete current source native31 independent execution and join
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: native31-complete-current-v1-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  complete-current-native31-execution:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: part-a
+            short: a
+          - group: part-b
+            short: b
+          - group: part-c
+            short: c
+          - group: part-d
+            short: d
+          - group: part-e
+            short: e
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      CONTEXT_GROUP: ${{ matrix.group }}
+      GROUP_SHORT: ${{ matrix.short }}
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      GIT_NO_LAZY_FETCH: "1"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      HIA_ORACLE_V65_RETAINED_ROOT: ${{ github.workspace }}/retained-public-v65
+    steps:
+      - name: Bind fresh runtime and evidence directories
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          {
+            printf 'EVIDENCE=/tmp/gc48-%s-%s-%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GROUP_SHORT"
+            printf 'INPUT_RUNTIME=%s/native31-complete-current-v1-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_ENV"
+          evidence="/tmp/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GROUP_SHORT"
+          mkdir -m 700 "$evidence"
+          mkdir -m 700 "$evidence/complete-current-cold-admission"
+          printf 'HIA_ORACLE_V65_EVIDENCE_ROOT=%s/complete-current-cold-admission\n' "$evidence" >> "$GITHUB_ENV"
+          printf '%s\n' "exact_head=$EXPECTED_HEAD" "run_id=$GITHUB_RUN_ID" "run_attempt=$GITHUB_RUN_ATTEMPT" "group=$CONTEXT_GROUP" > "$evidence/trigger.txt"
+      - name: Checkout exact current native producer source scope
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /.cargo/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /formal/pon-nakamoto-v1/vectors/
+            /formal/pon-nakamoto-v1/q4_reference_go/q4-reference-development-vector.json
+            /docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
+            /evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+            /hia/qualification/current-cargo-graph-v63/historical-v62-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v63/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v49/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v49/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v50/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v50/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v50/observation.json
+            /hia/qualification/current-cargo-graph-v51/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v51/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v51/observation.json
+            /hia/qualification/current-cargo-graph-v52/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v52/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v52/observation.json
+            /hia/qualification/current-cargo-graph-v53/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v53/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v53/observation.json
+            /hia/qualification/current-cargo-graph-v54/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v54/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v54/observation.json
+            /hia/qualification/current-cargo-graph-v55/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v55/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v55/observation.json
+            /hia/qualification/current-cargo-graph-v56/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v56/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v56/observation.json
+            /hia/qualification/current-cargo-graph-v57-bpro-inert-20261224/observation.json
+            /hia/qualification/current-cargo-graph-v58/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v60/README.md
+            /hia/qualification/current-cargo-graph-v60/historical-v58-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v60/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v61/README.md
+            /hia/qualification/current-cargo-graph-v61/historical-v60-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v61/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v62/historical-v61-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v62/normalized-graphs.json.gz
+            /docs/architecture/CURRENT_IMPLEMENTATION.md
+            /evidence/cell-capacity-release-dc0357-20261109/model/index.json
+            /evidence/cell-capacity-release-dc0357-20261109/model/source-inputs.v2.json
+            /evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json
+            /evidence/model-loop-current-7854-20261224/B-origin-repair-result.json.gz
+            /evidence/model-loop-current-7854-20261224/B-origin-repair-source-before.json.gz
+            /evidence/model-loop-current-7854-20261224/B-source-before.json.gz
+            /evidence/model-loop-current-7854-20261224/C-native-cache-cold-result.json
+            /evidence/model-loop-current-7854-20261224/README.md
+            /evidence/model-loop-current-7854-20261224/observation.json
+            /evidence/model-loop-current-7854-20261224/source-before.json.gz
+            /evidence/model-loop-current-7854-20261224/training-A1.json
+            /evidence/model-loop-current-7854-20261224/training-A2.json
+            /formal/pon-nakamoto-v1/contract_wire.py
+            /formal/pon-nakamoto-v1/llm_adapter_contract.py
+            /hia/qualification/auth-parent-adjacent-encoding-serde157-candidate-dot/report.json
+            /hia/qualification/capacity-observation-development-serialization-scoped-v1-20261224/observation.json
+            /hia/qualification/cell-historical-current-context-v9-dot/observation.json
+            /hia/qualification/cell-integer-training-backward-historical-cross-target-20261224/README.md
+            /hia/qualification/cell-integer-training-backward-historical-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/cell-integer-training-backward-historical-cross-target-20261224/observation.json
+            /hia/qualification/chain-m00-market-reputation-cross-target-20261224/README.md
+            /hia/qualification/chain-m00-market-reputation-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-m00-market-reputation-cross-target-20261224/observation.json
+            /hia/qualification/chain-m00-request-status-experimental-mixed-cross-target-20261224/README.md
+            /hia/qualification/chain-m00-request-status-experimental-mixed-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-m00-request-status-experimental-mixed-cross-target-20261224/observation.json
+            /hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/README.md
+            /hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/observation.json
+            /hia/qualification/chain-m00-request-status-selected-20261224/README.md
+            /hia/qualification/chain-m00-request-status-selected-20261224/artifacts.tar.xz
+            /hia/qualification/chain-m00-request-status-selected-20261224/current-paired-observation.json
+            /hia/qualification/chain-m05-qos-cross-target-20261224/README.md
+            /hia/qualification/chain-m05-qos-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-m05-qos-cross-target-20261224/observation.json
+            /hia/qualification/chain-m09-tensor-stream-batched-v1-484ebf/observation.json
+            /hia/qualification/chain-m09-tensor-stream-bulk-v2-484ebf/observation.json
+            /hia/qualification/chain-socket-fixed-timeout-cross-target-20261224/README.md
+            /hia/qualification/chain-socket-fixed-timeout-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-socket-fixed-timeout-cross-target-20261224/observation.json
+            /hia/qualification/chain-socket-nodelay-cross-target-20261224/README.md
+            /hia/qualification/chain-socket-nodelay-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-socket-nodelay-cross-target-20261224/observation.json
+            /hia/qualification/chain-socket-nonblocking-cross-target-20261224/observation.json
+            /hia/qualification/chain-socket-nonblocking-cross-target-20261224/root-replay-observation.json
+            /hia/qualification/chain-socket-peer-addr-consumer-20261224/observation.json
+            /hia/qualification/chain-socket-peer-addr-cross-target-20261224/README.md
+            /hia/qualification/chain-socket-peer-addr-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-socket-peer-addr-cross-target-20261224/observation.json
+            /hia/qualification/chain-socket-peer-addr-native-20261224/README.md
+            /hia/qualification/chain-socket-peer-addr-native-20261224/artifacts.tar.xz
+            /hia/qualification/chain-socket-peer-addr-native-20261224/observation.json
+            /hia/qualification/chain-socket-peer-addr-selected-fd-lifetime-wave11/observation.json
+            /hia/qualification/chain-sqlite-reserve-growth-cross-target-20261224/README.md
+            /hia/qualification/chain-sqlite-reserve-growth-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-sqlite-reserve-growth-cross-target-20261224/observation.json
+            /hia/qualification/chain-v10-m06-named-model-readback-serde157-20261224/CONTRACT.md
+            /hia/qualification/chain-v10-m06-named-model-readback-serde157-20261224/observation.json
+            /hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/CONTRACT.md
+            /hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-cost.json
+            /hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-reference.json
+            /hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/observation.json
+            /hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/original-copy-scope-roster.json
+            /hia/qualification/chain-v10-model-candidate-owner-serde157-20261224/CONTRACT.md
+            /hia/qualification/chain-v10-model-candidate-owner-serde157-20261224/observation.json
+            /hia/qualification/chain-v10-model-contribution-owner-serde157-20261224/CONTRACT.md
+            /hia/qualification/chain-v10-model-contribution-owner-serde157-20261224/histories.json
+            /hia/qualification/chain-v10-model-contribution-owner-serde157-20261224/observation.json
+            /hia/qualification/chain-v10-model-evidence-admission-owner-serde157-20261224/CONTRACT.md
+            /hia/qualification/chain-v10-model-evidence-admission-owner-serde157-20261224/observation.json
+            /hia/qualification/chain-v10-registered-pilot-preflight-source-20261224/CONTRACT.md
+            /hia/qualification/chain-v10-registered-pilot-preflight-source-20261224/observation.json
+            /hia/qualification/chain-v3-existing-native-full-root-large-performance-20261224/observation.json
+            /hia/qualification/chain-v3-native-root-partition-projection-standalone-20261224/normalized-observation.json
+            /hia/qualification/chain-v3-native-root-partition-projection-standalone-20261224/observation.json
+            /hia/qualification/chain-v3-ordinary-default-failures-20261224/observation.json
+            /hia/qualification/chain-v3-ordinary-default-host-integration-failures-20261224/observation.json
+            /hia/qualification/chain-v3-original-selected-complete-runtime-terminal-20261224/observation.json
+            /hia/qualification/chain-v3-original-selected-three-alternate-volume-actual-20261224/observation.json
+            /hia/qualification/chain-v3-original-selected-three-focused-failure-replay-actual-20261224/observation.json
+            /hia/qualification/chain-v3-witness-physical-volume-diagnostic-20261224/observation.json
+            /hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/CONTRACT.md
+            /hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/observation.json
+            /hia/qualification/chain-v9-auth-adjacent-parent-encoding-narrow-production-candidate-actual-20261224/observation.json
+            /hia/qualification/chain-v9-auth-adjacent-parent-encoding-test-only-probe-actual-20261224/observation.json
+            /hia/qualification/chain-v9-auth-adjacent-parent-encoding-test-only-probe-actual-20261224/probe_append.rs
+            /hia/qualification/checkpoint-tile-assemble-cross-target-20261224/README.md
+            /hia/qualification/checkpoint-tile-assemble-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/checkpoint-tile-assemble-cross-target-20261224/observation.json
+            /hia/qualification/checkpoint-tile-quantize-cross-target-20261224/README.md
+            /hia/qualification/checkpoint-tile-quantize-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/checkpoint-tile-quantize-cross-target-20261224/observation.json
+            /hia/qualification/current-cargo-graph-v49/observation.json
+            /hia/qualification/current-cargo-graph-v65/normalized-graphs.json.gz
+            /hia/qualification/current-rust-policy-serde157-v9-dot/observation.json
+            /hia/qualification/current-serde-profile-original-node-ordinary-20261224/observation.json
+            /hia/qualification/da-manifest-wave11-combined-3c6d-dot/report.json
+            /hia/qualification/da-pq-wave12-combined-c6cc-dot/report.json
+            /hia/qualification/da-public-crypto-current-serde157-v9-dot/observation.json
+            /hia/qualification/da-tensor-header-serde157-current-20261224/observation.json
+            /hia/qualification/execution-batch-node-pool-serde-lock-routing-20261224/observation.json
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/README.md
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/candidate-logarithm.hepta
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/matched-cost-observation.json
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/matched_cost.c
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/observation.json
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/observe_ln2.py
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/parity-observation.json
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/recurrence-constants.json
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/source-pins.json
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/verify_constants.py
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/README.md
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/candidate-logarithm.hepta
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/composition-receipt.json
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/function-identities.json
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/matched-three-arm-observation.json
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/matched_three_arm.c
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/observation.json
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/observe_combined.py
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/parity-observation.json
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/source-pins.json
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/summarize_three_arm.py
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/verify_composition.py
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/README.md
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/candidate-logarithm.hepta
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/integer-controls.json
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/matched-cost-observation.json
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/matched_cost.c
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/observation.json
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/observe_radix256.py
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/parity-observation.json
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/source-pins.json
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/summarize_cost.py
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/verify_radix256.py
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/README.md
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/artifacts.tar.xz
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/observation.json
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/source/fixture.rs
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/source/generic.hepta
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/source/hia_program_llvm_mixed_probe.py
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/source/oracle.rs
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/source/replay.rs
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/source/test_mixed_probe.py
+            /hia/qualification/experimental-typed-le64-llvm-v1/README.md
+            /hia/qualification/experimental-typed-le64-llvm-v1/native_fixture.c
+            /hia/qualification/experimental-typed-le64-llvm-v1/native_llvm.py
+            /hia/qualification/experimental-typed-le64-llvm-v1/observation.json
+            /hia/qualification/experimental-typed-le64-llvm-v1/test_native_llvm.py
+            /hia/qualification/experimental-typed-le64-matched-x64-v1/README.md
+            /hia/qualification/experimental-typed-le64-matched-x64-v1/benchmark_matched.py
+            /hia/qualification/experimental-typed-le64-matched-x64-v1/matched_fixture.c
+            /hia/qualification/experimental-typed-le64-matched-x64-v1/matched_rust.rs
+            /hia/qualification/experimental-typed-le64-matched-x64-v1/observation.json
+            /hia/qualification/experimental-typed-le64-matched-x64-v1/paired-ratio-clarification.json
+            /hia/qualification/experimental-typed-le64-reference-v1/README.md
+            /hia/qualification/experimental-typed-le64-reference-v1/observation.json
+            /hia/qualification/experimental-typed-le64-reference-v1/reference.py
+            /hia/qualification/experimental-typed-le64-reference-v1/rust_reference.rs
+            /hia/qualification/experimental-typed-le64-reference-v1/schema.json
+            /hia/qualification/experimental-typed-le64-reference-v1/test_reference.py
+            /hia/qualification/fixed-hash32-text-20261224-dot/report.json
+            /hia/qualification/fixed-hash32-text-20261224-dot/rust-original-extract.rs.txt
+            /hia/qualification/fixed-hash32-text-combined-consumer-20261224-dot/report.json
+            /hia/qualification/fixed-hash32-text-wave10-combined-a148-dot/report.json
+            /hia/qualification/genesis-typed-continuity-transport-serde-lock-routing-20261224/observation.json
+            /hia/qualification/growth-mandatory-capacity-development-status-current-v1-20261224/observation.json
+            /hia/qualification/growth-mandatory-capacity-report-current-v1-20261224/observation.json
+            /hia/qualification/hia-generic-public-buffer-bulk-f33d8da-20261224/observation.json
+            /hia/qualification/hia-generic-public-le64-f33d8da-20261224/future-typed-le64-capability-blocker.json
+            /hia/qualification/hia-generic-public-le64-f33d8da-20261224/observation.json
+            /hia/qualification/hia-reviewed-mixed-export-cross-target-hold-20261224/observation.json
+            /hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/report.json
+            /hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/source-continuity.json
+            /hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/report.json
+            /hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/source-continuity.json
+            /hia/qualification/lifetime-ci-wave10-final-a148-dot/observation.json
+            /hia/qualification/m00-m05-current-serde157-v9-dot/observation.json
+            /hia/qualification/m00-market-reputation-selected-3c6d-20261224-dot/observation.json
+            /hia/qualification/m00-task-metadata-compatibility-report-current-v1-20261224/observation.json
+            /hia/qualification/m03-checkpoint-cli-explicit-development-selector-v10-20261224/observation.json
+            /hia/qualification/m03-checkpoint-store-current-serde157-v10-20261224/observation.json
+            /hia/qualification/m04-current-serde157-v9-dot/observation.json
+            /hia/qualification/m04-current-serde157-v9-dot/runtime-observation.json
+            /hia/qualification/m04-peer-lease-recovery-projection-encoder-current-selfcontained-v2-20261224/observation.json
+            /hia/qualification/m05-lane-configuration-projection-current-20261224-dot/observation.json
+            /hia/qualification/m05-lane-qos-current-identity-census-20261224/observation.json
+            /hia/qualification/m05-local-policy-current-serde157-v9-dot/observation.json
+            /hia/qualification/m05-m00-combined-c6cc-v7-dot/report.json
+            /hia/qualification/m05-m00-combined-preflight-20261224-dot/observation.json
+            /hia/qualification/m06-m09-current-oracle-provisioning-v9-dot/observation.json
+            /hia/qualification/m06-model-current-serde157-v9-dot/observation.json
+            /hia/qualification/m12-development-payment-report-consumer-v1-20261224/observation.json
+            /hia/qualification/m12-native-budget-payment-report-current-v1-20261224/observation.json
+            /hia/qualification/m12-node-development-payment-report-facade-current-v1-20261224/observation.json
+            /hia/qualification/m12-node-development-payment-report-facade-current-v14-20261224/observation.json
+            /hia/qualification/m15-public-binding-current-serde157-dot/observation.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/README.md
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/benchmark_profile_adjacent_equal.rs
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/complete-parity.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/domain-proof.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/matched-build.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/matched-stage-cost.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/observation.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/observe_adjacent_cost.py
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/retained-profile-current-results.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/source-transforms.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/test_bprof_adjacent_complete.py
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/README.md
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/benchmark_profile_combined_blog.rs
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/complete-parity.json
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/matched-build.json
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/matched-stage-cost.json
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/observation.json
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/observe_combined_cost.py
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/retained-profile-current-results.json
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/source-transforms.json
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/test_bprof_combined_blog_complete.py
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/README.md
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/actual-release-results.json
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/full-report-matched-original-r3-combined-blog.json
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/full_report_matched_combined_blog.py
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/observation.json
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/selected-ordinary-cargo-results.json
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/selected-source-handoff.json
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/standalone-four-source-handoff.json
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/standalone-static-receipt.json
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/README.md
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/benchmark_profile_ln3_replay.rs
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/derive_candidate.py
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/ln3-footprint-observation.json
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/ln3_footprint_witness.py
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/observation.json
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/profile-ln3-benchmark-build.json
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/profile-ln3-matched-cost.json
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/profile-ln3-replay-parity.json
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/profile-ln3-replay-refusals.json
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/test_ln3_profile_replay.py
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/README.md
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/actual-release-R3-equal-path.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/actual-release-results.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/full-report-matched-original-r3-ln3.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/full_report_matched_ln3.py
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/observation.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/ordinary-cargo-results.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/ordinary-epoch-results.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/retained-profile-current-results-target-role-r2.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/retained-profile-current-results-target-role-r3.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/retained-profile-current-results.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/source-handoff-with-git.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/standalone-four-source-handoff.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/standalone-static-receipt.json
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/README.md
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/digit-domain-proof.json
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/matched-btxt-cost.c
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/matched-cost-observation.json
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/matched-cost-rows.csv
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/observation.json
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/original-fixture-input-rows.json
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/original-fixture-output.txt
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/parity-observation.json
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/pure-original-reference.rs
+            /hia/qualification/m17-btxt-radix100-pair-isolated-hold-dot/README.md
+            /hia/qualification/m17-btxt-radix100-pair-isolated-hold-dot/matched-cost-observation.json
+            /hia/qualification/m17-btxt-radix100-pair-isolated-hold-dot/matched-cost-rows.csv
+            /hia/qualification/m17-btxt-radix100-pair-isolated-hold-dot/observation.json
+            /hia/qualification/m17-btxt-radix100-pair-isolated-hold-dot/parity-observation.json
+            /hia/qualification/m17-btxt-radix100-pair-isolated-hold-dot/radix100-domain-proof.json
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/README.md
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/actual-parity.json
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/harness-build.json
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/matched-stage-cost.json
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/observation.json
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/observe_renderer_cost.py
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/restore_fixture.py
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/source-extraction.json
+            /hia/qualification/m17-fixed4-fast-scalar-v11-dot/observation.json
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/README.md
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/benchmark_profile_stage.rs
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/matched-cost-observation.json
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/matched-cost-strata.json
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/observation.json
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/observe_profile_stage.py
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/observe_profile_stage_cost.py
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/profile_stage.rs
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/restore_fragments.py
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/source-receipt.json
+            /hia/qualification/m17-r3-stateless-fixedpoint-component-cost-dot/observation.json
+            /hia/qualification/m17-report-balanced-dispatch-r5-diagnostic-hold-dot/observation.json
+            /hia/qualification/m17-report-balanced-dispatch-r5-diagnostic-hold-dot/source-candidate.patch
+            /hia/qualification/m17-report-bridge-copy-elision-r2-dot/observation.json
+            /hia/qualification/m17-report-copy-loop-r3-direct-matched-dot/observation.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/README.md
+            /hia/qualification/m17-report-structural-lf-isolated-dot/complete-parity.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/matched-build.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/matched-stage-cost.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/observation.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/observe_structural_cost.py
+            /hia/qualification/m17-report-structural-lf-isolated-dot/retained-original-fixedpoint.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/same-frame-parity.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/source-proof.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/source-transforms.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/test_structural_lf_complete.py
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/README.md
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/actual-release-results.json
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/current97-source-intersection.json
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/full-report-matched-original-r3-structural-lf.json
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/full_report_matched_structural_lf.py
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/observation.json
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/selected-ordinary-cargo-results.json
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/selected-source-handoff.json
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/standalone-four-source-handoff.json
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/standalone-static-receipt.json
+            /hia/qualification/market-reputation-archived-object-physical-arm64-push-dot/source-admission.json
+            /hia/qualification/migration-node-witness-paths-20261224-dot/report.json
+            /hia/qualification/model-heldout-action-score-20261224/README.md
+            /hia/qualification/model-heldout-action-score-20261224/action-scores.json
+            /hia/qualification/model-heldout-action-score-20261224/actual-execution.json
+            /hia/qualification/model-heldout-action-score-20261224/preregistered-protocol.json
+            /hia/qualification/model-heldout-curriculum-20261224/README.md
+            /hia/qualification/model-heldout-curriculum-20261224/actual-execution.json
+            /hia/qualification/model-heldout-curriculum-20261224/actual-initial-identity.json
+            /hia/qualification/model-heldout-curriculum-20261224/balanced.json
+            /hia/qualification/model-heldout-curriculum-20261224/confounded.json
+            /hia/qualification/model-heldout-curriculum-20261224/heldout-answers.json
+            /hia/qualification/model-heldout-curriculum-20261224/heldout-prompts.json
+            /hia/qualification/model-heldout-curriculum-20261224/preregistered-protocol.json
+            /hia/qualification/model-heldout-curriculum-20261224/scores.json
+            /hia/qualification/model-public-boolq-20261224/README.md
+            /hia/qualification/model-public-boolq-20261224/action-scores.json
+            /hia/qualification/model-public-boolq-20261224/actual-execution.json
+            /hia/qualification/model-public-boolq-20261224/parquet-api-crosscheck.json
+            /hia/qualification/model-public-boolq-20261224/parser-projection-identities.json
+            /hia/qualification/model-public-boolq-20261224/preregistered-protocol.json
+            /hia/qualification/model-public-boolq-20261224/selection.json
+            /hia/qualification/model-public-boolq-20261224/source-identity.json
+            /hia/qualification/model-runtime-guard-posix-path-20261224/observation.json
+            /hia/qualification/model-runtime-security-525-cpu-x64-20261224/README.md
+            /hia/qualification/model-runtime-security-525-cpu-x64-20261224/actual-experiment.json
+            /hia/qualification/model-runtime-security-525-cpu-x64-20261224/osv-resolved-report.json
+            /hia/qualification/model-runtime-security-525-cpu-x64-20261224/wheel-identities.json
+            /hia/qualification/model-runtime-security-525-torch213-cpu-x64-20261224/README.md
+            /hia/qualification/model-runtime-security-525-torch213-cpu-x64-20261224/actual-experiment.json
+            /hia/qualification/model-runtime-security-525-torch213-cpu-x64-20261224/osv-resolved-report.json
+            /hia/qualification/model-runtime-security-525-torch213-cpu-x64-20261224/wheel-identities.json
+            /hia/qualification/model-wave10-root-focused-20261224-dot/report.json
+            /hia/qualification/node-init-successor-rebind-v14-20261224-dot/original-ci-contract-observation.json
+            /hia/qualification/node-init-successor-rebind-v15-20261224-dot/original-ci-contract-observation.json
+            /hia/qualification/node-init-successor-rebind-v16-20261224-dot/original-ci-contract-observation.json
+            /hia/qualification/node-init-successor-rebind-v17-20261224-dot/original-ci-contract-observation.json
+            /hia/qualification/node-init-successor-rebind-v18-20261224-dot/original-ci-contract-observation.json
+            /hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-high-level-blocker-matrix.json
+            /hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-m09-ordinary-leaf-census.json
+            /hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-ordinary-nonbenchmark-pure-leaf-census.json
+            /hia/qualification/node-init-successor-rebind-v19-20261224-dot/independent-source-freeze-observation.json
+            /hia/qualification/node-init-successor-rebind-v19-20261224-dot/original-ci-contract-observation.json
+            /hia/qualification/node-owner-spawn-fence-wave11-dot/first-fence-controlled-intervention.json
+            /hia/qualification/node-owner-spawn-fence-wave11-dot/prior-causal-diagnosis.json
+            /hia/qualification/node-resource-snapshot-live-pair-current-v9-dot/historical-projection-observation.json
+            /hia/qualification/node-resource-snapshot-live-pair-current-v9-dot/observation.json
+            /hia/qualification/node-v9-current-complementary-selected-full-terminal-dot/report.json
+            /hia/qualification/oracle-current-serde157-v9-dot/observation.json
+            /hia/qualification/oracle-observed-graph-v1/retained-twenty-graphs.json.xz
+            /hia/qualification/pon-budget-pair-routing-20261224-dot/historical-input-audit.json
+            /hia/qualification/pon-budget-pair-routing-20261224-dot/report.json
+            /hia/qualification/pq-v6-full-semantic-postpublication-20261224-dot/observation.json
+            /hia/qualification/public-client-write-native-20261224-dot/README.md
+            /hia/qualification/public-client-write-native-20261224-dot/observation.json
+            /hia/qualification/public-client-write-node-route-20261224-dot/README.md
+            /hia/qualification/public-client-write-node-route-20261224-dot/observation.json
+            /hia/qualification/public-multi-result-abi-hold-private-tuple-contrast-20261224/README.md
+            /hia/qualification/public-multi-result-abi-hold-private-tuple-contrast-20261224/observation.json
+            /hia/qualification/research-schedule-wave10-combined-a148-dot/prior-231b-composition-report.json
+            /hia/qualification/research-schedule-wave10-combined-a148-dot/report.json
+            /hia/qualification/research-schedule-wave11-combined-3c6d-dot/report.json
+            /hia/qualification/research-schedule-wave12-combined-c6cc-dot/report.json
+            /hia/qualification/research-work-schedule-precheck-consumer-0d688-20261224-dot/observation.json
+            /hia/qualification/schedule-auth-current-serde157-v9-dot/observation.json
+            /hia/qualification/socket-nonblocking-combined-231b-20261224-dot/report.json
+            /hia/qualification/socket-nonblocking-native-20261224-dot/README.md
+            /hia/qualification/socket-nonblocking-native-20261224-dot/observation.json
+            /hia/qualification/socket-platform-wave11-combined-3c6d-dot/report.json
+            /hia/qualification/socket-platform-wave12-combined-c6cc-dot/report.json
+            /hia/qualification/sqlite-reserve-growth-v9-serde157-current-dot/original-tests.json
+            /hia/qualification/sqlite-reserve-growth-v9-serde157-current-dot/report.json
+            /hia/qualification/sqlite-reserve-growth-wave11-37a-dot/report.json
+            /hia/qualification/sqlite-reserve-growth-wave11-combined-3c6d-dot/report.json
+            /hia/qualification/sqlite-reserve-growth-wave12-combined-c6cc-dot/report.json
+            /hia/qualification/tcp-frame-combined-consumer-20261224-dot/report.json
+            /hia/qualification/tcp-frame-public-write-combined-231b-20261224-dot/report.json
+            /hia/qualification/tcp-frame-standalone-20261224-dot/report.json
+            /hia/qualification/tcp-socket-wave10-combined-a148-dot/report.json
+            /hia/qualification/typed-value-encode-bench-buffers-v1-20261224/native-build-observation.json
+            /hia/qualification/typed-value-encode-bench-buffers-v1-20261224/native-build-replay.json
+            /hia/qualification/typed-value-encode-bench-buffers-v1-20261224/observation.json
+            /hia/qualification/typed-value-encode-bench-buffers-v1-20261224/typed-corpus-observation.json
+            /hia/qualification/w1-qrom-current-independent-digest-v9-dot/observation.json
+            /hia/qualification/w1-v4-current-lock-store-dot/observation.json
+            /hia/qualification/work-schedule-anchor-append-wave11-dot/report.json
+            /hia/qualification/work-schedule-history-precheck-20261224-dot/report.json
+            /hia/qualification/work-schedule-target-route-20261224-dot/report.json
+            /hia/qualification/work-schedule-window-append-20261224-dot/report.json
+            /hia/qualification/worker-audit-shell-current-combined-0d688-20261224-dot/report.json
+            /hia/qualification/worker-journal-append-line-break-20261224-dot/observation.json
+            /hia/qualification/worker-journal-blank-record-joint-20261224-dot/observation.json
+            /hia/qualification/worker-journal-byte-extent-37a69-20261224-dot/observation.json
+            /hia/qualification/worker-journal-preflight-231b-20261224-dot/report.json
+            /hia/qualification/worker-journal-read-framing-20261224-dot/observation.json
+            /hia/qualification/worker-journal-stream-current-serde157-v9-dot/observation.json
+            /hia/qualification/worker-journal-value-serde157-current-v2/observation.json
+            /hia/qualification/worker-journal-wave10-combined-a148-dot/report.json
+            /hia/qualification/worker-journal-wave11-combined-3c6d-dot/report.json
+            /hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json
+            /hia/qualification/worker-journal-wave14-combined-b4d12-dot/report.json
+            /hia/qualification/worker-owner-value-current-pure-role-v10-dot/observation.json
+            /hia/qualification/worker-shell-program-20261224-dot/report.json
+            /hia/qualification/worker-six-profile-successor-20261224-dot/report.json
+            /hia/qualification/worker-six-profile-successor-20261224-dot/review.json
+      - name: Bind exact producer to the authorized local development branch
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          producer_tree="$(git rev-parse 'HEAD^{tree}')"
+          git switch --create feature/chain-hia-native "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
+          test -z "$(git status --porcelain)"
+          bash scripts/project-preflight.sh --dev
+      - name: Materialize exact retained Git blobs before offline readers
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head "$EXPECTED_HEAD" --output "$RUNNER_TEMP/hia-v63-historical-git-source.json"
+          python3 -B scripts/ci/hia_current_source_successor_v64.py --hydrate-source-git --expected-head "$EXPECTED_HEAD" --output "$RUNNER_TEMP/hia-v64-source-git.json"
+      - name: Checkout genuine complete public577 source for original cold admission
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 577cb34d07a5c4a74e44796ec018f27ef3d93d3d
+          path: retained-public-v65
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the independent genuine public source coordinates
+        working-directory: ${{ github.workspace }}/retained-public-v65
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 577cb34d07a5c4a74e44796ec018f27ef3d93d3d
+          test "$(git rev-parse 'HEAD^{tree}')" = 03a9a49a89426fc1c19d723d7f2961c003a3d8cf
+          test -z "$(git status --porcelain)"
+      - name: Checkout genuine pinned Hepta compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples/hia_bootstrap
+            docs
+      - name: Admit explicit current and historical source coverage
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_consumers_source_successor_v64.py --expected-head "$EXPECTED_HEAD" \
+            --phase before --output "$EVIDENCE/source-scope-before.json"
+      - name: Prepare complete current source inputs and the original exact compiler fixed point
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_native31_current_inputs_v1.py prepare \
+            --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
+            --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
+            --inputs "$INPUT_RUNTIME"
+      - name: Verify canonical Python entry and argument preservation
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/test_hia_exact_ci_python.py -v > "$EVIDENCE/canonical-python-controls.stdout.raw" 2> "$EVIDENCE/canonical-python-controls.stderr.raw"
+      - name: Execute the exact complete library group with every selected object
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_native31_current_run_v1.py \
+            --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
+            --output "$EVIDENCE/current" --group "$CONTEXT_GROUP"
+      - name: Recheck explicit current and historical source coverage
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_consumers_source_successor_v64.py --expected-head "$EXPECTED_HEAD" \
+            --phase after --output "$EVIDENCE/source-scope-after.json"
+      - name: Package every retained success and failure observation
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          if test -f chain/scripts/ci/hia_native31_current_inputs_v1.py; then
+            python3 -B chain/scripts/ci/hia_native31_current_inputs_v1.py archive --output "$EVIDENCE"
+          else
+            python3 -B - <<'PY'
+          import hashlib, os, pathlib, tarfile
+          root = pathlib.Path(os.environ['EVIDENCE'])
+          root.mkdir(parents=True, exist_ok=True)
+          (root / 'checkout-failure.txt').write_text('Exact producer checkout was unavailable; no V48 native qualification was performed.\n')
+          archive = pathlib.Path(str(root) + '.tar.gz')
+          with tarfile.open(archive, 'w:gz') as output:
+              output.add(root, arcname=root.name)
+          digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+          pathlib.Path(str(archive) + '.sha256').write_text(digest + '  ' + archive.name + '\n')
+          PY
+          fi
+      - name: Retain all current generation execution and independent readback evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native31-complete-current-v1-${{ matrix.group }}-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.EVIDENCE }}.tar.gz
+            ${{ env.EVIDENCE }}.tar.gz.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+  complete-current-native31-execution-join:
+    needs: complete-current-native31-execution
+    if: always() && github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      GIT_NO_LAZY_FETCH: "1"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      HIA_ORACLE_V65_RETAINED_ROOT: ${{ github.workspace }}/retained-public-v65
+      EXECUTION_GROUPS_RESULT: ${{ needs.complete-current-native31-execution.result }}
+    steps:
+      - name: Checkout exact current native producer source scope
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /.cargo/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /formal/pon-nakamoto-v1/vectors/
+            /formal/pon-nakamoto-v1/q4_reference_go/q4-reference-development-vector.json
+            /docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
+            /evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+            /hia/qualification/current-cargo-graph-v63/historical-v62-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v63/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v49/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v49/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v50/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v50/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v50/observation.json
+            /hia/qualification/current-cargo-graph-v51/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v51/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v51/observation.json
+            /hia/qualification/current-cargo-graph-v52/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v52/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v52/observation.json
+            /hia/qualification/current-cargo-graph-v53/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v53/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v53/observation.json
+            /hia/qualification/current-cargo-graph-v54/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v54/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v54/observation.json
+            /hia/qualification/current-cargo-graph-v55/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v55/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v55/observation.json
+            /hia/qualification/current-cargo-graph-v56/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v56/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v56/observation.json
+            /hia/qualification/current-cargo-graph-v57-bpro-inert-20261224/observation.json
+            /hia/qualification/current-cargo-graph-v58/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v60/README.md
+            /hia/qualification/current-cargo-graph-v60/historical-v58-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v60/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v61/README.md
+            /hia/qualification/current-cargo-graph-v61/historical-v60-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v61/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v62/historical-v61-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v62/normalized-graphs.json.gz
+            /docs/architecture/CURRENT_IMPLEMENTATION.md
+            /evidence/cell-capacity-release-dc0357-20261109/model/index.json
+            /evidence/cell-capacity-release-dc0357-20261109/model/source-inputs.v2.json
+            /evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json
+            /evidence/model-loop-current-7854-20261224/B-origin-repair-result.json.gz
+            /evidence/model-loop-current-7854-20261224/B-origin-repair-source-before.json.gz
+            /evidence/model-loop-current-7854-20261224/B-source-before.json.gz
+            /evidence/model-loop-current-7854-20261224/C-native-cache-cold-result.json
+            /evidence/model-loop-current-7854-20261224/README.md
+            /evidence/model-loop-current-7854-20261224/observation.json
+            /evidence/model-loop-current-7854-20261224/source-before.json.gz
+            /evidence/model-loop-current-7854-20261224/training-A1.json
+            /evidence/model-loop-current-7854-20261224/training-A2.json
+            /formal/pon-nakamoto-v1/contract_wire.py
+            /formal/pon-nakamoto-v1/llm_adapter_contract.py
+            /hia/qualification/auth-parent-adjacent-encoding-serde157-candidate-dot/report.json
+            /hia/qualification/capacity-observation-development-serialization-scoped-v1-20261224/observation.json
+            /hia/qualification/cell-historical-current-context-v9-dot/observation.json
+            /hia/qualification/cell-integer-training-backward-historical-cross-target-20261224/README.md
+            /hia/qualification/cell-integer-training-backward-historical-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/cell-integer-training-backward-historical-cross-target-20261224/observation.json
+            /hia/qualification/chain-m00-market-reputation-cross-target-20261224/README.md
+            /hia/qualification/chain-m00-market-reputation-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-m00-market-reputation-cross-target-20261224/observation.json
+            /hia/qualification/chain-m00-request-status-experimental-mixed-cross-target-20261224/README.md
+            /hia/qualification/chain-m00-request-status-experimental-mixed-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-m00-request-status-experimental-mixed-cross-target-20261224/observation.json
+            /hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/README.md
+            /hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/observation.json
+            /hia/qualification/chain-m00-request-status-selected-20261224/README.md
+            /hia/qualification/chain-m00-request-status-selected-20261224/artifacts.tar.xz
+            /hia/qualification/chain-m00-request-status-selected-20261224/current-paired-observation.json
+            /hia/qualification/chain-m05-qos-cross-target-20261224/README.md
+            /hia/qualification/chain-m05-qos-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-m05-qos-cross-target-20261224/observation.json
+            /hia/qualification/chain-m09-tensor-stream-batched-v1-484ebf/observation.json
+            /hia/qualification/chain-m09-tensor-stream-bulk-v2-484ebf/observation.json
+            /hia/qualification/chain-socket-fixed-timeout-cross-target-20261224/README.md
+            /hia/qualification/chain-socket-fixed-timeout-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-socket-fixed-timeout-cross-target-20261224/observation.json
+            /hia/qualification/chain-socket-nodelay-cross-target-20261224/README.md
+            /hia/qualification/chain-socket-nodelay-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-socket-nodelay-cross-target-20261224/observation.json
+            /hia/qualification/chain-socket-nonblocking-cross-target-20261224/observation.json
+            /hia/qualification/chain-socket-nonblocking-cross-target-20261224/root-replay-observation.json
+            /hia/qualification/chain-socket-peer-addr-consumer-20261224/observation.json
+            /hia/qualification/chain-socket-peer-addr-cross-target-20261224/README.md
+            /hia/qualification/chain-socket-peer-addr-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-socket-peer-addr-cross-target-20261224/observation.json
+            /hia/qualification/chain-socket-peer-addr-native-20261224/README.md
+            /hia/qualification/chain-socket-peer-addr-native-20261224/artifacts.tar.xz
+            /hia/qualification/chain-socket-peer-addr-native-20261224/observation.json
+            /hia/qualification/chain-socket-peer-addr-selected-fd-lifetime-wave11/observation.json
+            /hia/qualification/chain-sqlite-reserve-growth-cross-target-20261224/README.md
+            /hia/qualification/chain-sqlite-reserve-growth-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/chain-sqlite-reserve-growth-cross-target-20261224/observation.json
+            /hia/qualification/chain-v10-m06-named-model-readback-serde157-20261224/CONTRACT.md
+            /hia/qualification/chain-v10-m06-named-model-readback-serde157-20261224/observation.json
+            /hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/CONTRACT.md
+            /hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-cost.json
+            /hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-reference.json
+            /hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/observation.json
+            /hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/original-copy-scope-roster.json
+            /hia/qualification/chain-v10-model-candidate-owner-serde157-20261224/CONTRACT.md
+            /hia/qualification/chain-v10-model-candidate-owner-serde157-20261224/observation.json
+            /hia/qualification/chain-v10-model-contribution-owner-serde157-20261224/CONTRACT.md
+            /hia/qualification/chain-v10-model-contribution-owner-serde157-20261224/histories.json
+            /hia/qualification/chain-v10-model-contribution-owner-serde157-20261224/observation.json
+            /hia/qualification/chain-v10-model-evidence-admission-owner-serde157-20261224/CONTRACT.md
+            /hia/qualification/chain-v10-model-evidence-admission-owner-serde157-20261224/observation.json
+            /hia/qualification/chain-v10-registered-pilot-preflight-source-20261224/CONTRACT.md
+            /hia/qualification/chain-v10-registered-pilot-preflight-source-20261224/observation.json
+            /hia/qualification/chain-v3-existing-native-full-root-large-performance-20261224/observation.json
+            /hia/qualification/chain-v3-native-root-partition-projection-standalone-20261224/normalized-observation.json
+            /hia/qualification/chain-v3-native-root-partition-projection-standalone-20261224/observation.json
+            /hia/qualification/chain-v3-ordinary-default-failures-20261224/observation.json
+            /hia/qualification/chain-v3-ordinary-default-host-integration-failures-20261224/observation.json
+            /hia/qualification/chain-v3-original-selected-complete-runtime-terminal-20261224/observation.json
+            /hia/qualification/chain-v3-original-selected-three-alternate-volume-actual-20261224/observation.json
+            /hia/qualification/chain-v3-original-selected-three-focused-failure-replay-actual-20261224/observation.json
+            /hia/qualification/chain-v3-witness-physical-volume-diagnostic-20261224/observation.json
+            /hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/CONTRACT.md
+            /hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/observation.json
+            /hia/qualification/chain-v9-auth-adjacent-parent-encoding-narrow-production-candidate-actual-20261224/observation.json
+            /hia/qualification/chain-v9-auth-adjacent-parent-encoding-test-only-probe-actual-20261224/observation.json
+            /hia/qualification/chain-v9-auth-adjacent-parent-encoding-test-only-probe-actual-20261224/probe_append.rs
+            /hia/qualification/checkpoint-tile-assemble-cross-target-20261224/README.md
+            /hia/qualification/checkpoint-tile-assemble-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/checkpoint-tile-assemble-cross-target-20261224/observation.json
+            /hia/qualification/checkpoint-tile-quantize-cross-target-20261224/README.md
+            /hia/qualification/checkpoint-tile-quantize-cross-target-20261224/artifacts.tar.xz
+            /hia/qualification/checkpoint-tile-quantize-cross-target-20261224/observation.json
+            /hia/qualification/current-cargo-graph-v49/observation.json
+            /hia/qualification/current-cargo-graph-v65/normalized-graphs.json.gz
+            /hia/qualification/current-rust-policy-serde157-v9-dot/observation.json
+            /hia/qualification/current-serde-profile-original-node-ordinary-20261224/observation.json
+            /hia/qualification/da-manifest-wave11-combined-3c6d-dot/report.json
+            /hia/qualification/da-pq-wave12-combined-c6cc-dot/report.json
+            /hia/qualification/da-public-crypto-current-serde157-v9-dot/observation.json
+            /hia/qualification/da-tensor-header-serde157-current-20261224/observation.json
+            /hia/qualification/execution-batch-node-pool-serde-lock-routing-20261224/observation.json
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/README.md
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/candidate-logarithm.hepta
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/matched-cost-observation.json
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/matched_cost.c
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/observation.json
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/observe_ln2.py
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/parity-observation.json
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/recurrence-constants.json
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/source-pins.json
+            /hia/qualification/experimental-bench-ln2-exact-recurrence-v1/verify_constants.py
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/README.md
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/candidate-logarithm.hepta
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/composition-receipt.json
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/function-identities.json
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/matched-three-arm-observation.json
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/matched_three_arm.c
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/observation.json
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/observe_combined.py
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/parity-observation.json
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/source-pins.json
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/summarize_three_arm.py
+            /hia/qualification/experimental-bench-ln2-radix256-combined-v1/verify_composition.py
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/README.md
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/candidate-logarithm.hepta
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/integer-controls.json
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/matched-cost-observation.json
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/matched_cost.c
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/observation.json
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/observe_radix256.py
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/parity-observation.json
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/source-pins.json
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/summarize_cost.py
+            /hia/qualification/experimental-bench-radix256-exact-fraction-v1/verify_radix256.py
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/README.md
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/artifacts.tar.xz
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/observation.json
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/source/fixture.rs
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/source/generic.hepta
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/source/hia_program_llvm_mixed_probe.py
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/source/oracle.rs
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/source/replay.rs
+            /hia/qualification/experimental-generic-single-result-mixed-abi-20261224/source/test_mixed_probe.py
+            /hia/qualification/experimental-typed-le64-llvm-v1/README.md
+            /hia/qualification/experimental-typed-le64-llvm-v1/native_fixture.c
+            /hia/qualification/experimental-typed-le64-llvm-v1/native_llvm.py
+            /hia/qualification/experimental-typed-le64-llvm-v1/observation.json
+            /hia/qualification/experimental-typed-le64-llvm-v1/test_native_llvm.py
+            /hia/qualification/experimental-typed-le64-matched-x64-v1/README.md
+            /hia/qualification/experimental-typed-le64-matched-x64-v1/benchmark_matched.py
+            /hia/qualification/experimental-typed-le64-matched-x64-v1/matched_fixture.c
+            /hia/qualification/experimental-typed-le64-matched-x64-v1/matched_rust.rs
+            /hia/qualification/experimental-typed-le64-matched-x64-v1/observation.json
+            /hia/qualification/experimental-typed-le64-matched-x64-v1/paired-ratio-clarification.json
+            /hia/qualification/experimental-typed-le64-reference-v1/README.md
+            /hia/qualification/experimental-typed-le64-reference-v1/observation.json
+            /hia/qualification/experimental-typed-le64-reference-v1/reference.py
+            /hia/qualification/experimental-typed-le64-reference-v1/rust_reference.rs
+            /hia/qualification/experimental-typed-le64-reference-v1/schema.json
+            /hia/qualification/experimental-typed-le64-reference-v1/test_reference.py
+            /hia/qualification/fixed-hash32-text-20261224-dot/report.json
+            /hia/qualification/fixed-hash32-text-20261224-dot/rust-original-extract.rs.txt
+            /hia/qualification/fixed-hash32-text-combined-consumer-20261224-dot/report.json
+            /hia/qualification/fixed-hash32-text-wave10-combined-a148-dot/report.json
+            /hia/qualification/genesis-typed-continuity-transport-serde-lock-routing-20261224/observation.json
+            /hia/qualification/growth-mandatory-capacity-development-status-current-v1-20261224/observation.json
+            /hia/qualification/growth-mandatory-capacity-report-current-v1-20261224/observation.json
+            /hia/qualification/hia-generic-public-buffer-bulk-f33d8da-20261224/observation.json
+            /hia/qualification/hia-generic-public-le64-f33d8da-20261224/future-typed-le64-capability-blocker.json
+            /hia/qualification/hia-generic-public-le64-f33d8da-20261224/observation.json
+            /hia/qualification/hia-reviewed-mixed-export-cross-target-hold-20261224/observation.json
+            /hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/report.json
+            /hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/source-continuity.json
+            /hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/report.json
+            /hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/source-continuity.json
+            /hia/qualification/lifetime-ci-wave10-final-a148-dot/observation.json
+            /hia/qualification/m00-m05-current-serde157-v9-dot/observation.json
+            /hia/qualification/m00-market-reputation-selected-3c6d-20261224-dot/observation.json
+            /hia/qualification/m00-task-metadata-compatibility-report-current-v1-20261224/observation.json
+            /hia/qualification/m03-checkpoint-cli-explicit-development-selector-v10-20261224/observation.json
+            /hia/qualification/m03-checkpoint-store-current-serde157-v10-20261224/observation.json
+            /hia/qualification/m04-current-serde157-v9-dot/observation.json
+            /hia/qualification/m04-current-serde157-v9-dot/runtime-observation.json
+            /hia/qualification/m04-peer-lease-recovery-projection-encoder-current-selfcontained-v2-20261224/observation.json
+            /hia/qualification/m05-lane-configuration-projection-current-20261224-dot/observation.json
+            /hia/qualification/m05-lane-qos-current-identity-census-20261224/observation.json
+            /hia/qualification/m05-local-policy-current-serde157-v9-dot/observation.json
+            /hia/qualification/m05-m00-combined-c6cc-v7-dot/report.json
+            /hia/qualification/m05-m00-combined-preflight-20261224-dot/observation.json
+            /hia/qualification/m06-m09-current-oracle-provisioning-v9-dot/observation.json
+            /hia/qualification/m06-model-current-serde157-v9-dot/observation.json
+            /hia/qualification/m12-development-payment-report-consumer-v1-20261224/observation.json
+            /hia/qualification/m12-native-budget-payment-report-current-v1-20261224/observation.json
+            /hia/qualification/m12-node-development-payment-report-facade-current-v1-20261224/observation.json
+            /hia/qualification/m12-node-development-payment-report-facade-current-v14-20261224/observation.json
+            /hia/qualification/m15-public-binding-current-serde157-dot/observation.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/README.md
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/benchmark_profile_adjacent_equal.rs
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/complete-parity.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/domain-proof.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/matched-build.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/matched-stage-cost.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/observation.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/observe_adjacent_cost.py
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/retained-profile-current-results.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/source-transforms.json
+            /hia/qualification/m17-bprof-adjacent-equal-isolated-hold-dot/test_bprof_adjacent_complete.py
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/README.md
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/benchmark_profile_combined_blog.rs
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/complete-parity.json
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/matched-build.json
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/matched-stage-cost.json
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/observation.json
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/observe_combined_cost.py
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/retained-profile-current-results.json
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/source-transforms.json
+            /hia/qualification/m17-bprof-combined-blog-isolated-dot/test_bprof_combined_blog_complete.py
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/README.md
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/actual-release-results.json
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/full-report-matched-original-r3-combined-blog.json
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/full_report_matched_combined_blog.py
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/observation.json
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/selected-ordinary-cargo-results.json
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/selected-source-handoff.json
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/standalone-four-source-handoff.json
+            /hia/qualification/m17-bprof-combined-blog-standalone-current88-dot/standalone-static-receipt.json
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/README.md
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/benchmark_profile_ln3_replay.rs
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/derive_candidate.py
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/ln3-footprint-observation.json
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/ln3_footprint_witness.py
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/observation.json
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/profile-ln3-benchmark-build.json
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/profile-ln3-matched-cost.json
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/profile-ln3-replay-parity.json
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/profile-ln3-replay-refusals.json
+            /hia/qualification/m17-bprof-ln3-replay-candidate-dot/test_ln3_profile_replay.py
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/README.md
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/actual-release-R3-equal-path.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/actual-release-results.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/full-report-matched-original-r3-ln3.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/full_report_matched_ln3.py
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/observation.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/ordinary-cargo-results.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/ordinary-epoch-results.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/retained-profile-current-results-target-role-r2.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/retained-profile-current-results-target-role-r3.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/retained-profile-current-results.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/source-handoff-with-git.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/standalone-four-source-handoff.json
+            /hia/qualification/m17-bprof-ln3-standalone-current80-dot/standalone-static-receipt.json
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/README.md
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/digit-domain-proof.json
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/matched-btxt-cost.c
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/matched-cost-observation.json
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/matched-cost-rows.csv
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/observation.json
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/original-fixture-input-rows.json
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/original-fixture-output.txt
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/parity-observation.json
+            /hia/qualification/m17-btxt-digit-threshold-isolated-hold-dot/pure-original-reference.rs
+            /hia/qualification/m17-btxt-radix100-pair-isolated-hold-dot/README.md
+            /hia/qualification/m17-btxt-radix100-pair-isolated-hold-dot/matched-cost-observation.json
+            /hia/qualification/m17-btxt-radix100-pair-isolated-hold-dot/matched-cost-rows.csv
+            /hia/qualification/m17-btxt-radix100-pair-isolated-hold-dot/observation.json
+            /hia/qualification/m17-btxt-radix100-pair-isolated-hold-dot/parity-observation.json
+            /hia/qualification/m17-btxt-radix100-pair-isolated-hold-dot/radix100-domain-proof.json
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/README.md
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/actual-parity.json
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/harness-build.json
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/matched-stage-cost.json
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/observation.json
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/observe_renderer_cost.py
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/restore_fixture.py
+            /hia/qualification/m17-complete-renderer-one-frame-cost-dot/source-extraction.json
+            /hia/qualification/m17-fixed4-fast-scalar-v11-dot/observation.json
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/README.md
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/benchmark_profile_stage.rs
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/matched-cost-observation.json
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/matched-cost-strata.json
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/observation.json
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/observe_profile_stage.py
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/observe_profile_stage_cost.py
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/profile_stage.rs
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/restore_fragments.py
+            /hia/qualification/m17-r3-derived-profile-stage-matched-dot/source-receipt.json
+            /hia/qualification/m17-r3-stateless-fixedpoint-component-cost-dot/observation.json
+            /hia/qualification/m17-report-balanced-dispatch-r5-diagnostic-hold-dot/observation.json
+            /hia/qualification/m17-report-balanced-dispatch-r5-diagnostic-hold-dot/source-candidate.patch
+            /hia/qualification/m17-report-bridge-copy-elision-r2-dot/observation.json
+            /hia/qualification/m17-report-copy-loop-r3-direct-matched-dot/observation.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/README.md
+            /hia/qualification/m17-report-structural-lf-isolated-dot/complete-parity.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/matched-build.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/matched-stage-cost.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/observation.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/observe_structural_cost.py
+            /hia/qualification/m17-report-structural-lf-isolated-dot/retained-original-fixedpoint.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/same-frame-parity.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/source-proof.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/source-transforms.json
+            /hia/qualification/m17-report-structural-lf-isolated-dot/test_structural_lf_complete.py
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/README.md
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/actual-release-results.json
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/current97-source-intersection.json
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/full-report-matched-original-r3-structural-lf.json
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/full_report_matched_structural_lf.py
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/observation.json
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/selected-ordinary-cargo-results.json
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/selected-source-handoff.json
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/standalone-four-source-handoff.json
+            /hia/qualification/m17-report-structural-lf-standalone-current97-dot/standalone-static-receipt.json
+            /hia/qualification/market-reputation-archived-object-physical-arm64-push-dot/source-admission.json
+            /hia/qualification/migration-node-witness-paths-20261224-dot/report.json
+            /hia/qualification/model-heldout-action-score-20261224/README.md
+            /hia/qualification/model-heldout-action-score-20261224/action-scores.json
+            /hia/qualification/model-heldout-action-score-20261224/actual-execution.json
+            /hia/qualification/model-heldout-action-score-20261224/preregistered-protocol.json
+            /hia/qualification/model-heldout-curriculum-20261224/README.md
+            /hia/qualification/model-heldout-curriculum-20261224/actual-execution.json
+            /hia/qualification/model-heldout-curriculum-20261224/actual-initial-identity.json
+            /hia/qualification/model-heldout-curriculum-20261224/balanced.json
+            /hia/qualification/model-heldout-curriculum-20261224/confounded.json
+            /hia/qualification/model-heldout-curriculum-20261224/heldout-answers.json
+            /hia/qualification/model-heldout-curriculum-20261224/heldout-prompts.json
+            /hia/qualification/model-heldout-curriculum-20261224/preregistered-protocol.json
+            /hia/qualification/model-heldout-curriculum-20261224/scores.json
+            /hia/qualification/model-public-boolq-20261224/README.md
+            /hia/qualification/model-public-boolq-20261224/action-scores.json
+            /hia/qualification/model-public-boolq-20261224/actual-execution.json
+            /hia/qualification/model-public-boolq-20261224/parquet-api-crosscheck.json
+            /hia/qualification/model-public-boolq-20261224/parser-projection-identities.json
+            /hia/qualification/model-public-boolq-20261224/preregistered-protocol.json
+            /hia/qualification/model-public-boolq-20261224/selection.json
+            /hia/qualification/model-public-boolq-20261224/source-identity.json
+            /hia/qualification/model-runtime-guard-posix-path-20261224/observation.json
+            /hia/qualification/model-runtime-security-525-cpu-x64-20261224/README.md
+            /hia/qualification/model-runtime-security-525-cpu-x64-20261224/actual-experiment.json
+            /hia/qualification/model-runtime-security-525-cpu-x64-20261224/osv-resolved-report.json
+            /hia/qualification/model-runtime-security-525-cpu-x64-20261224/wheel-identities.json
+            /hia/qualification/model-runtime-security-525-torch213-cpu-x64-20261224/README.md
+            /hia/qualification/model-runtime-security-525-torch213-cpu-x64-20261224/actual-experiment.json
+            /hia/qualification/model-runtime-security-525-torch213-cpu-x64-20261224/osv-resolved-report.json
+            /hia/qualification/model-runtime-security-525-torch213-cpu-x64-20261224/wheel-identities.json
+            /hia/qualification/model-wave10-root-focused-20261224-dot/report.json
+            /hia/qualification/node-init-successor-rebind-v14-20261224-dot/original-ci-contract-observation.json
+            /hia/qualification/node-init-successor-rebind-v15-20261224-dot/original-ci-contract-observation.json
+            /hia/qualification/node-init-successor-rebind-v16-20261224-dot/original-ci-contract-observation.json
+            /hia/qualification/node-init-successor-rebind-v17-20261224-dot/original-ci-contract-observation.json
+            /hia/qualification/node-init-successor-rebind-v18-20261224-dot/original-ci-contract-observation.json
+            /hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-high-level-blocker-matrix.json
+            /hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-m09-ordinary-leaf-census.json
+            /hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-ordinary-nonbenchmark-pure-leaf-census.json
+            /hia/qualification/node-init-successor-rebind-v19-20261224-dot/independent-source-freeze-observation.json
+            /hia/qualification/node-init-successor-rebind-v19-20261224-dot/original-ci-contract-observation.json
+            /hia/qualification/node-owner-spawn-fence-wave11-dot/first-fence-controlled-intervention.json
+            /hia/qualification/node-owner-spawn-fence-wave11-dot/prior-causal-diagnosis.json
+            /hia/qualification/node-resource-snapshot-live-pair-current-v9-dot/historical-projection-observation.json
+            /hia/qualification/node-resource-snapshot-live-pair-current-v9-dot/observation.json
+            /hia/qualification/node-v9-current-complementary-selected-full-terminal-dot/report.json
+            /hia/qualification/oracle-current-serde157-v9-dot/observation.json
+            /hia/qualification/oracle-observed-graph-v1/retained-twenty-graphs.json.xz
+            /hia/qualification/pon-budget-pair-routing-20261224-dot/historical-input-audit.json
+            /hia/qualification/pon-budget-pair-routing-20261224-dot/report.json
+            /hia/qualification/pq-v6-full-semantic-postpublication-20261224-dot/observation.json
+            /hia/qualification/public-client-write-native-20261224-dot/README.md
+            /hia/qualification/public-client-write-native-20261224-dot/observation.json
+            /hia/qualification/public-client-write-node-route-20261224-dot/README.md
+            /hia/qualification/public-client-write-node-route-20261224-dot/observation.json
+            /hia/qualification/public-multi-result-abi-hold-private-tuple-contrast-20261224/README.md
+            /hia/qualification/public-multi-result-abi-hold-private-tuple-contrast-20261224/observation.json
+            /hia/qualification/research-schedule-wave10-combined-a148-dot/prior-231b-composition-report.json
+            /hia/qualification/research-schedule-wave10-combined-a148-dot/report.json
+            /hia/qualification/research-schedule-wave11-combined-3c6d-dot/report.json
+            /hia/qualification/research-schedule-wave12-combined-c6cc-dot/report.json
+            /hia/qualification/research-work-schedule-precheck-consumer-0d688-20261224-dot/observation.json
+            /hia/qualification/schedule-auth-current-serde157-v9-dot/observation.json
+            /hia/qualification/socket-nonblocking-combined-231b-20261224-dot/report.json
+            /hia/qualification/socket-nonblocking-native-20261224-dot/README.md
+            /hia/qualification/socket-nonblocking-native-20261224-dot/observation.json
+            /hia/qualification/socket-platform-wave11-combined-3c6d-dot/report.json
+            /hia/qualification/socket-platform-wave12-combined-c6cc-dot/report.json
+            /hia/qualification/sqlite-reserve-growth-v9-serde157-current-dot/original-tests.json
+            /hia/qualification/sqlite-reserve-growth-v9-serde157-current-dot/report.json
+            /hia/qualification/sqlite-reserve-growth-wave11-37a-dot/report.json
+            /hia/qualification/sqlite-reserve-growth-wave11-combined-3c6d-dot/report.json
+            /hia/qualification/sqlite-reserve-growth-wave12-combined-c6cc-dot/report.json
+            /hia/qualification/tcp-frame-combined-consumer-20261224-dot/report.json
+            /hia/qualification/tcp-frame-public-write-combined-231b-20261224-dot/report.json
+            /hia/qualification/tcp-frame-standalone-20261224-dot/report.json
+            /hia/qualification/tcp-socket-wave10-combined-a148-dot/report.json
+            /hia/qualification/typed-value-encode-bench-buffers-v1-20261224/native-build-observation.json
+            /hia/qualification/typed-value-encode-bench-buffers-v1-20261224/native-build-replay.json
+            /hia/qualification/typed-value-encode-bench-buffers-v1-20261224/observation.json
+            /hia/qualification/typed-value-encode-bench-buffers-v1-20261224/typed-corpus-observation.json
+            /hia/qualification/w1-qrom-current-independent-digest-v9-dot/observation.json
+            /hia/qualification/w1-v4-current-lock-store-dot/observation.json
+            /hia/qualification/work-schedule-anchor-append-wave11-dot/report.json
+            /hia/qualification/work-schedule-history-precheck-20261224-dot/report.json
+            /hia/qualification/work-schedule-target-route-20261224-dot/report.json
+            /hia/qualification/work-schedule-window-append-20261224-dot/report.json
+            /hia/qualification/worker-audit-shell-current-combined-0d688-20261224-dot/report.json
+            /hia/qualification/worker-journal-append-line-break-20261224-dot/observation.json
+            /hia/qualification/worker-journal-blank-record-joint-20261224-dot/observation.json
+            /hia/qualification/worker-journal-byte-extent-37a69-20261224-dot/observation.json
+            /hia/qualification/worker-journal-preflight-231b-20261224-dot/report.json
+            /hia/qualification/worker-journal-read-framing-20261224-dot/observation.json
+            /hia/qualification/worker-journal-stream-current-serde157-v9-dot/observation.json
+            /hia/qualification/worker-journal-value-serde157-current-v2/observation.json
+            /hia/qualification/worker-journal-wave10-combined-a148-dot/report.json
+            /hia/qualification/worker-journal-wave11-combined-3c6d-dot/report.json
+            /hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json
+            /hia/qualification/worker-journal-wave14-combined-b4d12-dot/report.json
+            /hia/qualification/worker-owner-value-current-pure-role-v10-dot/observation.json
+            /hia/qualification/worker-shell-program-20261224-dot/report.json
+            /hia/qualification/worker-six-profile-successor-20261224-dot/report.json
+            /hia/qualification/worker-six-profile-successor-20261224-dot/review.json
+      - name: Bind exact producer to the authorized local development branch
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          producer_tree="$(git rev-parse 'HEAD^{tree}')"
+          git switch --create feature/chain-hia-native "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
+          test -z "$(git status --porcelain)"
+          bash scripts/project-preflight.sh --dev
+      - name: Materialize exact retained Git blobs before offline readers
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head "$EXPECTED_HEAD" --output "$RUNNER_TEMP/hia-v63-historical-git-source.json"
+          python3 -B scripts/ci/hia_current_source_successor_v64.py --hydrate-source-git --expected-head "$EXPECTED_HEAD" --output "$RUNNER_TEMP/hia-v64-source-git.json"
+      - name: Checkout genuine complete public577 source for original cold admission
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 577cb34d07a5c4a74e44796ec018f27ef3d93d3d
+          path: retained-public-v65
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the independent genuine public source coordinates
+        working-directory: ${{ github.workspace }}/retained-public-v65
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 577cb34d07a5c4a74e44796ec018f27ef3d93d3d
+          test "$(git rev-parse 'HEAD^{tree}')" = 03a9a49a89426fc1c19d723d7f2961c003a3d8cf
+          test -z "$(git status --porcelain)"
+      - name: Allocate independent original cold-admission evidence
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          cold="$RUNNER_TEMP/gc48-joined-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-source-admission"
+          mkdir -m 700 "$cold"
+          printf 'HIA_ORACLE_V65_EVIDENCE_ROOT=%s\n' "$cold" >> "$GITHUB_ENV"
+      - name: Download all five execution groups from this workflow attempt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: native31-complete-current-v1-*-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: current-groups
+          merge-multiple: true
+      - name: Require raw names exact source union and retained archive ELF readbacks
+        run: |
+          set -euo pipefail
+          test "$EXECUTION_GROUPS_RESULT" = success
+          python3 -B scripts/ci/hia_native31_current_join_v1.py \
+            --part-a "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-a.tar.gz" \
+            --part-b "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-b.tar.gz" \
+            --part-c "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-c.tar.gz" \
+            --part-d "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-d.tar.gz" \
+            --part-e "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-e.tar.gz" \
+            --expected-head "$EXPECTED_HEAD" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --output "$RUNNER_TEMP/gc48-joined-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Preserve the join failure when an execution group is incomplete
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/gc48-joined-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$output"
+          printf '%s\n' "exact_head=$EXPECTED_HEAD" "groups_result=$EXECUTION_GROUPS_RESULT" > "$output/workflow-groups-status.txt"
+      - name: Retain final current coverage readback and any join refusal
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native31-complete-current-v1-joined-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/gc48-joined-${{ github.run_id }}-${{ github.run_attempt }}
+            ${{ runner.temp }}/gc48-joined-${{ github.run_id }}-${{ github.run_attempt }}-source-admission
+          if-no-files-found: error
+          retention-days: 14
