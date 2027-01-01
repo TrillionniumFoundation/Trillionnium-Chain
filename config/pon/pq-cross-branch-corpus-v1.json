@@ -4973,6 +4973,39 @@
     "unchanged_pinned_blob_count": 3877,
     "whole_chain_native_qualification": false
   },
+  "current_source_transition_20261230_v41": {
+    "added_pinned_blobs": {},
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "current": {
+          "bytes": 2012461,
+          "git_blob": "6653b4d21ac05311b31fa8de11c6e6df490d358d",
+          "sha256": "c2c7b4d0e4370e34887d2b5349f2b952039a33fdb7e7d19022c8d63b82c2f55e"
+        },
+        "previous": {
+          "bytes": 2009555,
+          "git_blob": "33fc8f2ab1d045c26c0f74ca00f254e6ef80dd19",
+          "sha256": "e73def7dd8b82ef0aa845f84815b14c417553e714f4e22e9d4e72123c1d9a505"
+        }
+      }
+    },
+    "exact_required_path_relocation": null,
+    "previous_corpus": {
+      "bytes": 1011618,
+      "git_blob": "64da6fe58df2afeb6f44f55ad532af3e6266471a",
+      "sha256": "1f000f0c1aac8a814ffc054a2033cdcbb90d4b57b28adb9029e0eb3de6ade6a3"
+    },
+    "previous_required_path_count": 3782,
+    "previous_source_commit": "ce5854f14ad75127c238c3b05afb034550e508e6",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [],
+    "required_path_count": 3782,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "unchanged_pinned_blob_count": 3877,
+    "whole_chain_native_qualification": false
+  },
   "current_source_transition_20261231_v33": {
     "added_pinned_blobs": {},
     "cryptographic_acceptance": false,
@@ -5522,7 +5555,7 @@
     "docs/development/CURRENT_SNAPSHOT_V1.json": "9091a3a5f5d8148f99437ce804b227bd5e25e446",
     "docs/development/INCENTIVE_LIABILITY_BOUNDARIES_20261112.md": "f35458d00efc7e373a395a0daadcd43fbee5394d",
     "docs/development/SOURCE_INCENTIVE_RESEARCH_CONTRACT_20261112.md": "402c845c07991a5111fc714c4491da9211279e50",
-    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "33fc8f2ab1d045c26c0f74ca00f254e6ef80dd19",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "6653b4d21ac05311b31fa8de11c6e6df490d358d",
     "docs/development/TRNM_PUBLIC_CALLER_GRANTS_R20_20261114.md": "eed255c9a0160788699087c4ddb92c67dd1d55f4",
     "docs/development/specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261217.md": "897ca3bb800c1effe09720111e1d82f3e65a3515",
     "docs/development/specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261218_ZH.md": "6a611ae7e820bc839021570ea08ea38f41b1a5f8",

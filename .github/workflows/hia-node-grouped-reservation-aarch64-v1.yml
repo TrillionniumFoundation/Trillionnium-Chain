@@ -1,0 +1,91 @@
+name: Ordinary grouped reservation on native Linux AArch64
+on:
+  push:
+    branches: ["feature/chain-hia-native-arm9-public577-849732-*"]
+    paths:
+      - .github/workflows/hia-node-grouped-reservation-aarch64-v1.yml
+      - hia/platform/node_grouped_shard_reservation_aarch64_v1/**
+      - hia/platform/node_grouped_shard_reservation_v1/**
+      - trillionnium/crates/trnm-sqlite-io-boundary/build_grouped_shard_reservation*.rs
+      - trillionnium/crates/trnm-sqlite-io-boundary/src/grouped_shard_reservation.rs
+      - trillionnium/crates/trnm-sqlite-io-boundary/native/grouped_shard_reservation_aarch64.*
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact reviewed commit containing the current source manifests
+        required: true
+        type: string
+      expected_tree:
+        description: Exact tree of that reviewed commit
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: node-grouped-reservation-aarch64-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  ordinary-grouped-reservation:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      GIT_NO_LAZY_FETCH: "1"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      GIT_TERMINAL_PROMPT: "0"
+      EXPECTED_HEAD: ${{ inputs.expected_head || github.sha }}
+      EXPECTED_TREE: ${{ inputs.expected_tree }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Check the actual runner and reviewed commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Linux aarch64"
+          test "$RUNNER_OS/$RUNNER_ARCH" = "Linux/ARM64"
+          test "$EXPECTED_HEAD" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          actual_tree="$(git rev-parse 'HEAD^{tree}')"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            test "$actual_tree" = "$EXPECTED_TREE"
+          else
+            test "$GITHUB_EVENT_NAME" = "push"
+          fi
+          printf 'ACTUAL_QUALIFIED_TREE=%s\n' "$actual_tree" >> "$GITHUB_ENV"
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          bash scripts/project-preflight.sh --dev
+      - name: Prepare the fixed native Rust toolchain and locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0-aarch64-unknown-linux-gnu --profile minimal --component rustfmt --component clippy
+          rustup run 1.95.0-aarch64-unknown-linux-gnu cargo fetch --locked --manifest-path trillionnium/Cargo.toml --target aarch64-unknown-linux-gnu
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+      - name: Execute the original methods and native borrowed-buffer cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          rust_bin="$(rustup which --toolchain 1.95.0-aarch64-unknown-linux-gnu rustc)"
+          rust_root="$(dirname "$(dirname "$rust_bin")")"
+          python3 -B hia/platform/node_grouped_shard_reservation_aarch64_v1/qualify_native.py \
+            --expected-head "$EXPECTED_HEAD" --expected-tree "$ACTUAL_QUALIFIED_TREE" \
+            --rust-toolchain "$rust_root" --cargo-home "$HOME/.cargo" \
+            --output "$RUNNER_TEMP/trnm-node-grouped-aarch64-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Retain complete streams and source observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: node-grouped-reservation-aarch64-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/trnm-node-grouped-aarch64-${{ github.run_id }}-${{ github.run_attempt }}/
+            !${{ runner.temp }}/trnm-node-grouped-aarch64-${{ github.run_id }}-${{ github.run_attempt }}/target/
+            !${{ runner.temp }}/trnm-node-grouped-aarch64-${{ github.run_id }}-${{ github.run_attempt }}/tmp/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6

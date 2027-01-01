@@ -69,8 +69,11 @@ pub fn reserve(request: ReservationInput) -> Result<Usage, ReservationError> {
     let mut output = [SENTINEL; OUTPUT_BYTES + GUARD * 2 + TAIL];
     let mut scratch = [SCRATCH; GUARD * 2 + TAIL];
     // SAFETY: the three spans are disjoint live arrays with checked extents.
-    // The fixed selfhost object has one exact symbol, no imports or retained
-    // pointers. Its complete source and archive are verified by the build.
+    // Both fixed profiles expose this exact synchronous symbol and retain no
+    // pointers. The x86 selfhost object has no runtime imports; the AArch64
+    // direct object permits only the verified C runtime abort trap. The build
+    // checks complete source, archive, target and ABI identities. The entire
+    // packed 64-bit status is matched below; high ABI bits are not discarded.
     let status = unsafe {
         trnm_node_grouped_shard_reservation_hia_v1(
             input.as_ptr().add(GUARD),

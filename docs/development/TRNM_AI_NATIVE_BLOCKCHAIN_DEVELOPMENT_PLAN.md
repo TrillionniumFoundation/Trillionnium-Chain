@@ -22704,3 +22704,50 @@ preflights, complete-tree comparison and the existing publication channel
 remain required for its push. The complete Worker, ordinary Node, Oracle,
 cross-target and whole-chain acceptance obligations continue under their
 original owners.
+
+
+## Ordinary grouped-shard reservation AArch64 source profile
+
+The preceding ordinary Node source increment is committed and published as
+`ce5854f14ad75127c238c3b05afb034550e508e6`. Its complete original x64 run passed
+the seven original Rust methods and eleven selected HIA methods, strict Clippy,
+formatting and the three original profile-selection refusals. All six original
+source-integrity and Markdown entries also passed at that exact head. These
+receipts remain evidence for that head; they do not qualify a later commit.
+
+The reservation increment now installs an explicit AArch64 source profile,
+architecture dispatch, the original ABI client and a dedicated native ARM
+workflow. Its exact source-owner domain contains thirteen paths: three existing
+static files, eight new static files and two source-bound manifests. There are
+nine new Git paths. The previously absent tracked `hia/toolchain-targets.lock.json`
+was materialized from its genuine current Git object before installation; it is
+not a new Git path.
+
+Both unchanged publisher entry points ran against the actual public source. The
+x64 publisher generated its complete twenty-four-source manifest, and the
+AArch64 publisher generated its complete twenty-nine-source manifest. Their
+full source maps use the actual public `hia/components.json`; private manifests
+were not transplanted. Both resulting archive identities match the reviewed
+machine artifacts. The existing x64 hex retains its complete bytes and physical
+owner. All other public source owners and the complete non-object Git metadata
+remain unchanged across the thirteen-path installation, as do the original
+compiler-source and tool intervals.
+
+The actual installation receipt is
+`trnm849732-public-arm13-original-two-publications-r1/result.json`, 40326 bytes,
+SHA256 `f720adae64af753655d292bfc295d84fb3e253e361d9f9cc198c06ae4081a867`.
+It records source publication and installation, not native ARM qualification.
+The AArch64 publisher reports `EMITTED_AARCH64_NOT_EXECUTED`. The dedicated
+workflow retains the original native ARM baseline-seven, selected-seven and
+four differential methods and their complete qualification gates. Actual
+hardware execution and its complete receipts remain required.
+
+The ordinary successor must be committed normally, then pass the unchanged
+complete x64 original-method runner and all six original source-integrity and
+Markdown entries at its actual final HEAD before a normal non-force push. No
+method, denominator, profile selector or original deadline is reduced. The
+workspace still has thirty packages. The corpus retains all 3878 pinned paths,
+all 3782 required paths and all historical records; this plan append changes
+only the plan's current source pin through the existing reviewed-source
+transition format. Whole-node, cryptographic acceptance, production activation
+and whole-chain native qualification remain unclaimed.

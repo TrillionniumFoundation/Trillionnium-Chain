@@ -1,4 +1,6 @@
 //! Explicit source-bound native x86-64 HIA grouped-shard-reservation profile.
+#[path = "build_grouped_shard_reservation_aarch64.rs"]
+mod aarch64;
 use sha2::{Digest, Sha256};
 use std::{
     env, fs,
@@ -31,6 +33,7 @@ const SOURCES: &[&str] = &[
     "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml",
     "trillionnium/crates/trnm-sqlite-io-boundary/build.rs",
     "trillionnium/crates/trnm-sqlite-io-boundary/build_grouped_shard_reservation.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_grouped_shard_reservation_aarch64.rs",
     "trillionnium/crates/trnm-sqlite-io-boundary/src/grouped_shard_reservation.rs",
     "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
 ];
@@ -76,6 +79,10 @@ pub(crate) fn configure() {
             matches!(profile, Err(env::VarError::NotPresent)),
             "grouped-shard-reservation profile requested without explicit feature"
         );
+        return;
+    }
+    if profile.as_deref() == Ok("aarch64-direct") {
+        aarch64::configure();
         return;
     }
     assert_eq!(
