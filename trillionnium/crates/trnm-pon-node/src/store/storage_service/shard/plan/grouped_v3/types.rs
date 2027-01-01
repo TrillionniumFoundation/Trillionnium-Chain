@@ -385,13 +385,25 @@ fn validate_group(
                 && child.claim.subject == expected_subject,
             "NATIVE_CELL_GROUP_CHILD_SUBJECT_OR_PAYEE",
         )?;
-        money = money
-            .checked_add(child.claim.monetary_reservation)
-            .ok_or("NATIVE_CELL_GROUP_MONETARY_OVERFLOW")?;
-        for (total, value) in resources.iter_mut().zip(vector) {
-            *total = total
-                .checked_add(value)
-                .ok_or("NATIVE_CELL_GROUP_RESOURCE_OVERFLOW")?;
+        #[cfg(not(feature = "hia-node-grouped-shard-resource-totals-native"))]
+        {
+            money = money
+                .checked_add(child.claim.monetary_reservation)
+                .ok_or("NATIVE_CELL_GROUP_MONETARY_OVERFLOW")?;
+            for (total, value) in resources.iter_mut().zip(vector) {
+                *total = total
+                    .checked_add(value)
+                    .ok_or("NATIVE_CELL_GROUP_RESOURCE_OVERFLOW")?;
+            }
+        }
+        #[cfg(feature = "hia-node-grouped-shard-resource-totals-native")]
+        {
+            (money, resources) = super::resource_totals_hia::next_totals(
+                money,
+                resources,
+                child.claim.monetary_reservation,
+                vector,
+            )?;
         }
     }
     let aggregate = match kind {

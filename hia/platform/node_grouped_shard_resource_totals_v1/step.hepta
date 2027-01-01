@@ -1,0 +1,124 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_node_grouped_shard_resource_totals_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  input_size:usize = buffer.len(input)
+  output_size:usize = buffer.len(output)
+  input_required:usize = const() {"value":80}
+  output_required:usize = const() {"value":40}
+  input_ok:bool = compare.eq(input_size,input_required)
+  output_ok:bool = compare.ge(output_size,output_required)
+  shape_ok:bool = bool.and(input_ok,output_ok)
+  branch shape_ok add_0(input,output) malformed()
+block add_0(a0i:readbuf,a0o:mutbuf)
+  a0old_at:usize = const() {"value":0}
+  a0amount_at:usize = const() {"value":40}
+  a0width:usize = const() {"value":8}
+  a0old:u64 = call(a0i,a0old_at,a0width) {"function":"rt_le"}
+  a0amount:u64 = call(a0i,a0amount_at,a0width) {"function":"rt_le"}
+  a0next:u64 = int.add.wrap(a0old,a0amount)
+  a0fits:bool = compare.ge(a0next,a0old)
+  branch a0fits add_1(a0i,a0o,a0next) money_refused()
+block add_1(a1i:readbuf,a1o:mutbuf,a1sum0:u64)
+  a1old_at:usize = const() {"value":8}
+  a1amount_at:usize = const() {"value":48}
+  a1width:usize = const() {"value":8}
+  a1old:u64 = call(a1i,a1old_at,a1width) {"function":"rt_le"}
+  a1amount:u64 = call(a1i,a1amount_at,a1width) {"function":"rt_le"}
+  a1next:u64 = int.add.wrap(a1old,a1amount)
+  a1fits:bool = compare.ge(a1next,a1old)
+  branch a1fits add_2(a1i,a1o,a1sum0,a1next) resource_refused()
+block add_2(a2i:readbuf,a2o:mutbuf,a2sum0:u64,a2sum1:u64)
+  a2old_at:usize = const() {"value":16}
+  a2amount_at:usize = const() {"value":56}
+  a2width:usize = const() {"value":8}
+  a2old:u64 = call(a2i,a2old_at,a2width) {"function":"rt_le"}
+  a2amount:u64 = call(a2i,a2amount_at,a2width) {"function":"rt_le"}
+  a2next:u64 = int.add.wrap(a2old,a2amount)
+  a2fits:bool = compare.ge(a2next,a2old)
+  branch a2fits add_3(a2i,a2o,a2sum0,a2sum1,a2next) resource_refused()
+block add_3(a3i:readbuf,a3o:mutbuf,a3sum0:u64,a3sum1:u64,a3sum2:u64)
+  a3old_at:usize = const() {"value":24}
+  a3amount_at:usize = const() {"value":64}
+  a3width:usize = const() {"value":8}
+  a3old:u64 = call(a3i,a3old_at,a3width) {"function":"rt_le"}
+  a3amount:u64 = call(a3i,a3amount_at,a3width) {"function":"rt_le"}
+  a3next:u64 = int.add.wrap(a3old,a3amount)
+  a3fits:bool = compare.ge(a3next,a3old)
+  branch a3fits add_4(a3i,a3o,a3sum0,a3sum1,a3sum2,a3next) resource_refused()
+block add_4(a4i:readbuf,a4o:mutbuf,a4sum0:u64,a4sum1:u64,a4sum2:u64,a4sum3:u64)
+  a4old_at:usize = const() {"value":32}
+  a4amount_at:usize = const() {"value":72}
+  a4width:usize = const() {"value":8}
+  a4old:u64 = call(a4i,a4old_at,a4width) {"function":"rt_le"}
+  a4amount:u64 = call(a4i,a4amount_at,a4width) {"function":"rt_le"}
+  a4next:u64 = int.add.wrap(a4old,a4amount)
+  a4fits:bool = compare.ge(a4next,a4old)
+  branch a4fits publish(a4o,a4sum0,a4sum1,a4sum2,a4sum3,a4next) resource_refused()
+block publish(po:mutbuf,pm:u64,pr0:u64,pr1:u64,pr2:u64,pr3:u64)
+  p_at0:usize = const() {"value":0}
+  p_written0:u64 = call(po,p_at0,pm) {"function":"rt_write"}
+  p_at1:usize = const() {"value":8}
+  p_written1:u64 = call(po,p_at1,pr0) {"function":"rt_write"}
+  p_at2:usize = const() {"value":16}
+  p_written2:u64 = call(po,p_at2,pr1) {"function":"rt_write"}
+  p_at3:usize = const() {"value":24}
+  p_written3:u64 = call(po,p_at3,pr2) {"function":"rt_write"}
+  p_at4:usize = const() {"value":32}
+  p_written4:u64 = call(po,p_at4,pr3) {"function":"rt_write"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block money_refused()
+  money_error:u32 = const() {"value":1}
+  ret(money_error)
+block resource_refused()
+  resource_error:u32 = const() {"value":2}
+  ret(resource_error)
+block malformed()
+  shape_error:u32 = const() {"value":102}
+  ret(shape_error)
+end
+
+fn rt_le(i:readbuf,a:usize,n:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,a:usize,n:usize)
+  start:u64 = const() {"value":0}
+  jump loop(i,a,n,start,start)
+block loop(li:readbuf,la:usize,ln:usize,shift:u64,acc:u64)
+  zero:usize = const() {"value":0}
+  done:bool = compare.eq(ln,zero)
+  branch done exit(acc) byte(li,la,ln,shift,acc)
+block byte(bi:readbuf,ba:usize,bn:usize,bshift:u64,bacc:u64)
+  raw:u8 = buffer.load(bi,ba)
+  wide:u64 = int.cast(raw) {"mode":"wrap"}
+  value:u64 = int.shl.checked(wide,bshift)
+  next_acc:u64 = bit.or(bacc,value)
+  eight:u64 = const() {"value":8}
+  next_shift:u64 = int.add.wrap(bshift,eight)
+  one:usize = const() {"value":1}
+  next_at:usize = int.add.wrap(ba,one)
+  left:usize = int.sub.wrap(bn,one)
+  jump loop(bi,next_at,left,next_shift,next_acc)
+block exit(x:u64)
+  ret(x)
+end
+
+fn rt_write(o:mutbuf,a:usize,v:u64) -> (u64) effects(write,trap) entry(entry)
+block entry(o:mutbuf,a:usize,v:u64)
+  count:usize = const() {"value":8}
+  jump loop(o,a,v,count)
+block loop(lo:mutbuf,la:usize,lv:u64,ln:usize)
+  zero:usize = const() {"value":0}
+  done:bool = compare.eq(ln,zero)
+  branch done exit() byte(lo,la,lv,ln)
+block byte(bo:mutbuf,ba:usize,bv:u64,bn:usize)
+  raw:u8 = int.cast(bv) {"mode":"wrap"}
+  _ = buffer.store(bo,ba,raw)
+  eight:u64 = const() {"value":8}
+  next_v:u64 = int.shr.checked(bv,eight)
+  one:usize = const() {"value":1}
+  next_a:usize = int.add.wrap(ba,one)
+  left:usize = int.sub.wrap(bn,one)
+  jump loop(bo,next_a,next_v,left)
+block exit()
+  status:u64 = const() {"value":0}
+  ret(status)
+end

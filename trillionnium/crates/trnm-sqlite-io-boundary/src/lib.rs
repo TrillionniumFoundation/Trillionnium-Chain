@@ -27,6 +27,19 @@ compile_error!(
 pub mod grouped_shard_byte_totals;
 
 #[cfg(all(
+    feature = "hia-node-grouped-shard-resource-totals-native",
+    not(node_grouped_shard_resource_totals_hia)
+))]
+compile_error!(
+    "Grouped resource totals require the independently source-qualified architecture profile"
+);
+#[cfg(all(
+    feature = "hia-node-grouped-shard-resource-totals-native",
+    node_grouped_shard_resource_totals_hia
+))]
+pub mod grouped_shard_resource_totals;
+
+#[cfg(all(
     feature = "hia-node-grouped-shard-reservation-native",
     not(node_grouped_shard_reservation_hia)
 ))]

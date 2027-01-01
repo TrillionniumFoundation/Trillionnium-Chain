@@ -39,6 +39,8 @@ hia-sqlite-reserve-growth-native = ["trnm-sqlite-io-boundary/hia-sqlite-reserve-
 hia-node-grouped-shard-reservation-native = ["trnm-sqlite-io-boundary/hia-node-grouped-shard-reservation-native"]
 # Explicit HIA byte-total arithmetic; grouped storage owners remain original.
 hia-node-grouped-shard-byte-totals-native = ["trnm-sqlite-io-boundary/hia-node-grouped-shard-byte-totals-native"]
+# Explicit HIA checked resource totals; owner and payment validation remains Rust.
+hia-node-grouped-shard-resource-totals-native = ["trnm-sqlite-io-boundary/hia-node-grouped-shard-resource-totals-native"]
 # Compile-time ordinary M12 prepare consumer; preserves the existing V3 owner.
 hia-generation-prepare-native = ["trnm-service-settlement/hia-generation-prepare-native"]
 # Separately selected ordinary bind_job/fail/cancel consumers; V3 ownership stays in place.

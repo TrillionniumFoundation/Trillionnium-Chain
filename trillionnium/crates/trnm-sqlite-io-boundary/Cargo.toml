@@ -18,6 +18,7 @@ hia-node-init-io-native = []
 hia-sqlite-reserve-growth-native = []
 hia-node-grouped-shard-reservation-native = []
 hia-node-grouped-shard-byte-totals-native = []
+hia-node-grouped-shard-resource-totals-native = []
 hia-tcp-frame-io-native = []
 
 [dependencies]

@@ -14,6 +14,8 @@ use byte_totals_hia::original_bytes;
 mod engine;
 mod journal;
 mod recovery;
+#[cfg(feature = "hia-node-grouped-shard-resource-totals-native")]
+mod resource_totals_hia;
 mod types;
 use journal::ChildStateV3;
 pub use journal::{NativeCellShardGroupJournalConfigV3, NativeCellShardGroupJournalV3};

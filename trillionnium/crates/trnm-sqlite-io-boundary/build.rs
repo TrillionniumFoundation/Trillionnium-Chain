@@ -1,6 +1,7 @@
 //! Fail-closed build fence for the exact private Unix layout witness.
 mod build_grouped_shard_byte_totals;
 mod build_grouped_shard_reservation;
+mod build_grouped_shard_resource_totals;
 mod build_loader_paths;
 mod build_node_init_io;
 mod build_reserve_growth;
@@ -366,6 +367,7 @@ fn main() {
     build_reserve_growth::configure();
     build_grouped_shard_reservation::configure();
     build_grouped_shard_byte_totals::configure();
+    build_grouped_shard_resource_totals::configure();
     build_tcp_frame::configure();
     println!("cargo:rustc-check-cfg=cfg(trnm_sqlite_layout_witness)");
     println!("cargo:rerun-if-changed=build.rs");
