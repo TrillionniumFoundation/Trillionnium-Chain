@@ -8,6 +8,18 @@ use trnm_service_settlement::native_budget::{NativeBudgetEffectCheckV1, NativeFu
 
 use super::journal::ChildStateV3;
 
+#[cfg(feature = "hia-node-grouped-shard-reservation-native")]
+#[path = "reservation_hia.rs"]
+mod reservation_hia;
+#[cfg(feature = "hia-node-grouped-shard-reservation-native")]
+use self::reservation_hia::storage_reservation as selected_storage_reservation;
+#[cfg(not(feature = "hia-node-grouped-shard-reservation-native"))]
+use self::storage_reservation as selected_storage_reservation;
+
+#[cfg(all(test, feature = "hia-node-grouped-shard-reservation-native"))]
+#[path = "reservation_hia_tests.rs"]
+mod reservation_hia_tests;
+
 fn current_deadline(deadline: Instant) -> Result<()> {
     ensure(Instant::now() < deadline, "NATIVE_CELL_GROUP_DEADLINE")
 }
@@ -378,6 +390,7 @@ pub(super) fn observe_storage_child(
     Ok((stored, storage_receipt(child)))
 }
 
+#[cfg(any(not(feature = "hia-node-grouped-shard-reservation-native"), test))]
 fn storage_reservation(
     verification: &NativeCellRetainedShardVerificationBudgetV1,
     chunks: usize,
@@ -464,7 +477,7 @@ impl Node {
         )?;
         let (source_bytes, wire_bytes) = original_bytes(&contracts)?;
         let reservation =
-            storage_reservation(verification, contracts.len(), wire_bytes, source_bytes)?;
+            selected_storage_reservation(verification, contracts.len(), wire_bytes, source_bytes)?;
         for (slot, provider) in providers.iter().enumerate() {
             let expected: Vec<_> = contracts.iter().map(|chunk| &chunk[slot]).collect();
             provider

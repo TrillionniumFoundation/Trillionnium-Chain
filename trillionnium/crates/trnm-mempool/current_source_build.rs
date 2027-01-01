@@ -77,6 +77,7 @@ mod selected {
             "trillionnium/crates/trnm-mempool/durable_build.rs",
         ),
         ("durable", "trillionnium/crates/trnm-mempool/src/lib.rs"),
+        ("durable", "trillionnium/crates/trnm-pon-node/Cargo.toml"),
         ("qos", "hia/components.json"),
         ("qos", "trillionnium/crates/trnm-mempool/Cargo.toml"),
         ("qos", "trillionnium/crates/trnm-mempool/build.rs"),

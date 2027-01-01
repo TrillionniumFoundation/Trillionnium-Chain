@@ -35,6 +35,8 @@ hia-tcp-frame-io-native = ["trnm-sqlite-io-boundary/hia-tcp-frame-io-native"]
 hia-node-init-io-native = ["trnm-sqlite-io-boundary/hia-node-init-io-native"]
 # Explicit selected reservation decision; original SQLite receipt owner retained.
 hia-sqlite-reserve-growth-native = ["trnm-sqlite-io-boundary/hia-sqlite-reserve-growth-native"]
+# Explicit HIA grouped-shard allowance calculation; the original Node commits usage.
+hia-node-grouped-shard-reservation-native = ["trnm-sqlite-io-boundary/hia-node-grouped-shard-reservation-native"]
 # Compile-time ordinary M12 prepare consumer; preserves the existing V3 owner.
 hia-generation-prepare-native = ["trnm-service-settlement/hia-generation-prepare-native"]
 # Separately selected ordinary bind_job/fail/cancel consumers; V3 ownership stays in place.

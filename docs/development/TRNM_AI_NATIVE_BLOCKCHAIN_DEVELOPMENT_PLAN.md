@@ -22656,3 +22656,51 @@ integration. Additive ownership accounts for 558 component kernels, 336 native
 foundations and 1,201 HIA files. All 26 original packages remain accounted for;
 the nine whole-chain gates and their original retirement requirements stay
 open until their complete acceptance evidence exists.
+
+### Ordinary grouped-shard reservation HIA source increment
+
+The ordinary Node grouped-shard storage path now has an explicit
+`hia-node-grouped-shard-reservation-native` feature. Selection also requires
+`TRNM_NODE_GROUPED_SHARD_RESERVATION_PROFILE=selfhost`. The HIA entry computes
+the reservation for attempts, input bytes and reconstruction bytes before the
+original provider and plan checks grant it. It preserves checked-overflow
+order, the original two refusal messages, prior nonzero usage and the cache
+count. The original complete Rust method remains the default and comparison
+authority. Node retains `forbid(unsafe_code)`; the existing SQLite I/O boundary
+owns the borrowed-buffer call. The [source contract](../../hia/platform/node_grouped_shard_reservation_v1/CONTRACT.md)
+specifies the exact 72-byte input and 32-byte output.
+
+The actual selfhost build produced the fixed 7,414-byte static archive with
+SHA-256 `e70cfeb3e150df112424b9774d45e900f40b0340195797d6417d81ea761b0f2d`.
+Combined direct and selfhost checks completed 787 cases and 1,569 native calls:
+782 common cases on both backends and five direct-only ABI cases. On the private
+candidate, all seven retained ordinary grouped-shard
+methods passed in the default build; all seven and four additional differential
+methods passed with the HIA feature. Strict Clippy and all three configuration
+refusals subsequently passed after the actual missing repository test fixtures
+were supplied. The original failed runs and their complete streams remain
+separate records.
+
+The grouped-shard slice uses fourteen declared paths and nine new files. Its
+original producer rebuilt the profile against all 23 actual public sources;
+the public manifest records the public component inventory and the exact same
+machine archive. The M05 current-source relation includes the changed ordinary
+Node Cargo manifest in both its Rust and Python tables. Its three historical
+manifests, source roster and four machine archive pins retain their existing
+identities. The reserve-growth and M14 query publishers regenerate their
+current source records through their original builders and readers.
+
+The original M05 eight-profile matrix passed against the public candidate.
+Every profile reproduced the 1,018 original API rows and passed strict Clippy
+and formatting; all four durable profiles also passed the seven original
+consumer methods. The complete original negative method passed in an
+independent copy of the same 10,581 source files, with all six mutations restored.
+The public source and Git metadata stayed unchanged during these executions.
+
+The actual committed child additionally requires all original default and
+selected grouped-shard methods, strict Clippy, configuration refusals,
+source-integrity controls and repository Markdown checks. Normal project
+preflights, complete-tree comparison and the existing publication channel
+remain required for its push. The complete Worker, ordinary Node, Oracle,
+cross-target and whole-chain acceptance obligations continue under their
+original owners.

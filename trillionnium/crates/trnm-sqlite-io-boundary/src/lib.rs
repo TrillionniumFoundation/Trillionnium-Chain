@@ -13,6 +13,19 @@
 //! never reopened. The caller owns the capabilities and creates phase ancestors.
 #![deny(unsafe_op_in_unsafe_fn)]
 
+#[cfg(all(
+    feature = "hia-node-grouped-shard-reservation-native",
+    not(node_grouped_shard_reservation_hia)
+))]
+compile_error!(
+    "Grouped-shard HIA reservation requires the source-qualified selfhost build profile"
+);
+#[cfg(all(
+    feature = "hia-node-grouped-shard-reservation-native",
+    node_grouped_shard_reservation_hia
+))]
+pub mod grouped_shard_reservation;
+
 #[cfg(all(feature = "hia-node-init-io-native", not(node_init_io_hia)))]
 compile_error!("Node initialization HIA I/O requires the source-qualified selfhost build profile");
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]

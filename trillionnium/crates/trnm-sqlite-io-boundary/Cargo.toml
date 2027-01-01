@@ -16,6 +16,7 @@ consensus_authority = false
 default = []
 hia-node-init-io-native = []
 hia-sqlite-reserve-growth-native = []
+hia-node-grouped-shard-reservation-native = []
 hia-tcp-frame-io-native = []
 
 [dependencies]
