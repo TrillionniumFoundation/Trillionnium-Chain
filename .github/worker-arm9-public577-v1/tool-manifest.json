@@ -1,0 +1,53 @@
+{
+  "files": {
+    ".dockerignore": {
+      "bytes": 195,
+      "sha256": "cb31ecbcfd80c67863805b47517d8df922c52296e80a78f8e69cf1bd242a4349"
+    },
+    "Dockerfile": {
+      "bytes": 642,
+      "sha256": "9a61f191a112e7e39e2d9e160856c5084fe3f4b88e6d3a8ee4d952fc95cd2134"
+    },
+    "bundle.py": {
+      "bytes": 49438,
+      "sha256": "664a3428bbd1caf23af7914be84f808eb6ab01dfa1555d2a9552b83a56d2ea5c"
+    },
+    "driver.py": {
+      "bytes": 15847,
+      "sha256": "9911b11dff8608da91a2af954ecdf58e1aeaadeb457973d572e0a7495bd04789"
+    },
+    "fixtures-v1.json.gz": {
+      "bytes": 9198,
+      "sha256": "1db564a3764f53d948786c918f65f6d7d5ab6aba18d91d611f70d969a9b02ac7"
+    },
+    "guest.py": {
+      "bytes": 21879,
+      "sha256": "c33d9609ba9faf0fd56da685f753c3bb8e69d2a31bf05f38d86d497dbaaf76cb"
+    },
+    "host.py": {
+      "bytes": 16207,
+      "sha256": "43391f08c89f7dc5a73b61efa2e45e1c7012df56065355376f95057437d4470f"
+    },
+    "legacy_host.py": {
+      "bytes": 29692,
+      "sha256": "9807f57da4e849c6fefb1533f9b4574c398e1222a41fccbf8e340edd8e2107f5"
+    },
+    "original-flat-helper.py": {
+      "bytes": 9595,
+      "sha256": "5e05b7d6dc1560df8fb12ea1debba5f58d73c3d8701744f0274cef0f31a0a256"
+    },
+    "original-git-helper.py": {
+      "bytes": 6284,
+      "sha256": "f7f9c08855b851157f785ba52138ad18ce6e9967938998fb1350272e54effde8"
+    },
+    "prepare_source.py": {
+      "bytes": 29545,
+      "sha256": "1c20453e8be7235111631677f43202ed7eff1fb953ad1d46f0649f8022366494"
+    },
+    "route-config.json": {
+      "bytes": 1944,
+      "sha256": "407af388438a2873f695ebf7024458f2f4c481262eceadf15591c4907765057d"
+    }
+  },
+  "schema": "trnm.worker-arm9-public577-hosted-tools.v1"
+}

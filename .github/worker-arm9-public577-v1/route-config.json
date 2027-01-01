@@ -1,0 +1,43 @@
+{
+  "schema": "trnm.worker-arm9-hosted-route-config.v1",
+  "source_checkpoint": "bac9d4b28adb81c071e38a7d3fb754ab980964ec",
+  "source_tree": "1b6870366dbbbc7dd79d2a907660d025e9680126",
+  "admission_file": "source-admission-bac9d.json.gz",
+  "admission": {
+    "bytes": 4273627,
+    "sha256": "a95eba2e57a07420058167eb39d9e844517248196e6c7fd2c32b9e68329f7b00"
+  },
+  "fixtures": {
+    "bytes": 9198,
+    "sha256": "1db564a3764f53d948786c918f65f6d7d5ab6aba18d91d611f70d969a9b02ac7"
+  },
+  "ubuntu_base": "docker.io/library/ubuntu@sha256:90aa95dc2dc1c90f4757324b71c82f19bcafc69e46b22ac44fa3aeef7541a563",
+  "original_image_identity_claimed": false,
+  "rust_archives": {
+    "rustc": {
+      "url": "https://static.rust-lang.org/dist/2026-04-16/rustc-1.95.0-aarch64-unknown-linux-gnu.tar.xz",
+      "sha256": "0fe3689eeaed603e5ef24572d11597d3edadaefd2cb181674ad621260f2501d2"
+    },
+    "rust-std": {
+      "url": "https://static.rust-lang.org/dist/2026-04-16/rust-std-1.95.0-aarch64-unknown-linux-gnu.tar.xz",
+      "sha256": "3a21b271b1ff973b94d69b25e7a39992f9fbcae1ab6d9475844a23e6ad3908ac"
+    },
+    "cargo": {
+      "url": "https://static.rust-lang.org/dist/2026-04-16/cargo-1.95.0-aarch64-unknown-linux-gnu.tar.xz",
+      "sha256": "7c070aeba9bbf12073646995a03f36c346bb5f541d0078ba6d9dc2a7adaaf6af"
+    },
+    "clippy": {
+      "url": "https://static.rust-lang.org/dist/2026-04-16/clippy-1.95.0-aarch64-unknown-linux-gnu.tar.xz",
+      "sha256": "fb021e0c0fc2238be9266d7614f4a26bc372544c4cba3528d729ab24ad229fc9"
+    },
+    "rustfmt": {
+      "url": "https://static.rust-lang.org/dist/2026-04-16/rustfmt-1.95.0-aarch64-unknown-linux-gnu.tar.xz",
+      "sha256": "64cce868f0f3d29f1524e11e9bab01ac9d538a31665fea1cd6b78af46a1c0a41"
+    }
+  },
+  "git_object_recovery_file": "required-git-blob-recovery-v1.json",
+  "git_object_recovery": {
+    "bytes": 5839,
+    "sha256": "82ce4a281a177efd1b04b18e5f507638d0c7b194c0c6d7733ec9ab7c92f73e33"
+  }
+}
