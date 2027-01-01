@@ -1,0 +1,124 @@
+//! Arithmetic-only test using typed snapshots of the original immutable getters.
+use trnm_sqlite_io_boundary::grouped_shard_byte_totals::{advance, ByteTotals, ByteTotalsError, ChunkBytes};
+
+mod domain {
+    type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
+    #[derive(Clone, Copy, Debug)]
+    pub struct Binding(pub u32);
+    impl Binding { pub fn source_bytes(&self) -> u32 { self.0 } }
+    #[derive(Clone, Copy, Debug)]
+    pub struct Manifest(pub u64);
+    impl Manifest { pub fn size(&self) -> u64 { self.0 } }
+    #[derive(Clone, Copy, Debug)]
+    pub struct CellRs46ShardContractV1 { pub binding: Binding, pub manifest: Manifest }
+    impl CellRs46ShardContractV1 {
+        pub fn binding(&self) -> &Binding { &self.binding }
+        pub fn manifest(&self) -> &Manifest { &self.manifest }
+    }
+__EXACT_ORIGINAL_FUNCTION__
+    #[path = "byte_totals_hia.rs"]
+    mod byte_totals_hia;
+    pub fn compare(rows: &[[CellRs46ShardContractV1; 6]]) {
+        let expected = original_bytes(rows).map_err(|error| error.to_string());
+        let actual = byte_totals_hia::original_bytes(rows).map_err(|error| error.to_string());
+        assert_eq!(actual, expected);
+        println!("NODE\t{rows:?}\t{expected:?}\t{actual:?}");
+    }
+}
+
+unsafe extern "C" {
+    fn trnm_node_grouped_shard_byte_totals_hia_v1(input: *const u8, input_len: usize, output: *mut u8, output_len: usize, scratch: *mut u8, scratch_len: usize) -> u64;
+}
+fn row(source: u32, wire: [u64; 6], other: u32) -> [domain::CellRs46ShardContractV1; 6] {
+    std::array::from_fn(|slot| domain::CellRs46ShardContractV1 {
+        binding: domain::Binding(if slot == 0 { source } else { other }),
+        manifest: domain::Manifest(wire[slot]),
+    })
+}
+fn reference_step(previous: ByteTotals, row: ChunkBytes) -> Result<ByteTotals, ByteTotalsError> {
+    let source = previous.source.checked_add(u64::from(row.source)).ok_or(ByteTotalsError::Size)?;
+    let mut wire = previous.wire;
+    for amount in row.wire { wire = wire.checked_add(amount).ok_or(ByteTotalsError::Size)?; }
+    Ok(ByteTotals { source, wire })
+}
+fn encoded(previous: ByteTotals, row: ChunkBytes) -> [u8; 80] {
+    let mut value = [0; 80];
+    value[0..8].copy_from_slice(&previous.source.to_le_bytes());
+    value[8..16].copy_from_slice(&previous.wire.to_le_bytes());
+    value[16..20].copy_from_slice(&row.source.to_le_bytes());
+    for (part, amount) in value[24..72].chunks_exact_mut(8).zip(row.wire) { part.copy_from_slice(&amount.to_le_bytes()); }
+    value
+}
+fn raw_case(name: &str, input: [u8; 80], il: usize, ol: usize, wanted: u64) {
+    assert!(il <= input.len() && ol <= 48);
+    let before = input;
+    let mut output = [0xa7_u8; 80];
+    let mut scratch = [0x4d_u8; 64];
+    // Even malformed lengths describe allocated, disjoint live buffers.
+    let actual = unsafe { trnm_node_grouped_shard_byte_totals_hia_v1(input.as_ptr(), il, output.as_mut_ptr().add(16), ol, scratch.as_mut_ptr().add(16), 32) };
+    assert_eq!(actual, wanted, "{name}: status");
+    assert_eq!(input, before, "{name}: input");
+    assert_eq!(scratch, [0x4d; 64], "{name}: scratch");
+    if actual == 0 {
+        assert_eq!(&output[..16], &[0xa7; 16]);
+        assert_eq!(&output[32..], &[0xa7; 48]);
+        let mut source = [0; 8]; let mut wire = [0; 8];
+        source.copy_from_slice(&output[16..24]); wire.copy_from_slice(&output[24..32]);
+        assert_eq!((u64::from_le_bytes(source), u64::from_le_bytes(wire)), (8, 32));
+    } else { assert_eq!(output, [0xa7; 80], "{name}: refusal wrote output"); }
+    println!("RAW\t{name}\t{input:?}\t{il}\t{ol}\t{actual}");
+}
+fn main() {
+    assert_eq!(std::mem::size_of::<usize>(), 8);
+    assert!(cfg!(all(any(target_arch = "x86_64", target_arch = "aarch64"), target_os = "linux", target_endian = "little", target_pointer_width = "64")));
+    let mut node = 0;
+    domain::compare(&[]); node += 1;
+    for source in [0, 1, u32::MAX] {
+        for wire in [[0; 6], [1, 2, 3, 4, 5, 6], [u64::MAX; 6]] {
+            domain::compare(&[row(source, wire, u32::MAX)]); node += 1;
+        }
+    }
+    for slot in 0..6 {
+        let mut one = [0; 6]; one[slot] = u64::MAX;
+        domain::compare(&[row(9, one, 99)]); node += 1;
+        domain::compare(&[row(1, [1, 0, 0, 0, 0, 0], 19), row(2, one, 29)]); node += 1;
+        let mut within = [0; 6]; within[0] = u64::MAX; within[slot] = 1;
+        if slot == 0 { within[1] = u64::MAX; }
+        domain::compare(&[row(0, within, u32::MAX)]); node += 1;
+    }
+    for count in [0_usize, 1, 2, 3, 127, 128, 129, 1024] {
+        let rows: Vec<_> = (0..count).map(|i| row((i as u32).wrapping_mul(397), std::array::from_fn(|slot| (i as u64) * 53 + slot as u64), u32::MAX)).collect();
+        domain::compare(&rows); node += 1;
+    }
+    for i in 0..32_usize {
+        let rows: Vec<_> = (0..(i % 9 + 1)).map(|j| row([0, 1, u32::MAX, 7][(j + i) % 4], std::array::from_fn(|slot| if (i + j * 6 + slot) % 17 == 0 { u64::MAX - 5 } else { (i + j * 7 + slot * 13) as u64 }), (i as u32).wrapping_mul(719))).collect();
+        domain::compare(&rows); node += 1;
+    }
+    let mut step = 0;
+    let mut patterns = vec![[0; 6], [1, 2, 3, 4, 5, 6]];
+    for slot in 0..6 { let mut values = [0; 6]; values[slot] = u64::MAX; patterns.push(values); }
+    for source in [0, 1, u64::MAX - u32::MAX as u64, u64::MAX - 1, u64::MAX] {
+        for wire in [0, 1, u64::MAX - 1, u64::MAX] {
+            for amount in [0, 1, u32::MAX] {
+                for lengths in &patterns {
+                    let previous = ByteTotals { source, wire };
+                    let next = ChunkBytes { source: amount, wire: *lengths };
+                    let expected = reference_step(previous, next);
+                    let actual = advance(previous, next);
+                    assert_eq!(actual, expected, "seeded step {step}");
+                    println!("STEP\t{step}\t{previous:?}\t{next:?}\t{expected:?}\t{actual:?}");
+                    step += 1;
+                }
+            }
+        }
+    }
+    let ordinary = encoded(ByteTotals { source: 5, wire: 11 }, ChunkBytes { source: 3, wire: [1, 2, 3, 4, 5, 6] });
+    let mut raw = 0;
+    for il in [0, 1, 71, 73] { raw_case("input_shape", ordinary, il, 16, 102); raw += 1; }
+    for ol in [0, 1, 15] { raw_case("output_shape", ordinary, 72, ol, 102); raw += 1; }
+    for ol in [16, 48] { raw_case("output_success", ordinary, 72, ol, 0); raw += 1; }
+    for at in 20..24 { let mut input = ordinary; input[at] = 1; raw_case("reserved", input, 72, 48, 102); raw += 1; }
+    raw_case("source_overflow", encoded(ByteTotals { source: u64::MAX, wire: 0 }, ChunkBytes { source: 1, wire: [0; 6] }), 72, 48, 1); raw += 1;
+    for slot in 0..6 { let mut lengths = [0; 6]; lengths[slot] = 1; raw_case("wire_overflow", encoded(ByteTotals { source: 0, wire: u64::MAX }, ChunkBytes { source: 1, wire: lengths }), 72, 48, 1); raw += 1; }
+    println!("{{\"status\":\"PASS_NEW_BYTE_TOTALS_REAL_HIA_ARITHMETIC\",\"original_function_cases\":{node},\"seeded_native_step_cases\":{step},\"raw_shape_and_no_write_cases\":{raw},\"total_cases\":{}}}", node + step + raw);
+}

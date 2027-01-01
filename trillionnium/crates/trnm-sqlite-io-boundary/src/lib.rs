@@ -14,6 +14,19 @@
 #![deny(unsafe_op_in_unsafe_fn)]
 
 #[cfg(all(
+    feature = "hia-node-grouped-shard-byte-totals-native",
+    not(node_grouped_shard_byte_totals_hia)
+))]
+compile_error!(
+    "Grouped byte totals require the independently source-qualified x86-64 selfhost profile"
+);
+#[cfg(all(
+    feature = "hia-node-grouped-shard-byte-totals-native",
+    node_grouped_shard_byte_totals_hia
+))]
+pub mod grouped_shard_byte_totals;
+
+#[cfg(all(
     feature = "hia-node-grouped-shard-reservation-native",
     not(node_grouped_shard_reservation_hia)
 ))]

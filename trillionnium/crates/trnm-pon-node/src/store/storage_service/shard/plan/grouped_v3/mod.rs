@@ -7,6 +7,10 @@ use trnm_data_availability::cell::{
     CellVersionRetentionStoreV3,
 };
 use trnm_service_settlement::native_budget::{NativeBudgetAnchorV1, NativeBudgetEffectCheckV1};
+#[cfg(feature = "hia-node-grouped-shard-byte-totals-native")]
+mod byte_totals_hia;
+#[cfg(feature = "hia-node-grouped-shard-byte-totals-native")]
+use byte_totals_hia::original_bytes;
 mod engine;
 mod journal;
 mod recovery;
@@ -94,6 +98,7 @@ fn logical_operation(
             .ok_or_else(|| "NATIVE_CELL_GROUP_REPAIR_OPERATION".into()),
     }
 }
+#[cfg(not(feature = "hia-node-grouped-shard-byte-totals-native"))]
 fn original_bytes(contracts: &[[CellRs46ShardContractV1; 6]]) -> Result<(u64, u64)> {
     let mut source = 0_u64;
     let mut wire = 0_u64;

@@ -1,0 +1,104 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_node_grouped_shard_byte_totals_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  input_size:usize = buffer.len(input)
+  output_size:usize = buffer.len(output)
+  input_required:usize = const() {"value":72}
+  output_required:usize = const() {"value":16}
+  input_ok:bool = compare.eq(input_size,input_required)
+  output_ok:bool = compare.ge(output_size,output_required)
+  shape_ok:bool = bool.and(input_ok,output_ok)
+  branch shape_ok reserved(input,output) malformed()
+block reserved(ri:readbuf,ro:mutbuf)
+  reserved_at:usize = const() {"value":20}
+  reserved_width:usize = const() {"value":4}
+  reserved_value:u64 = call(ri,reserved_at,reserved_width) {"function":"bt_le"}
+  reserved_zero:u64 = const() {"value":0}
+  reserved_ok:bool = compare.eq(reserved_value,reserved_zero)
+  branch reserved_ok source(ri,ro) malformed()
+block source(si:readbuf,so:mutbuf)
+  previous_at:usize = const() {"value":0}
+  wide:usize = const() {"value":8}
+  source_at:usize = const() {"value":16}
+  source_width:usize = const() {"value":4}
+  previous_source:u64 = call(si,previous_at,wide) {"function":"bt_le"}
+  source_bytes:u64 = call(si,source_at,source_width) {"function":"bt_le"}
+  next_source:u64 = int.add.wrap(previous_source,source_bytes)
+  source_fits:bool = compare.ge(next_source,previous_source)
+  branch source_fits initial_wire(si,so,next_source) size_refused()
+block initial_wire(wi:readbuf,wo:mutbuf,ws:u64)
+  prior_wire_at:usize = const() {"value":8}
+  wire_width:usize = const() {"value":8}
+  old_wire:u64 = call(wi,prior_wire_at,wire_width) {"function":"bt_le"}
+  first_wire:usize = const() {"value":24}
+  jump wire_loop(wi,wo,ws,old_wire,first_wire)
+block wire_loop(li:readbuf,lo:mutbuf,ls:u64,lw:u64,at:usize)
+  stop:usize = const() {"value":72}
+  done:bool = compare.eq(at,stop)
+  branch done publish(lo,ls,lw) wire_add(li,lo,ls,lw,at)
+block wire_add(ai:readbuf,ao:mutbuf,asource:u64,awire:u64,aat:usize)
+  amount_width:usize = const() {"value":8}
+  amount:u64 = call(ai,aat,amount_width) {"function":"bt_le"}
+  next_wire:u64 = int.add.wrap(awire,amount)
+  wire_fits:bool = compare.ge(next_wire,awire)
+  next_at:usize = int.add.wrap(aat,amount_width)
+  branch wire_fits wire_loop(ai,ao,asource,next_wire,next_at) size_refused()
+block publish(po:mutbuf,psource:u64,pwire:u64)
+  source_out:usize = const() {"value":0}
+  wire_out:usize = const() {"value":8}
+  written_source:u64 = call(po,source_out,psource) {"function":"bt_write"}
+  written_wire:u64 = call(po,wire_out,pwire) {"function":"bt_write"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block size_refused()
+  size_error:u32 = const() {"value":1}
+  ret(size_error)
+block malformed()
+  shape_error:u32 = const() {"value":102}
+  ret(shape_error)
+end
+
+fn bt_le(i:readbuf,a:usize,n:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,a:usize,n:usize)
+  start:u64 = const() {"value":0}
+  jump loop(i,a,n,start,start)
+block loop(li:readbuf,la:usize,ln:usize,shift:u64,acc:u64)
+  zero:usize = const() {"value":0}
+  done:bool = compare.eq(ln,zero)
+  branch done exit(acc) byte(li,la,ln,shift,acc)
+block byte(bi:readbuf,ba:usize,bn:usize,bshift:u64,bacc:u64)
+  raw:u8 = buffer.load(bi,ba)
+  wide:u64 = int.cast(raw) {"mode":"wrap"}
+  value:u64 = int.shl.checked(wide,bshift)
+  next_acc:u64 = bit.or(bacc,value)
+  eight:u64 = const() {"value":8}
+  next_shift:u64 = int.add.wrap(bshift,eight)
+  one:usize = const() {"value":1}
+  next_at:usize = int.add.wrap(ba,one)
+  left:usize = int.sub.wrap(bn,one)
+  jump loop(bi,next_at,left,next_shift,next_acc)
+block exit(x:u64)
+  ret(x)
+end
+
+fn bt_write(o:mutbuf,a:usize,v:u64) -> (u64) effects(write,trap) entry(entry)
+block entry(o:mutbuf,a:usize,v:u64)
+  count:usize = const() {"value":8}
+  jump loop(o,a,v,count)
+block loop(lo:mutbuf,la:usize,lv:u64,ln:usize)
+  zero:usize = const() {"value":0}
+  done:bool = compare.eq(ln,zero)
+  branch done exit() byte(lo,la,lv,ln)
+block byte(bo:mutbuf,ba:usize,bv:u64,bn:usize)
+  raw:u8 = int.cast(bv) {"mode":"wrap"}
+  _ = buffer.store(bo,ba,raw)
+  eight:u64 = const() {"value":8}
+  next_v:u64 = int.shr.checked(bv,eight)
+  one:usize = const() {"value":1}
+  next_a:usize = int.add.wrap(ba,one)
+  left:usize = int.sub.wrap(bn,one)
+  jump loop(bo,next_a,next_v,left)
+block exit()
+  status:u64 = const() {"value":0}
+  ret(status)
+end
