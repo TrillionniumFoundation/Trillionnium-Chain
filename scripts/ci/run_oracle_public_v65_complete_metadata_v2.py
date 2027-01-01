@@ -22,6 +22,7 @@ import time
 import traceback
 
 sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import hia_oracle_public_v65_complete_relation_v2 as relation
 import hia_current_cargo_graph_v65_oracle_complete_v2 as current
 
