@@ -1,0 +1,107 @@
+{
+  "ancestry": [
+    [
+      "public577",
+      "public304"
+    ],
+    [
+      "public304",
+      "current"
+    ]
+  ],
+  "frozen_legacy_sources": {
+    "hia/platform/worker_registry_current_v1/source-transition-v2.json": {
+      "bytes": 82170,
+      "git_blob": "1c0ade6a594174f39373e3bbe833b1ba938d3921",
+      "mode": 420,
+      "sha256": "a5cf3781e36643aeb97e007ebe5c4016fa93a34b3d68fb82ffab3b179587b18e"
+    },
+    "hia/platform/worker_registry_current_v1/source_history.py": {
+      "bytes": 15447,
+      "git_blob": "e23e214a06545349be905d32603b6542358cbfaa",
+      "mode": 420,
+      "sha256": "a58e5ad8809fdc84b805b1be82536d088c89640cabfe7bb39f095025724eef3a"
+    }
+  },
+  "git_bindings": {
+    "current": {
+      "commit": "f773e779db6a8ba879f12968863244def060a333",
+      "git_blob": "5983b03536c31dd317095c33903c2654e8c8d453",
+      "mode": 420,
+      "path": "hia/components.json",
+      "tree": "184cdd23fd8eb13fdf0d7b7e19469ade46b4fcb1"
+    },
+    "public304": {
+      "commit": "304cd39bde4eca670f2c906be1253cc6b55e14f5",
+      "git_blob": "4fe454773746513a42fec7cebc1a6113b29d206e",
+      "mode": 420,
+      "path": "hia/components.json",
+      "tree": "6d5f222e4c9a09a911a03d82cc2c0168ec30d6fc"
+    },
+    "public577": {
+      "commit": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+      "git_blob": "4fe454773746513a42fec7cebc1a6113b29d206e",
+      "mode": 420,
+      "path": "hia/components.json",
+      "tree": "03a9a49a89426fc1c19d723d7f2961c003a3d8cf"
+    }
+  },
+  "include_domain_identities": {
+    "current": {
+      "bytes": 43373,
+      "count": 773,
+      "sha256": "8244e979b3edc7dab822c915ead7e6f916f66a47c443d843c7759b380f7b9c0c"
+    },
+    "execution_view": {
+      "bytes": 43307,
+      "count": 772,
+      "sha256": "6d302860b73ba724a108f490def3a0cb9b4c657d6af8059267bf7fe30c20ac55"
+    }
+  },
+  "original_relation": {
+    "bytes": 1229,
+    "mode": 420,
+    "path": "hia/platform/worker_subreaper_current_v3/source-epoch.json",
+    "sha256": "4029cf62f8cfd37cc60c8c1732eb188f9cb4074838ef2ba8f1c5387373eaab9d"
+  },
+  "registry": {
+    "after": {
+      "bytes": 1101641,
+      "git_blob": "5983b03536c31dd317095c33903c2654e8c8d453",
+      "mode": 420,
+      "sha256": "855b64538907ec0eaea20d8edc5ac80b03956a1e5c65e3298d15f7a6cbfd6a35"
+    },
+    "before": {
+      "bytes": 1101573,
+      "git_blob": "4fe454773746513a42fec7cebc1a6113b29d206e",
+      "mode": 420,
+      "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"
+    },
+    "patches": [
+      [
+        "hepta\": [],\n    \"platform/confirmation_query_v1/query.hepta\": []\n  },\n  \"schema\": \"trnm.hia.component-includes.v1\"\n}\n",
+        "hepta\": [],\n    \"platform/confirmation_query_v1/query.hepta\": [],\n    \"platform/oracle_observed_outcome_callable_v1/entry.hepta\": []\n  },\n  \"schema\": \"trnm.hia.component-includes.v1\"\n}\n"
+      ]
+    ],
+    "path": "hia/components.json"
+  },
+  "schema": "trnm.registry-observed-outcome-source-epoch.v1",
+  "scope": {
+    "execution_view_is_current_native_source": false,
+    "historical_guards_changed": false,
+    "native_qualified": false,
+    "ordinary_dispatch_qualified": false,
+    "source_only": true,
+    "whole_chain_native": false
+  },
+  "source_closure": [
+    "hia/components.json",
+    "hia/platform/registry_observed_outcome_epoch_v1/CONTRACT.md",
+    "hia/platform/registry_observed_outcome_epoch_v1/source-epoch.json",
+    "hia/platform/registry_observed_outcome_epoch_v1/source_epoch.py",
+    "hia/platform/registry_observed_outcome_epoch_v1/source_epoch_controls.py",
+    "hia/platform/worker_registry_current_v1/source-transition-v2.json",
+    "hia/platform/worker_registry_current_v1/source_history.py",
+    "hia/platform/worker_subreaper_current_v3/source-epoch.json"
+  ]
+}

@@ -20,7 +20,7 @@ pub(crate) fn configure() {
             Some(std::ffi::OsStr::new("selfhost")),
             "hia-mempool-durable-native requires {PROFILE}=selfhost without fallback"
         );
-        if !crate::current_source_build::select("durable") {
+        if !crate::current_source_route_v3::select("durable") {
             selected::configure();
         }
     }

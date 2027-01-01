@@ -920,10 +920,12 @@ def route_current_suite(suite, ROOT):
     suite = route_legacy_kv(suite, ROOT)
     from hia.tools.node_history_full_owner_current_route_v2 import route as route_full_owner
     suite = route_full_owner(suite, ROOT)
-    from hia.tools.worker_subreaper_current_route_v2 import route as route_subreaper
+    from hia.tools.worker_subreaper_current_route_v3 import route as route_subreaper
     suite = route_subreaper(suite, ROOT)
-    from hia.tools.mempool_typed_phases_current_route_v2 import route as route_typed_mempool
+    from hia.tools.mempool_typed_phases_current_route_v3 import route as route_typed_mempool
     suite = route_typed_mempool(suite, ROOT)
+    from hia.tools.worker_node_public577_source_route_v1 import route as route_worker_node_public577
+    suite = route_worker_node_public577(suite, ROOT)
     return suite
 
 

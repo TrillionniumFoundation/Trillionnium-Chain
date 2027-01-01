@@ -18,7 +18,7 @@ pub(crate) fn configure() {
             Some(std::ffi::OsStr::new("selfhost")),
             "hia-mempool-typed-metadata-native requires {PROFILE}=selfhost without fallback"
         );
-        if !crate::current_source_build::select("typed") {
+        if !crate::current_source_route_v3::select("typed") {
             selected::configure();
         }
     }

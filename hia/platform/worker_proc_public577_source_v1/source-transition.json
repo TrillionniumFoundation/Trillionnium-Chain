@@ -1,0 +1,157 @@
+{
+  "files": {
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "current": {
+        "bytes": 2564,
+        "sha256": "f32d4554ff9603b3ec4d529cdd7835022665b2cc57d405f0cce89a45bc3d017c"
+      },
+      "hunks": [
+        {
+          "current": "worker-subreaper-candidate = []\n",
+          "current_end": 613,
+          "current_start": 581,
+          "prior": "",
+          "prior_end": 581,
+          "prior_start": 581
+        }
+      ],
+      "prior": {
+        "bytes": 2532,
+        "sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
+      }
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "current": {
+        "bytes": 26398,
+        "sha256": "9c9fa1177ca047e52ae27fc51b23f0b2637ed78566a4dd82dccb64abfde72a48"
+      },
+      "hunks": [
+        {
+          "current": "#[path = \"build_worker_subreaper.rs\"]\nmod worker_subreaper;\n\n",
+          "current_end": 130,
+          "current_start": 69,
+          "prior": "",
+          "prior_end": 69,
+          "prior_start": 69
+        },
+        {
+          "current": "    worker_subreaper::configure();\n",
+          "current_end": 4220,
+          "current_start": 4185,
+          "prior": "",
+          "prior_end": 4124,
+          "prior_start": 4124
+        }
+      ],
+      "prior": {
+        "bytes": 26302,
+        "sha256": "d2de58a3bd14688b22bedc3afa82febd2e6c111a90a1cf5308a3747a0ab5c436"
+      }
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "current": {
+        "bytes": 37290,
+        "sha256": "88b819185718b5193553a70439ecb9ac0c92848aad43a2fc89ac63a2078f17f1"
+      },
+      "hunks": [
+        {
+          "current": "#[cfg(all(feature = \"worker-subreaper-candidate\", worker_subreaper_hia))]\n#[path = \"command_runtime_subreaper_hia.rs\"]\nmod native_subreaper;\n\n",
+          "current_end": 443,
+          "current_start": 301,
+          "prior": "",
+          "prior_end": 301,
+          "prior_start": 301
+        },
+        {
+          "current": "        #[cfg(not(all(feature = \"worker-subreaper-candidate\", worker_subreaper_hia)))]\n",
+          "current_end": 3924,
+          "current_start": 3837,
+          "prior": "",
+          "prior_end": 3695,
+          "prior_start": 3695
+        },
+        {
+          "current": "            child_subreaper, set_child_subreaper, waitid, WaitId, WaitIdOptions,\n",
+          "current_end": 4036,
+          "current_start": 3955,
+          "prior": "            child_subreaper, getpid, set_child_subreaper, waitid, Pid, WaitId, WaitIdOptions,\n",
+          "prior_end": 3820,
+          "prior_start": 3726
+        },
+        {
+          "current": "        use rustix::process::{getpid, Pid};\n",
+          "current_end": 4091,
+          "current_start": 4047,
+          "prior": "",
+          "prior_end": 3831,
+          "prior_start": 3831
+        },
+        {
+          "current": "        #[cfg(not(all(feature = \"worker-subreaper-candidate\", worker_subreaper_hia)))]\n        use std::sync::OnceLock;\n",
+          "current_end": 4345,
+          "current_start": 4225,
+          "prior": "",
+          "prior_end": 3965,
+          "prior_start": 3965
+        },
+        {
+          "current": "",
+          "current_end": 4488,
+          "current_start": 4488,
+          "prior": "            sync::OnceLock,\n",
+          "prior_end": 4136,
+          "prior_start": 4108
+        },
+        {
+          "current": "        #[cfg(not(all(feature = \"worker-subreaper-candidate\", worker_subreaper_hia)))]\n",
+          "current_end": 4912,
+          "current_start": 4825,
+          "prior": "",
+          "prior_end": 4473,
+          "prior_start": 4473
+        },
+        {
+          "current": "        #[cfg(all(feature = \"worker-subreaper-candidate\", worker_subreaper_hia))]\n",
+          "current_end": 8388,
+          "current_start": 8306,
+          "prior": "",
+          "prior_end": 7867,
+          "prior_start": 7867
+        },
+        {
+          "current": "            super::super::native_subreaper::install()\n        }\n\n        #[cfg(not(all(feature = \"worker-subreaper-candidate\", worker_subreaper_hia)))]\n        pub(super) fn install() -> Result<()> {\n",
+          "current_end": 8636,
+          "current_start": 8436,
+          "prior": "",
+          "prior_end": 7915,
+          "prior_start": 7915
+        }
+      ],
+      "prior": {
+        "bytes": 36569,
+        "sha256": "3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a"
+      }
+    }
+  },
+  "historical_children_contract": {
+    "bytes": 3919,
+    "path": "hia/platform/worker_proc_children_source_v1/source-transition.json",
+    "sha256": "08a7b71706a616542b65e138c448489ee2db1bd7ccf25467f16ed5db47392a87"
+  },
+  "historical_children_reader": {
+    "bytes": 9668,
+    "path": "hia/platform/worker_proc_children_source_v1/source_history.py",
+    "sha256": "6fc66f98f1977bb2123824936f3ca1e977f44de605d8814a386c4bc3079a6d0e"
+  },
+  "historical_identity_reader": {
+    "bytes": 6602,
+    "path": "hia/platform/worker_proc_source_v1/source_history.py",
+    "sha256": "cedca080b95ebae613b30276c5ad055c376419eaa6d407e008ba03779c891068"
+  },
+  "predecessor_commit": "e2ebe34db54ca9a545afcb2cd71c987d3854073d",
+  "predecessor_tree": "c1f3edfc1340c14316b16169c4f72215e1101122",
+  "public_origin_commit": "577cb34d07a5c4a74e44796ec018f27ef3d93d3d",
+  "public_origin_tree": "03a9a49a89426fc1c19d723d7f2961c003a3d8cf",
+  "required_file_mode": 420,
+  "schema": "trnm.worker-proc-public577-caller-transition.v1"
+}

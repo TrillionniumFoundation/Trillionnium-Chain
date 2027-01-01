@@ -1,0 +1,34 @@
+{
+  "baseline": {
+    "commit": "f773e779db6a8ba879f12968863244def060a333",
+    "tree": "184cdd23fd8eb13fdf0d7b7e19469ade46b4fcb1"
+  },
+  "registry": {
+    "after": {
+      "bytes": 1101641,
+      "git_blob": "5983b03536c31dd317095c33903c2654e8c8d453",
+      "mode": 420,
+      "sha256": "855b64538907ec0eaea20d8edc5ac80b03956a1e5c65e3298d15f7a6cbfd6a35"
+    },
+    "before": {
+      "bytes": 1101573,
+      "git_blob": "4fe454773746513a42fec7cebc1a6113b29d206e",
+      "mode": 420,
+      "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"
+    },
+    "patches": [
+      [
+        "hepta\": [],\n    \"platform/confirmation_query_v1/query.hepta\": []\n  },\n  \"schema\": \"trnm.hia.component-includes.v1\"\n}\n",
+        "hepta\": [],\n    \"platform/confirmation_query_v1/query.hepta\": [],\n    \"platform/oracle_observed_outcome_callable_v1/entry.hepta\": []\n  },\n  \"schema\": \"trnm.hia.component-includes.v1\"\n}\n"
+      ]
+    ],
+    "path": "hia/components.json"
+  },
+  "schema": "trnm.worker-subreaper-current-source-epoch.v3",
+  "scope": {
+    "historical_guards_changed": false,
+    "native_qualified": false,
+    "ordinary_dispatch_qualified": false,
+    "whole_chain_native": false
+  }
+}

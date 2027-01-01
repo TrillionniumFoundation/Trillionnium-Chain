@@ -413,6 +413,14 @@ def group_for(identifier, plan=LEGACY_PLAN):
     need(type(identifier) is str and identifier.startswith("hia.tests.")
          and all(part.isidentifier() for part in identifier.split(".")),
          "Noncanonical component test identity")
+    from hia.tools.mempool_typed_phases_current_route_v3 import historical_partition_identity as m05_v3_identity
+    prior = m05_v3_identity(identifier)
+    if prior is not None:
+        return group_for(prior, plan)
+    from hia.tools.worker_node_public577_source_route_v1 import historical_partition_identity as worker_node_identity
+    prior = worker_node_identity(identifier)
+    if prior is not None:
+        return group_for(prior, plan)
     from hia.tools.node_history_binding_current_route_v2 import historical_partition_identity
     prior=historical_partition_identity(identifier)
     if prior is not None:

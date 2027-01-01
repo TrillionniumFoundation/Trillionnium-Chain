@@ -1,11 +1,13 @@
 //! Source-bound selected ordinary M05 QoS and durable-pool decisions.
 mod current_source_build;
+mod current_source_build_v3;
+mod current_source_route_v3;
 mod durable_build;
 mod typed_metadata_build;
 use std::env;
 const PROFILE: &str = "TRNM_MEMPOOL_QOS_PROFILE";
 fn main() {
-    current_source_build::profile();
+    current_source_route_v3::profile();
     durable_build::configure();
     typed_metadata_build::configure();
     println!("cargo:rerun-if-env-changed={PROFILE}");
@@ -23,7 +25,7 @@ fn main() {
             Some(std::ffi::OsStr::new("selfhost")),
             "hia-mempool-qos-native requires {PROFILE}=selfhost without fallback"
         );
-        if !crate::current_source_build::select("qos") {
+        if !crate::current_source_route_v3::select("qos") {
             selected::configure();
         }
     }

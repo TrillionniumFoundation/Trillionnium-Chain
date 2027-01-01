@@ -1,0 +1,2210 @@
+{
+  "complete_profile_roster": true,
+  "components": {
+    "hia/platform/release_unsigned_current_graph_v64/contract.py": {
+      "current_driver": "hia/platform/release_unsigned_current_graph_v64/contract.py",
+      "current_identity": {
+        "bytes": 15816,
+        "sha256": "8fe0b0a26915664784958b73c9769ee7d33c8a4da749c0fafa1792d4b4bad30c"
+      },
+      "edits": [
+        {
+          "new": "Independent current V48/V64 admission",
+          "occurrences": 1,
+          "old": "Independent current V42 admission"
+        },
+        {
+          "new": "actual inputs.current-v48-v64/graph.v48-v64 pair",
+          "occurrences": 1,
+          "old": "actual inputs.v8/graph.v42 pair"
+        },
+        {
+          "new": "from scripts.ci import hia_current_graph_compat_current_v48_v64 as compat",
+          "occurrences": 1,
+          "old": "from scripts.ci import hia_current_graph_compat_v42 as compat"
+        },
+        {
+          "new": "from scripts.ci import hia_current_profiles_current_v48_v64 as current_profile",
+          "occurrences": 1,
+          "old": "from scripts.ci import hia_current_profile_v42 as current_profile"
+        },
+        {
+          "new": "NEW_PLATFORM = \"hia/platform/release_unsigned_current_graph_v64\"",
+          "occurrences": 1,
+          "old": "NEW_PLATFORM = \"hia/platform/release_unsigned_current_graph_v6\""
+        },
+        {
+          "new": "SCHEMA = \"trnm.release-unsigned-current-graph-domains.v48-v64\"",
+          "occurrences": 1,
+          "old": "SCHEMA = \"trnm.release-unsigned-current-graph-domains.v6\""
+        },
+        {
+          "new": "INPUT_SCHEMA = \"trnm.hia-public-exact-ci-inputs.current-v48-v64\"",
+          "occurrences": 1,
+          "old": "INPUT_SCHEMA = \"trnm.hia-public-exact-ci-inputs.v8\""
+        },
+        {
+          "new": "GRAPH_SCHEMA = \"trnm.generation-current-producer-graph.v48-v64\"",
+          "occurrences": 1,
+          "old": "GRAPH_SCHEMA = \"trnm.generation-settlement-producer-graph.v42\""
+        },
+        {
+          "new": "CURRENT_INPUTS = \"scripts/ci/hia_exact_ci_inputs_current_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "CURRENT_INPUTS = \"scripts/ci/hia_exact_ci_inputs_v42.py\""
+        },
+        {
+          "new": "CURRENT_INPUTS_IDENTITY = {'bytes': 25438, 'sha256': '29d35fd68c1ec96208dd765a8b7176b4fbcf3fd0bac0e4dd54397366428630d9'}",
+          "occurrences": 1,
+          "old": "CURRENT_INPUTS_IDENTITY = {'bytes': 27909, 'sha256': 'ac111b8b2dfd282d0abb517af51ff3715f3acf8d19201c68805cb9952eb94415'}"
+        },
+        {
+          "new": "RETAINED_V6 = {\n    \"hia/platform/release_unsigned_current_graph_v6/contract.py\": {\n        \"bytes\": 14070,\n        \"sha256\": \"5c59b6d21efeb469ffaa20251336d00b0dc942f811ee5644604c2c28e119fb62\"\n    },\n    \"hia/platform/release_unsigned_current_graph_v6/current.py\": {\n        \"bytes\": 19213,\n        \"sha256\": \"c03a7a81fb9bdedf638086bfcd7ac110cdcd68746f80d48ec4797ba7586fbe4e\"\n    },\n    \"scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py\": {\n        \"bytes\": 24448,\n        \"sha256\": \"5cecb04507f9cb01c6c8198b6643614226e19aaa72e602023124b57920e1a085\"\n    },\n    \"scripts/ci/test_hia_release_unsigned_current_v6.py\": {\n        \"bytes\": 14986,\n        \"sha256\": \"22dba92db32f9bbba85ee4da866b04d7ecf600f95e1d7adf7ee9c6407d851f5c\"\n    }\n}\nPREVIOUS_PLATFORM = \"hia/platform/release_unsigned_current_graph_v6\"\nPREVIOUS_INPUTS = \"scripts/ci/hia_exact_ci_inputs_v42.py\"\nOWN_FILES = (\n    PREVIOUS_PLATFORM + \"/__init__.py\", PREVIOUS_PLATFORM + \"/contract.py\",\n    PREVIOUS_PLATFORM + \"/current.py\", PREVIOUS_PLATFORM + \"/README.md\",",
+          "occurrences": 1,
+          "old": "OWN_FILES = (\n    NEW_PLATFORM + \"/__init__.py\", NEW_PLATFORM + \"/contract.py\",\n    NEW_PLATFORM + \"/current.py\", NEW_PLATFORM + \"/README.md\","
+        },
+        {
+          "new": "    PREVIOUS_INPUTS, \"scripts/ci/hia_exact_ci_python.py\"",
+          "occurrences": 1,
+          "old": "    CURRENT_INPUTS, \"scripts/ci/hia_exact_ci_python.py\""
+        },
+        {
+          "new": "    \"scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py\")\n\nOWN_FILES = tuple(dict.fromkeys((*OWN_FILES, *RETAINED_V6,\n    *current_profile.COMMON_SOURCES,\n    NEW_PLATFORM + \"/contract.py\", NEW_PLATFORM + \"/current.py\",\n    \"scripts/ci/run_current_profile_v48_v64_release_unsigned_current_v6.py\",\n    \"scripts/ci/test_hia_release_unsigned_current_v64.py\")))\nrequire, identity, save, read, canonical = (",
+          "occurrences": 1,
+          "old": "    \"scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py\")\nrequire, identity, save, read, canonical = ("
+        },
+        {
+          "new": "{**RETAINED_V3, **RETAINED_V4, **RETAINED_PUBLIC_V5, **RETAINED_V6}.items()",
+          "occurrences": 1,
+          "old": "{**RETAINED_V3, **RETAINED_V4, **RETAINED_PUBLIC_V5}.items()"
+        },
+        {
+          "new": "Path(root).resolve(strict=True) / \"scripts/ci/hia_current_graph_compat_current_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "Path(root).resolve(strict=True) / \"scripts/ci/hia_current_graph_compat_v42.py\""
+        },
+        {
+          "new": "CURRENT_INPUTS_IDENTITY == compat.CURRENT_READER_IDENTITY",
+          "occurrences": 1,
+          "old": "CURRENT_INPUTS_IDENTITY == compat.V42_READER_IDENTITY"
+        },
+        {
+          "new": "The separate current V48/V64 reader pin was changed",
+          "occurrences": 1,
+          "old": "The separate V42 reader pin was changed"
+        },
+        {
+          "new": "This current Release route requires the actual V48/V64 graph",
+          "occurrences": 1,
+          "old": "This current Release route requires the actual V42 graph"
+        },
+        {
+          "new": "Current V64 Release readback requires the exact V48/V64 graph",
+          "occurrences": 1,
+          "old": "Current V6 Release readback requires the exact V42 graph"
+        },
+        {
+          "new": "\"trnm.release-unsigned-current-registry.v48-v64\"",
+          "occurrences": 1,
+          "old": "\"trnm.release-unsigned-current-registry.v6\""
+        },
+        {
+          "new": "    require(type(observation) is dict, \"Current Release metadata must be an object\")\n    for key, count in {\"workspace_members\": 30, \"active_registry_packages\": 157,\n                       \"packages\": 187, \"local_targets\": 481}.items():\n        require(type(observation.get(key)) is int and observation[key] == count,\n                \"Current Release metadata has a missing, coerced or incorrect count: \" + key)\n    return compat.metadata_profile(graph, observation)\n",
+          "occurrences": 1,
+          "old": "    return compat.metadata_profile(graph, observation)\n"
+        }
+      ],
+      "retained_driver": "hia/platform/release_unsigned_current_graph_v6/contract.py",
+      "retained_identity": {
+        "bytes": 14070,
+        "sha256": "5c59b6d21efeb469ffaa20251336d00b0dc942f811ee5644604c2c28e119fb62"
+      }
+    },
+    "hia/platform/release_unsigned_current_graph_v64/current.py": {
+      "current_driver": "hia/platform/release_unsigned_current_graph_v64/current.py",
+      "current_identity": {
+        "bytes": 19237,
+        "sha256": "381c2e66f32ed114a3608120e9b7da2d2133ab642df43614ab083014f0d0f7dd"
+      },
+      "edits": [
+        {
+          "new": "Build the complete V48/V64-admitted current Release",
+          "occurrences": 1,
+          "old": "Build the complete V42-admitted current Release"
+        },
+        {
+          "new": "== graph[\"workspace_members\"] == 30",
+          "occurrences": 1,
+          "old": "== graph[\"workspace_members\"] == 29"
+        },
+        {
+          "new": "\"trnm.release-unsigned-actual-current-crate.v48-v64\"",
+          "occurrences": 2,
+          "old": "\"trnm.release-unsigned-actual-current-crate.v6\""
+        },
+        {
+          "new": "\"trnm.release-unsigned-actual-current-comparison.v48-v64\"",
+          "occurrences": 2,
+          "old": "\"trnm.release-unsigned-actual-current-comparison.v6\""
+        }
+      ],
+      "retained_driver": "hia/platform/release_unsigned_current_graph_v6/current.py",
+      "retained_identity": {
+        "bytes": 19213,
+        "sha256": "c03a7a81fb9bdedf638086bfcd7ac110cdcd68746f80d48ec4797ba7586fbe4e"
+      }
+    },
+    "hia/platform/worker_current_graph_v64/README.md": {
+      "current_driver": "hia/platform/worker_current_graph_v64/README.md",
+      "current_identity": {
+        "bytes": 5779,
+        "sha256": "34436026129cc697bc933322e8ce1d4c9e33e1369aee71fc233783e699e36a1d"
+      },
+      "edits": [
+        {
+          "new": "# Current Worker V63 source and metadata admission",
+          "occurrences": 1,
+          "old": "# Current Worker V12 source and metadata admission"
+        },
+        {
+          "new": "V63 routes the retained complete Worker qualification through the genuine\ncurrent V48/V63 input reader and Cargo authority.",
+          "occurrences": 1,
+          "old": "V12 runs the retained complete Worker qualification under genuine inputs.v8 and\nV42 Cargo admission."
+        },
+        {
+          "new": "Both invoke this V63 component.",
+          "occurrences": 1,
+          "old": "Both invoke this V12 component."
+        },
+        {
+          "new": "V63 compares every",
+          "occurrences": 1,
+          "old": "V12 compares every"
+        },
+        {
+          "new": "and graph authorities remain captured through the end of each phase.\nThe actual authority executes in its producer process; complete request and\nstdout/stderr bytes are retained for admission and metadata replay. Its V63\ndocument identities retain the Git blob field, including the lock document.\n\nThis source route does not relax the original Worker/types or portability\nguards. Current source-lineage qualification is required independently before\na current native result can pass. The retained 390/458 suites and their\ndeadlines remain required; additional current tests cannot replace them.",
+          "occurrences": 1,
+          "old": "and graph authorities remain captured through the end of each phase."
+        },
+        {
+          "new": "V64",
+          "occurrences": 6,
+          "old": "V63"
+        },
+        {
+          "new": "M12/Node coverage, the 31-context consumer matrix or production activation.\n\nThe V48/V64 authority keeps the complete V63 graph observation frozen. Its\nexplicit source successor admits the two published M14 source leaves, while\nall other source identities and every actual metadata comparison remain\nrequired. This component binds both the current authority and the retained\nV63 readers, plus the exact source-successor module and relation document.\n\nThis recovered source revision is a finite derivation of the preserved V63\ncomponent. Its original Worker/types and portability guards remain strict;\nthe separately reviewed 80-path current lineage and selected-source relation\nmust be integrated and actually qualified before a current native result can\npass. No historical 390/458 execution, ordinary Worker observation, or source\nrecovery is relabelled as completion of this current composed Worker gate.\n",
+          "occurrences": 1,
+          "old": "M12/Node coverage, the 31-context consumer matrix or production activation.\n"
+        },
+        {
+          "new": "recovery is relabelled as completion of this current composed Worker gate.\n\n## Explicit retained current source epoch\n\nThe current source admission preserves the genuine d762 donor and its complete\n435-input manifest. It separately proves the exact 27 current source differences\nand their full inverses, 54 explicit support files, and the original lock/main Git\nobjects. The nine changed Cargo manifests must also match the complete admitted\ncurrent graph. The historical 29-package named audit is not admitted as a current\n30-package audit. Bench payload admission changed from 950272 to 1043920 bytes\nwithin the same 1 MiB arena and 30-second command; this is an explicit behavior\nchange, not an unchanged-original claim. Current builders and observer methods\nare not claimed to execute merely because their source provenance passes. All\noriginal Worker commands, 390/458 suites, deadlines and donor refusals remain.\n",
+          "occurrences": 1,
+          "old": "recovery is relabelled as completion of this current composed Worker gate.\n"
+        },
+        {
+          "new": "# Current Worker V64 source and metadata admission\n\nV64 routes the retained complete Worker qualification through the genuine\ncurrent V48/V64 input reader and Cargo authority. It has a separate report namespace. The complete V10,\nV11 and current V42 component files, source guards, locks and prior receipts\nremain unchanged.\n\nThe current workflow keeps two Worker jobs. The earlier V10-derived outer job\nand the V11-derived job retain their original command lists; the latter still\nruns both original donor unittest modules. Both invoke this V64 component.\nThey are not merged into one job and their reports are not interchangeable.\n\nThe complete original Worker and type source rosters are compared with the\nactual donor. The unchanged original transform runs in that genuine donor,\nwhere its original Cargo-lock guard applies. The resulting command, raw streams,\ncomplete selected payload and seven-original inverse are bound before and after\ncandidate materialization. Current Cargo admission is a separate source domain.\n\nThe actual candidate uses the original two empty feature declarations, one\nprivate library target and hex/sha2 build dependency edges. V64 compares every\nfield of its actual Cargo metadata with a separately executed producer-default\nmetadata command. Only those checked differences and enumerated source path\nfields may differ. Boolean and numeric fields are compared without coercion.\nThe selected JSON is never submitted to the default authority or labelled as a\ndefault execution. Every actual Cargo manifest, the lock, raw command streams\nand graph authorities remain captured through the end of each phase.\nThe actual authority executes in its producer process; complete request and\nstdout/stderr bytes are retained for admission and metadata replay. Its V64\ndocument identities retain the Git blob field, including the lock document.\n\nThis source route does not relax the original Worker/types or portability\nguards. Current source-lineage qualification is required independently before\na current native result can pass. The retained 390/458 suites and their\ndeadlines remain required; additional current tests cannot replace them.\n\nAll original native build, test, fmt and strict Clippy arguments and deadlines\nremain. Reference suites contain 390 + 5 + 5 tests; candidate suites contain\n458 + 5 + 5. The original independent source, binary, registry and native-object\nreadbacks remain required. Source controls do not certify a native execution,\nM12/Node coverage, the 31-context consumer matrix or production activation.\n\nThe V48/V64 authority keeps the complete V63 graph observation frozen. Its\nexplicit source successor admits the two published M14 source leaves, while\nall other source identities and every actual metadata comparison remain\nrequired. This component binds both the current authority and the retained\nV63 readers, plus the exact source-successor module and relation document.\n\nThis recovered source revision is a finite derivation of the preserved V63\ncomponent. Its original Worker/types and portability guards remain strict;\nthe separately reviewed 80-path current lineage and selected-source relation\nmust be integrated and actually qualified before a current native result can\npass. No historical 390/458 execution, ordinary Worker observation, or source\nrecovery is relabelled as completion of this current composed Worker gate.\n\n## Explicit retained current source epoch\n\nThe current source admission preserves the genuine d762 donor and its complete\n435-input manifest. It separately proves the exact 27 current source differences\nand their full inverses, 54 explicit support files, and the original lock/main Git\nobjects. The nine changed Cargo manifests must also match the complete admitted\ncurrent graph. The historical 29-package named audit is not admitted as a current\n30-package audit. Bench payload admission changed from 950272 to 1043920 bytes\nwithin the same 1 MiB arena and 30-second command; this is an explicit behavior\nchange, not an unchanged-original claim. Current builders and observer methods\nare not claimed to execute merely because their source provenance passes. All\noriginal Worker commands, 390/458 suites, deadlines and donor refusals remain.\n\n## Current checkout preflight admission\n\nThe original V3 checkout implementation stays byte-identical, including its historical\n28-package predicate. The separate V64 route derives only that predicate for the two\ncurrent reference/candidate checkouts. Each invocation replays the complete current\nV64 source authority in the real producer before checkout, in the real checkout, and\nagain in the producer afterward. All three complete graphs, exact heads and Git trees\nmust agree. The original project preflight still runs with its 30-second deadline;\nits typed package count must equal the admitted current graph's 30 workspace members.\nThe genuine origin, promisor, sparse checkout, flattened object stores and every\noriginal Git command remain unchanged. The new records retain each full authority\nobservation separately from native qualification. W9's actual successful preflight\nand subsequent historical-count refusal remain failed evidence; this source repair\ndoes not establish the original 390/458 Worker results.\n",
+          "occurrences": 1,
+          "old": "# Current Worker V64 source and metadata admission\n\nV64 routes the retained complete Worker qualification through the genuine\ncurrent V48/V64 input reader and Cargo authority. It has a separate report namespace. The complete V10,\nV11 and current V42 component files, source guards, locks and prior receipts\nremain unchanged.\n\nThe current workflow keeps two Worker jobs. The earlier V10-derived outer job\nand the V11-derived job retain their original command lists; the latter still\nruns both original donor unittest modules. Both invoke this V64 component.\nThey are not merged into one job and their reports are not interchangeable.\n\nThe complete original Worker and type source rosters are compared with the\nactual donor. The unchanged original transform runs in that genuine donor,\nwhere its original Cargo-lock guard applies. The resulting command, raw streams,\ncomplete selected payload and seven-original inverse are bound before and after\ncandidate materialization. Current Cargo admission is a separate source domain.\n\nThe actual candidate uses the original two empty feature declarations, one\nprivate library target and hex/sha2 build dependency edges. V64 compares every\nfield of its actual Cargo metadata with a separately executed producer-default\nmetadata command. Only those checked differences and enumerated source path\nfields may differ. Boolean and numeric fields are compared without coercion.\nThe selected JSON is never submitted to the default authority or labelled as a\ndefault execution. Every actual Cargo manifest, the lock, raw command streams\nand graph authorities remain captured through the end of each phase.\nThe actual authority executes in its producer process; complete request and\nstdout/stderr bytes are retained for admission and metadata replay. Its V64\ndocument identities retain the Git blob field, including the lock document.\n\nThis source route does not relax the original Worker/types or portability\nguards. Current source-lineage qualification is required independently before\na current native result can pass. The retained 390/458 suites and their\ndeadlines remain required; additional current tests cannot replace them.\n\nAll original native build, test, fmt and strict Clippy arguments and deadlines\nremain. Reference suites contain 390 + 5 + 5 tests; candidate suites contain\n458 + 5 + 5. The original independent source, binary, registry and native-object\nreadbacks remain required. Source controls do not certify a native execution,\nM12/Node coverage, the 31-context consumer matrix or production activation.\n\nThe V48/V64 authority keeps the complete V63 graph observation frozen. Its\nexplicit source successor admits the two published M14 source leaves, while\nall other source identities and every actual metadata comparison remain\nrequired. This component binds both the current authority and the retained\nV63 readers, plus the exact source-successor module and relation document.\n\nThis recovered source revision is a finite derivation of the preserved V63\ncomponent. Its original Worker/types and portability guards remain strict;\nthe separately reviewed 80-path current lineage and selected-source relation\nmust be integrated and actually qualified before a current native result can\npass. No historical 390/458 execution, ordinary Worker observation, or source\nrecovery is relabelled as completion of this current composed Worker gate.\n\n## Explicit retained current source epoch\n\nThe current source admission preserves the genuine d762 donor and its complete\n435-input manifest. It separately proves the exact 27 current source differences\nand their full inverses, 54 explicit support files, and the original lock/main Git\nobjects. The nine changed Cargo manifests must also match the complete admitted\ncurrent graph. The historical 29-package named audit is not admitted as a current\n30-package audit. Bench payload admission changed from 950272 to 1043920 bytes\nwithin the same 1 MiB arena and 30-second command; this is an explicit behavior\nchange, not an unchanged-original claim. Current builders and observer methods\nare not claimed to execute merely because their source provenance passes. All\noriginal Worker commands, 390/458 suites, deadlines and donor refusals remain.\n"
+        },
+        {
+          "new": "28-package predicate and original sparse prefix. The separate V64 route derives the\ncurrent predicate and the sparse-file write for the two reference/candidate checkouts.",
+          "occurrences": 1,
+          "old": "28-package predicate. The separate V64 route derives only that predicate for the two\ncurrent reference/candidate checkouts."
+        },
+        {
+          "new": "The genuine origin, promisor, flattened object stores and every original Git command\nremain unchanged. The sparse file keeps its exact original prefix and adds only the 35\nexisting current-route archive paths declared by the pinned workflow owner. Each archive\nkeeps its exact bytes, mode and Git blob; all 35 are checked against genuine HEAD before\nand after cloning, and the same complete authority runs in the real checkout. The\noriginal V3 source and its sparse constant are not modified. W12's missing-archive\nfailure and complete original result/streams remain preserved as failed evidence.",
+          "occurrences": 1,
+          "old": "The genuine origin, promisor, sparse checkout, flattened object stores and every\noriginal Git command remain unchanged."
+        }
+      ],
+      "mode": 420,
+      "retained_driver": "hia/platform/worker_ingress_current_graph_v12/README.md",
+      "retained_identity": {
+        "bytes": 2007,
+        "sha256": "34c9ec17915aa3fb24c07e18f381d5771653c50e54a6bc537022c8d700d42127"
+      }
+    },
+    "hia/platform/worker_current_graph_v64/contract.py": {
+      "current_driver": "hia/platform/worker_current_graph_v64/contract.py",
+      "current_identity": {
+        "bytes": 60021,
+        "sha256": "b5251fcd55f6001ff7a270b2daf3005cab95bc94a173fe96982338779375db90"
+      },
+      "edits": [
+        {
+          "new": "Current V63 input/metadata admission for the retained Worker suites.\n\nThe V10 and V12 source files and native execution contracts remain unchanged.\nThis separate namespace binds actual current graph documents and preserves\nthe genuine donor transform, full original Worker/types gate and test rosters.\nCurrent Worker/types and portability lineage are separate requirements; a\nsource/metadata route does not establish that either native role has passed.",
+          "occurrences": 1,
+          "old": "Explicit V8/V42 Worker admission with separately executed metadata roles.\n\nThe complete V10 and V12 execution domains remain byte-frozen. This new V12\nnamespace retains the genuine donor transform, full Worker/types binding and\noriginal native commands while closing actual default/selected source intervals.\n\nV10 modules, V9 transforms, historical locks and all original refusals remain\nunchanged. New modules execute a pinned, enumerated derivation in their own\nnamespace. No imported legacy module or legacy ROOT is patched."
+        },
+        {
+          "new": "hia_current_graph_compat_current_v48_v63 as compat",
+          "occurrences": 1,
+          "old": "hia_current_graph_compat_v42 as compat"
+        },
+        {
+          "new": "worker_ingress_current_graph_v63",
+          "occurrences": 4,
+          "old": "worker_ingress_current_graph_v12"
+        },
+        {
+          "new": "scripts/ci/run_worker_current_graph_v63.py",
+          "occurrences": 1,
+          "old": "scripts/ci/run_worker_current_graph_v12.py"
+        },
+        {
+          "new": "scripts/ci/run_current_profile_v63_worker_current_v12.py",
+          "occurrences": 1,
+          "old": "scripts/ci/run_current_profile_v42_worker_current_v12.py"
+        },
+        {
+          "new": "scripts/ci/hia_current_profile_current_v63.py",
+          "occurrences": 1,
+          "old": "scripts/ci/hia_current_profile_v42.py"
+        },
+        {
+          "new": "scripts/ci/hia_current_profile_adapters_current_v63.json",
+          "occurrences": 1,
+          "old": "scripts/ci/hia_current_profile_adapters_v42.json"
+        },
+        {
+          "new": "trnm.hia-public-exact-ci-inputs.current-v48-v63",
+          "occurrences": 1,
+          "old": "trnm.hia-public-exact-ci-inputs.v8"
+        },
+        {
+          "new": "trnm.generation-current-producer-graph.v48-v63",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-producer-graph.v42"
+        },
+        {
+          "new": "trnm.worker-current-v63-donor-transform.v63",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v42-donor-transform.v12"
+        },
+        {
+          "new": "trnm.worker-current-v63-source-pair-qualification.v63",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v42-source-pair-qualification.v12"
+        },
+        {
+          "new": "trnm.worker-current-v63-package.v63",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v42-package.v12"
+        },
+        {
+          "new": "trnm.worker-current-v63-original-source-binding.v63",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v42-original-source-binding.v12"
+        },
+        {
+          "new": "trnm.worker-donor-transform-observation.v63",
+          "occurrences": 2,
+          "old": "trnm.worker-donor-transform-observation.v12"
+        },
+        {
+          "new": "feature/chain-worker-current-graph-v63-qualified",
+          "occurrences": 1,
+          "old": "feature/chain-worker-current-graph-v12-qualified"
+        },
+        {
+          "new": "current_v63_",
+          "occurrences": 7,
+          "old": "current_v42_"
+        },
+        {
+          "new": "v63_derived_sources",
+          "occurrences": 1,
+          "old": "v12_derived_sources"
+        },
+        {
+          "new": "reviewed V63 derivation",
+          "occurrences": 1,
+          "old": "reviewed V12 derivation"
+        },
+        {
+          "new": "Ambiguous V63 derivation",
+          "occurrences": 1,
+          "old": "Ambiguous V12 derivation"
+        },
+        {
+          "new": "V63 phase must execute",
+          "occurrences": 1,
+          "old": "V12 phase must execute"
+        },
+        {
+          "new": "V63 launcher drift",
+          "occurrences": 1,
+          "old": "V12 launcher drift"
+        },
+        {
+          "new": "The actual V63 Worker metadata/source interval did not close",
+          "occurrences": 1,
+          "old": "The actual V12 Worker metadata/source interval did not close"
+        },
+        {
+          "new": "report[\"workspace_members\"] == 30",
+          "occurrences": 1,
+          "old": "report[\"workspace_members\"] == 29"
+        },
+        {
+          "new": "    \"hia_current_graph_compat_current_v48_v63.py\", \"hia_exact_ci_inputs_current_v48_v63.py\",\n    \"hia_current_cargo_graph_v48_v63.py\", \"hia_exact_ci_graph_v63.py\",\n    \"hia_current_v61_history_v1.py\",\n    \"hia_current_graph_compat_v42.py\", \"hia_exact_ci_inputs_v42.py\",",
+          "occurrences": 1,
+          "old": "    \"hia_current_graph_compat_v42.py\", \"hia_exact_ci_inputs_v42.py\","
+        },
+        {
+          "new": "\nRETAINED_V12_FILES = {'hia/platform/worker_ingress_current_graph_v12/README.md': {'bytes': 2007, 'sha256': '34c9ec17915aa3fb24c07e18f381d5771653c50e54a6bc537022c8d700d42127'}, 'hia/platform/worker_ingress_current_graph_v12/contract.py': {'bytes': 33949, 'sha256': '4cfc3d22d62e3de14ee3594c8a8e0bd8f70d868cf2852413787475c38417f166'}, 'hia/platform/worker_ingress_current_graph_v12/graph.py': {'bytes': 22064, 'sha256': '5a8cea67866841a54c56e9b61bfd06261f0786bd1feba8663e710953f19938f5'}, 'hia/platform/worker_ingress_current_graph_v12/package.py': {'bytes': 147, 'sha256': '7d5a56f21fae4146188193cdfb5966f1012a8b71d690c30fb4d8eb586971b7c8'}, 'hia/platform/worker_ingress_current_graph_v12/qualify.py': {'bytes': 147, 'sha256': 'bdb6cd5ccbfe3c9d21e3f073f0462fa0224580e4d6db61e2634702b4d9409092'}, 'hia/platform/worker_ingress_current_graph_v12/worker.py': {'bytes': 145, 'sha256': '29b29581a2c118c7b9b7d9658e3846830e7b7cd4fe8475a50bcb48ac6f5fea9b'}, 'scripts/ci/run_current_profile_v42_worker_current_v12.py': {'bytes': 6048, 'sha256': 'fe62553f5443e2d53b85843b7865359b83d52ad2a80938499af11b40ac019c26'}, 'scripts/ci/run_worker_current_graph_v12.py': {'bytes': 7917, 'sha256': 'cf492d0545d22c2976f2b59b81e7d65efd0affe32ef3e0abe0c9e1464e0432da'}}\nRETAINED_FILES = {",
+          "occurrences": 1,
+          "old": "\nRETAINED_FILES = {"
+        },
+        {
+          "new": "def retained_context(root=ROOT):\n    for name, expected in {**RETAINED_CONTEXT_FILES, **RETAINED_V12_FILES}.items():\n        require(cargo_graph.same_json(identity(read(root, name)), expected),\n                \"A retained V11/V42 source changed: \" + name)\n    return {**RETAINED_CONTEXT_FILES, **RETAINED_V12_FILES}\n",
+          "occurrences": 1,
+          "old": "def retained_context(root=ROOT):\n    for name, expected in RETAINED_CONTEXT_FILES.items():\n        require(cargo_graph.same_json(identity(read(root, name)), expected),\n                \"A retained V11/V42 source changed: \" + name)\n    return dict(RETAINED_CONTEXT_FILES)\n"
+        },
+        {
+          "new": "def current_graph(root):\n    root = Path(root).resolve(strict=True)\n    admitted, command = cargo_graph.admit_reference_observation(root, module_root=ROOT)\n    require(admitted[\"schema\"] == GRAPH_SCHEMA, \"Worker V63 requires its exact current graph\")\n    return admitted, command\n",
+          "occurrences": 1,
+          "old": "def current_graph(root):\n    root = Path(root).resolve(strict=True)\n    head = original.snapshot.git(root, \"rev-parse\", \"HEAD\").decode().strip()\n    reader = compat.load_reader(root, head)\n    admitted, authority = reader.producer_graph(root, head)\n    require(admitted[\"schema\"] == GRAPH_SCHEMA, \"Worker V12 requires its exact V42 graph\")\n    compat.require_authority(root, admitted, authority)\n    return admitted, authority\n"
+        },
+        {
+          "new": "Worker V63 requires its exact current V48/V63 input pair",
+          "occurrences": 1,
+          "old": "Worker V12 requires its exact V8/V42 input pair"
+        },
+        {
+          "new": "            wanted = admitted[\"producer_lock\"] if name.endswith(\"Cargo.lock\") else admitted[\"producer_manifests\"][name]\n            actual_raw = restored[name] if name in restored else read(root, name)\n            require(cargo_graph.same_json(cargo_graph.source_identity(actual_raw), wanted)\n                    and observed == identity(actual_raw),\n                    \"Current Cargo bytes/Git blob differ from exact V63 admission: \" + name)",
+          "occurrences": 1,
+          "old": "            wanted = admitted[\"producer_lock\"] if name.endswith(\"Cargo.lock\") else admitted[\"producer_manifests\"][name]\n            require(observed == wanted, \"Current Cargo bytes differ from exact V42 admission: \" + name)"
+        },
+        {
+          "new": "    result[\"current_producer_graph\"], result[\"current_v63_authority_command\"] = current_graph(root)",
+          "occurrences": 1,
+          "old": "    result[\"current_producer_graph\"] = current_graph(root)[0]"
+        },
+        {
+          "new": "    admitted, command = current_graph(root)\n    return {\"schema\": \"trnm.worker-current-v63-original-source-binding.v63\",\n            \"current_authority_command\": command,",
+          "occurrences": 1,
+          "old": "    admitted, _ = current_graph(root)\n    return {\"schema\": \"trnm.worker-current-v63-original-source-binding.v63\","
+        },
+        {
+          "new": "    expected_names |= set(data[\"current_producer_graph\"][\"producer_manifests\"]) | set(data[\"current_producer_graph\"][\"authority_sources\"]) | ",
+          "occurrences": 1,
+          "old": "    expected_names |= set(data[\"current_producer_graph\"][\"producer_manifests\"]) | "
+        },
+        {
+          "new": "             | set(admission[\"current_producer_graph\"][\"producer_manifests\"])\n             | set(admission[\"current_producer_graph\"][\"authority_sources\"])\n",
+          "occurrences": 1,
+          "old": "             | set(admission[\"current_producer_graph\"][\"producer_manifests\"])\n"
+        },
+        {
+          "new": "trnm.worker-current-v63-donor-transform.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v63-donor-transform.v63"
+        },
+        {
+          "new": "trnm.worker-current-v63-source-pair-qualification.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v63-source-pair-qualification.v63"
+        },
+        {
+          "new": "trnm.worker-current-v63-package.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v63-package.v63"
+        },
+        {
+          "new": "trnm.worker-current-v63-original-source-binding.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v63-original-source-binding.v63"
+        },
+        {
+          "new": "trnm.worker-donor-transform-observation.v48-v64",
+          "occurrences": 2,
+          "old": "trnm.worker-donor-transform-observation.v63"
+        },
+        {
+          "new": "trnm.hia-public-exact-ci-inputs.current-v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-public-exact-ci-inputs.current-v48-v63"
+        },
+        {
+          "new": "trnm.generation-current-producer-graph.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.generation-current-producer-graph.v48-v63"
+        },
+        {
+          "new": "V64",
+          "occurrences": 10,
+          "old": "V63"
+        },
+        {
+          "new": "v48_v64",
+          "occurrences": 4,
+          "old": "v48_v63"
+        },
+        {
+          "new": "worker_current_graph_v64",
+          "occurrences": 4,
+          "old": "worker_ingress_current_graph_v63"
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_current_v63"
+        },
+        {
+          "new": "hia_current_profile_adapters_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_adapters_current_v63"
+        },
+        {
+          "new": "run_current_profile_v48_v64_worker_current_v12.py",
+          "occurrences": 1,
+          "old": "run_worker_current_graph_v63.py"
+        },
+        {
+          "new": "run_current_profile_v48_v64_worker_current_v42.py",
+          "occurrences": 1,
+          "old": "run_current_profile_v63_worker_current_v12.py"
+        },
+        {
+          "new": "worker-current-v64",
+          "occurrences": 4,
+          "old": "worker-current-v63"
+        },
+        {
+          "new": "current_v64",
+          "occurrences": 8,
+          "old": "current_v63"
+        },
+        {
+          "new": "v64_derived_sources",
+          "occurrences": 1,
+          "old": "v63_derived_sources"
+        },
+        {
+          "new": "    \"hia_exact_ci_python.py\",\n    \"hia_current_source_successor_v64.py\",\n    \"hia_current_cargo_graph_v48_v63.py\",\n    \"hia_exact_ci_inputs_current_v48_v63.py\",\n    \"hia_current_graph_compat_current_v48_v63.py\",\n)) + (\"config/pon/hia-current-source-successor-v64.json\",)",
+          "occurrences": 1,
+          "old": "    \"hia_exact_ci_python.py\",\n))"
+        },
+        {
+          "new": "feature/chain-worker-current-graph-v64-qualified",
+          "occurrences": 1,
+          "old": "feature/chain-worker-current-graph-v63-qualified"
+        },
+        {
+          "new": "from . import graph as cargo_graph\nfrom . import current_lineage as worker_lineage, selection\n",
+          "occurrences": 1,
+          "old": "from . import graph as cargo_graph\n"
+        },
+        {
+          "new": "CURRENT_INVENTORY = {key: value for key, value in\n    worker_lineage.load_relation()[\"portability\"][\"relation\"][\"after\"].items()\n    if key in (\"bytes\", \"sha256\")}\nLINEAGE_FILES = (\"lineage.py\", \"current_lineage.py\", \"epoch.py\", \"selection.py\",\n    \"source-transition-e2ebe.json.gz\", \"source-transition-current.json.gz\",\n    \"generated-source-successor.json\", \"selected-source-relation.json.gz\")",
+          "occurrences": 1,
+          "old": "CURRENT_INVENTORY = {\"bytes\": 31818,\n    \"sha256\": \"1240fec3f3f04c71e53f49b867bc9d091ff57ea30dfbb6c3411126a7746f73a9\"}"
+        },
+        {
+          "new": "DERIVATIONS = {'contract': (('OWN = \"hia/platform/worker_ingress_graph_v10/\"',\n               'OWN = \"hia/platform/worker_current_graph_v64/\"'),\n              ('(\"contract.py\", \"package.py\", \"worker.py\", \"qualify.py\", \"README.md\"))',\n               '(\"contract.py\", \"package.py\", \"worker.py\", \"qualify.py\", \"graph.py\", \"README.md\")) '\n               '+ CI_FILES + GRAPH_FILES + tuple(RETAINED_CONTEXT_FILES) + '\n               'tuple(\"hia/platform/worker_ingress_graph_v10/\" + name + \".py\" for name in '\n               'RETAINED_FILES) + tuple(OWN + name for name in LINEAGE_FILES)'),\n              ('SCHEMA = \"trnm.worker-current-component-graph-source-pair-qualification.v10\"',\n               'SCHEMA = \"trnm.worker-current-v64-source-pair-qualification.v48-v64\"'),\n              ('PACKAGE_SCHEMA = \"trnm.worker-current-component-graph-package.v10\"',\n               'PACKAGE_SCHEMA = \"trnm.worker-current-v64-package.v48-v64\"'),\n              ('worker = original.bind_original_worker(root)',\n               'worker = bind_current_worker(root, donor)'),\n              ('                      | {SHARED} | set(core_source_names(data[\"graph_core\"])))',\n               '                      | {SHARED} | set(core_source_names(data[\"graph_core\"])))\\n'\n               '    expected_names |= set(data[\"current_producer_graph\"][\"producer_manifests\"]) | '\n               'set(data[\"current_producer_graph\"][\"authority_sources\"]) | '\n               '{\"trillionnium/Cargo.lock\"}'),\n              ('restored = transform.inverse(selected, root)',\n               'restored = selected_inverse(selected)'),\n              ('== historical[\"sources\"][key], \"Candidate inverse differs: \" + key)',\n               '== selection.load_relation()[\"current_reference\"][key], \"Candidate current inverse '\n               'differs: \" + key)')),\n 'worker': (('c.original.bind_original_worker(c.ROOT)',\n             'c.bind_current_worker(c.ROOT, donor, role=role)'),\n            ('    try:\\n        data = c.original.manifest(c.ROOT)',\n             '    phase_metadata = None\\n    try:\\n        data = c.original.manifest(c.ROOT)'),\n            ('        c.require(metadata[\"workspace_root\"] == str(WORKSPACE)\\n'\n             '                  and len(metadata[\"workspace_members\"]) == 28,\\n'\n             '                  \"Actual locked workspace graph differs\")',\n             '        phase_metadata = c.current_metadata(c.ROOT, role, '\n             'result[\"source_admission\"],\\n'\n             '                                            metadata, cargo, env, commands)\\n'\n             '        result[\"current_v64_metadata\"] = phase_metadata'),\n            ('                      workspace_packages=28, locked_graph=\"PASS\")',\n             '                      workspace_packages=phase_metadata[\"workspace_members\"], '\n             'locked_graph=\"PASS\")'),\n            ('            c.require(result[\"source_admission\"] == c.effective_admission(c.ROOT, '\n             'role, donor),\\n'\n             '                      \"The effective composed source admission changed during '\n             'execution\")',\n             '            c.require(result[\"source_admission\"] == c.effective_admission(c.ROOT, '\n             'role, donor),\\n'\n             '                      \"The effective composed source admission changed during '\n             'execution\")\\n'\n             '            if phase_metadata is not None:\\n'\n             '                result[\"current_v64_metadata\"] = c.close_metadata(c.ROOT, role, '\n             'phase_metadata)')),\n 'package': (('c.package_sources(admission, core)', 'c.package_sources(admission, core, frozen)'),\n             ('transform.preview(c.ROOT).items()',\n              'c.preview_from_donor(c.ROOT, donor, output / \"donor-transform.json\").items()'),\n             ('            graph_core=core,\\n',\n              '            graph_core=core,\\n'\n              '            current_producer_graph=admission[\"current_producer_graph\"],\\n'\n              '            '\n              'current_portability_relation=admission[\"current_portability_relation\"],\\n')),\n 'qualify': (('def materialize(commands, reference, output, package_directory):',\n              'def materialize(commands, reference, output, package_directory, donor):'),\n             ('feature/chain-worker-current-graph-v10-qualified',\n              'feature/chain-worker-current-graph-v64-qualified'),\n             ('transform.materialize(reference_root, root, package_directory)',\n              'c.materialize_current(reference_root, root, package_directory, donor)'),\n             ('proof[\"schema\"] == transform.SCHEMA', 'proof[\"schema\"] == c.TRANSFORM_SCHEMA'),\n             ('transform.admit(reference_root, root)',\n              'c.admit_current(reference_root, root, donor, package_directory)'),\n             ('c.original.bind_original_worker(c.ROOT)', 'c.bind_current_worker(c.ROOT, donor)'),\n             ('hia.platform.worker_ingress_graph_v10.package',\n              'hia.platform.worker_current_graph_v64.package'),\n             ('hia.platform.worker_ingress_graph_v10.worker',\n              'hia.platform.worker_current_graph_v64.worker'),\n             ('materialize(commands, reference, output, output / \"package\")',\n              'materialize(commands, reference, output, output / \"package\", donor)'))}",
+          "occurrences": 1,
+          "old": "DERIVATIONS = {'contract': (('OWN = \"hia/platform/worker_ingress_graph_v10/\"',\n               'OWN = \"hia/platform/worker_current_graph_v64/\"'),\n              ('(\"contract.py\", \"package.py\", \"worker.py\", \"qualify.py\", \"README.md\"))',\n               '(\"contract.py\", \"package.py\", \"worker.py\", \"qualify.py\", \"graph.py\", \"README.md\")) + '\n               'CI_FILES + GRAPH_FILES + tuple(RETAINED_CONTEXT_FILES) + '\n               'tuple(\"hia/platform/worker_ingress_graph_v10/\" + name + \".py\" for name in RETAINED_FILES)'),\n              ('SCHEMA = \"trnm.worker-current-component-graph-source-pair-qualification.v10\"',\n               'SCHEMA = \"trnm.worker-current-v64-source-pair-qualification.v48-v64\"'),\n              ('PACKAGE_SCHEMA = \"trnm.worker-current-component-graph-package.v10\"',\n               'PACKAGE_SCHEMA = \"trnm.worker-current-v64-package.v48-v64\"'),\n              ('worker = original.bind_original_worker(root)', 'worker = bind_current_worker(root, donor)'),\n              ('                      | {SHARED} | set(core_source_names(data[\"graph_core\"])))',\n               '                      | {SHARED} | set(core_source_names(data[\"graph_core\"])))\\n'\n               '    expected_names |= set(data[\"current_producer_graph\"][\"producer_manifests\"]) | set(data[\"current_producer_graph\"][\"authority_sources\"]) | '\n               '{\"trillionnium/Cargo.lock\"}')),\n 'worker': (('c.original.bind_original_worker(c.ROOT)', 'c.bind_current_worker(c.ROOT, donor)'),\n            ('    try:\\n        data = c.original.manifest(c.ROOT)',\n             '    phase_metadata = None\\n    try:\\n        data = c.original.manifest(c.ROOT)'),\n            ('        c.require(metadata[\"workspace_root\"] == str(WORKSPACE)\\n'\n             '                  and len(metadata[\"workspace_members\"]) == 28,\\n'\n             '                  \"Actual locked workspace graph differs\")',\n             '        phase_metadata = c.current_metadata(c.ROOT, role, result[\"source_admission\"],\\n'\n             '                                            metadata, cargo, env, commands)\\n'\n             '        result[\"current_v64_metadata\"] = phase_metadata'),\n            ('                      workspace_packages=28, locked_graph=\"PASS\")',\n             '                      workspace_packages=phase_metadata[\"workspace_members\"], '\n             'locked_graph=\"PASS\")'),\n            ('            c.require(result[\"source_admission\"] == c.effective_admission(c.ROOT, role, '\n             'donor),\\n'\n             '                      \"The effective composed source admission changed during execution\")',\n             '            c.require(result[\"source_admission\"] == c.effective_admission(c.ROOT, role, '\n             'donor),\\n'\n             '                      \"The effective composed source admission changed during execution\")\\n'\n             '            if phase_metadata is not None:\\n'\n             '                result[\"current_v64_metadata\"] = c.close_metadata(c.ROOT, role, '\n             'phase_metadata)')),\n 'package': (('c.package_sources(admission, core)', 'c.package_sources(admission, core, frozen)'),\n             ('transform.preview(c.ROOT).items()',\n              'c.preview_from_donor(c.ROOT, donor, output / \"donor-transform.json\").items()'),\n             ('            graph_core=core,\\n',\n              '            graph_core=core,\\n'\n              '            current_producer_graph=admission[\"current_producer_graph\"],\\n'\n              '            current_portability_relation=admission[\"current_portability_relation\"],\\n')),\n 'qualify': (('def materialize(commands, reference, output, package_directory):',\n              'def materialize(commands, reference, output, package_directory, donor):'),\n             ('feature/chain-worker-current-graph-v10-qualified',\n              'feature/chain-worker-current-graph-v64-qualified'),\n             ('transform.materialize(reference_root, root, package_directory)',\n              'c.materialize_current(reference_root, root, package_directory, donor)'),\n             ('proof[\"schema\"] == transform.SCHEMA', 'proof[\"schema\"] == c.TRANSFORM_SCHEMA'),\n             ('transform.admit(reference_root, root)',\n              'c.admit_current(reference_root, root, donor, package_directory)'),\n             ('c.original.bind_original_worker(c.ROOT)', 'c.bind_current_worker(c.ROOT, donor)'),\n             ('hia.platform.worker_ingress_graph_v10.package',\n              'hia.platform.worker_current_graph_v64.package'),\n             ('hia.platform.worker_ingress_graph_v10.worker',\n              'hia.platform.worker_current_graph_v64.worker'),\n             ('materialize(commands, reference, output, output / \"package\")',\n              'materialize(commands, reference, output, output / \"package\", donor)'))}"
+        },
+        {
+          "new": "def portability_relation(root, donor):\n    actual, historical = read(root, INVENTORY), read(donor, INVENTORY)\n    lineage = worker_lineage.load_relation()\n    relation = lineage[\"portability\"][\"relation\"]\n    expected = original.manifest(donor)[\"sources\"][INVENTORY]\n    require(identity(historical) == expected and identity(actual) == CURRENT_INVENTORY,\n            \"Actual or original portability identity changed\")\n    require(worker_lineage.apply_modified(historical, relation) == actual\n            and worker_lineage.apply_modified(actual, relation, reverse=True) == historical,\n            \"The complete finite portability relation changed\")\n    before, after = worker_lineage.unique_json(historical), worker_lineage.unique_json(actual)\n    require(set(before) == set(after)\n            and all(before[key] == after[key] for key in before if key != \"packages\"),\n            \"A non-package portability field changed\")\n    added = [row for row in after[\"packages\"] if row not in before[\"packages\"]]\n    require([row[\"package\"] for row in added] == lineage[\"portability\"][\"added_packages\"]\n            and [row for row in after[\"packages\"] if row not in added] == before[\"packages\"]\n            and all(row[\"migration_auxiliary\"] is True\n                    and row[\"consensus_authority\"] is False\n                    and row[\"production_activation\"] is False for row in added),\n            \"The two exact auxiliary portability additions changed\")\n    return {\"original\": expected, \"current\": identity(actual), \"added\": added,\n            \"all_original_entries_unchanged\": True, \"complete_finite_inverse_verified\": True,\n            \"production_activation\": False}",
+          "occurrences": 1,
+          "old": "def portability_relation(root, donor):\n    actual, historical = read(root, INVENTORY), read(donor, INVENTORY)\n    require(identity(actual) == CURRENT_INVENTORY, \"The V12 current portability identity changed\")\n    expected = original.manifest(donor)[\"sources\"][INVENTORY]\n    require(identity(historical) == expected, \"The original donor portability identity changed\")\n    before, after = json.loads(historical), json.loads(actual)\n    require(set(before) == set(after) and all(before[k] == after[k] for k in before if k != \"packages\"),\n            \"A non-package portability field changed\")\n    added = [p for p in after[\"packages\"] if p[\"package\"] == \"trnm-generation-prepare-boundary\"]\n    require(len(added) == 1 and [p for p in after[\"packages\"] if p not in added] == before[\"packages\"]\n            and added[0][\"migration_auxiliary\"] is True\n            and added[0][\"consensus_authority\"] is added[0][\"production_activation\"] is False,\n            \"The portability delta is not the one explicitly admitted auxiliary package\")\n    return {\"original\": expected, \"current\": identity(actual), \"added\": added,\n            \"all_original_entries_unchanged\": True, \"production_activation\": False}"
+        },
+        {
+          "new": "def worker_entry_binding(historical, current):\n    \"\"\"Admit the entire real Git maps through the retained finite source relation.\"\"\"\n    return worker_lineage.bind_entry_maps(historical, current)",
+          "occurrences": 1,
+          "old": "def worker_entry_binding(historical, current):\n    \"\"\"Compare the entire genuine Worker/types Git rosters, including modes and blobs.\"\"\"\n    require(type(historical) is dict and type(current) is dict,\n            \"Complete Worker/types Git entries are absent\")\n    paths = (\"trillionnium/crates/trnm-worker-agent/\", \"trillionnium/crates/trnm-types/\")\n    require(all(type(name) is str for name in (*historical, *current)), \"Nonstring Worker/types source path\")\n    expected = {name: row for name, row in historical.items() if name.startswith(paths)}\n    actual = {name: row for name, row in current.items() if name.startswith(paths)}\n    require(expected and all(any(name.startswith(path) for name in expected) for path in paths)\n            and cargo_graph.same_json(actual, expected),\n            \"Complete original Worker/types source and test roster changed\")\n    return expected"
+        },
+        {
+          "new": "def bind_current_worker(root, donor, role=\"reference\"):\n    root, donor = Path(root).resolve(strict=True), Path(donor).resolve(strict=True)\n    require(role in (\"reference\", \"candidate\"), \"Unknown actual Worker source role\")\n    current = {\"context\": original.snapshot.context(root, role)}\n    producer = producer_for(root, current)\n    old = original.bind_original_worker(donor)\n    entries = original.snapshot.tree_entries(producer)\n    proof = worker_lineage.admit_files(donor, producer, old[\"git_entries\"], entries)\n    candidate = bind_selected_worker(root, producer, entries) if role == \"candidate\" else None\n    admitted, command = current_graph(producer)\n    return {\"schema\": \"trnm.worker-current-v64-finite-source-binding.v48-v64\",\n            \"role\": role, \"actual_context\": current[\"context\"],\n            \"current_authority_command\": command, \"original_donor_binding\": old,\n            \"complete_worker_and_types_lineage\": proof, \"candidate_source_binding\": candidate,\n            \"current_cargo_graph\": admitted, \"current_graph_relabelled_as_historical\": False,\n            \"native_execution_qualified\": False}",
+          "occurrences": 1,
+          "old": "def bind_current_worker(root, donor):\n    root, donor = Path(root).resolve(strict=True), Path(donor).resolve(strict=True)\n    old = original.bind_original_worker(donor)\n    expected = worker_entry_binding(old[\"git_entries\"], original.snapshot.tree_entries(root))\n    admitted, command = current_graph(root)\n    return {\"schema\": \"trnm.worker-current-v64-original-source-binding.v48-v64\",\n            \"current_authority_command\": command,\n            \"original_donor_binding\": old, \"unchanged_worker_and_types_entries\": expected,\n            \"current_cargo_graph\": admitted, \"current_graph_relabelled_as_historical\": False}"
+        },
+        {
+          "new": "def frozen_inputs(root, donor, current, historical, *, restored=None):\n    root, donor = Path(root), Path(donor)\n    frozen = original.manifest(donor)\n    require(original.manifest(root) == frozen, \"The original private manifest/archive/binding changed\")\n    restored = {} if restored is None else restored\n    producer = producer_for(root, current)\n    admitted, _ = current_graph(producer)\n    lineage = worker_lineage.load_relation()\n    source_proof = worker_lineage.admit_files(\n        donor, producer, original.snapshot.tree_entries(donor),\n        original.snapshot.tree_entries(producer), lineage)\n    portability_relation(root, donor)\n    actual, recovered, historical_inputs = {}, {}, {}\n    names, catalogue = source_names(root, donor, historical)\n    for name in names:\n        graph.canonical(name)\n        require(name in current[\"sources\"] and name in historical[\"sources\"], \"Missing retained input: \" + name)\n        actual[name], expected = current[\"sources\"][name], historical[\"sources\"][name]\n        observed = identity(restored[name]) if name in restored else actual[name]\n        if name in frozen[\"sources\"]:\n            require(expected == frozen[\"sources\"][name], \"The donor changed a fixed private input: \" + name)\n        if name in CARGO_DELTAS:\n            wanted = admitted[\"producer_lock\"] if name.endswith(\"Cargo.lock\") else admitted[\"producer_manifests\"][name]\n            actual_raw = restored[name] if name in restored else read(root, name)\n            require(cargo_graph.same_json(cargo_graph.source_identity(actual_raw), wanted)\n                    and observed == identity(actual_raw),\n                    \"Current Cargo bytes/Git blob differ from exact V64 admission: \" + name)\n        elif name == INVENTORY:\n            require(observed == CURRENT_INVENTORY, \"Current portability bytes differ\")\n        elif name in lineage[\"current_entries\"]:\n            wanted = source_proof[\"current_sources\"][name]\n            require(observed == {key: wanted[key] for key in (\"bytes\", \"sha256\")},\n                    \"Current retained Worker source differs from its complete lineage: \" + name)\n        elif name != GRAPH:\n            require(observed == expected, \"A retained Worker input changed: \" + name)\n            if name not in restored:\n                require(current[\"git_bindings\"][name] == historical[\"git_bindings\"][name],\n                        \"An unchanged Worker input has another Git identity: \" + name)\n        recovered[name], historical_inputs[name] = observed, expected\n    for name, wanted in source_proof[\"current_sources\"].items():\n        require(name in current[\"sources\"], \"Complete current Worker source is absent: \" + name)\n        actual[name] = current[\"sources\"][name]\n        observed = identity(restored[name]) if name in restored else actual[name]\n        require(observed == {key: wanted[key] for key in (\"bytes\", \"sha256\")},\n                \"Current Worker source/inverse differs from its genuine producer: \" + name)\n        recovered[name] = observed\n    for name, wanted in source_proof[\"historical_sources\"].items():\n        expected = {key: wanted[key] for key in (\"bytes\", \"sha256\")}\n        require(historical[\"sources\"].get(name) == expected,\n                \"Complete historical Worker source is absent or changed: \" + name)\n        historical_inputs[name] = expected\n    require(set(restored) <= set(actual), \"An inverse is outside the retained closure\")\n    return {\"actual_sources\": actual, \"observed_current_or_inverse_identities\": recovered,\n            \"historical_sources\": historical_inputs, \"frozen_manifest\": original.MANIFEST_IDENTITY,\n            \"donor_source_catalogue\": catalogue, \"complete_worker_lineage\": source_proof,\n            \"current_bytes_relabelled_as_original\": False}",
+          "occurrences": 1,
+          "old": "def frozen_inputs(root, donor, current, historical, *, restored=None):\n    root, donor = Path(root), Path(donor)\n    frozen = original.manifest(donor)\n    require(original.manifest(root) == frozen, \"The original private manifest/archive/binding changed\")\n    restored = {} if restored is None else restored\n    admitted, _ = current_graph(producer_for(root, current))\n    portability_relation(root, donor)\n    actual, recovered, historical_inputs = {}, {}, {}\n    names, catalogue = source_names(root, donor, historical)\n    for name in names:\n        graph.canonical(name)\n        require(name in current[\"sources\"] and name in historical[\"sources\"], \"Missing retained input: \" + name)\n        actual[name], expected = current[\"sources\"][name], historical[\"sources\"][name]\n        observed = identity(restored[name]) if name in restored else actual[name]\n        if name in frozen[\"sources\"]:\n            require(expected == frozen[\"sources\"][name], \"The donor changed a fixed private input: \" + name)\n        if name in CARGO_DELTAS:\n            wanted = admitted[\"producer_lock\"] if name.endswith(\"Cargo.lock\") else admitted[\"producer_manifests\"][name]\n            actual_raw = restored[name] if name in restored else read(root, name)\n            require(cargo_graph.same_json(cargo_graph.source_identity(actual_raw), wanted)\n                    and observed == identity(actual_raw),\n                    \"Current Cargo bytes/Git blob differ from exact V64 admission: \" + name)\n        elif name == INVENTORY:\n            require(observed == CURRENT_INVENTORY, \"Current portability bytes differ\")\n        elif name != GRAPH:\n            require(observed == expected, \"A retained Worker input changed: \" + name)\n            if name not in restored:\n                require(current[\"git_bindings\"][name] == historical[\"git_bindings\"][name],\n                        \"An unchanged Worker input has another Git identity: \" + name)\n        recovered[name], historical_inputs[name] = observed, expected\n    require(set(restored) <= set(actual), \"An inverse is outside the retained closure\")\n    return {\"actual_sources\": actual, \"observed_current_or_inverse_identities\": recovered,\n            \"historical_sources\": historical_inputs, \"frozen_manifest\": original.MANIFEST_IDENTITY,\n            \"donor_source_catalogue\": catalogue, \"current_bytes_relabelled_as_original\": False}"
+        },
+        {
+          "new": "def package_sources(admission, core, frozen):\n    snapshot = admission[\"current_snapshot\"]\n    names = (set(admission[\"sources\"]) | set(OWN_FILES) | {SHARED} | set(core_source_names(core))\n             | set(admission[\"current_producer_graph\"][\"producer_manifests\"])\n             | set(admission[\"current_producer_graph\"][\"authority_sources\"])\n             | {\"trillionnium/Cargo.lock\"})\n    require(435 <= len(names) <= 8192 and all(name in snapshot[\"sources\"] for name in names),\n            \"Actual committed selected build-input roster differs\")\n    for name in names:\n        graph.canonical(name)\n    relation = selection.load_relation()\n    require(frozen[\"schema\"] == retained.PACKAGE_SCHEMA\n            and frozen[\"candidate_sources\"] == relation[\"historical_selected\"],\n            \"Fresh original package differs from the actual historical selection\")\n    require(set(names) & set(relation[\"changes\"]) == set(selection.ORIGINALS),\n            \"Current package overlap differs from the seven actual current originals\")\n    return {name: snapshot[\"sources\"][name] for name in sorted(names)}",
+          "occurrences": 1,
+          "old": "def package_sources(admission, core, frozen):\n    snapshot = admission[\"current_snapshot\"]\n    names = (set(admission[\"sources\"]) | set(OWN_FILES) | {SHARED} | set(core_source_names(core))\n             | set(admission[\"current_producer_graph\"][\"producer_manifests\"])\n             | set(admission[\"current_producer_graph\"][\"authority_sources\"])\n             | {\"trillionnium/Cargo.lock\"})\n    require(435 <= len(names) <= 8192 and all(name in snapshot[\"sources\"] for name in names),\n            \"Actual committed selected build-input roster differs\")\n    for name in names:\n        graph.canonical(name)\n    selected = frozen[\"candidate_sources\"]\n    require(frozen[\"schema\"] == retained.PACKAGE_SCHEMA and len(selected) == transform.SOURCE_COUNT\n            and set(names) & set(selected) == set(transform.ORIGINALS),\n            \"Fresh original package overlap differs from the seven originals\")\n    return {name: snapshot[\"sources\"][name] for name in sorted(names)}"
+        },
+        {
+          "new": "def decode_donor_payload(root, donor, historical, raw):\n    data = original.original.unique_json(raw)\n    require(set(data) == {\"schema\", \"root\", \"sources\", \"payload_hex\", \"originals\"}\n            and data[\"schema\"] == transform.SCHEMA and data[\"root\"] == str(donor)\n            and type(data[\"sources\"]) is dict and data[\"sources\"]\n            and set(transform.ORIGINALS) <= set(data[\"sources\"])\n            and type(data[\"payload_hex\"]) is dict\n            and len(data[\"payload_hex\"]) == transform.SOURCE_COUNT\n            and set(data[\"originals\"]) == set(transform.ORIGINALS), \"Original transform domain differs\")\n    for name, wanted in data[\"sources\"].items():\n        graph.canonical(name)\n        require(cargo_graph.same_json(historical[\"sources\"].get(name), wanted)\n                and cargo_graph.same_json(identity(read(donor, name)), wanted),\n                \"Original transform consumed an unbound donor input: \" + name)\n    payload = {}\n    for name, encoded in data[\"payload_hex\"].items():\n        graph.canonical(name)\n        require(type(encoded) is str, \"Selected source payload is not canonical hexadecimal text\")\n        raw = bytes.fromhex(encoded)\n        require(raw.hex() == encoded and name.startswith(transform.WORKER), \"Noncanonical selected payload\")\n        payload[name] = raw\n    inverse = transform.inverse(payload, donor)\n    require(set(inverse) == set(transform.ORIGINALS) and all(\n        identity(raw) == data[\"originals\"][name] == historical[\"sources\"][name]\n        and read(donor, name) == raw for name, raw in inverse.items()),\n        \"The actual historical transform does not recover its seven originals\")\n    selected = selection.from_historical(payload, root)\n    require(selection.historical_inverse(selected) == payload,\n            \"Current selection does not recover the actual complete historical transform\")\n    return selected, data",
+          "occurrences": 1,
+          "old": "def decode_donor_payload(root, donor, historical, raw):\n    data = original.original.unique_json(raw)\n    require(set(data) == {\"schema\", \"root\", \"sources\", \"payload_hex\", \"originals\"}\n            and data[\"schema\"] == transform.SCHEMA and data[\"root\"] == str(donor)\n            and type(data[\"sources\"]) is dict and data[\"sources\"]\n            and set(transform.ORIGINALS) <= set(data[\"sources\"])\n            and type(data[\"payload_hex\"]) is dict\n            and len(data[\"payload_hex\"]) == transform.SOURCE_COUNT\n            and set(data[\"originals\"]) == set(transform.ORIGINALS), \"Original transform domain differs\")\n    for name, wanted in data[\"sources\"].items():\n        graph.canonical(name)\n        require(cargo_graph.same_json(historical[\"sources\"].get(name), wanted)\n                and cargo_graph.same_json(identity(read(donor, name)), wanted),\n                \"Original transform consumed an unbound donor input: \" + name)\n    payload = {}\n    for name, encoded in data[\"payload_hex\"].items():\n        graph.canonical(name)\n        require(type(encoded) is str, \"Selected source payload is not canonical hexadecimal text\")\n        raw = bytes.fromhex(encoded)\n        require(raw.hex() == encoded and name.startswith(transform.WORKER), \"Noncanonical selected payload\")\n        payload[name] = raw\n    inverse = transform.inverse(payload, root)\n    require(set(inverse) == set(transform.ORIGINALS) and all(\n        identity(raw) == data[\"originals\"][name] == historical[\"sources\"][name]\n        and read(root, name) == raw for name, raw in inverse.items()),\n        \"The donor transform does not recover the actual current seven originals\")\n    return payload, data"
+        },
+        {
+          "new": "def materialize_current(reference, candidate, artifacts, donor):\n    reference, candidate, artifacts = (Path(p).resolve(strict=True) for p in (reference, candidate, artifacts))\n    require(reference != candidate, \"Use distinct real current reference and candidate checkouts\")\n    before = capture(reference, \"reference\")\n    require(capture(candidate, \"reference\")[\"sources\"] == before[\"sources\"], \"Fresh candidate sources differ\")\n    effective = observed_donor_payload(reference, donor, artifacts)\n    for name in effective:\n        if name not in transform.ORIGINALS:\n            require(not (candidate / name).exists(), \"Generated source already exists: \" + name)\n    for name in transform.ARTIFACT_NAMES:\n        require(not (candidate / name).exists(), \"Generated artifact already exists: \" + name)\n    for name, raw in effective.items():\n        path = candidate / name\n        path.parent.mkdir(parents=True, exist_ok=True)\n        path.write_bytes(raw)\n    for name in transform.ARTIFACT_NAMES:\n        path = candidate / name\n        path.parent.mkdir(parents=True, exist_ok=True)\n        path.write_bytes(read(artifacts, Path(name).name))\n    require({name: read(candidate, name) for name in effective} == effective, \"Selected payload readback differs\")\n    restored = selected_inverse(effective)\n    require(restored == {name: read(reference, name) for name in selection.ORIGINALS},\n            \"Selected inverse differs from the actual current producer\")\n    require(capture(reference, \"reference\") == before, \"Actual current reference changed during materialization\")\n    return {\"schema\": TRANSFORM_SCHEMA, \"retained_donor_transform_schema\": transform.SCHEMA,\n            \"candidate_sources\": {name: identity(raw) for name, raw in effective.items()},\n            \"artifacts\": {name: identity(read(candidate, name)) for name in transform.ARTIFACT_NAMES},\n            \"inverse\": {name: identity(raw) for name, raw in restored.items()},\n            \"original_worker_files_changed\": False, \"runtime_acceptance_by_materialization\": False}",
+          "occurrences": 1,
+          "old": "def materialize_current(reference, candidate, artifacts, donor):\n    reference, candidate, artifacts = (Path(p).resolve(strict=True) for p in (reference, candidate, artifacts))\n    require(reference != candidate, \"Use distinct real current reference and candidate checkouts\")\n    before = capture(reference, \"reference\")\n    require(capture(candidate, \"reference\")[\"sources\"] == before[\"sources\"], \"Fresh candidate sources differ\")\n    effective = observed_donor_payload(reference, donor, artifacts)\n    for name in effective:\n        if name not in transform.ORIGINALS:\n            require(not (candidate / name).exists(), \"Generated source already exists: \" + name)\n    for name in transform.ARTIFACT_NAMES:\n        require(not (candidate / name).exists(), \"Generated artifact already exists: \" + name)\n    for name, raw in effective.items():\n        path = candidate / name\n        path.parent.mkdir(parents=True, exist_ok=True)\n        path.write_bytes(raw)\n    for name in transform.ARTIFACT_NAMES:\n        path = candidate / name\n        path.parent.mkdir(parents=True, exist_ok=True)\n        path.write_bytes(read(artifacts, Path(name).name))\n    require({name: read(candidate, name) for name in effective} == effective, \"Selected payload readback differs\")\n    require(capture(reference, \"reference\") == before, \"Actual current reference changed during materialization\")\n    return {\"schema\": TRANSFORM_SCHEMA, \"retained_donor_transform_schema\": transform.SCHEMA,\n            \"candidate_sources\": {name: identity(raw) for name, raw in effective.items()},\n            \"artifacts\": {name: identity(read(candidate, name)) for name in transform.ARTIFACT_NAMES},\n            \"inverse\": {name: identity(raw) for name, raw in transform.inverse(effective, reference).items()},\n            \"original_worker_files_changed\": False, \"runtime_acceptance_by_materialization\": False}"
+        },
+        {
+          "new": "def admit_current(reference, candidate, donor, package_directory):\n    expected = observed_donor_payload(reference, donor, package_directory)\n    actual = {name: read(candidate, name) for name in expected}\n    require(actual == expected, \"Current Worker candidate differs from the real donor transform\")\n    require(selected_inverse(actual) == {name: read(reference, name) for name in transform.ORIGINALS},\n            \"Current Worker candidate inverse differs\")\n    return {name: identity(raw) for name, raw in actual.items()}",
+          "occurrences": 1,
+          "old": "def admit_current(reference, candidate, donor, package_directory):\n    expected = observed_donor_payload(reference, donor, package_directory)\n    actual = {name: read(candidate, name) for name in expected}\n    require(actual == expected, \"Current Worker candidate differs from the real donor transform\")\n    require(transform.inverse(actual, reference) == {name: read(reference, name) for name in transform.ORIGINALS},\n            \"Current Worker candidate inverse differs\")\n    return {name: identity(raw) for name, raw in actual.items()}"
+        },
+        {
+          "new": "def selected_worker_manifest(candidate, producer):\n    \"\"\"Bind actual selected bytes and their complete inverse to the real producer.\"\"\"\n    candidate, producer = (Path(path).resolve(strict=True) for path in (candidate, producer))\n    package = graph.read(candidate / transform.ARTIFACT_ROOT / \"manifest.json\")\n    require(package[\"schema\"] == PACKAGE_SCHEMA and package[\"profile\"] == transform.PROFILE_VALUE\n            and package[\"feature\"] == transform.FEATURE\n            and cargo_graph.same_json(package[\"producer\"], original.snapshot.context(producer, \"reference\"))\n            and original.snapshot.git(candidate, \"show\", \"-s\", \"--format=%P\", \"HEAD\").decode().strip()\n                == package[\"producer\"][\"head\"], \"Selected manifest has another actual producer\")\n    require(type(package[\"candidate_sources\"]) is dict\n            and len(package[\"candidate_sources\"]) == transform.SOURCE_COUNT,\n            \"Selected manifest lost its complete source roster\")\n    payload = {}\n    for name, expected in package[\"candidate_sources\"].items():\n        graph.canonical(name)\n        require(name.startswith(transform.WORKER), \"Selected source escaped the Worker directory\")\n        payload[name] = read(candidate, name)\n        require(cargo_graph.same_json(identity(payload[name]), expected),\n                \"Selected source differs from the actual package: \" + name)\n    restored = selected_inverse(payload)\n    require(set(restored) == set(transform.ORIGINALS) and len(restored) == 7,\n            \"Selected manifest lost the seven-original inverse\")\n    for name, raw in restored.items():\n        require(raw == read(producer, name)\n                and cargo_graph.same_json(identity(raw), package[\"overwritten_reference_sources\"][name])\n                and cargo_graph.same_json(identity(raw), package[\"sources\"][name]),\n                \"Selected source does not recover the actual producer: \" + name)\n    return payload[cargo_graph.MANIFEST]",
+          "occurrences": 1,
+          "old": "def selected_worker_manifest(candidate, producer):\n    \"\"\"Bind actual selected bytes and their complete inverse to the real producer.\"\"\"\n    candidate, producer = (Path(path).resolve(strict=True) for path in (candidate, producer))\n    package = graph.read(candidate / transform.ARTIFACT_ROOT / \"manifest.json\")\n    require(package[\"schema\"] == PACKAGE_SCHEMA and package[\"profile\"] == transform.PROFILE_VALUE\n            and package[\"feature\"] == transform.FEATURE\n            and cargo_graph.same_json(package[\"producer\"], original.snapshot.context(producer, \"reference\"))\n            and original.snapshot.git(candidate, \"show\", \"-s\", \"--format=%P\", \"HEAD\").decode().strip()\n                == package[\"producer\"][\"head\"], \"Selected manifest has another actual producer\")\n    require(type(package[\"candidate_sources\"]) is dict\n            and len(package[\"candidate_sources\"]) == transform.SOURCE_COUNT,\n            \"Selected manifest lost its complete source roster\")\n    payload = {}\n    for name, expected in package[\"candidate_sources\"].items():\n        graph.canonical(name)\n        require(name.startswith(transform.WORKER), \"Selected source escaped the Worker directory\")\n        payload[name] = read(candidate, name)\n        require(cargo_graph.same_json(identity(payload[name]), expected),\n                \"Selected source differs from the actual package: \" + name)\n    restored = transform.inverse(payload, candidate)\n    require(set(restored) == set(transform.ORIGINALS) and len(restored) == 7,\n            \"Selected manifest lost the seven-original inverse\")\n    for name, raw in restored.items():\n        require(raw == read(producer, name)\n                and cargo_graph.same_json(identity(raw), package[\"overwritten_reference_sources\"][name])\n                and cargo_graph.same_json(identity(raw), package[\"sources\"][name]),\n                \"Selected source does not recover the actual producer: \" + name)\n    return payload[cargo_graph.MANIFEST]"
+        },
+        {
+          "new": "\n\ndef bind_selected_worker(root, producer, producer_entries):\n    \"\"\"Keep the complete selected source and all original twenty artifact paths.\"\"\"\n    selected = selection.from_reference(producer)\n    expected = worker_lineage.worker_entries(producer_entries)\n    artifacts = set(transform.ARTIFACT_NAMES)\n    require(not artifacts & (set(expected) | set(selected)),\n            \"Selected Worker artifact collides with a real source\")\n    for name, raw in selected.items():\n        expected[name] = {\"mode\": \"100644\", \"blob\": worker_lineage.identity(raw)[\"git_blob\"]}\n    artifact_states = {}\n    for name in sorted(artifacts):\n        raw, artifact_states[name] = worker_lineage.read_exact(root, name, 0o644)\n        expected[name] = {\"mode\": \"100644\", \"blob\": worker_lineage.identity(raw)[\"git_blob\"]}\n    actual = worker_lineage.worker_entries(original.snapshot.tree_entries(root))\n    require(cargo_graph.same_json(actual, expected),\n            \"Complete actual candidate Worker/types/source/artifact Git map differs\")\n    states, sources = {}, {}\n    for name, row in expected.items():\n        raw, states[name] = worker_lineage.read_exact(root, name, int(row[\"mode\"], 8) & 0o777)\n        sources[name] = worker_lineage.identity(raw)\n        require(sources[name][\"git_blob\"] == row[\"blob\"],\n                \"Actual candidate Worker source differs from its Git blob: \" + name)\n        if name in selected:\n            require(raw == selected[name], \"Actual selected Worker bytes differ: \" + name)\n    for name, state in states.items():\n        require(worker_lineage.file_state((root / name).lstat()) == state,\n                \"Actual candidate Worker source interval changed: \" + name)\n    require(all(states[name] == state for name, state in artifact_states.items()),\n            \"Actual artifact interval changed\")\n    require(selection.inverse(selected)\n            == {name: read(producer, name) for name in selection.ORIGINALS},\n            \"Actual selected Worker inverse differs from its genuine producer\")\n    return {\"entry_count\": len(expected), \"sources\": sources,\n            \"selected_source_count\": len(selected), \"artifact_count\": len(artifacts),\n            \"complete_selected_inverse_verified\": True, \"source_interval_unchanged\": True,\n            \"native_execution_qualified\": False}\n\ndef selected_inverse(payload):\n    \"\"\"Recover the exact current seven preimages; keep historical proof separately.\"\"\"\n    return selection.inverse(payload)\n\n\ndef producer_for(root, current):",
+          "occurrences": 1,
+          "old": "\n\ndef producer_for(root, current):"
+        },
+        {
+          "new": "from . import current_lineage as worker_lineage, selection\nfrom . import retained_source_epoch as retained_epoch\n",
+          "occurrences": 1,
+          "old": "from . import current_lineage as worker_lineage, selection\n"
+        },
+        {
+          "new": " '.github/workflow-history/exact-source-v1/worker-current-graph-v11.yml',\n 'scripts/ci/test_worker_retained_source_epoch_v64.py')",
+          "occurrences": 1,
+          "old": " '.github/workflow-history/exact-source-v1/worker-current-graph-v11.yml')"
+        },
+        {
+          "new": "    \"generated-source-successor.json\", \"selected-source-relation.json.gz\",\n    \"retained_source_epoch.py\", \"retained-source-epoch-v1.json\")",
+          "occurrences": 1,
+          "old": "    \"generated-source-successor.json\", \"selected-source-relation.json.gz\")"
+        },
+        {
+          "new": "    names, catalogue = source_names(root, donor, historical)\n    epoch_proof = retained_epoch.admit(root, producer, donor, current, historical, admitted,\n        git=original.snapshot.git, cargo_identity=cargo_graph.source_identity,\n        same_json=cargo_graph.same_json, restored=restored)\n",
+          "occurrences": 1,
+          "old": "    names, catalogue = source_names(root, donor, historical)\n"
+        },
+        {
+          "new": "        if name in CARGO_DELTAS or name in retained_epoch.CARGO_FILES:\n",
+          "occurrences": 1,
+          "old": "        if name in CARGO_DELTAS:\n"
+        },
+        {
+          "new": "        elif name in retained_epoch.CHANGED_FILES:\n            require(observed == epoch_proof[\"current_sources\"][name]\n                    and expected == epoch_proof[\"historical_sources\"][name],\n                    \"Current retained source differs from its complete finite epoch: \" + name)\n        elif name != GRAPH:\n",
+          "occurrences": 1,
+          "old": "        elif name != GRAPH:\n"
+        },
+        {
+          "new": "    for name, wanted in epoch_proof[\"support_sources\"].items():\n        require(current[\"sources\"].get(name) == wanted,\n                \"Current support input differs from its actual captured HEAD: \" + name)\n        actual[name] = wanted\n        recovered[name] = identity(restored[name]) if name in restored else wanted\n    for name, wanted in source_proof[\"current_sources\"].items():\n",
+          "occurrences": 1,
+          "old": "    for name, wanted in source_proof[\"current_sources\"].items():\n"
+        },
+        {
+          "new": "            \"donor_source_catalogue\": catalogue, \"complete_worker_lineage\": source_proof,\n            \"current_retained_source_epoch\": epoch_proof,\n",
+          "occurrences": 1,
+          "old": "            \"donor_source_catalogue\": catalogue, \"complete_worker_lineage\": source_proof,\n"
+        },
+        {
+          "new": "              ('            \"donor_source_catalogue\": retained_inputs[\"donor_source_catalogue\"],',\n               '            \"donor_source_catalogue\": retained_inputs[\"donor_source_catalogue\"],\\n            \"current_retained_source_epoch\": retained_inputs[\"current_retained_source_epoch\"],'),\n              ('            \"current_bytes_are_inverse_projection\": False}',\n               '            \"current_bytes_are_inverse_projection\": False,\\n            \"current_retained_source_epoch\": inputs[\"current_retained_source_epoch\"]}'),\n              ('restored = transform.inverse(selected, root)',\n",
+          "occurrences": 1,
+          "old": "              ('restored = transform.inverse(selected, root)',\n"
+        },
+        {
+          "new": "import ast\nimport copy\n",
+          "occurrences": 1,
+          "old": "import copy\n"
+        },
+        {
+          "new": "TRANSFORM_SCHEMA = \"trnm.worker-current-v64-donor-transform.v48-v64\"\nCURRENT_CHECKOUT_PATH = \"hia/platform/worker_private_consumer_v3_qualification/checkout.py\"\nCURRENT_CHECKOUT_IDENTITY = {\n    \"bytes\": 5545,\n    \"sha256\": \"402719e5bb89f6f78ca2ea27e166e523c8f63e9925cd6f6a834636a5ce1b1d56\",\n}\nCURRENT_CHECKOUT_OLD_PREDICATE = 'parsed[\"packages\"] == 28'\nCURRENT_CHECKOUT_NEW_PREDICATE = (\n    \"_current_preflight(parsed, mode, proof, destination, commit, branch)\")\n\n\n",
+          "occurrences": 1,
+          "old": "TRANSFORM_SCHEMA = \"trnm.worker-current-v64-donor-transform.v48-v64\"\n"
+        },
+        {
+          "new": " 'qualify': (('    checkout.clone(commands, reference_root, root, parent,\\n', '    c.clone_current_checkout(commands, reference_root, root, parent,\\n'),\n             ('        checkout.clone(commands, c.ROOT, reference_root, before[\"context\"][\"head\"])', '        c.clone_current_checkout(commands, c.ROOT, reference_root, before[\"context\"][\"head\"])'),\n             ",
+          "occurrences": 1,
+          "old": " 'qualify': ("
+        },
+        {
+          "new": "def current_checkout_clone_source(raw):\n    \"\"\"Derive only the exact V3 clone's workspace-admission predicate.\"\"\"\n    require(type(raw) is bytes and identity(raw) == CURRENT_CHECKOUT_IDENTITY,\n            \"The complete frozen V3 checkout source changed\")\n    text = raw.decode(\"utf-8\")\n    functions = [node for node in ast.parse(text).body\n                 if isinstance(node, ast.FunctionDef) and node.name == \"clone\"]\n    require(len(functions) == 1, \"The frozen checkout clone definition changed\")\n    original_source = ast.get_source_segment(text, functions[0])\n    require(original_source.count(CURRENT_CHECKOUT_OLD_PREDICATE) == 1\n            and CURRENT_CHECKOUT_NEW_PREDICATE not in original_source,\n            \"The frozen checkout preflight predicate changed\")\n    current_source = original_source.replace(\n        CURRENT_CHECKOUT_OLD_PREDICATE, CURRENT_CHECKOUT_NEW_PREDICATE, 1)\n    require(current_source.replace(CURRENT_CHECKOUT_NEW_PREDICATE,\n                                   CURRENT_CHECKOUT_OLD_PREDICATE, 1) == original_source,\n            \"The complete checkout clone inverse changed\")\n    def calls(source):\n        return [ast.dump(node, include_attributes=False)\n                for node in ast.walk(ast.parse(source))\n                if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)\n                and isinstance(node.func.value, ast.Name)\n                and node.func.value.id == \"commands\" and node.func.attr == \"run\"]\n    require(calls(current_source) == calls(original_source),\n            \"An original checkout command or deadline changed\")\n    return current_source.encode(\"utf-8\")\n\n\ndef validate_current_checkout_preflight(parsed, mode, proof, admitted, expected_head, branch):\n    \"\"\"Check the original report against an already replayed complete V64 graph.\"\"\"\n    require(type(expected_head) is str and len(expected_head) == 40\n            and all(char in \"0123456789abcdef\" for char in expected_head),\n            \"The checkout needs an exact genuine producer head\")\n    require(type(admitted) is dict and admitted.get(\"schema\") == GRAPH_SCHEMA\n            and admitted.get(\"producer_head\") == expected_head\n            and type(admitted.get(\"workspace_members\")) is int\n            and admitted[\"workspace_members\"] == 30\n            and type(admitted.get(\"registry_packages\")) is int\n            and admitted[\"registry_packages\"] == 162\n            and all(admitted.get(name) is False for name in (\n                \"production_activation\", \"native_execution_qualified\", \"runtime_equivalence_claimed\")),\n            \"The checkout has no exact current source authority\")\n    summary = admitted.get(\"current_graph_summaries\", {}).get(\"workspace_default\", {})\n    fields = (\"workspace_members\", \"packages\", \"active_registry_packages\", \"local_targets\")\n    require(type(summary) is dict and all(type(summary.get(name)) is int for name in fields)\n            and tuple(summary[name] for name in fields) == (30, 187, 157, 481),\n            \"The complete checkout graph denominators changed\")\n    require(mode == (\"--dev\" if branch else \"--audit\")\n            and (branch is None or type(branch) is str and bool(branch))\n            and type(parsed) is dict and parsed.get(\"result\") == \"PASS\"\n            and parsed.get(\"mode\") == mode and parsed.get(\"project\") == \"trillionnium-chain\"\n            and parsed.get(\"branch\") == (branch or \"\")\n            and type(parsed.get(\"packages\")) is int\n            and parsed[\"packages\"] == admitted[\"workspace_members\"]\n            and parsed.get(\"remote_policy_mutated\") is False\n            and type(proof.returncode) is int and proof.returncode == 0 and proof.stderr == b\"\",\n            \"Actual V64 checkout preflight differs from its complete current graph\")\n    return True\n\n\ndef clone_current_checkout(commands, source, destination, commit, *, branch=None):\n    \"\"\"Keep V3 Git operations while binding both real checkouts to current V64.\"\"\"\n    from hia.platform.worker_private_consumer_v3_qualification import checkout as frozen_checkout\n\n    source, destination = Path(source).resolve(strict=True), Path(destination).resolve()\n    require(Path(frozen_checkout.__file__).resolve(strict=True) == ROOT / CURRENT_CHECKOUT_PATH,\n            \"The retained checkout implementation belongs to another module root\")\n    raw = read(ROOT, CURRENT_CHECKOUT_PATH)\n    clone_source = current_checkout_clone_source(raw)\n    require(read(source, CURRENT_CHECKOUT_PATH) == raw,\n            \"The actual checkout source has another retained V3 implementation\")\n\n    def live_graph(root):\n        admitted, observed = current_graph(root)\n        context = observed.get(\"context\", {})\n        require(type(context) is dict and context.get(\"root\") == str(root)\n                and context.get(\"head\") == commit and admitted.get(\"producer_head\") == commit\n                and type(context.get(\"tree\")) is str and len(context[\"tree\"]) == 40\n                and all(char in \"0123456789abcdef\" for char in context[\"tree\"])\n                and observed.get(\"action\") == \"admit\" and observed.get(\"exit_code\") == 0\n                and observed.get(\"timed_out\") is False and observed.get(\"timeout_seconds\") == 60,\n                \"The current checkout authority belongs to another actual Git context\")\n        return admitted, observed\n\n    before_graph, before_command = live_graph(source)\n    save(commands.output / (destination.name + \"-current-v64-checkout-before.json\"), {\n        \"schema\": \"trnm.worker-current-v64-checkout-source-admission.v1\",\n        \"status\": \"OBSERVED_BEFORE_CHECKOUT\", \"source\": str(source),\n        \"destination\": str(destination), \"head\": commit, \"branch\": branch,\n        \"retained_checkout\": CURRENT_CHECKOUT_IDENTITY,\n        \"complete_producer_graph\": before_graph, \"source_authority_command\": before_command,\n        \"native_execution_qualified\": False,\n    })\n    preflights = []\n\n    def checked_preflight(parsed, mode, proof, actual_destination, actual_commit, actual_branch):\n        require(not preflights and actual_destination == destination and actual_commit == commit\n                and actual_branch == branch,\n                \"The current preflight belongs to another checkout invocation\")\n        checkout_graph, checkout_command = live_graph(destination)\n        require(cargo_graph.same_json(checkout_graph, before_graph)\n                and checkout_command[\"context\"][\"tree\"] == before_command[\"context\"][\"tree\"],\n                \"The complete cloned source graph or genuine tree changed\")\n        validate_current_checkout_preflight(parsed, mode, proof, checkout_graph, commit, branch)\n        preflights.append({\"complete_checkout_graph\": checkout_graph,\n                           \"checkout_authority_command\": checkout_command,\n                           \"preflight\": parsed, \"preflight_stdout\": identity(proof.stdout),\n                           \"preflight_stderr\": identity(proof.stderr)})\n        return True\n\n    namespace = {\"Path\": Path, \"c\": frozen_checkout.c,\n                 \"alternate_bytes\": frozen_checkout.alternate_bytes,\n                 \"object_stores\": frozen_checkout.object_stores,\n                 \"_current_preflight\": checked_preflight}\n    exec(compile(clone_source, str(ROOT / PLATFORM / \"contract.py\")\n                 + \" [reviewed frozen V3 clone derivation]\", \"exec\", dont_inherit=True), namespace)\n    namespace[\"clone\"](commands, source, destination, commit, branch=branch)\n    after_graph, after_command = live_graph(source)\n    require(len(preflights) == 1 and cargo_graph.same_json(after_graph, before_graph)\n            and after_command[\"context\"] == before_command[\"context\"]\n            and read(ROOT, CURRENT_CHECKOUT_PATH) == read(source, CURRENT_CHECKOUT_PATH)\n                == read(destination, CURRENT_CHECKOUT_PATH) == raw,\n            \"The complete actual checkout source interval changed\")\n    save(commands.output / (destination.name + \"-current-v64-checkout-after.json\"), {\n        \"schema\": \"trnm.worker-current-v64-checkout-source-admission.v1\", \"status\": \"PASS\",\n        \"source\": str(source), \"destination\": str(destination), \"head\": commit,\n        \"tree\": before_command[\"context\"][\"tree\"], \"branch\": branch,\n        \"retained_checkout\": CURRENT_CHECKOUT_IDENTITY,\n        \"derived_clone\": identity(clone_source),\n        \"source_authority_after\": after_command, **preflights[0],\n        \"complete_source_graphs_equal\": True, \"source_interval_unchanged\": True,\n        \"original_checkout_commands_and_deadlines_unchanged\": True,\n        \"frozen_v3_source_modified\": False, \"native_execution_qualified\": False,\n    })\n\n\ndef require_current_inputs(prepared):",
+          "occurrences": 1,
+          "old": "def require_current_inputs(prepared):"
+        },
+        {
+          "new": "import copy\nimport json\nimport stat\nfrom pathlib import Path",
+          "occurrences": 1,
+          "old": "import copy\nimport json\nfrom pathlib import Path"
+        },
+        {
+          "new": "CURRENT_CHECKOUT_OLD_SPARSE_WRITE = 'sparse.write_text(c.SPARSE)'\nCURRENT_CHECKOUT_NEW_SPARSE_WRITE = 'sparse.write_text(_current_sparse)'\nCURRENT_CHECKOUT_ARCHIVE_OWNER = \"scripts/ci/hia_current_profiles_workflow_current_v48_v64.py\"\nCURRENT_CHECKOUT_ARCHIVE_OWNER_IDENTITY = {\n    \"bytes\": 32553,\n    \"sha256\": \"ffd9a0afac094dc2eee6b1678f92b36b06db7fc11f85e6c555e8076435959647\",\n}\nCURRENT_CHECKOUT_ORIGINAL_SPARSE_IDENTITY = {\n    \"bytes\": 224,\n    \"sha256\": \"d9ce8dcf7649fd9017151d02f222ed1e8215ec177c7c56293fcd74f9c3b729bf\",\n}\n\n\ndef current_checkout_archive_declarations(raw):\n    \"\"\"Read the existing exact archive declaration without executing its module.\"\"\"\n    legacy.require(type(raw) is bytes and legacy.identity(raw) == CURRENT_CHECKOUT_ARCHIVE_OWNER_IDENTITY,\n                   \"The current route archive declaration owner changed\")\n    assignments = [node for node in ast.parse(raw).body if isinstance(node, ast.Assign)\n                   and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)\n                   and node.targets[0].id == \"CURRENT_ROUTE_ARCHIVE_INPUTS\"]\n    legacy.require(len(assignments) == 1, \"The exact current archive declaration is absent\")\n    declarations = ast.literal_eval(assignments[0].value)\n    legacy.require(type(declarations) is dict and len(declarations) == 35,\n                   \"The current checkout requires exactly the existing 35 archives\")\n    for name, row in declarations.items():\n        legacy.require(type(name) is str and name.startswith(\"hia/qualification/\")\n                       and Path(name).as_posix() == name\n                       and all(part not in (\"\", \".\", \"..\") for part in name.split(\"/\"))\n                       and not any(char in name for char in \"\\r\\n\\\\*!?[] \")\n                       and not name.endswith(\"/\"), \"Unsafe current archive path\")\n        legacy.require(type(row) is dict and set(row) == {\n                           \"bytes\", \"sha256\", \"git_blob\", \"git_mode\", \"physical_mode\"}\n                       and type(row[\"bytes\"]) is int and row[\"bytes\"] > 0\n                       and type(row[\"sha256\"]) is str and len(row[\"sha256\"]) == 64\n                       and all(char in \"0123456789abcdef\" for char in row[\"sha256\"])\n                       and type(row[\"git_blob\"]) is str and len(row[\"git_blob\"]) == 40\n                       and all(char in \"0123456789abcdef\" for char in row[\"git_blob\"])\n                       and row[\"git_mode\"] == \"100644\" and row[\"physical_mode\"] == \"0644\",\n                       \"Invalid exact current archive declaration: \" + name)\n    return declarations\n\n\ndef current_checkout_sparse(original_sparse, archive_owner):\n    legacy.require(type(original_sparse) is str\n                   and legacy.identity(original_sparse.encode()) == CURRENT_CHECKOUT_ORIGINAL_SPARSE_IDENTITY,\n                   \"The frozen V3 sparse-checkout prefix changed\")\n    declarations = current_checkout_archive_declarations(archive_owner)\n    return original_sparse + \"\".join(\"/\" + name + \"\\n\" for name in declarations)\n\n\nCURRENT_CHECKOUT_ARCHIVES = current_checkout_archive_declarations(\n    legacy.read(ROOT, CURRENT_CHECKOUT_ARCHIVE_OWNER))\nCI_FILES += (CURRENT_CHECKOUT_ARCHIVE_OWNER, *CURRENT_CHECKOUT_ARCHIVES)\n\n\nINVENTORY = \"config/portability-inventory-v1.json\"\n",
+          "occurrences": 1,
+          "old": "INVENTORY = \"config/portability-inventory-v1.json\"\n"
+        },
+        {
+          "new": "    \"\"\"Derive the current admission and its exact additional archive paths.\"\"\"",
+          "occurrences": 1,
+          "old": "    \"\"\"Derive only the exact V3 clone's workspace-admission predicate.\"\"\""
+        },
+        {
+          "new": "    require(original_source.count(CURRENT_CHECKOUT_OLD_SPARSE_WRITE) == 1\n            and CURRENT_CHECKOUT_NEW_SPARSE_WRITE not in original_source,\n            \"The frozen checkout sparse-file write changed\")\n    current_source = original_source.replace(\n        CURRENT_CHECKOUT_OLD_PREDICATE, CURRENT_CHECKOUT_NEW_PREDICATE, 1).replace(\n        CURRENT_CHECKOUT_OLD_SPARSE_WRITE, CURRENT_CHECKOUT_NEW_SPARSE_WRITE, 1)\n    restored = current_source.replace(CURRENT_CHECKOUT_NEW_SPARSE_WRITE,\n                                      CURRENT_CHECKOUT_OLD_SPARSE_WRITE, 1).replace(\n        CURRENT_CHECKOUT_NEW_PREDICATE, CURRENT_CHECKOUT_OLD_PREDICATE, 1)\n    require(restored == original_source, \"The complete checkout clone inverse changed\")",
+          "occurrences": 1,
+          "old": "    current_source = original_source.replace(\n        CURRENT_CHECKOUT_OLD_PREDICATE, CURRENT_CHECKOUT_NEW_PREDICATE, 1)\n    require(current_source.replace(CURRENT_CHECKOUT_NEW_PREDICATE,\n                                   CURRENT_CHECKOUT_OLD_PREDICATE, 1) == original_source,\n            \"The complete checkout clone inverse changed\")"
+        },
+        {
+          "new": "def capture_current_checkout_archives(root, head):\n    \"\"\"Bind every added physical archive to the same genuine checkout HEAD.\"\"\"\n    root = Path(root).resolve(strict=True)\n    require(cargo_graph.git(root, \"rev-parse\", \"HEAD\").decode().strip() == head,\n            \"The archive capture belongs to another actual HEAD\")\n    def observed(name):\n        path = root / name\n        def state(value):\n            return {\"device\": value.st_dev, \"inode\": value.st_ino,\n                    \"mode\": stat.S_IMODE(value.st_mode), \"nlink\": value.st_nlink,\n                    \"uid\": value.st_uid, \"gid\": value.st_gid, \"bytes\": value.st_size,\n                    \"mtime_ns\": value.st_mtime_ns, \"ctime_ns\": value.st_ctime_ns}\n        before = state(path.lstat())\n        raw, _ = retained_epoch.finite.read_exact(root, name, 0o644)\n        require(state(path.lstat()) == before, \"An archive physical identity changed: \" + name)\n        record = cargo_graph.source_identity(raw)\n        expected_entry = (\"100644 blob \" + record[\"git_blob\"] + \"\\t\" + name + \"\\0\").encode()\n        require(cargo_graph.git(root, \"ls-tree\", \"-z\", head, \"--\", name) == expected_entry,\n                \"An archive differs from the real tracked HEAD blob or mode: \" + name)\n        return raw, record, before\n    owner, owner_pin, owner_state = observed(CURRENT_CHECKOUT_ARCHIVE_OWNER)\n    declarations = current_checkout_archive_declarations(owner)\n    sources, physical = {}, {}\n    for name, expected in declarations.items():\n        _, actual, physical[name] = observed(name)\n        require(actual == {key: expected[key] for key in (\"bytes\", \"sha256\", \"git_blob\")},\n                \"A current archive differs from its exact fixed source: \" + name)\n        sources[name] = {**actual, \"git_mode\": \"100644\", \"physical_mode\": \"0644\"}\n    require(cargo_graph.git(root, \"rev-parse\", \"HEAD\").decode().strip() == head\n            and observed(CURRENT_CHECKOUT_ARCHIVE_OWNER) == (owner, owner_pin, owner_state),\n            \"The current archive source interval changed\")\n    return {\"schema\": \"trnm.worker-current-checkout-archive-capture.v1\", \"head\": head,\n            \"source_count\": 35, \"sources\": sources, \"physical\": physical,\n            \"declaration_owner\": {\"path\": CURRENT_CHECKOUT_ARCHIVE_OWNER,\n                                  **owner_pin, \"physical\": owner_state},\n            \"native_execution_qualified\": False}\n\n\ndef clone_current_checkout(commands, source, destination, commit, *, branch=None):\n",
+          "occurrences": 1,
+          "old": "def clone_current_checkout(commands, source, destination, commit, *, branch=None):\n"
+        },
+        {
+          "new": "    before_archives = capture_current_checkout_archives(source, commit)\n    current_sparse = current_checkout_sparse(frozen_checkout.c.SPARSE,\n                                            read(source, CURRENT_CHECKOUT_ARCHIVE_OWNER))\n    before_graph, before_command = live_graph(source)\n",
+          "occurrences": 1,
+          "old": "    before_graph, before_command = live_graph(source)\n"
+        },
+        {
+          "new": "        \"complete_producer_graph\": before_graph, \"source_authority_command\": before_command,\n        \"complete_archive_capture\": before_archives,\n        \"original_sparse_prefix\": CURRENT_CHECKOUT_ORIGINAL_SPARSE_IDENTITY,\n        \"current_sparse_file\": identity(current_sparse.encode()),\n",
+          "occurrences": 1,
+          "old": "        \"complete_producer_graph\": before_graph, \"source_authority_command\": before_command,\n"
+        },
+        {
+          "new": "        checkout_archives = capture_current_checkout_archives(destination, commit)\n        require(checkout_archives[\"sources\"] == before_archives[\"sources\"]\n                and (destination / \".git/info/sparse-checkout\").read_bytes() == current_sparse.encode(),\n                \"The cloned archive scope or exact sparse file changed\")\n        checkout_graph, checkout_command = live_graph(destination)\n",
+          "occurrences": 1,
+          "old": "        checkout_graph, checkout_command = live_graph(destination)\n"
+        },
+        {
+          "new": "        preflights.append({\"complete_checkout_graph\": checkout_graph,\n                           \"complete_checkout_archives\": checkout_archives,\n",
+          "occurrences": 1,
+          "old": "        preflights.append({\"complete_checkout_graph\": checkout_graph,\n"
+        },
+        {
+          "new": "                 \"_current_preflight\": checked_preflight, \"_current_sparse\": current_sparse}\n",
+          "occurrences": 1,
+          "old": "                 \"_current_preflight\": checked_preflight}\n"
+        },
+        {
+          "new": "    after_graph, after_command = live_graph(source)\n    require(capture_current_checkout_archives(source, commit) == before_archives\n            and capture_current_checkout_archives(destination, commit)\n                == preflights[0][\"complete_checkout_archives\"]\n            and (destination / \".git/info/sparse-checkout\").read_bytes() == current_sparse.encode(),\n            \"The complete current archive interval changed\")\n",
+          "occurrences": 1,
+          "old": "    after_graph, after_command = live_graph(source)\n"
+        },
+        {
+          "new": "        \"derived_clone\": identity(clone_source),\n        \"original_sparse_prefix\": CURRENT_CHECKOUT_ORIGINAL_SPARSE_IDENTITY,\n        \"current_sparse_file\": identity(current_sparse.encode()),\n        \"added_exact_archive_paths\": list(CURRENT_CHECKOUT_ARCHIVES),\n",
+          "occurrences": 1,
+          "old": "        \"derived_clone\": identity(clone_source),\n"
+        }
+      ],
+      "mode": 420,
+      "retained_driver": "hia/platform/worker_ingress_current_graph_v12/contract.py",
+      "retained_identity": {
+        "bytes": 33949,
+        "sha256": "4cfc3d22d62e3de14ee3594c8a8e0bd8f70d868cf2852413787475c38417f166"
+      }
+    },
+    "hia/platform/worker_current_graph_v64/graph.py": {
+      "current_driver": "hia/platform/worker_current_graph_v64/graph.py",
+      "current_identity": {
+        "bytes": 30725,
+        "sha256": "389bd99b7c3f47f4327e06a552b21deb1f589f31ef6c1ab3b7176aa82a52ff36"
+      },
+      "edits": [
+        {
+          "new": "actual V63 defaults",
+          "occurrences": 1,
+          "old": "actual V42 defaults"
+        },
+        {
+          "new": "import subprocess\nimport sys\n",
+          "occurrences": 1,
+          "old": "import subprocess\n"
+        },
+        {
+          "new": "SELF = \"hia/platform/worker_ingress_current_graph_v63/graph.py\"\nGRAPH_SCHEMA = \"trnm.generation-current-producer-graph.v48-v63\"\nAUTHORITY = \"scripts/ci/hia_current_cargo_graph_v48_v63.py\"",
+          "occurrences": 1,
+          "old": "AUTHORITY = \"scripts/ci/hia_exact_ci_graph_v42.py\""
+        },
+        {
+          "new": "for n in (32, 33, 37, 39, 40, 41, 42, 63)) + (\n    AUTHORITY, \"scripts/ci/hia_exact_ci_inputs_current_v48_v63.py\",\n    \"scripts/ci/hia_current_graph_compat_current_v48_v63.py\", SELF)",
+          "occurrences": 1,
+          "old": "for n in (32, 33, 37, 39, 40, 41, 42))"
+        },
+        {
+          "new": "trnm.worker-current-v63-metadata-pair.v63",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v42-metadata-pair.v12"
+        },
+        {
+          "new": "V63 Worker metadata:",
+          "occurrences": 4,
+          "old": "V12 Worker metadata:"
+        },
+        {
+          "new": "scripts.ci.hia_current_cargo_graph_v48_v63",
+          "occurrences": 1,
+          "old": "scripts.ci.hia_exact_ci_graph_v42"
+        },
+        {
+          "new": "module.SCHEMA == \"trnm.generation-current-producer-graph.v48-v63\"",
+          "occurrences": 1,
+          "old": "module.SCHEMA == \"trnm.generation-settlement-producer-graph.v42\""
+        },
+        {
+          "new": "trnm.worker-current-v63-selected-metadata-comparison.v63",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v42-selected-metadata-comparison.v12"
+        },
+        {
+          "new": "current_v63_",
+          "occurrences": 2,
+          "old": "current_v42_"
+        },
+        {
+          "new": "def admit_reference(root, *, module_root=None):\n    return admit_reference_observation(root, module_root=module_root)[0]\n",
+          "occurrences": 1,
+          "old": "def admit_reference(root, *, module_root=None):\n    root = Path(root).resolve(strict=True)\n    module = authority(root if module_root is None else module_root)\n    observed = module.admit(root)\n    require(type(observed) is dict and observed.get(\"schema\") == module.SCHEMA\n            and type(observed.get(\"workspace_members\")) is int\n            and observed[\"workspace_members\"] == 29\n            and type(observed.get(\"registry_packages\")) is int\n            and observed[\"registry_packages\"] == 162\n            and observed.get(\"native_feature_default_enabled\") is False,\n            \"complete actual V42 graph was not admitted\")\n    return observed\n"
+        },
+        {
+          "new": "\nSOURCE_AUTHORITY_PROGRAM = '''from pathlib import Path\nimport json\nimport sys\nroot = Path.cwd().resolve(strict=True)\nsys.path[:0] = [str(root / \"scripts/ci\"), str(root)]\nfrom hia.platform.worker_ingress_current_graph_v63 import graph as bridge\nfrom scripts.ci import hia_current_graph_compat_current_v48_v63 as compat\nrequest = json.loads(sys.stdin.buffer.read())\nbridge.require(set(request) == {\"schema\", \"action\", \"root\", \"expected_head\", \"bridge\",\n    \"producer_graph\", \"metadata\", \"cargo_home\"}, \"source authority request fields differ\")\nbridge.require(request[\"schema\"] == \"trnm.worker-current-v63-authority-request.v1\"\n    and request[\"action\"] in (\"admit\", \"metadata\") and request[\"root\"] == str(root)\n    and Path(bridge.__file__).resolve(strict=True) == root / bridge.SELF\n    and bridge.file_identity(root / bridge.SELF) == request[\"bridge\"],\n    \"source authority came from another genuine producer\")\nhead = bridge.git(root, \"rev-parse\", \"HEAD\").decode().strip()\nbridge.require(head == request[\"expected_head\"], \"source authority head changed\")\nreader = compat.load_reader(root, head)\nadmitted, authority = reader.producer_graph(root, head)\ncompat.require_authority(root, admitted, authority)\nif request[\"action\"] == \"admit\":\n    bridge.require(request[\"producer_graph\"] is request[\"metadata\"] is request[\"cargo_home\"] is None,\n                   \"source admission request contains a metadata substitution\")\n    value = admitted\nelse:\n    bridge.require(bridge.same_json(admitted, request[\"producer_graph\"]),\n                   \"metadata request has another complete producer graph\")\n    value = authority.validate_metadata(root, admitted, request[\"metadata\"], request[\"cargo_home\"])\n    compat.metadata_profile(admitted, value)\nbridge.require(bridge.git(root, \"rev-parse\", \"HEAD\").decode().strip() == head\n    and bridge.file_identity(root / bridge.SELF) == request[\"bridge\"],\n    \"source authority interval changed\")\nprint(json.dumps({\"schema\": \"trnm.worker-current-v63-authority-response.v1\",\n    \"root\": str(root), \"head\": head, \"action\": request[\"action\"], \"value\": value},\n    sort_keys=True, separators=(\",\", \":\"), allow_nan=False))\n'''\n\n\ndef source_identity(raw):\n    require(type(raw) is bytes, \"complete admitted source bytes are absent\")\n    return {**identity(raw), \"git_blob\": hashlib.sha1(\n        b\"blob \" + str(len(raw)).encode(\"ascii\") + b\"\\0\" + raw,\n        usedforsecurity=False).hexdigest()}\n\n\ndef source_file_identity(path):\n    path = Path(path)\n    ordinary = file_identity(path)\n    raw = path.read_bytes()\n    require(identity(raw) == ordinary and file_identity(path) == ordinary,\n            \"complete source changed during Git-blob identity observation\")\n    return source_identity(raw)\n\n\ndef source_authority_call(root, module_root, action, *, graph=None, metadata=None, cargo_home=None):\n    \"\"\"Execute the unchanged current reader in its genuine producer process.\"\"\"\n    root, module_root = (Path(path).resolve(strict=True) for path in (root, module_root))\n    require(action in (\"admit\", \"metadata\")\n            and Path(__file__).resolve(strict=True) == module_root / SELF,\n            \"source authority caller belongs to another module root\")\n    bridge = file_identity(module_root / SELF)\n    require(file_identity(root / SELF) == bridge,\n            \"producer and selected phase have different source authority bridges\")\n    context = {\"root\": str(root),\n               \"head\": git(root, \"rev-parse\", \"HEAD\").decode().strip(),\n               \"tree\": git(root, \"rev-parse\", \"HEAD^{tree}\").decode().strip()}\n    require_producer(root, context)\n    request = {\"schema\": \"trnm.worker-current-v63-authority-request.v1\", \"action\": action,\n        \"root\": str(root), \"expected_head\": context[\"head\"], \"bridge\": bridge,\n        \"producer_graph\": graph, \"metadata\": metadata,\n        \"cargo_home\": None if cargo_home is None else str(cargo_home)}\n    raw = json.dumps(request, sort_keys=True, separators=(\",\", \":\"), allow_nan=False).encode()\n    argv = [str(Path(sys.executable).resolve(strict=True)), \"-B\", \"-c\", SOURCE_AUTHORITY_PROGRAM]\n    env = {\"PATH\": \"/usr/bin:/bin\", \"LANG\": \"C\", \"LC_ALL\": \"C\", \"PYTHONNOUSERSITE\": \"1\",\n           \"GIT_NO_REPLACE_OBJECTS\": \"1\", \"GIT_NO_LAZY_FETCH\": \"1\",\n           \"GIT_OPTIONAL_LOCKS\": \"0\", \"GIT_TERMINAL_PROMPT\": \"0\"}\n    timed_out = False\n    try:\n        process = subprocess.run(argv, input=raw, cwd=root, env=env,\n                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)\n        code, stdout, stderr = process.returncode, process.stdout, process.stderr\n    except subprocess.TimeoutExpired as error:\n        code, stdout, stderr, timed_out = None, error.stdout or b\"\", error.stderr or b\"\", True\n    observation = {\"schema\": \"trnm.worker-current-v63-authority-command.v1\", \"argv\": argv,\n        \"cwd\": str(root), \"environment\": env, \"context\": context, \"action\": action,\n        \"request\": {**identity(raw), \"raw_hex\": raw.hex()},\n        \"stdout\": {**identity(stdout), \"raw_hex\": stdout.hex()},\n        \"stderr\": {**identity(stderr), \"raw_hex\": stderr.hex()},\n        \"exit_code\": code, \"timed_out\": timed_out, \"timeout_seconds\": 60,\n        \"bridge\": bridge, \"module_root\": str(module_root),\n        \"native_execution_qualified\": False, \"module_root_rewritten\": False}\n    require(code == 0 and not timed_out and stderr == b\"\",\n            \"actual producer source authority refused: \" + json.dumps(observation, sort_keys=True))\n    response = json.loads(stdout)\n    require(type(response) is dict\n            and set(response) == {\"schema\", \"root\", \"head\", \"action\", \"value\"}\n            and response[\"schema\"] == \"trnm.worker-current-v63-authority-response.v1\"\n            and response[\"root\"] == str(root) and response[\"head\"] == context[\"head\"]\n            and response[\"action\"] == action, \"source authority response belongs to another call\")\n    require_producer(root, context)\n    require(file_identity(root / SELF) == file_identity(module_root / SELF) == bridge,\n            \"source authority bridge changed through its actual call\")\n    return response[\"value\"], observation\n\n\ndef admit_reference_observation(root, *, module_root=None):\n    root = Path(root).resolve(strict=True)\n    observed, command = source_authority_call(root, root if module_root is None else module_root, \"admit\")\n    require(type(observed) is dict and observed.get(\"schema\") == GRAPH_SCHEMA\n            and type(observed.get(\"workspace_members\")) is int and observed[\"workspace_members\"] == 30\n            and type(observed.get(\"registry_packages\")) is int and observed[\"registry_packages\"] == 162\n            and observed.get(\"production_activation\") is False\n            and observed.get(\"native_execution_qualified\") is False\n            and observed.get(\"runtime_equivalence_claimed\") is False,\n            \"complete actual V63 graph was not admitted\")\n    summary = observed.get(\"current_graph_summaries\", {}).get(\"workspace_default\", {})\n    require(all(type(summary.get(name)) is int for name in\n                (\"workspace_members\", \"packages\", \"active_registry_packages\", \"local_targets\"))\n            and tuple(summary[name] for name in\n                (\"workspace_members\", \"packages\", \"active_registry_packages\", \"local_targets\"))\n                == (30, 187, 157, 481), \"complete actual V63 default graph roster differs\")\n    return observed, command\n\n\ndef validate_metadata_observation(root, graph, metadata, cargo_home, *, module_root):\n    return source_authority_call(root, module_root, \"metadata\", graph=graph,\n                                 metadata=metadata, cargo_home=cargo_home)\n\n\ndef authority(root):",
+          "occurrences": 1,
+          "old": "\ndef authority(root):"
+        },
+        {
+          "new": "            and LOCK in graph[\"producer_manifests\"]\n            and type(graph.get(\"producer_lock\")) is dict\n            and same_json(graph[\"producer_manifests\"][LOCK], graph[\"producer_lock\"]),",
+          "occurrences": 1,
+          "old": "            and LOCK not in graph[\"producer_manifests\"]\n            and type(graph.get(\"producer_lock\")) is dict,"
+        },
+        {
+          "new": "same_json(source_file_identity(producer / name), expected)",
+          "occurrences": 1,
+          "old": "same_json(file_identity(producer / name), expected)"
+        },
+        {
+          "new": "actual[name] = source_file_identity(candidate / name)",
+          "occurrences": 1,
+          "old": "actual[name] = file_identity(candidate / name)"
+        },
+        {
+          "new": "    current, current_authority_command = admit_reference_observation(producer, module_root=contract.ROOT)",
+          "occurrences": 1,
+          "old": "    current = admit_reference(producer, module_root=contract.ROOT)"
+        },
+        {
+          "new": "    observation, default_authority_command = validate_metadata_observation(\n        producer, current, default, env[\"CARGO_HOME\"], module_root=contract.ROOT)",
+          "occurrences": 1,
+          "old": "    observation = authority(contract.ROOT).validate_metadata(producer, current, default, env[\"CARGO_HOME\"])"
+        },
+        {
+          "new": "trnm.generation-current-default-metadata.v48-v63",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-default-metadata.v42"
+        },
+        {
+          "new": "observation[\"workspace_members\"] == 30",
+          "occurrences": 1,
+          "old": "observation[\"workspace_members\"] == 29"
+        },
+        {
+          "new": "            and observation[\"native_feature_default_enabled\"] is False\n            and type(observation.get(\"packages\")) is int and observation[\"packages\"] == 187\n            and type(observation.get(\"active_registry_packages\")) is int\n            and observation[\"active_registry_packages\"] == 157\n            and type(observation.get(\"local_targets\")) is int and observation[\"local_targets\"] == 481,",
+          "occurrences": 1,
+          "old": "            and observation[\"native_feature_default_enabled\"] is False,"
+        },
+        {
+          "new": "    source_inputs = {}\n    authority_names = sorted(set(AUTHORITY_FILES) | set(current[\"authority_sources\"]))\n    for source_root",
+          "occurrences": 1,
+          "old": "    source_inputs = {}\n    for source_root"
+        },
+        {
+          "new": "for name in (*authority_names, *current[\"producer_manifests\"], LOCK):",
+          "occurrences": 1,
+          "old": "for name in (*AUTHORITY_FILES, *current[\"producer_manifests\"], LOCK):"
+        },
+        {
+          "new": "for name in authority_names),",
+          "occurrences": 1,
+          "old": "for name in AUTHORITY_FILES),"
+        },
+        {
+          "new": "\"role\": role, \"workspace_members\": 30,\n            \"current_authority_command\": current_authority_command,\n            \"default_authority_command\": default_authority_command,",
+          "occurrences": 1,
+          "old": "\"role\": role, \"workspace_members\": 29,"
+        },
+        {
+          "new": "    closing_current, closing_current_command = admit_reference_observation(producer, module_root=contract.ROOT)\n    require(same_json(closing_current, report[\"current_producer_graph\"]),",
+          "occurrences": 1,
+          "old": "    require(same_json(admit_reference(producer, module_root=contract.ROOT), report[\"current_producer_graph\"]),"
+        },
+        {
+          "new": "    observed, closing_default_command = validate_metadata_observation(\n        producer, report[\"current_producer_graph\"], default, report[\"cargo_home\"],\n        module_root=contract.ROOT)",
+          "occurrences": 1,
+          "old": "    observed = authority(contract.ROOT).validate_metadata(\n        producer, report[\"current_producer_graph\"], default, report[\"cargo_home\"])"
+        },
+        {
+          "new": "    result = copy.deepcopy(report)\n    result[\"closing_current_authority_command\"] = closing_current_command\n    result[\"closing_default_authority_command\"] = closing_default_command\n    result[\"through_end_verified\"] = True",
+          "occurrences": 1,
+          "old": "    result = copy.deepcopy(report)\n    result[\"through_end_verified\"] = True"
+        },
+        {
+          "new": "trnm.worker-current-v63-metadata-pair.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v63-metadata-pair.v63"
+        },
+        {
+          "new": "trnm.worker-current-v63-selected-metadata-comparison.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v63-selected-metadata-comparison.v63"
+        },
+        {
+          "new": "trnm.generation-current-producer-graph.v48-v64",
+          "occurrences": 2,
+          "old": "trnm.generation-current-producer-graph.v48-v63"
+        },
+        {
+          "new": "trnm.generation-current-default-metadata.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.generation-current-default-metadata.v48-v63"
+        },
+        {
+          "new": "V64",
+          "occurrences": 7,
+          "old": "V63"
+        },
+        {
+          "new": "v48_v64",
+          "occurrences": 5,
+          "old": "v48_v63"
+        },
+        {
+          "new": "worker_current_graph_v64",
+          "occurrences": 2,
+          "old": "worker_ingress_current_graph_v63"
+        },
+        {
+          "new": "worker-current-v64",
+          "occurrences": 7,
+          "old": "worker-current-v63"
+        },
+        {
+          "new": "current_v64",
+          "occurrences": 2,
+          "old": "current_v63"
+        },
+        {
+          "new": "    \"scripts/ci/hia_current_graph_compat_current_v48_v64.py\", SELF,\n    \"scripts/ci/hia_current_source_successor_v64.py\",\n    \"config/pon/hia-current-source-successor-v64.json\",\n    \"scripts/ci/hia_current_cargo_graph_v48_v63.py\",\n    \"scripts/ci/hia_exact_ci_inputs_current_v48_v63.py\",\n    \"scripts/ci/hia_current_graph_compat_current_v48_v63.py\")",
+          "occurrences": 1,
+          "old": "    \"scripts/ci/hia_current_graph_compat_current_v48_v64.py\", SELF)"
+        }
+      ],
+      "mode": 420,
+      "retained_driver": "hia/platform/worker_ingress_current_graph_v12/graph.py",
+      "retained_identity": {
+        "bytes": 22064,
+        "sha256": "5a8cea67866841a54c56e9b61bfd06261f0786bd1feba8663e710953f19938f5"
+      }
+    },
+    "hia/platform/worker_current_graph_v64/package.py": {
+      "current_driver": "hia/platform/worker_current_graph_v64/package.py",
+      "current_identity": {
+        "bytes": 147,
+        "sha256": "9b8e6aee4e41bfdee6a379004a201406aa048d3341dd3b1aab50578839a7d1fe"
+      },
+      "edits": [
+        {
+          "new": "reviewed V63 derivation",
+          "occurrences": 1,
+          "old": "reviewed V12 derivation"
+        },
+        {
+          "new": "V64",
+          "occurrences": 1,
+          "old": "V63"
+        }
+      ],
+      "mode": 420,
+      "retained_driver": "hia/platform/worker_ingress_current_graph_v12/package.py",
+      "retained_identity": {
+        "bytes": 147,
+        "sha256": "7d5a56f21fae4146188193cdfb5966f1012a8b71d690c30fb4d8eb586971b7c8"
+      }
+    },
+    "hia/platform/worker_current_graph_v64/qualify.py": {
+      "current_driver": "hia/platform/worker_current_graph_v64/qualify.py",
+      "current_identity": {
+        "bytes": 147,
+        "sha256": "25afb6695aa14cccbdf9cee3959d4188690277848de446f878f6d211f94a9146"
+      },
+      "edits": [
+        {
+          "new": "reviewed V63 derivation",
+          "occurrences": 1,
+          "old": "reviewed V12 derivation"
+        },
+        {
+          "new": "V64",
+          "occurrences": 1,
+          "old": "V63"
+        }
+      ],
+      "mode": 420,
+      "retained_driver": "hia/platform/worker_ingress_current_graph_v12/qualify.py",
+      "retained_identity": {
+        "bytes": 147,
+        "sha256": "bdb6cd5ccbfe3c9d21e3f073f0462fa0224580e4d6db61e2634702b4d9409092"
+      }
+    },
+    "hia/platform/worker_current_graph_v64/worker.py": {
+      "current_driver": "hia/platform/worker_current_graph_v64/worker.py",
+      "current_identity": {
+        "bytes": 145,
+        "sha256": "ff2ac8ee6555a61c2d1a35697d53d690e62c408ce0344a8997704237e8ad6141"
+      },
+      "edits": [
+        {
+          "new": "reviewed V63 derivation",
+          "occurrences": 1,
+          "old": "reviewed V12 derivation"
+        },
+        {
+          "new": "V64",
+          "occurrences": 1,
+          "old": "V63"
+        }
+      ],
+      "mode": 420,
+      "retained_driver": "hia/platform/worker_ingress_current_graph_v12/worker.py",
+      "retained_identity": {
+        "bytes": 145,
+        "sha256": "29b29581a2c118c7b9b7d9658e3846830e7b7cd4fe8475a50bcb48ac6f5fea9b"
+      }
+    }
+  },
+  "historical_execution_qualifies_current": false,
+  "pending_profile_ids": [],
+  "profiles": {
+    "generation-checked-bulk-consumer-v37": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_checked_bulk_consumer_v37.py",
+      "current_identity": {
+        "bytes": 64968,
+        "sha256": "a249d3e0957a462ce78609ab1fba0f6506650e7e7d3fcf7373f607e141dcfcc8"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v48"
+        },
+        {
+          "new": "trnm.hia-public-exact-ci-inputs.current-v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-public-exact-ci-inputs.v8"
+        },
+        {
+          "new": "trnm.generation-current-producer-graph.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-producer-graph.v42"
+        },
+        {
+          "new": "prepared[\"workspace_members\"] == 30",
+          "occurrences": 1,
+          "old": "prepared[\"workspace_members\"] == 29"
+        },
+        {
+          "new": "import hia_current_execution_scope_current_v48_v64 as execution_scope",
+          "occurrences": 1,
+          "old": "import hia_current_execution_scope_v48 as execution_scope"
+        },
+        {
+          "new": "): \"v48_v64\"}",
+          "occurrences": 1,
+          "old": "): \"v42\"}"
+        },
+        {
+          "new": "\"scripts/ci/hia_current_cargo_graph_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "\"scripts/ci/hia_exact_ci_graph_\" + graph_version + \".py\""
+        },
+        {
+          "new": "\"scripts/ci/test_hia_current_cargo_graph_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "\"scripts/ci/test_hia_exact_ci_graph_\" + graph_version + \".py\""
+        },
+        {
+          "new": "\"test_hia_current_cargo_graph_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "(\"test_hia_exact_ci_graph_\" + graph_version + \".py\")"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py",
+      "retained_identity": {
+        "bytes": 64946,
+        "sha256": "8ca179fac46771a563216cbc4b41d875a5dd0fabcbf3861f97da1d4302058400"
+      }
+    },
+    "generation-checkpoint-v22": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_checkpoint_v22.py",
+      "current_identity": {
+        "bytes": 26980,
+        "sha256": "826286113867eaf03be52948ed7b1dffe537e5d84ddaf02318c0a1f7b55a7db2"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-checkpoint-v22.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-checkpoint-v22.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-checkpoint-v22.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_checkpoint_v22.py",
+      "retained_identity": {
+        "bytes": 26959,
+        "sha256": "1fb8a20584df56c8c8c4d6bdf8edefa2ff13f8aa574de8813a08768474e46ec9"
+      }
+    },
+    "generation-native-current-v14": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_native_current_v14.py",
+      "current_identity": {
+        "bytes": 6396,
+        "sha256": "8d5c36f8a5d2c38bef8df7bd5e844a5646db7e678c326c1098899df179cface7"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-native-current-v14.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-native-current-v14.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-native-current-v14.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_native_current_v14.py",
+      "retained_identity": {
+        "bytes": 6375,
+        "sha256": "bc74050896ba2a393a2855f26b52402a5920456067a85f31809155355c587806"
+      }
+    },
+    "generation-native-mutation-v29": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_native_mutation_v29.py",
+      "current_identity": {
+        "bytes": 16320,
+        "sha256": "cbc552addbdbd7cfeae2921ea066e26a56dd299d711d88de3c6d194dd303d391"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-native-mutation-v29.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-native-mutation-v29.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-native-mutation-v29.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_native_mutation_v29.py",
+      "retained_identity": {
+        "bytes": 16299,
+        "sha256": "3d5cef46f6a3b530281551d278ab4043cc26b5d3a1def9e35687788f8432a5c6"
+      }
+    },
+    "generation-optimized-native-mutation-v31": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_optimized_native_mutation_v31.py",
+      "current_identity": {
+        "bytes": 20258,
+        "sha256": "9f79fc1cfa80cfe7cac1b6da102c844e2805eae7b3d3b0c8906f7bdc0d3a3513"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-optimized-native-mutation-v31.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-optimized-native-mutation-v31.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-optimized-native-mutation-v31.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_optimized_native_mutation_v31.py",
+      "retained_identity": {
+        "bytes": 20237,
+        "sha256": "001c16e377f1d7c98ead1f1fe7044afcd72180c4c89959910599730b94ec359e"
+      }
+    },
+    "generation-sqlite-fenced-prepare-v21": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_sqlite_fenced_prepare_v21.py",
+      "current_identity": {
+        "bytes": 26512,
+        "sha256": "55d001b277f1c5c582170c120e2aefb51e72720144eb48c875ba7685fee330f1"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-sqlite-fenced-prepare-v21.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-sqlite-fenced-prepare-v21.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-sqlite-fenced-prepare-v21.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_sqlite_fenced_prepare_v21.py",
+      "retained_identity": {
+        "bytes": 26491,
+        "sha256": "0943d59f5747382b72802337b6c2b41d97e81120bfa3ef7f214e17610554e452"
+      }
+    },
+    "generation-sqlite-readback-owned-witness-v18": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_sqlite_readback_owned_witness_v18.py",
+      "current_identity": {
+        "bytes": 9340,
+        "sha256": "e4348be5f038faf92701a4c74a512627779617525cf533ef4a7499c5ea8c6cd6"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-sqlite-readback-owned-witness-v18.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-sqlite-readback-owned-witness-v18.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-sqlite-readback-owned-witness-v18.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_sqlite_readback_owned_witness_v18.py",
+      "retained_identity": {
+        "bytes": 9319,
+        "sha256": "301af96d615f58c318ec032777c114b731dc8744e82236a0ce0391c079be4226"
+      }
+    },
+    "generation-sqlite-readback-recoverable-owner-v20": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_sqlite_readback_recoverable_owner_v20.py",
+      "current_identity": {
+        "bytes": 21728,
+        "sha256": "d4f562bebe66b9bf0f5c89ea90c437d7e5eb5c375319a74330fa55434dcdc9da"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-sqlite-readback-recoverable-owner-v20.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-sqlite-readback-recoverable-owner-v20.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-sqlite-readback-recoverable-owner-v20.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_sqlite_readback_recoverable_owner_v20.py",
+      "retained_identity": {
+        "bytes": 21707,
+        "sha256": "783cb71d5c2a1b17af8a137653cceb2091584dbe7eb15c88355860b34ab77220"
+      }
+    },
+    "generation-streaming-bulk-fold-v34": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_streaming_bulk_fold_v34.py",
+      "current_identity": {
+        "bytes": 13233,
+        "sha256": "04847075df014a0568039e042b58f5d9c030d37401e8acd98595534eb0045aaa"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-streaming-bulk-fold-v34.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-streaming-bulk-fold-v34.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-streaming-bulk-fold-v34.v42"
+        },
+        {
+          "new": "trnm.hia-public-exact-ci-inputs.current-v48-v64",
+          "occurrences": 2,
+          "old": "trnm.hia-public-exact-ci-inputs.v8"
+        },
+        {
+          "new": "trnm.generation-current-producer-graph.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-producer-graph.v42"
+        },
+        {
+          "new": "prepared[\"workspace_members\"] == 30",
+          "occurrences": 1,
+          "old": "prepared[\"workspace_members\"] == 29"
+        },
+        {
+          "new": "\"test_hia_current_cargo_graph_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "\"test_hia_exact_ci_graph_v42.py\""
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_streaming_bulk_fold_v34.py",
+      "retained_identity": {
+        "bytes": 13176,
+        "sha256": "d1a01a4576a841cfaea6f0df282d172f550668c418c7fdb18986715de513557d"
+      }
+    },
+    "generation-streaming-local-mutation-v33": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_streaming_local_mutation_v33.py",
+      "current_identity": {
+        "bytes": 53349,
+        "sha256": "8a94ce34eca9e9cf8cea450d9b4cd0f85a3310e0dfba681456df3aa66e4b6a8f"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-streaming-local-mutation-v33.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-streaming-local-mutation-v33.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-streaming-local-mutation-v33.v42"
+        },
+        {
+          "new": "trnm.hia-public-exact-ci-inputs.current-v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-public-exact-ci-inputs.v8"
+        },
+        {
+          "new": "trnm.generation-current-producer-graph.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-producer-graph.v42"
+        },
+        {
+          "new": "prepared[\"workspace_members\"] == 30",
+          "occurrences": 1,
+          "old": "prepared[\"workspace_members\"] == 29"
+        },
+        {
+          "new": "): \"v48_v64\"}",
+          "occurrences": 1,
+          "old": "): \"v42\"}"
+        },
+        {
+          "new": "\"scripts/ci/hia_current_cargo_graph_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "\"scripts/ci/hia_exact_ci_graph_\" + graph_version + \".py\""
+        },
+        {
+          "new": "\"scripts/ci/test_hia_current_cargo_graph_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "\"scripts/ci/test_hia_exact_ci_graph_\" + graph_version + \".py\""
+        },
+        {
+          "new": "\"test_hia_current_cargo_graph_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "(\"test_hia_exact_ci_graph_\" + graph_version + \".py\")"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_streaming_local_mutation_v33.py",
+      "retained_identity": {
+        "bytes": 53339,
+        "sha256": "50a2c604ca2e907413b29becf8a56ac783555f6cd6fae8bbba3d94b73eddc1bd"
+      }
+    },
+    "generation-streaming-prepare-v32": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_streaming_prepare_v32.py",
+      "current_identity": {
+        "bytes": 61636,
+        "sha256": "39da89f6b9a34d3916bc925ae6fdcc3b17b74f2adc4d42b0dae7628d8abd6aa8"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-streaming-prepare-v32.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-streaming-prepare-v32.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-streaming-prepare-v32.v42"
+        },
+        {
+          "new": "trnm.hia-public-exact-ci-inputs.current-v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-public-exact-ci-inputs.v8"
+        },
+        {
+          "new": "trnm.generation-current-producer-graph.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-producer-graph.v42"
+        },
+        {
+          "new": "prepared[\"workspace_members\"] == 30",
+          "occurrences": 1,
+          "old": "prepared[\"workspace_members\"] == 29"
+        },
+        {
+          "new": "): \"v48_v64\"}",
+          "occurrences": 1,
+          "old": "): \"v42\"}"
+        },
+        {
+          "new": "\"scripts/ci/hia_current_cargo_graph_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "\"scripts/ci/hia_exact_ci_graph_\" + graph_version + \".py\""
+        },
+        {
+          "new": "\"scripts/ci/test_hia_current_cargo_graph_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "\"scripts/ci/test_hia_exact_ci_graph_\" + graph_version + \".py\""
+        },
+        {
+          "new": "\"test_hia_current_cargo_graph_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "(\"test_hia_exact_ci_graph_\" + graph_version + \".py\")"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_streaming_prepare_v32.py",
+      "retained_identity": {
+        "bytes": 61626,
+        "sha256": "b79ccf8983376999631b026e493ebbb0383afa555d729b0041c07c7e8a739cdf"
+      }
+    },
+    "generation-verify-consumer-v39": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_verify_consumer_v39.py",
+      "current_identity": {
+        "bytes": 68164,
+        "sha256": "bba93e19571d7ca7208399c30ec2978758239d814d5d7838f283c4afca0cbfbe"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-verify-consumer-v39.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-verify-consumer-v39.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-verify-consumer-v39.v48"
+        },
+        {
+          "new": "trnm.hia-public-exact-ci-inputs.current-v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-public-exact-ci-inputs.v8"
+        },
+        {
+          "new": "trnm.generation-current-producer-graph.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-producer-graph.v42"
+        },
+        {
+          "new": "prepared[\"workspace_members\"] == 30",
+          "occurrences": 1,
+          "old": "prepared[\"workspace_members\"] == 29"
+        },
+        {
+          "new": "import hia_current_execution_scope_current_v48_v64 as execution_scope",
+          "occurrences": 1,
+          "old": "import hia_current_execution_scope_v48 as execution_scope"
+        },
+        {
+          "new": "graph_version = \"v48_v64\"",
+          "occurrences": 1,
+          "old": "graph_version = \"v42\""
+        },
+        {
+          "new": "\"scripts/ci/hia_current_cargo_graph_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "\"scripts/ci/hia_exact_ci_graph_\" + graph_version + \".py\""
+        },
+        {
+          "new": "\"scripts/ci/test_hia_current_cargo_graph_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "\"scripts/ci/test_hia_exact_ci_graph_\" + graph_version + \".py\""
+        },
+        {
+          "new": "\"test_hia_current_cargo_graph_v48_v64.py\"",
+          "occurrences": 1,
+          "old": "(\"test_hia_exact_ci_graph_\" + graph_version + \".py\")"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py",
+      "retained_identity": {
+        "bytes": 68142,
+        "sha256": "18ba65332fb3b947b9a8e082539a19eabef7ff912affc63b240867ab1e4a68a4"
+      }
+    },
+    "generation-witness-binding-v15": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_witness_binding_v15.py",
+      "current_identity": {
+        "bytes": 6205,
+        "sha256": "5edf6bafd212681f7634369e79516867e2fba3b3db9791d6ba74b71c5b8254ac"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-witness-binding-v15.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-witness-binding-v15.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-witness-binding-v15.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_witness_binding_v15.py",
+      "retained_identity": {
+        "bytes": 6184,
+        "sha256": "a2cda19a0a37be1e2876665c8001019dab917c2f53157efa0d48ee5de821b01a"
+      }
+    },
+    "generation-witness-constructor-v17": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_witness_constructor_v17.py",
+      "current_identity": {
+        "bytes": 8870,
+        "sha256": "72e14a10c92a1bf92a6b81fe922a3da7ebe0a6ea30d1d98cb9323b7463e0f406"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-witness-constructor-v17.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-witness-constructor-v17.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-witness-constructor-v17.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_witness_constructor_v17.py",
+      "retained_identity": {
+        "bytes": 8849,
+        "sha256": "2b0bd7f7461da8e0e449a9ccf3802a3411347da74f2e608560dba8534a1946cb"
+      }
+    },
+    "generation-witness-linux-io-v26": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_witness_linux_io_v26.py",
+      "current_identity": {
+        "bytes": 8943,
+        "sha256": "3c0da4a11c9a61a48ee77cab55da19b684c6fff8ff1b17b25a8ebba9b933ec96"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-witness-linux-io-v26.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-witness-linux-io-v26.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-witness-linux-io-v26.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_witness_linux_io_v26.py",
+      "retained_identity": {
+        "bytes": 8922,
+        "sha256": "d6a5aa928d3b697b502243cc56468f72bd0993e3c65ce7e7026270de9958d952"
+      }
+    },
+    "generation-witness-native-stack-v27": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_witness_native_stack_v27.py",
+      "current_identity": {
+        "bytes": 14626,
+        "sha256": "90fb129b8ff4bb7aac843f9fc8ad800cf540ff9d94a23ccab630d92140c0a455"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-witness-native-stack-v27.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-witness-native-stack-v27.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-witness-native-stack-v27.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_witness_native_stack_v27.py",
+      "retained_identity": {
+        "bytes": 14605,
+        "sha256": "4c70706dc23fa41b16e3f6ff132a1a26fb96fe6001358c19f31aa87805cf5af0"
+      }
+    },
+    "generation-witness-optimized-native-stack-v30": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_witness_optimized_native_stack_v30.py",
+      "current_identity": {
+        "bytes": 17640,
+        "sha256": "f519f310f3b21e4c14802d39524b3d1fa821e604c4e186fc16f6f9f3ba55041e"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-witness-optimized-native-stack-v30.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-witness-optimized-native-stack-v30.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-witness-optimized-native-stack-v30.v42"
+        },
+        {
+          "new": "trnm.hia-public-exact-ci-inputs.current-v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-public-exact-ci-inputs.v8"
+        },
+        {
+          "new": "trnm.generation-current-producer-graph.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-producer-graph.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_witness_optimized_native_stack_v30.py",
+      "retained_identity": {
+        "bytes": 17605,
+        "sha256": "62b15275bf3521f29f96cc905276da94a6264a3d3302f1e32033d707b65d9b6d"
+      }
+    },
+    "generation-witness-owned-transport-current-v3": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_generation_witness_owned_transport_current_v48_v64.py",
+      "current_identity": {
+        "bytes": 12964,
+        "sha256": "9ef08a6cf2ca2270ab60d747b169c579222ea77230c8db92a2a97cec46a2bf71"
+      },
+      "current_schema": "trnm.generation-witness-owned-transport-current-public-ci.v48-v64",
+      "edits": [
+        {
+          "new": "V48/V64",
+          "occurrences": 3,
+          "old": "V8/V42"
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.generation-witness-owned-transport-current-public-ci.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.generation-witness-owned-transport-current-public-ci.v3"
+        },
+        {
+          "new": "trnm.hia-public-exact-ci-inputs.current-v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-public-exact-ci-inputs.v8"
+        },
+        {
+          "new": "trnm.generation-current-producer-graph.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-producer-graph.v42"
+        },
+        {
+          "new": "hia_exact_ci_inputs_current_v48_v64",
+          "occurrences": 2,
+          "old": "hia_exact_ci_inputs_v42"
+        },
+        {
+          "new": "hia_current_graph_compat_current_v48_v64",
+          "occurrences": 2,
+          "old": "hia_current_graph_compat_v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_generation_witness_owned_transport_current_v3.py",
+      "retained_identity": {
+        "bytes": 12881,
+        "sha256": "0fe663a8df8812a3e32246eefb04a563750070623cc5bd8e1fb3b2deec9cc16c"
+      }
+    },
+    "generation-witness-owned-transport-v25": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_witness_owned_transport_v25.py",
+      "current_identity": {
+        "bytes": 12095,
+        "sha256": "ece6554c6fed9160354d93ef9489156aca78bb64e601c8e4dceda5e20a30c414"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-witness-owned-transport-v25.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-witness-owned-transport-v25.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-witness-owned-transport-v25.v42"
+        },
+        {
+          "new": "trnm.hia-public-exact-ci-inputs.current-v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-public-exact-ci-inputs.v8"
+        },
+        {
+          "new": "trnm.generation-current-producer-graph.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-producer-graph.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_witness_owned_transport_v25.py",
+      "retained_identity": {
+        "bytes": 12060,
+        "sha256": "49fd47e780d9ba2ba7f0a65b8d1f35181a9051a0678247ed502a5b73e66464c2"
+      }
+    },
+    "generation-witness-request-v16": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_generation_witness_request_v16.py",
+      "current_identity": {
+        "bytes": 8304,
+        "sha256": "09a0256360a2708ab85610cd1d65ad670d40623adab0d6267544f68118e6ea80"
+      },
+      "current_schema": "trnm.hia-current-profile.generation-witness-request-v16.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.generation-witness-request-v16.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.generation-witness-request-v16.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_generation_witness_request_v16.py",
+      "retained_identity": {
+        "bytes": 8283,
+        "sha256": "954d8e72fbecbca641db44fa50e40d7112e428204fcf4a5c0a685d9906a433c8"
+      }
+    },
+    "pq-sign-matrix-cache-v24": {
+      "component_relations": [],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_pq_sign_matrix_cache_v24.py",
+      "current_identity": {
+        "bytes": 5092,
+        "sha256": "7dff8af34382e68ea8bd6970b134513dd4d2f03027313d08d922263aea69a2f7"
+      },
+      "current_schema": "trnm.hia-current-profile.pq-sign-matrix-cache-v24.v48-v64",
+      "edits": [
+        {
+          "new": "genuine current V48/V64 admission.",
+          "occurrences": 1,
+          "old": "genuine current V42 admission."
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_v42"
+        },
+        {
+          "new": "trnm.hia-current-profile.pq-sign-matrix-cache-v24.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.pq-sign-matrix-cache-v24.v42"
+        }
+      ],
+      "extra_source_files": [],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_pq_sign_matrix_cache_v24.py",
+      "retained_identity": {
+        "bytes": 5071,
+        "sha256": "953b13dae07b6dff667c53be7f455d0abca9cd7a861e1be1fc0dc1b520d9b912"
+      }
+    },
+    "release-unsigned-current-v6": {
+      "component_relations": [
+        "hia/platform/release_unsigned_current_graph_v64/contract.py",
+        "hia/platform/release_unsigned_current_graph_v64/current.py"
+      ],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_release_unsigned_current_v6.py",
+      "current_identity": {
+        "bytes": 24471,
+        "sha256": "d68ad622bd91712ec978aa922c5243630723d27d3ea72377113ada4165aec969"
+      },
+      "current_schema": "trnm.hia-current-profile.release-unsigned-current-v6.v48-v64",
+      "edits": [
+        {
+          "new": "Fresh unsigned source pair with genuine current V48/V64 admission",
+          "occurrences": 1,
+          "old": "Fresh unsigned source pair with genuine V42 admission"
+        },
+        {
+          "new": "hia.platform.release_unsigned_current_graph_v64",
+          "occurrences": 2,
+          "old": "hia.platform.release_unsigned_current_graph_v6"
+        },
+        {
+          "new": "release_unsigned_v64_canonical_python",
+          "occurrences": 1,
+          "old": "release_unsigned_v6_canonical_python"
+        },
+        {
+          "new": "release_unsigned_v64_original_suite",
+          "occurrences": 1,
+          "old": "release_unsigned_v6_original_suite"
+        },
+        {
+          "new": "V64 current graph contract",
+          "occurrences": 1,
+          "old": "V6 current graph contract"
+        },
+        {
+          "new": "V64 current builder",
+          "occurrences": 1,
+          "old": "V6 current builder"
+        },
+        {
+          "new": "Executing V64 qualifier source",
+          "occurrences": 1,
+          "old": "Executing V6 qualifier source"
+        },
+        {
+          "new": "'trnm.hia-current-profile.release-unsigned-current-v6.v48-v64'",
+          "occurrences": 1,
+          "old": "'trnm.hia-current-profile.release-unsigned-current-v6.v42'"
+        }
+      ],
+      "extra_source_files": [
+        "scripts/ci/test_hia_release_unsigned_current_v64.py"
+      ],
+      "historical_execution_qualifies_current": false,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py",
+      "retained_identity": {
+        "bytes": 24448,
+        "sha256": "5cecb04507f9cb01c6c8198b6643614226e19aaa72e602023124b57920e1a085"
+      }
+    },
+    "worker-current-v12": {
+      "component_relations": [
+        "hia/platform/worker_current_graph_v64/README.md",
+        "hia/platform/worker_current_graph_v64/contract.py",
+        "hia/platform/worker_current_graph_v64/graph.py",
+        "hia/platform/worker_current_graph_v64/package.py",
+        "hia/platform/worker_current_graph_v64/qualify.py",
+        "hia/platform/worker_current_graph_v64/worker.py"
+      ],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_worker_current_v12.py",
+      "current_identity": {
+        "bytes": 7931,
+        "sha256": "a606a47e8ccab20083cec454b9995ace643a03ced89fd0bafc766197b4bd58ff"
+      },
+      "current_schema": "trnm.worker-current-v64-public-ci.v48-v64",
+      "edits": [
+        {
+          "new": "import hia_exact_ci_inputs_current_v48_v63 as inputs",
+          "occurrences": 1,
+          "old": "import hia_exact_ci_inputs_v42 as inputs"
+        },
+        {
+          "new": "import hia_current_profile_current_v63 as current_profile",
+          "occurrences": 1,
+          "old": "import hia_current_profile_v42 as current_profile"
+        },
+        {
+          "new": "worker_ingress_current_graph_v63",
+          "occurrences": 3,
+          "old": "worker_ingress_current_graph_v12"
+        },
+        {
+          "new": "trnm.worker-current-v63-public-ci.v63",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v42-public-ci.v12"
+        },
+        {
+          "new": "current_v63_",
+          "occurrences": 8,
+          "old": "current_v42_"
+        },
+        {
+          "new": "current V48/V63 inputs and closed V63 source intervals",
+          "occurrences": 1,
+          "old": "V8/V42 inputs and closed V12 source intervals"
+        },
+        {
+          "new": "The genuine current V48/V63 Worker source-pair gate did not pass",
+          "occurrences": 1,
+          "old": "The genuine current V42/V12 Worker source-pair gate did not pass"
+        },
+        {
+          "new": "Actual formatting, strict Clippy or V48/V63 metadata gate failed",
+          "occurrences": 1,
+          "old": "Actual formatting, strict Clippy or V42/V12 metadata gate failed"
+        },
+        {
+          "new": "trnm.worker-current-v63-public-ci.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v63-public-ci.v63"
+        },
+        {
+          "new": "V64",
+          "occurrences": 4,
+          "old": "V63"
+        },
+        {
+          "new": "v48_v64",
+          "occurrences": 1,
+          "old": "v48_v63"
+        },
+        {
+          "new": "worker_current_graph_v64",
+          "occurrences": 3,
+          "old": "worker_ingress_current_graph_v63"
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_current_v63"
+        },
+        {
+          "new": "worker-current-v64",
+          "occurrences": 1,
+          "old": "worker-current-v63"
+        },
+        {
+          "new": "current_v64",
+          "occurrences": 8,
+          "old": "current_v63"
+        }
+      ],
+      "extra_source_files": [
+        "scripts/ci/hia_current_source_successor_v64.py",
+        "config/pon/hia-current-source-successor-v64.json",
+        "scripts/ci/hia_current_cargo_graph_v48_v63.py",
+        "scripts/ci/hia_exact_ci_inputs_current_v48_v63.py",
+        "scripts/ci/hia_current_graph_compat_current_v48_v63.py",
+        "hia/platform/worker_current_graph_v64/current_lineage.py",
+        "hia/platform/worker_current_graph_v64/epoch.py",
+        "hia/platform/worker_current_graph_v64/generated-source-successor.json",
+        "hia/platform/worker_current_graph_v64/lineage.py",
+        "hia/platform/worker_current_graph_v64/selected-source-relation.json.gz",
+        "hia/platform/worker_current_graph_v64/selection.py",
+        "hia/platform/worker_current_graph_v64/source-transition-current.json.gz",
+        "hia/platform/worker_current_graph_v64/source-transition-e2ebe.json.gz",
+        "hia/platform/worker_current_graph_v64/retained_source_epoch.py",
+        "hia/platform/worker_current_graph_v64/retained-source-epoch-v1.json",
+        "scripts/ci/test_worker_retained_source_epoch_v64.py"
+      ],
+      "historical_execution_qualifies_current": false,
+      "mode": 420,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_worker_current_graph_v12.py",
+      "retained_identity": {
+        "bytes": 7917,
+        "sha256": "cf492d0545d22c2976f2b59b81e7d65efd0affe32ef3e0abe0c9e1464e0432da"
+      }
+    },
+    "worker-current-v42": {
+      "component_relations": [
+        "hia/platform/worker_current_graph_v64/README.md",
+        "hia/platform/worker_current_graph_v64/contract.py",
+        "hia/platform/worker_current_graph_v64/graph.py",
+        "hia/platform/worker_current_graph_v64/package.py",
+        "hia/platform/worker_current_graph_v64/qualify.py",
+        "hia/platform/worker_current_graph_v64/worker.py"
+      ],
+      "current_driver": "scripts/ci/run_current_profile_v48_v64_worker_current_v42.py",
+      "current_identity": {
+        "bytes": 6081,
+        "sha256": "78a05813c98f5b88bcf5ee9dd36b51c768e1ce2246469aee85023a320382f7ad"
+      },
+      "current_schema": "trnm.hia-current-profile.worker-current-v42.v48-v64",
+      "edits": [
+        {
+          "new": "import hia_exact_ci_inputs_current_v48_v63 as inputs",
+          "occurrences": 1,
+          "old": "import hia_exact_ci_inputs as inputs"
+        },
+        {
+          "new": "import hia_current_profile_current_v63 as current_profile",
+          "occurrences": 1,
+          "old": "import hia_current_profile_v42 as current_profile"
+        },
+        {
+          "new": "worker_ingress_current_graph_v63",
+          "occurrences": 1,
+          "old": "worker_ingress_current_graph_v12"
+        },
+        {
+          "new": "trnm.hia-current-profile.worker-current-v42.v63",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.worker-current-v42.v12"
+        },
+        {
+          "new": "trnm.worker-current-v63-source-pair-qualification.v63",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v42-source-pair-qualification.v12"
+        },
+        {
+          "new": "current_v63_",
+          "occurrences": 4,
+          "old": "current_v42_"
+        },
+        {
+          "new": "genuine current V48/V63 admission",
+          "occurrences": 1,
+          "old": "genuine current V42 admission"
+        },
+        {
+          "new": "trnm.hia-current-profile.worker-current-v42.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.worker-current-v42.v63"
+        },
+        {
+          "new": "trnm.worker-current-v63-source-pair-qualification.v48-v64",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v63-source-pair-qualification.v63"
+        },
+        {
+          "new": "V64",
+          "occurrences": 1,
+          "old": "V63"
+        },
+        {
+          "new": "v48_v64",
+          "occurrences": 1,
+          "old": "v48_v63"
+        },
+        {
+          "new": "worker_current_graph_v64",
+          "occurrences": 1,
+          "old": "worker_ingress_current_graph_v63"
+        },
+        {
+          "new": "hia_current_profiles_current_v48_v64",
+          "occurrences": 1,
+          "old": "hia_current_profile_current_v63"
+        },
+        {
+          "new": "worker-current-v64",
+          "occurrences": 1,
+          "old": "worker-current-v63"
+        },
+        {
+          "new": "current_v64",
+          "occurrences": 4,
+          "old": "current_v63"
+        }
+      ],
+      "extra_source_files": [
+        "scripts/ci/hia_current_source_successor_v64.py",
+        "config/pon/hia-current-source-successor-v64.json",
+        "scripts/ci/hia_current_cargo_graph_v48_v63.py",
+        "scripts/ci/hia_exact_ci_inputs_current_v48_v63.py",
+        "scripts/ci/hia_current_graph_compat_current_v48_v63.py",
+        "hia/platform/worker_current_graph_v64/current_lineage.py",
+        "hia/platform/worker_current_graph_v64/epoch.py",
+        "hia/platform/worker_current_graph_v64/generated-source-successor.json",
+        "hia/platform/worker_current_graph_v64/lineage.py",
+        "hia/platform/worker_current_graph_v64/selected-source-relation.json.gz",
+        "hia/platform/worker_current_graph_v64/selection.py",
+        "hia/platform/worker_current_graph_v64/source-transition-current.json.gz",
+        "hia/platform/worker_current_graph_v64/source-transition-e2ebe.json.gz",
+        "hia/platform/worker_current_graph_v64/retained_source_epoch.py",
+        "hia/platform/worker_current_graph_v64/retained-source-epoch-v1.json",
+        "scripts/ci/test_worker_retained_source_epoch_v64.py"
+      ],
+      "historical_execution_qualifies_current": false,
+      "mode": 420,
+      "receipt_projection_used": false,
+      "retained_driver": "scripts/ci/run_current_profile_v42_worker_current_v12.py",
+      "retained_identity": {
+        "bytes": 6048,
+        "sha256": "fe62553f5443e2d53b85843b7865359b83d52ad2a80938499af11b40ac019c26"
+      }
+    }
+  },
+  "receipt_projection_used": false,
+  "schema": "trnm.hia-current-profile-adapter-relations.current-v48-v64",
+  "separate_public_profile": {
+    "driver": "scripts/ci/run_current_profile_v48_v64_generation_physical_result_v23.py",
+    "helper": "scripts/ci/hia_current_profile_v48_v64.py",
+    "id": "generation-physical-result-v23",
+    "native_execution_qualification_transferred": false,
+    "public_source_commit": "9d2d48489b19cb81eade8cedb33831691bf895b9",
+    "relations": "scripts/ci/hia_current_profile_adapters_v48_v64.json",
+    "source_relation_preserved": true,
+    "workflow": ".github/workflows/hia-current-profile-physical-result-v48-v64.yml"
+  }
+}

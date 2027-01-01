@@ -14,28 +14,28 @@
         "-Wextra",
         "-Werror",
         "-c",
-        "/home/qq/chain-hia-worker-4ad27fd7/hia/platform/worker_group_signal_v1/abi_check.c",
+        "/run/media/qian-qi/TOSHIBA_DEV_1TB/trnm849732-current-four-parent-public577-r5-attempt2/source/hia/platform/worker_group_signal_v1/abi_check.c",
         "-o",
-        "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/abi-check.o"
+        "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/abi-check.o"
       ],
-      "cwd": "/home/qq/chain-hia-worker-4ad27fd7",
+      "cwd": "/run/media/qian-qi/TOSHIBA_DEV_1TB/trnm849732-current-four-parent-public577-r5-attempt2/source",
       "record": {
-        "bytes": 869,
+        "bytes": 1025,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-00.json",
-        "sha256": "8d12dcb62e543ea59ab247435876ee66de63aece0f1f69978ecb277e2ecbebb5"
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-00.json",
+        "sha256": "83f59fb8c86bafa2fcc18ef360c26788b70a99d375898569797f762dba4c2f1f"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-00.stderr.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-00.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-00.stdout.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-00.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -43,28 +43,28 @@
       "argv": [
         "git",
         "-C",
-        "/home/qq/chain-node-current-849732-toolchain-r1",
+        "/run/media/qian-qi/TOSHIBA_DEV_1TB/trnm849732-current-four-parent-public577-r5-attempt2/fixed-f33-persistent-from-seal-r1/source",
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/qq/chain-hia-worker-4ad27fd7",
+      "cwd": "/run/media/qian-qi/TOSHIBA_DEV_1TB/trnm849732-current-four-parent-public577-r5-attempt2/source",
       "record": {
-        "bytes": 675,
+        "bytes": 840,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-01.json",
-        "sha256": "0e3a3211908a4f87c16f54ef3db3e293f8a368802e606dfd1e5ada6ea8eddd6f"
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-01.json",
+        "sha256": "dd45b7c8373bb2bad5dc36dc21b22a69cf64687986b71d1b6690b30f7a089f6e"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-01.stderr.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-01.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 41,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-01.stdout.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-01.stdout.raw",
         "sha256": "5fb4f3497f0e7c05a15064dda1f4d8c90369da070cb70bab040b7b9099c6780b"
       }
     },
@@ -72,29 +72,29 @@
       "argv": [
         "git",
         "-C",
-        "/home/qq/chain-node-current-849732-toolchain-r1",
+        "/run/media/qian-qi/TOSHIBA_DEV_1TB/trnm849732-current-four-parent-public577-r5-attempt2/fixed-f33-persistent-from-seal-r1/source",
         "status",
         "--porcelain=v1",
         "--untracked-files=no"
       ],
-      "cwd": "/home/qq/chain-hia-worker-4ad27fd7",
+      "cwd": "/run/media/qian-qi/TOSHIBA_DEV_1TB/trnm849732-current-four-parent-public577-r5-attempt2/source",
       "record": {
-        "bytes": 710,
+        "bytes": 874,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-02.json",
-        "sha256": "699b5dc81d9d4284ba8b4c5dba48b649888194d4f29c6f8fe6a050102f1bea9e"
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-02.json",
+        "sha256": "4d4739be448667ee6e8637f2029a0a869d75519c7ce5d521905895dc6f085065"
       },
       "returncode": 0,
       "stderr": {
-        "bytes": 72,
+        "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-02.stderr.raw",
-        "sha256": "51c95c986de383d8593a430650de073990b28001de164772f6787e747637c1b3"
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-02.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-02.stdout.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-02.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -102,30 +102,30 @@
       "argv": [
         "/proc/self/fd/4"
       ],
-      "cwd": "/home/qq/chain-hia-worker-4ad27fd7",
+      "cwd": "/run/media/qian-qi/TOSHIBA_DEV_1TB/trnm849732-current-four-parent-public577-r5-attempt2/source",
       "record": {
-        "bytes": 838,
+        "bytes": 934,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-03.json",
-        "sha256": "79f92ad66d295b0e5091593d07fd7047e9e0a57509d1679e84ca611e22066f0b"
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-03.json",
+        "sha256": "c3b8fc6893714e02368e9a9524725fe419969cbac556c6a46141f8715f8db734"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-03.stderr.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-03.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdin": {
         "bytes": 8312,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-03.stdin.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-03.stdin.raw",
         "sha256": "d54d147750213e170254eb24c8de62cae9417aa9543de9c7cf64693e4b4fd912"
       },
       "stdout": {
         "bytes": 8456,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-03.stdout.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-03.stdout.raw",
         "sha256": "0665f419e21e78d4116a5620bc6305268afca6a227abfc51401e0ab524768ee5"
       }
     },
@@ -134,27 +134,27 @@
         "/usr/bin/x86_64-linux-gnu-objcopy",
         "--redefine-sym",
         "f0=trnm_worker_group_signal_step_hia_v1",
-        "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/worker-group-signal-step-original.o",
-        "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/worker-group-signal-step.o"
+        "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/worker-group-signal-step-original.o",
+        "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/worker-group-signal-step.o"
       ],
-      "cwd": "/home/qq/chain-hia-worker-4ad27fd7",
+      "cwd": "/run/media/qian-qi/TOSHIBA_DEV_1TB/trnm849732-current-four-parent-public577-r5-attempt2/source",
       "record": {
-        "bytes": 900,
+        "bytes": 1008,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-04.json",
-        "sha256": "3e77af0705da1e28dd5dc8753a984dae41562004f6f5537a8cf973c4de79171b"
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-04.json",
+        "sha256": "345ca0fc592758d0a2f5a02fb47ac77c8cf5a4aa9d83fe049a65a540dae996bf"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-04.stderr.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-04.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-04.stdout.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-04.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -163,27 +163,27 @@
         "/usr/bin/x86_64-linux-gnu-as",
         "--64",
         "-o",
-        "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/worker-group-signal-transport.o",
-        "/home/qq/chain-hia-worker-4ad27fd7/hia/platform/worker_group_signal_v1/linux_x64.S"
+        "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/worker-group-signal-transport.o",
+        "/run/media/qian-qi/TOSHIBA_DEV_1TB/trnm849732-current-four-parent-public577-r5-attempt2/source/hia/platform/worker_group_signal_v1/linux_x64.S"
       ],
-      "cwd": "/home/qq/chain-hia-worker-4ad27fd7",
+      "cwd": "/run/media/qian-qi/TOSHIBA_DEV_1TB/trnm849732-current-four-parent-public577-r5-attempt2/source",
       "record": {
-        "bytes": 828,
+        "bytes": 984,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-05.json",
-        "sha256": "5d552d8103e7e5fc5f33b6d0a991b27b77d396467c98b9d93734c1c4169bf6d5"
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-05.json",
+        "sha256": "01a73b99210223b819042ed861914644cdd4dd47c8120964dc68778e533a78d0"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-05.stderr.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-05.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-05.stdout.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-05.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -191,26 +191,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/worker-group-signal-step.o"
+        "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/worker-group-signal-step.o"
       ],
-      "cwd": "/home/qq/chain-hia-worker-4ad27fd7",
+      "cwd": "/run/media/qian-qi/TOSHIBA_DEV_1TB/trnm849732-current-four-parent-public577-r5-attempt2/source",
       "record": {
-        "bytes": 728,
+        "bytes": 824,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-06.json",
-        "sha256": "86f291db075cdbf55928a402afb764ee02a15f1accd29d2bf1f4ced632ee0f42"
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-06.json",
+        "sha256": "ea6de05ec113ceac346e4d9f4a6e297f523226e1d07c430ff14632fa7fe90e32"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-06.stderr.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-06.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-06.stdout.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-06.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -218,26 +218,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/worker-group-signal-transport.o"
+        "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/worker-group-signal-transport.o"
       ],
-      "cwd": "/home/qq/chain-hia-worker-4ad27fd7",
+      "cwd": "/run/media/qian-qi/TOSHIBA_DEV_1TB/trnm849732-current-four-parent-public577-r5-attempt2/source",
       "record": {
-        "bytes": 733,
+        "bytes": 829,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-07.json",
-        "sha256": "7404a9959a4691ffd14c9df7a35f7b4283830138e3b9146dd4a7346348f76667"
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-07.json",
+        "sha256": "2ebb257e35fa88935b62e94e05dee6058f5472a06daa078108be8e0fbb59c50f"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-07.stderr.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-07.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-07.stdout.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-07.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -245,28 +245,28 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "crsD",
-        "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/libtrnm_worker_group_signal.a",
-        "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/worker-group-signal-step.o",
-        "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/worker-group-signal-transport.o"
+        "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/libtrnm_worker_group_signal.a",
+        "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/worker-group-signal-step.o",
+        "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/worker-group-signal-transport.o"
       ],
-      "cwd": "/home/qq/chain-hia-worker-4ad27fd7",
+      "cwd": "/run/media/qian-qi/TOSHIBA_DEV_1TB/trnm849732-current-four-parent-public577-r5-attempt2/source",
       "record": {
-        "bytes": 943,
+        "bytes": 1063,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-08.json",
-        "sha256": "08b0e31d5bedf048b6a3e90921dad8847f891fbddb46b5f7e4e69a0fb731d432"
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-08.json",
+        "sha256": "06a41049ffe148b77d0fc45214c2c4e38f74a97a9a4bd31ae9919fa0bf884a01"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-08.stderr.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-08.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-08.stdout.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-08.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -274,33 +274,33 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "t",
-        "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/libtrnm_worker_group_signal.a"
+        "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/libtrnm_worker_group_signal.a"
       ],
-      "cwd": "/home/qq/chain-hia-worker-4ad27fd7",
+      "cwd": "/run/media/qian-qi/TOSHIBA_DEV_1TB/trnm849732-current-four-parent-public577-r5-attempt2/source",
       "record": {
-        "bytes": 724,
+        "bytes": 820,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-09.json",
-        "sha256": "da32b5ec91ca5427cb517c5df4076fe5cd3025c3aa2f5d2d157b217c40257835"
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-09.json",
+        "sha256": "562117e169ec55bc5c172d09916dd9d2e77ce79984ede061d6cd70997dd207c8"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-09.stderr.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-09.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 59,
         "mode": 420,
-        "path": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/command-09.stdout.raw",
+        "path": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/command-09.stdout.raw",
         "sha256": "be5883d76e7fd0933aea3ec46a8e85ac241c88e3e6a364eb08ba5fa28b783ed4"
       }
     }
   ],
   "compiler": {
     "bytes": 673903,
-    "mode": 320,
+    "mode": 493,
     "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
   },
   "emission": {
@@ -319,7 +319,7 @@
         },
         {
           "path": "components.json",
-          "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"
+          "sha256": "855b64538907ec0eaea20d8edc5ac80b03956a1e5c65e3298d15f7a6cbfd6a35"
         }
       ],
       "source_sha256": "1a2831bc1e6837d96e11c32f26a358adaccc3dcb47f27e6c1f55d4619562b4c6",
@@ -343,7 +343,7 @@
     "kind": "object",
     "object_sha256": "0665f419e21e78d4116a5620bc6305268afca6a227abfc51401e0ab524768ee5",
     "ok": true,
-    "output": "/home/qq/chain-hia-worker-publication-4ad27fd7-r2/physical/group_signal/worker-group-signal-step-original.o",
+    "output": "/home/qian-qi/trnm849732-public577-x64-eighteen-r1/production/physical/group_signal/worker-group-signal-step-original.o",
     "output_profile_selection": "selfhost_elf",
     "schema": "trnm.hia.selfhost-build.v1",
     "status": "native_emitted_not_executed"
@@ -371,9 +371,9 @@
   "schema": "trnm.worker-group-signal.static-build.v1",
   "source_map": {
     "hia/components.json": {
-      "bytes": 1101573,
+      "bytes": 1101641,
       "mode": 420,
-      "sha256": "817317cbc295f58f31d38ddd43e2f35bdc4c292b982a7958d30e094d47c11d68"
+      "sha256": "855b64538907ec0eaea20d8edc5ac80b03956a1e5c65e3298d15f7a6cbfd6a35"
     },
     "hia/platform/worker_group_signal_v1/CONTRACT.md": {
       "bytes": 3325,
@@ -421,14 +421,14 @@
       "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
     },
     "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
-      "bytes": 2532,
+      "bytes": 2564,
       "mode": 420,
-      "sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
+      "sha256": "f32d4554ff9603b3ec4d529cdd7835022665b2cc57d405f0cce89a45bc3d017c"
     },
     "trillionnium/crates/trnm-worker-agent/build.rs": {
-      "bytes": 26302,
+      "bytes": 26398,
       "mode": 420,
-      "sha256": "d2de58a3bd14688b22bedc3afa82febd2e6c111a90a1cf5308a3747a0ab5c436"
+      "sha256": "9c9fa1177ca047e52ae27fc51b23f0b2637ed78566a4dd82dccb64abfde72a48"
     },
     "trillionnium/crates/trnm-worker-agent/build_worker_group_signal.rs": {
       "bytes": 4893,
@@ -436,9 +436,9 @@
       "sha256": "4aea71d0b0068774768ebfbe41ac664b6998bb809be990d147e94a60e23bb6d8"
     },
     "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
-      "bytes": 36569,
+      "bytes": 37290,
       "mode": 420,
-      "sha256": "3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a"
+      "sha256": "88b819185718b5193553a70439ecb9ac0c92848aad43a2fc89ac63a2078f17f1"
     },
     "trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia.rs": {
       "bytes": 2793,
