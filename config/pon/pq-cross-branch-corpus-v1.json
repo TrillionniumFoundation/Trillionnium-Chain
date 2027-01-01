@@ -4940,6 +4940,39 @@
     "unchanged_pinned_blob_count": 3877,
     "whole_chain_native_qualification": false
   },
+  "current_source_transition_20261230_v40": {
+    "added_pinned_blobs": {},
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      "docs/development/CURRENT_SNAPSHOT_V1.json": {
+        "current": {
+          "bytes": 486,
+          "git_blob": "9091a3a5f5d8148f99437ce804b227bd5e25e446",
+          "sha256": "4ea5e4e19acff5d8777fc84d3b4ef33fa0c5315c343e4b441a683464b49c5c93"
+        },
+        "previous": {
+          "bytes": 486,
+          "git_blob": "8d763588f239ba41a58e2de4b4fc954109714930",
+          "sha256": "96c648f9bda5c580e4a5b4d4b20e4dd704e8d31909e782247c1dedfb09d6962d"
+        }
+      }
+    },
+    "exact_required_path_relocation": null,
+    "previous_corpus": {
+      "bytes": 1010302,
+      "git_blob": "0c86d4f46067bf12ec660ff98471c590378da4e2",
+      "sha256": "cb59ba0d90bada727eedd973da8e3a8fc5a9564a030da574b41f30491601bd49"
+    },
+    "previous_required_path_count": 3782,
+    "previous_source_commit": "2621d32e54bca82af5f068208ed7740fcd68f950",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [],
+    "required_path_count": 3782,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "unchanged_pinned_blob_count": 3877,
+    "whole_chain_native_qualification": false
+  },
   "current_source_transition_20261231_v33": {
     "added_pinned_blobs": {},
     "cryptographic_acceptance": false,
@@ -5486,7 +5519,7 @@
     "config/portability-inventory-v1.json": "740d793cefa5e4fcf6cbe67bf88123864a67a412",
     "config/systemd/trnmponpublic.slice": "8981b6aeed4c08c21679664940366b36a991444a",
     "docs/architecture/CURRENT_IMPLEMENTATION.md": "fa5dd8a21ea2c693d35e0e0e9519977eaa4287f7",
-    "docs/development/CURRENT_SNAPSHOT_V1.json": "8d763588f239ba41a58e2de4b4fc954109714930",
+    "docs/development/CURRENT_SNAPSHOT_V1.json": "9091a3a5f5d8148f99437ce804b227bd5e25e446",
     "docs/development/INCENTIVE_LIABILITY_BOUNDARIES_20261112.md": "f35458d00efc7e373a395a0daadcd43fbee5394d",
     "docs/development/SOURCE_INCENTIVE_RESEARCH_CONTRACT_20261112.md": "402c845c07991a5111fc714c4491da9211279e50",
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "33fc8f2ab1d045c26c0f74ca00f254e6ef80dd19",
