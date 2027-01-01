@@ -96,7 +96,8 @@ class CompleteSourceBinding(unittest.TestCase):
                 row = current["complete_source_capture"][name]
                 if mutation == "mode":
                     row["physical"][2] = 0o100755
-                    current["complete_current_git_entries"][name][0] = "100755"
+                    entry = current["complete_current_git_entries"][name]
+                    current["complete_current_git_entries"][name] = type(entry)(("100755", *entry[1:]))
                     if name in current["source_modes"]:
                         current["source_modes"][name] = 0o755
                 else:
@@ -105,7 +106,8 @@ class CompleteSourceBinding(unittest.TestCase):
                     row["physical"][4] += 1
                     row["sha256"] = row["identity"]["sha256"] = "a" * 64
                     row["identity"]["git_blob"] = "b" * 40
-                    current["complete_current_git_entries"][name][2] = "b" * 40
+                    entry = current["complete_current_git_entries"][name]
+                    current["complete_current_git_entries"][name] = type(entry)((*entry[:2], "b" * 40, *entry[3:]))
                     for source_map in current["source_maps"].values():
                         if name in source_map:
                             source_map[name] = copy.deepcopy(row["identity"])
