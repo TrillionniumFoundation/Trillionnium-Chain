@@ -88,7 +88,7 @@ def main():
     before = git_before = context = tool_before = tool_git = rust_before = fixture_before = None
     start = time.monotonic()
     env = environment()
-    env.update(PATH=str(RUST) + ":/usr/local/bin:/usr/bin:/bin", PYTHONPATH=str(COMPILER),
+    env.update(PATH=str(RUST) + ":/usr/local/bin:/usr/bin:/bin",
                CARGO_HOME=str(Path(MOUNT) / "cargo-home-r2"), CARGO_NET_OFFLINE="true",
                CARGO_BUILD_JOBS="2", CARGO_INCREMENTAL="0", PYTHONDONTWRITEBYTECODE="1", LC_ALL="C")
     os.environ.clear(); os.environ.update(env)
@@ -142,7 +142,7 @@ def main():
         put(LOG / "compiler-source-before.json", encoded(tool_before)); put(LOG / "compiler-git-before.json", encoded(tool_git))
         put(LOG / "rust-and-fixtures-before.json", encoded({"rust": rust_before, "fixtures": fixture_before}))
         request = {"argv": argv, "cwd": str(ROOT), "outer_timeout_seconds": None, "install_requested": False,
-                   "environment": {k: env[k] for k in ("PATH", "PYTHONPATH", "CARGO_HOME", "CARGO_NET_OFFLINE", "CARGO_BUILD_JOBS",
+                   "environment": {k: env[k] for k in ("PATH", "CARGO_HOME", "CARGO_NET_OFFLINE", "CARGO_BUILD_JOBS",
                                                           "PYTHONDONTWRITEBYTECODE", "GIT_NO_LAZY_FETCH", "GIT_OPTIONAL_LOCKS")},
                    "source_manifest": ident(manifest_raw), "predecessor": ident(owner_raw), "resources": resources}
         put(LOG / "command.json", encoded(request)); report["native_started"] = True
