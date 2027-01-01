@@ -83,6 +83,69 @@ def create_owned_scope(commands, image, name, token, workspace, archive, configu
     return actual
 
 
+def failure_diagnostics(workspace):
+    """Expose bounded original failure evidence without changing qualification."""
+    need(workspace.resolve(strict=True) == workspace, "canonical owned diagnostic workspace")
+    result = {"diagnostic_only": True, "native_qualification_claimed": False, "results": {}}
+    for kind, relative in (("driver", "evidence/arm9-launch-r1/result.json"),
+                           ("publisher", "arm9-output-r1/result.json")):
+        entry = result["results"][kind] = {"relative_path": relative, "available": False}
+        try:
+            path = workspace / relative
+            if not os.path.lexists(path):
+                continue
+            need(path.resolve(strict=True) == path, "canonical diagnostic result")
+            raw, mode = read(path, maximum_bytes=4 << 20)
+            value = json.loads(raw, object_pairs_hook=unique)
+            need(type(value) is dict, "diagnostic result object")
+            entry.update(available=True, source={**ident(raw), "mode": mode}, details={})
+            for field in ("schema", "status", "native_started", "returncode", "wall_seconds",
+                          "complete_source_interval_unchanged", "complete_git_interval_unchanged",
+                          "complete_compiler_interval_unchanged", "error", "interval_error"):
+                if field in value:
+                    encoded_field = json.dumps(value[field], ensure_ascii=True).encode("ascii")
+                    entry["details"][field] = (value[field] if len(encoded_field) <= 65536 else
+                        {"omitted": True, "reason": "diagnostic field exceeds 65536 encoded bytes"})
+            if kind != "publisher":
+                continue
+            commands = value.get("commands", [])
+            need(type(commands) is list and len(commands) <= 22, "bounded original command roster")
+            failures = entry["failed_commands"] = []
+            for row in commands:
+                need(type(row) is dict, "original diagnostic command object")
+                if (row.get("returncode") == 0 and row.get("timed_out") is False
+                        and row.get("launch_error") is None and row.get("cleanup_error") is None):
+                    continue
+                label = row.get("name")
+                need(type(label) is str and len(label) <= 96 and re.fullmatch(r"[A-Za-z0-9_.-]+", label)
+                     and label not in (".", ".."), "owned original diagnostic command label")
+                failed = {field: row.get(field) for field in
+                          ("name", "returncode", "timed_out", "launch_error", "cleanup_error")}
+                failures.append(failed)
+                for stream in ("stdout", "stderr"):
+                    reference = row.get(stream)
+                    stream_relative = "arm9-output-r1/commands/" + label + "/" + stream + ".raw"
+                    note = failed[stream] = {"relative_path": stream_relative, "available": False}
+                    try:
+                        need(type(reference) is dict and reference.get("path") == MOUNT + "/" + stream_relative,
+                             "exact original command stream locator")
+                        stream_path = workspace / stream_relative
+                        need(stream_path.resolve(strict=True) == stream_path, "canonical diagnostic stream")
+                        if stream_path.lstat().st_size > 65536:
+                            note.update(omitted=True, reason="complete stream exceeds 65536 bytes; retained in artifact")
+                            continue
+                        body, stream_mode = read(stream_path, maximum_bytes=65536)
+                        need(ident(body) == {field: reference.get(field) for field in ("bytes", "sha256")}
+                             and stream_mode == reference.get("mode"), "complete original diagnostic stream pin")
+                        note.update(available=True, source={**ident(body), "mode": stream_mode},
+                                    text=body.decode("utf-8"))
+                    except Exception as error:
+                        note["diagnostic_error"] = repr(error)
+        except Exception as error:
+            entry["diagnostic_error"] = repr(error)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -209,6 +272,12 @@ def main():
         result["commands"] = commands.rows
         result["complete_evidence_sealed"] = sealed
         result["task_swap_preserved"] = str(swap_path) if swap_path is not None else None
+        if result["status"] != SUCCESS:
+            try:
+                result["failure_diagnostics"] = failure_diagnostics(workspace)
+            except Exception as error:
+                result["failure_diagnostics"] = {"diagnostic_only": True, "native_qualification_claimed": False,
+                                                 "diagnostic_error": repr(error)}
         put(evidence / "result.json", encoded(result))
         print(json.dumps(result, sort_keys=True), flush=True)
     return 0 if result["status"] == SUCCESS else 1
