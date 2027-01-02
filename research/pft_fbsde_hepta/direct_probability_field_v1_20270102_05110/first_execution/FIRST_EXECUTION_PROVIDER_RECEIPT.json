@@ -1,0 +1,147 @@
+{
+  "schema": "pft.direct-probability.first-execution-provider-receipt.v1",
+  "source": "Original HeptaRuntime collector response, public task-related fields",
+  "request_id": "pft-direct-probability-colab-20270102-05110-v1",
+  "provider": "colab",
+  "adapter_job_id": "8c35362b-73e0-48c0-8cf8-8d5678da2511",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "effects": {
+    "allocate": {
+      "at": "2027-01-02T19:02:07.472732+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2027-01-02T19:02:18.543546+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2027-01-02T19:05:45.189285+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2027-01-02T19:02:29.025279+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2027-01-02T19:02:27.965354+00:00",
+      "status": "confirmed"
+    }
+  },
+  "events": [
+    {
+      "at": "2027-01-02T18:58:13.579244+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2027-01-02T19:02:03.987963+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2027-01-02T19:02:07.472753+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2027-01-02T19:02:18.539624+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2027-01-02T19:02:18.543558+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2027-01-02T19:02:27.961359+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2027-01-02T19:02:27.965361+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2027-01-02T19:02:29.017288+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2027-01-02T19:02:29.022248+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2027-01-02T19:02:29.025287+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2027-01-02T19:03:02.843263+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2027-01-02T19:03:07.179230+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2027-01-02T19:05:42.537436+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2027-01-02T19:05:45.181433+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2027-01-02T19:05:45.189291+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2027-01-02T19:05:51.515317+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2027-01-02T19:05:51.527348+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "artifact_manifest": {
+    "pft_direct_probability_v1_05110_artifacts.zip": {
+      "sha256": "9f06c1f83739db270855cf689b8e9a872246b0a1d54a5955a5a4d4c3cf600c14",
+      "size": 3278712
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "b3921e433290ca1ab440f710b4cdf4b293707b71714497f9a6790d4ebfbae096",
+      "size": 989
+    }
+  },
+  "missing_expected_artifacts": [],
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "scientific_submissions": 1,
+  "scientific_retries": 0,
+  "rendered_source_sha256": "a4bca7e5f323a21838b002ae1c0ddf552bdf13e895076dc8dc8ff8cc3a6a7e21",
+  "source_commit": "3d14fef88e258742412e8d749171d71c65801bb9",
+  "operator_identity_and_endpoints_omitted": true
+}

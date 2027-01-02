@@ -1,0 +1,3418 @@
+{
+  "schema": "pft.original-direct-probability.metadata-review.v1",
+  "scope": "Retained archive identities, serialization, ledger, saved-byte joins and recorded acceptance bounds",
+  "science_executions": 0,
+  "science_imports": 0,
+  "model_evaluations": 0,
+  "scientific_rerun": false,
+  "archive": {
+    "bytes": 3278712,
+    "sha256": "9f06c1f83739db270855cf689b8e9a872246b0a1d54a5955a5a4d4c3cf600c14",
+    "members": 2080
+  },
+  "manifest_members": 2079,
+  "source_files": 50,
+  "test_groups": 24,
+  "calls": 1005,
+  "captures": 2010,
+  "events": 4020,
+  "original_outcomes": {
+    "return": 899,
+    "raise": 106
+  },
+  "budgets": {
+    "OracleBudget": {
+      "objects": 167,
+      "final_counter_sums": {
+        "attempted": 438440,
+        "admitted": 438436,
+        "computed": 438431,
+        "returned": 438382,
+        "refused": 55
+      },
+      "final_peak_maxima": {
+        "peak_input_bits": 6092,
+        "peak_predicted_bits": 9869,
+        "peak_result_bits": 8193
+      }
+    }
+  },
+  "observed_boundary_counts": {
+    "direct_probability_field_v1.direct_producer.produce_field_bytes": {
+      "attempts": 20,
+      "invocations": 20,
+      "original_returns": 7,
+      "original_raises": 13,
+      "delivered_returns": 7,
+      "delivered_raises": 13,
+      "blocked_before_original": 0
+    },
+    "common_dyadic_heat_v1.heat_independent_budget.OracleBudget.__init__": {
+      "attempts": 167,
+      "invocations": 167,
+      "original_returns": 167,
+      "original_raises": 0,
+      "delivered_returns": 167,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_field_v1.direct_contract.decode_inputs": {
+      "attempts": 20,
+      "invocations": 20,
+      "original_returns": 15,
+      "original_raises": 5,
+      "delivered_returns": 15,
+      "delivered_raises": 5,
+      "blocked_before_original": 0
+    },
+    "direct_probability_field_v1.direct_plan.admit_basic": {
+      "attempts": 15,
+      "invocations": 15,
+      "original_returns": 11,
+      "original_raises": 4,
+      "delivered_returns": 11,
+      "delivered_raises": 4,
+      "blocked_before_original": 0
+    },
+    "direct_probability_field_v1.direct_targets.build_targets": {
+      "attempts": 11,
+      "invocations": 11,
+      "original_returns": 11,
+      "original_raises": 0,
+      "delivered_returns": 11,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_field_v1.direct_targets.floor_kkt_sorted": {
+      "attempts": 19,
+      "invocations": 19,
+      "original_returns": 19,
+      "original_raises": 0,
+      "delivered_returns": 19,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_field_v1.direct_arithmetic.common_target": {
+      "attempts": 11,
+      "invocations": 11,
+      "original_returns": 11,
+      "original_raises": 0,
+      "delivered_returns": 11,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_field_v1.direct_plan.admit_matrix_plan": {
+      "attempts": 11,
+      "invocations": 11,
+      "original_returns": 8,
+      "original_raises": 3,
+      "delivered_returns": 8,
+      "delivered_raises": 3,
+      "blocked_before_original": 0
+    },
+    "direct_probability_field_v1.direct_plan.squared_distances": {
+      "attempts": 11,
+      "invocations": 11,
+      "original_returns": 11,
+      "original_raises": 0,
+      "delivered_returns": 11,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_field_v1.direct_gate.build_gate_matrix": {
+      "attempts": 8,
+      "invocations": 8,
+      "original_returns": 8,
+      "original_raises": 0,
+      "delivered_returns": 8,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "heat_gate_origin_v1.origin_rational_exp.stable_exp_bounds": {
+      "attempts": 103,
+      "invocations": 103,
+      "original_returns": 102,
+      "original_raises": 1,
+      "delivered_returns": 102,
+      "delivered_raises": 1,
+      "blocked_before_original": 0
+    },
+    "direct_probability_field_v1.direct_arithmetic.largest_remainder": {
+      "attempts": 38,
+      "invocations": 38,
+      "original_returns": 38,
+      "original_raises": 0,
+      "delivered_returns": 38,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_field_v1.direct_neumann.build_readout": {
+      "attempts": 8,
+      "invocations": 8,
+      "original_returns": 8,
+      "original_raises": 0,
+      "delivered_returns": 8,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_field_v1.direct_neumann.neumann_integer_matrix": {
+      "attempts": 9,
+      "invocations": 9,
+      "original_returns": 9,
+      "original_raises": 0,
+      "delivered_returns": 9,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_field_v1.direct_producer.candidate_object": {
+      "attempts": 8,
+      "invocations": 8,
+      "original_returns": 8,
+      "original_raises": 0,
+      "delivered_returns": 8,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_field_v1.direct_contract.encode_canonical": {
+      "attempts": 18,
+      "invocations": 18,
+      "original_returns": 16,
+      "original_raises": 2,
+      "delivered_returns": 16,
+      "delivered_raises": 2,
+      "blocked_before_original": 0
+    },
+    "direct_probability_reader_v1.reader_verify.verify_field_bytes": {
+      "attempts": 45,
+      "invocations": 45,
+      "original_returns": 17,
+      "original_raises": 28,
+      "delivered_returns": 17,
+      "delivered_raises": 28,
+      "blocked_before_original": 0
+    },
+    "direct_probability_reader_v1.reader_contract.decode_task_bytes": {
+      "attempts": 53,
+      "invocations": 53,
+      "original_returns": 49,
+      "original_raises": 4,
+      "delivered_returns": 49,
+      "delivered_raises": 4,
+      "blocked_before_original": 0
+    },
+    "direct_probability_reader_v1.reader_contract.decode_dataset_bytes": {
+      "attempts": 49,
+      "invocations": 49,
+      "original_returns": 47,
+      "original_raises": 2,
+      "delivered_returns": 47,
+      "delivered_raises": 2,
+      "blocked_before_original": 0
+    },
+    "direct_probability_reader_v1.reader_targets.rebuild_empirical_targets": {
+      "attempts": 39,
+      "invocations": 39,
+      "original_returns": 37,
+      "original_raises": 2,
+      "delivered_returns": 37,
+      "delivered_raises": 2,
+      "blocked_before_original": 0
+    },
+    "direct_probability_reader_v1.reader_targets._floor_optimum": {
+      "attempts": 66,
+      "invocations": 66,
+      "original_returns": 66,
+      "original_raises": 0,
+      "delivered_returns": 66,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_reader_v1.reader_targets._common_target": {
+      "attempts": 37,
+      "invocations": 37,
+      "original_returns": 37,
+      "original_raises": 0,
+      "delivered_returns": 37,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_reader_v1.reader_plan.verify_solver_plan": {
+      "attempts": 37,
+      "invocations": 37,
+      "original_returns": 35,
+      "original_raises": 2,
+      "delivered_returns": 35,
+      "delivered_raises": 2,
+      "blocked_before_original": 0
+    },
+    "direct_probability_reader_v1.reader_contract.decode_candidate_bytes": {
+      "attempts": 43,
+      "invocations": 43,
+      "original_returns": 36,
+      "original_raises": 7,
+      "delivered_returns": 36,
+      "delivered_raises": 7,
+      "blocked_before_original": 0
+    },
+    "direct_probability_reader_v1.reader_origin.verify_gaussian_matrix": {
+      "attempts": 19,
+      "invocations": 19,
+      "original_returns": 19,
+      "original_raises": 0,
+      "delivered_returns": 19,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_reader_v1.reader_origin.derive_heat_model": {
+      "attempts": 19,
+      "invocations": 19,
+      "original_returns": 19,
+      "original_raises": 0,
+      "delivered_returns": 19,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_reader_v1.reader_residual.residual_and_original_risk": {
+      "attempts": 19,
+      "invocations": 19,
+      "original_returns": 17,
+      "original_raises": 2,
+      "delivered_returns": 17,
+      "delivered_raises": 2,
+      "blocked_before_original": 0
+    },
+    "direct_probability_inference_v1.inference_load.prepare_field_bytes": {
+      "attempts": 10,
+      "invocations": 10,
+      "original_returns": 9,
+      "original_raises": 1,
+      "delivered_returns": 9,
+      "delivered_raises": 1,
+      "blocked_before_original": 0
+    },
+    "direct_probability_inference_v1.inference_api.query_field_bytes": {
+      "attempts": 25,
+      "invocations": 25,
+      "original_returns": 9,
+      "original_raises": 16,
+      "delivered_returns": 9,
+      "delivered_raises": 16,
+      "blocked_before_original": 0
+    },
+    "direct_probability_inference_v1.inference_contract.decode_query_bytes": {
+      "attempts": 25,
+      "invocations": 25,
+      "original_returns": 13,
+      "original_raises": 12,
+      "delivered_returns": 13,
+      "delivered_raises": 12,
+      "blocked_before_original": 0
+    },
+    "direct_probability_inference_v1.inference_kernel.shifted_gate": {
+      "attempts": 12,
+      "invocations": 12,
+      "original_returns": 10,
+      "original_raises": 2,
+      "delivered_returns": 10,
+      "delivered_raises": 2,
+      "blocked_before_original": 0
+    },
+    "direct_probability_inference_v1.inference_semantic.semantic_probabilities": {
+      "attempts": 10,
+      "invocations": 10,
+      "original_returns": 10,
+      "original_raises": 0,
+      "delivered_returns": 10,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_root_v1.test_root_direct_integration.run_fixed_case": {
+      "attempts": 3,
+      "invocations": 3,
+      "original_returns": 3,
+      "original_raises": 0,
+      "delivered_returns": 3,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_root_v1.test_root_direct_integration.save_read_bytes": {
+      "attempts": 15,
+      "invocations": 15,
+      "original_returns": 15,
+      "original_raises": 0,
+      "delivered_returns": 15,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_root_v1.test_root_saved_field_query.run_saved_field_queries": {
+      "attempts": 1,
+      "invocations": 1,
+      "original_returns": 1,
+      "original_raises": 0,
+      "delivered_returns": 1,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    },
+    "direct_probability_root_v1.test_root_saved_field_query.read_saved_training": {
+      "attempts": 1,
+      "invocations": 1,
+      "original_returns": 1,
+      "original_raises": 0,
+      "delivered_returns": 1,
+      "delivered_raises": 0,
+      "blocked_before_original": 0
+    }
+  },
+  "opaque_object_count": 2,
+  "opaque_negative_budget_calls": [
+    813
+  ],
+  "budget_accounting_scope": "Each distinct final budget once; heterogeneous units remain separate",
+  "boundary_timing_scope": "Nested boundary durations are not summed",
+  "saved_readback_records": [
+    {
+      "name": "three-class-tie.task.json",
+      "bytes": 818,
+      "sha256": "406084cbf40e6cec8002bee1a2a48d543d8c50fd2d51e97435e77cca03ed836d",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    },
+    {
+      "name": "three-class-tie.dataset.json",
+      "bytes": 303,
+      "sha256": "7317210ba1b6b34cec6773cae183313292d53850e3b863cbed4dd38772eea3df",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    },
+    {
+      "name": "three-class-tie.candidate.json",
+      "bytes": 1138,
+      "sha256": "4d1b75173442f72f7d9a04098ebfdd080cd98f1cd4cd86574696713247575400",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    },
+    {
+      "name": "tight-two-hard.task.json",
+      "bytes": 829,
+      "sha256": "537e12cee962971798d5ab358126b0b4ac75f65769afcd70e812dcf8c55b3823",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    },
+    {
+      "name": "tight-two-hard.dataset.json",
+      "bytes": 303,
+      "sha256": "1ee297da0865b4ddfb816e44d69337aac574b304706eb6e31983027a248549dd",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    },
+    {
+      "name": "tight-two-hard.candidate.json",
+      "bytes": 1251,
+      "sha256": "71ce79566e72bc54843810367c284933145d737ab271a85dc37adfa81d954b0e",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    },
+    {
+      "name": "tight-collision.task.json",
+      "bytes": 830,
+      "sha256": "4579f420494dd6329d24fe19ecd64c74ffa712ef3ddd0675974cbf6eb69674e9",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    },
+    {
+      "name": "tight-collision.dataset.json",
+      "bytes": 421,
+      "sha256": "de9ba51049373fc03e3fadc17e2da913ab16b7f864009f1f248bdff71d03073c",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    },
+    {
+      "name": "tight-collision.candidate.json",
+      "bytes": 1259,
+      "sha256": "edafb5087fe65dd1795f90e3e9fcd90a1e4e82962ea293ed510b4438334dd7a8",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    },
+    {
+      "name": "midpoint.query.json",
+      "bytes": 668,
+      "sha256": "d221082ec58f5cc7dfe3df2081c1d60dde053e889936473568181f6af534e05b",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    },
+    {
+      "name": "midpoint.query-result.json",
+      "bytes": 2237,
+      "sha256": "5a568a8065a20598010d47370c6147d2b73595abc4d878bd74acc0ddd7a33e93",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    },
+    {
+      "name": "quarter.query.json",
+      "bytes": 667,
+      "sha256": "cbb15c5575b95c4dfe1bfbc7626051f49d3038ae4f7db7b822c8d3e94bb7f321",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    },
+    {
+      "name": "quarter.query-result.json",
+      "bytes": 8903,
+      "sha256": "21a7ca2dcc067379e9b6c8018b0a51ac40e872aed6e5dd7eec227c89a494726b",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    },
+    {
+      "name": "right.query.json",
+      "bytes": 665,
+      "sha256": "b8b8d2174584a573ec109462beae256b0231c55713e2e887c52f7d4e9bbbc281",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    },
+    {
+      "name": "right.query-result.json",
+      "bytes": 2328,
+      "sha256": "cd18790c709afe5b3adc1d76e9851960fc1318e36b3bab20c8b00ada56ecdba8",
+      "create_only": true,
+      "flushed": true,
+      "fsync": true,
+      "actual_readback": true
+    }
+  ],
+  "root_integrations": [
+    {
+      "call_id": 816,
+      "case": "three-class-tie",
+      "candidate": {
+        "bytes": 1138,
+        "sha256": "4d1b75173442f72f7d9a04098ebfdd080cd98f1cd4cd86574696713247575400"
+      },
+      "reader_risk": {
+        "status": "accepted",
+        "accepted": true,
+        "AZ": [
+          [
+            1868310773760,
+            1868310773760,
+            661424963584
+          ]
+        ],
+        "residual_numerators": [
+          [
+            549755813888,
+            549755813888,
+            -1099511627776
+          ]
+        ],
+        "residual_denominator": 1688849860263936,
+        "residual_max_abs": 1099511627776,
+        "residual_bound": {
+          "numerator": "1",
+          "denominator": "1536"
+        },
+        "e_phi": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "prediction_error_upper": {
+          "numerator": "1",
+          "denominator": "1536"
+        },
+        "smoothing_excess_upper": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "original_label_transfer_upper": {
+          "numerator": "1",
+          "denominator": "192"
+        },
+        "original_label_nll_excess_upper": {
+          "numerator": "49",
+          "denominator": "192"
+        },
+        "epsilon": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "mean_objective": "original_weighted_hard_labels_after_exact_collision_merge",
+        "q_tau_quadratic_kl_used": false,
+        "matrix_inverse_used": false,
+        "producer_algorithm_execution_verified": false,
+        "origin_argument_is_conditional_here": true
+      },
+      "gaussian_origin": {
+        "e_phi": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "row_l1_error_upper": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ],
+        "lower_normalizers": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ],
+        "upper_normalizers": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ],
+        "gate_denominator": 4294967296,
+        "gate_bits": 32,
+        "exp_bits": 32,
+        "exp_branches": {
+          "zero_anchor": 1,
+          "proved_tail": 0,
+          "finite_taylor": 0
+        },
+        "source": "recomputed_exact_states_scale_and_actual_A",
+        "query_scope": "positive_weight_training_states_at_time_zero",
+        "producer_reported_error_used": false,
+        "floating_exp_used": false,
+        "encoder_execution_authenticated": false,
+        "external_data_authenticated": false
+      },
+      "io": [
+        {
+          "name": "three-class-tie.task.json",
+          "bytes": 818,
+          "sha256": "406084cbf40e6cec8002bee1a2a48d543d8c50fd2d51e97435e77cca03ed836d",
+          "create_only": true,
+          "flushed": true,
+          "fsync": true,
+          "actual_readback": true
+        },
+        {
+          "name": "three-class-tie.dataset.json",
+          "bytes": 303,
+          "sha256": "7317210ba1b6b34cec6773cae183313292d53850e3b863cbed4dd38772eea3df",
+          "create_only": true,
+          "flushed": true,
+          "fsync": true,
+          "actual_readback": true
+        },
+        {
+          "name": "three-class-tie.candidate.json",
+          "bytes": 1138,
+          "sha256": "4d1b75173442f72f7d9a04098ebfdd080cd98f1cd4cd86574696713247575400",
+          "create_only": true,
+          "flushed": true,
+          "fsync": true,
+          "actual_readback": true
+        }
+      ],
+      "producer_numeric_accounting": {
+        "temporary_bits": 8192,
+        "work_limit": 2000000,
+        "attempted": 1656,
+        "admitted": 1656,
+        "computed": 1656,
+        "returned": 1656,
+        "refused": 0,
+        "peak_input_bits": 33,
+        "peak_predicted_bits": 34,
+        "peak_result_bits": 33,
+        "evidence_reserved": 0,
+        "evidence_limit": 4194304,
+        "categories": {
+          "check": {
+            "attempted": 231,
+            "admitted": 231,
+            "computed": 231,
+            "returned": 231
+          },
+          "integer_input": {
+            "attempted": 966,
+            "admitted": 966,
+            "computed": 966,
+            "returned": 966
+          },
+          "dyadic_denominator_check": {
+            "attempted": 3,
+            "admitted": 3,
+            "computed": 3,
+            "returned": 3
+          },
+          "multiply": {
+            "attempted": 243,
+            "admitted": 243,
+            "computed": 243,
+            "returned": 243
+          },
+          "fraction_normalize": {
+            "attempted": 72,
+            "admitted": 72,
+            "computed": 72,
+            "returned": 72
+          },
+          "compare": {
+            "attempted": 47,
+            "admitted": 47,
+            "computed": 47,
+            "returned": 47
+          },
+          "subtract": {
+            "attempted": 21,
+            "admitted": 21,
+            "computed": 21,
+            "returned": 21
+          },
+          "power_two": {
+            "attempted": 4,
+            "admitted": 4,
+            "computed": 4,
+            "returned": 4
+          },
+          "divmod": {
+            "attempted": 15,
+            "admitted": 15,
+            "computed": 15,
+            "returned": 15
+          },
+          "add": {
+            "attempted": 48,
+            "admitted": 48,
+            "computed": 48,
+            "returned": 48
+          },
+          "signed_absolute": {
+            "attempted": 5,
+            "admitted": 5,
+            "computed": 5,
+            "returned": 5
+          },
+          "neumann_dyadic_grid_check": {
+            "attempted": 1,
+            "admitted": 1,
+            "computed": 1,
+            "returned": 1
+          }
+        },
+        "native_execution": false,
+        "primitive_instruction_count": false,
+        "evidence_reservation_is_complete_encoded_byte_bound": false
+      },
+      "producer_codec_accounting": {
+        "temporary_bits": 65536,
+        "work_limit": 2000000,
+        "attempted": 2137,
+        "admitted": 2137,
+        "computed": 2137,
+        "returned": 2137,
+        "refused": 0,
+        "peak_input_bits": 33,
+        "peak_predicted_bits": 256,
+        "peak_result_bits": 21,
+        "evidence_reserved": 2259,
+        "evidence_limit": 4194304,
+        "categories": {
+          "check": {
+            "attempted": 662,
+            "admitted": 662,
+            "computed": 662,
+            "returned": 662
+          },
+          "json_byte_scan": {
+            "attempted": 1121,
+            "admitted": 1121,
+            "computed": 1121,
+            "returned": 1121
+          },
+          "utf8_decode": {
+            "attempted": 2,
+            "admitted": 2,
+            "computed": 2,
+            "returned": 2
+          },
+          "json_decode": {
+            "attempted": 2,
+            "admitted": 2,
+            "computed": 2,
+            "returned": 2
+          },
+          "json_small_integer": {
+            "attempted": 15,
+            "admitted": 15,
+            "computed": 15,
+            "returned": 15
+          },
+          "sha256_actual_bytes": {
+            "attempted": 2,
+            "admitted": 2,
+            "computed": 2,
+            "returned": 2
+          },
+          "decimal_parse": {
+            "attempted": 22,
+            "admitted": 22,
+            "computed": 22,
+            "returned": 22
+          },
+          "integer_input": {
+            "attempted": 37,
+            "admitted": 37,
+            "computed": 37,
+            "returned": 37
+          },
+          "fraction_normalize": {
+            "attempted": 10,
+            "admitted": 10,
+            "computed": 10,
+            "returned": 10
+          },
+          "add": {
+            "attempted": 2,
+            "admitted": 2,
+            "computed": 2,
+            "returned": 2
+          },
+          "decimal_output": {
+            "attempted": 13,
+            "admitted": 13,
+            "computed": 13,
+            "returned": 13
+          },
+          "json_output_piece": {
+            "attempted": 247,
+            "admitted": 247,
+            "computed": 247,
+            "returned": 247
+          },
+          "json_output_join": {
+            "attempted": 1,
+            "admitted": 1,
+            "computed": 1,
+            "returned": 1
+          },
+          "sha256_candidate_bytes": {
+            "attempted": 1,
+            "admitted": 1,
+            "computed": 1,
+            "returned": 1
+          }
+        },
+        "native_execution": false,
+        "primitive_instruction_count": false,
+        "evidence_reservation_is_complete_encoded_byte_bound": false
+      },
+      "reader_numeric_after": {
+        "temporary_bits": 8192,
+        "work_limit": 2000000,
+        "attempted": 1700,
+        "admitted": 1700,
+        "computed": 1700,
+        "returned": 1700,
+        "refused": 0,
+        "peak_input_bits": 51,
+        "peak_predicted_bits": 52,
+        "peak_result_bits": 51,
+        "evidence_reserved": 0,
+        "evidence_limit": 4194304,
+        "categories": {
+          "check": {
+            "attempted": 253,
+            "admitted": 253,
+            "computed": 253,
+            "returned": 253
+          },
+          "integer_input": {
+            "attempted": 974,
+            "admitted": 974,
+            "computed": 974,
+            "returned": 974
+          },
+          "multiply": {
+            "attempted": 269,
+            "admitted": 269,
+            "computed": 269,
+            "returned": 269
+          },
+          "fraction_normalize": {
+            "attempted": 80,
+            "admitted": 80,
+            "computed": 80,
+            "returned": 80
+          },
+          "compare": {
+            "attempted": 48,
+            "admitted": 48,
+            "computed": 48,
+            "returned": 48
+          },
+          "add": {
+            "attempted": 30,
+            "admitted": 30,
+            "computed": 30,
+            "returned": 30
+          },
+          "subtract": {
+            "attempted": 24,
+            "admitted": 24,
+            "computed": 24,
+            "returned": 24
+          },
+          "divmod": {
+            "attempted": 11,
+            "admitted": 11,
+            "computed": 11,
+            "returned": 11
+          },
+          "power_two": {
+            "attempted": 6,
+            "admitted": 6,
+            "computed": 6,
+            "returned": 6
+          },
+          "origin_absolute": {
+            "attempted": 2,
+            "admitted": 2,
+            "computed": 2,
+            "returned": 2
+          },
+          "residual_absolute": {
+            "attempted": 3,
+            "admitted": 3,
+            "computed": 3,
+            "returned": 3
+          }
+        },
+        "native_execution": false,
+        "primitive_instruction_count": false,
+        "evidence_reservation_is_complete_encoded_byte_bound": false
+      }
+    },
+    {
+      "call_id": 852,
+      "case": "tight-two-hard",
+      "candidate": {
+        "bytes": 1251,
+        "sha256": "71ce79566e72bc54843810367c284933145d737ab271a85dc37adfa81d954b0e"
+      },
+      "reader_risk": {
+        "status": "accepted",
+        "accepted": true,
+        "AZ": [
+          [
+            3940443135718688,
+            563156491651808
+          ],
+          [
+            563156491651808,
+            3940443135718688
+          ]
+        ],
+        "residual_numerators": [
+          [
+            -24890591674368,
+            24890591674368
+          ],
+          [
+            24890591674368,
+            -24890591674368
+          ]
+        ],
+        "residual_denominator": 295147905179352825856,
+        "residual_max_abs": 24890591674368,
+        "residual_bound": {
+          "numerator": "11868759",
+          "denominator": "140737488355328"
+        },
+        "e_phi": {
+          "numerator": "889465957266276273768483969094489495563257559481055474881067109368306305094893009717695922144793306931113112716218087169659569258105413963462595903746607183985388955032021361629532993262891818369263855390230122710475707678642706961509463732377048302002363859927451740386813460644199019973533245569462035244578862958867077278422937304060978101986241949173699183809006754634047273958060990046091309904753312038914863745389565801502393124302004799538795952275996244346942051562192417001639936678779371503122905104009331775279769909980691555082154912821657382813913979604187228207355371397981144082833028593990899423999068750917518820808277826095645325900185173236433059315205828091759968230828625391770161816210194645908675587671379264934757542769904154869986074040529613661640734550881561213784282889417411415275242369279988877855375888485837230215424191682926561046197551862595350910272388383544829968377389411903",
+          "denominator": "5704544673443369376488084606787554624625588348246530332997190168849574279305195076439253785101636425924899820649894047270749456822599966766284129570984845331204552517213299844249815505635565448150543518829142480098146312552600180404477605758525735015299838881886518414277166007954772854996503411435633670696406511089044097543923757165050380706410244133966792211361585956078171226379544232374904082129109349769178448705876863778105469997427167411008123376488875556913747680455337309010952287300255172799169034534862443098001255051923518851877836946642715652624608508549701113367167374152366227100699557237068926156837172708259695419806662329972105616847717296223451035470105293259860398625071637179424878679722497795348518098065709266765084552479915916003571386362459596764375470989868226869270627323296793021350192697853624935259490118728147788372026077685222661966126854183086386213414840850352861957283580122453436792832"
+        },
+        "prediction_error_upper": {
+          "numerator": "31586292730009311114933821704590453764905659535920255175676239074559584671493287289905020767728138940336439309236395998464331175423559422596729169350608320184622586442787814596085946158190121478582246238109368974048410878447661531466332699189938245793074206591910972154662670753053901251816360129901426326117667531127484912109020366240036064379805174417200064397342804650069733323228529232902724290989491990962511793111202455887291225163551349335737703302917602960140073217667242719884249876338289338875775360266688160127400961268790071096938773731673072175796224901817702226299313201566965371880288051714139197211869284173746502374414541324241256342832438252580050334510888804157522987964033209861111019693519157237983054870663909715488459113946277996630007975841410533043823836460973501441040754229637911440742464800083565971308534499210134370081067052060299301560436012321854414746056237845355146869994643002479782589",
+          "denominator": "373853039718784655457523112790429179879462557990684611903303854905725699968545264529522936060420844809414234646111456281935836402325911421995196715564062823625821553768090818592755908977332417209994020049986681575712116739447205422987844370990742569962690240963314870798068351497323993825050847571845688242759697110731593976638587349568741749975301759563647694363792897217539029492009810812921713926413310346472878814388346144561920081751386843447828373601574948497899367986320985883341769100509523004566341847276745070870610251082859731476665922135177013010406343216313212165630681032449473059271446183088549144614480950608507399032449422457051913705732000725300087060568820499078211084292694814190788849154293615515960482074834322506716581231323769471210054376650152133550110866792004116104519832259578627447206228646535163757165944420967893458749101027178752374612089515742749406882355009968725161232536706905108433655037952"
+        },
+        "smoothing_excess_upper": {
+          "numerator": "1",
+          "denominator": "4096"
+        },
+        "original_label_transfer_upper": {
+          "numerator": "31586292730009311114933821704590453764905659535920255175676239074559584671493287289905020767728138940336439309236395998464331175423559422596729169350608320184622586442787814596085946158190121478582246238109368974048410878447661531466332699189938245793074206591910972154662670753053901251816360129901426326117667531127484912109020366240036064379805174417200064397342804650069733323228529232902724290989491990962511793111202455887291225163551349335737703302917602960140073217667242719884249876338289338875775360266688160127400961268790071096938773731673072175796224901817702226299313201566965371880288051714139197211869284173746502374414541324241256342832438252580050334510888804157522987964033209861111019693519157237983054870663909715488459113946277996630007975841410533043823836460973501441040754229637911440742464800083565971308534499210134370081067052060299301560436012321854414746056237845355146869994643002479782589",
+          "denominator": "46731629964848081932190389098803647484932819748835576487912981863215712496068158066190367007552605601176779330763932035241979550290738927749399589445507852953227694221011352324094488622166552151249252506248335196964014592430900677873480546373842821245336280120414358849758543937165499228131355946480711030344962138841449247079823418696092718746912719945455961795474112152192378686501226351615214240801663793309109851798543268070240010218923355430978546700196868562237420998290123235417721137563690375570792730909593133858826281385357466434583240266897126626300792902039151520703835129056184132408930772886068643076810118826063424879056177807131489213216500090662510882571102562384776385536586851773848606144286701939495060259354290313339572653915471183901256797081269016693763858349000514513064979032447328430900778580816895469645743052620986682343637628397344046826511189467843675860294376246090645154067088363138554206879744"
+        },
+        "original_label_nll_excess_upper": {
+          "numerator": "11440675639616748064091103035279699703016082356028980921170056576773708143281883440168412590971000990790136080609024490539963244820623492955164988311320298982593727620869387503095716957429321017779669283896394329170341035983648022340421544216241408276392751970364947800708994686662599611244823183001168767718930689709215679999956534696340797477200293442350784487120514716806412186082316993982710888549208191529319409204864930012098231220017886171351984456280668716787635434128341860741788824476848634937213844429991574356129911065115827774852612667017104377425013242001219928960634061506299419573279402525851991510886214700693137341987739201268452490038267030699482121274721475323878320238107307568710868379138514747935019251002082443245657564073778110003772780700760604061794765816197427239982295400823223954141127860507333436490288771955505711114133222422505623233814144378494626841575737938551079061437154887909353368253",
+          "denominator": "46731629964848081932190389098803647484932819748835576487912981863215712496068158066190367007552605601176779330763932035241979550290738927749399589445507852953227694221011352324094488622166552151249252506248335196964014592430900677873480546373842821245336280120414358849758543937165499228131355946480711030344962138841449247079823418696092718746912719945455961795474112152192378686501226351615214240801663793309109851798543268070240010218923355430978546700196868562237420998290123235417721137563690375570792730909593133858826281385357466434583240266897126626300792902039151520703835129056184132408930772886068643076810118826063424879056177807131489213216500090662510882571102562384776385536586851773848606144286701939495060259354290313339572653915471183901256797081269016693763858349000514513064979032447328430900778580816895469645743052620986682343637628397344046826511189467843675860294376246090645154067088363138554206879744"
+        },
+        "epsilon": {
+          "numerator": "1",
+          "denominator": "1024"
+        },
+        "mean_objective": "original_weighted_hard_labels_after_exact_collision_merge",
+        "q_tau_quadratic_kl_used": false,
+        "matrix_inverse_used": false,
+        "producer_algorithm_execution_verified": false,
+        "origin_argument_is_conditional_here": true
+      },
+      "gaussian_origin": {
+        "e_phi": {
+          "numerator": "889465957266276273768483969094489495563257559481055474881067109368306305094893009717695922144793306931113112716218087169659569258105413963462595903746607183985388955032021361629532993262891818369263855390230122710475707678642706961509463732377048302002363859927451740386813460644199019973533245569462035244578862958867077278422937304060978101986241949173699183809006754634047273958060990046091309904753312038914863745389565801502393124302004799538795952275996244346942051562192417001639936678779371503122905104009331775279769909980691555082154912821657382813913979604187228207355371397981144082833028593990899423999068750917518820808277826095645325900185173236433059315205828091759968230828625391770161816210194645908675587671379264934757542769904154869986074040529613661640734550881561213784282889417411415275242369279988877855375888485837230215424191682926561046197551862595350910272388383544829968377389411903",
+          "denominator": "5704544673443369376488084606787554624625588348246530332997190168849574279305195076439253785101636425924899820649894047270749456822599966766284129570984845331204552517213299844249815505635565448150543518829142480098146312552600180404477605758525735015299838881886518414277166007954772854996503411435633670696406511089044097543923757165050380706410244133966792211361585956078171226379544232374904082129109349769178448705876863778105469997427167411008123376488875556913747680455337309010952287300255172799169034534862443098001255051923518851877836946642715652624608508549701113367167374152366227100699557237068926156837172708259695419806662329972105616847717296223451035470105293259860398625071637179424878679722497795348518098065709266765084552479915916003571386362459596764375470989868226869270627323296793021350192697853624935259490118728147788372026077685222661966126854183086386213414840850352861957283580122453436792832"
+        },
+        "row_l1_error_upper": [
+          {
+            "numerator": "889465957266276273768483969094489495563257559481055474881067109368306305094893009717695922144793306931113112716218087169659569258105413963462595903746607183985388955032021361629532993262891818369263855390230122710475707678642706961509463732377048302002363859927451740386813460644199019973533245569462035244578862958867077278422937304060978101986241949173699183809006754634047273958060990046091309904753312038914863745389565801502393124302004799538795952275996244346942051562192417001639936678779371503122905104009331775279769909980691555082154912821657382813913979604187228207355371397981144082833028593990899423999068750917518820808277826095645325900185173236433059315205828091759968230828625391770161816210194645908675587671379264934757542769904154869986074040529613661640734550881561213784282889417411415275242369279988877855375888485837230215424191682926561046197551862595350910272388383544829968377389411903",
+            "denominator": "5704544673443369376488084606787554624625588348246530332997190168849574279305195076439253785101636425924899820649894047270749456822599966766284129570984845331204552517213299844249815505635565448150543518829142480098146312552600180404477605758525735015299838881886518414277166007954772854996503411435633670696406511089044097543923757165050380706410244133966792211361585956078171226379544232374904082129109349769178448705876863778105469997427167411008123376488875556913747680455337309010952287300255172799169034534862443098001255051923518851877836946642715652624608508549701113367167374152366227100699557237068926156837172708259695419806662329972105616847717296223451035470105293259860398625071637179424878679722497795348518098065709266765084552479915916003571386362459596764375470989868226869270627323296793021350192697853624935259490118728147788372026077685222661966126854183086386213414840850352861957283580122453436792832"
+          },
+          {
+            "numerator": "889465957266276273768483969094489495563257559481055474881067109368306305094893009717695922144793306931113112716218087169659569258105413963462595903746607183985388955032021361629532993262891818369263855390230122710475707678642706961509463732377048302002363859927451740386813460644199019973533245569462035244578862958867077278422937304060978101986241949173699183809006754634047273958060990046091309904753312038914863745389565801502393124302004799538795952275996244346942051562192417001639936678779371503122905104009331775279769909980691555082154912821657382813913979604187228207355371397981144082833028593990899423999068750917518820808277826095645325900185173236433059315205828091759968230828625391770161816210194645908675587671379264934757542769904154869986074040529613661640734550881561213784282889417411415275242369279988877855375888485837230215424191682926561046197551862595350910272388383544829968377389411903",
+            "denominator": "5704544673443369376488084606787554624625588348246530332997190168849574279305195076439253785101636425924899820649894047270749456822599966766284129570984845331204552517213299844249815505635565448150543518829142480098146312552600180404477605758525735015299838881886518414277166007954772854996503411435633670696406511089044097543923757165050380706410244133966792211361585956078171226379544232374904082129109349769178448705876863778105469997427167411008123376488875556913747680455337309010952287300255172799169034534862443098001255051923518851877836946642715652624608508549701113367167374152366227100699557237068926156837172708259695419806662329972105616847717296223451035470105293259860398625071637179424878679722497795348518098065709266765084552479915916003571386362459596764375470989868226869270627323296793021350192697853624935259490118728147788372026077685222661966126854183086386213414840850352861957283580122453436792832"
+          }
+        ],
+        "lower_normalizers": [
+          {
+            "numerator": "19902866927182013504369890671004662706283581592565846929945168057435979479577889829058493368383291526825111212659647595249015823726052787702179731926484937118273427564931558031840927292274231038572230119041707999668589412024162739098274677664076143111735260196436759461971625362741401491629505384339106694",
+            "denominator": "19902864687409658492951531532370496878209570272000526659019872104707301391867706934485690368862795327038954700164541431215053523354880606216526605816432547639370629049131178937852863204299578380738693602527487266975126576851030109233129361297187940449690854087053239207049976378504875188636207807434809819"
+          },
+          {
+            "numerator": "19902866927182013504369890671004662706283581592565846929945168057435979479577889829058493368383291526825111212659647595249015823726052787702179731926484937118273427564931558031840927292274231038572230119041707999668589412024162739098274677664076143111735260196436759461971625362741401491629505384339106694",
+            "denominator": "19902864687409658492951531532370496878209570272000526659019872104707301391867706934485690368862795327038954700164541431215053523354880606216526605816432547639370629049131178937852863204299578380738693602527487266975126576851030109233129361297187940449690854087053239207049976378504875188636207807434809819"
+          }
+        ],
+        "upper_normalizers": [
+          {
+            "numerator": "23105627122360728321165045491626102682007376331599431493384620388517631349854791640631124485134625795509611867570395484139662048233670723157567449290833271595143206971698923108311769675866492303989104186463910954358218383976442440103551276697282314247936211029490329838843606809150188566795944708517933138",
+            "denominator": "23105624522165235721702352698499082582749041350253484971965598650292384374467108050379939393737268138286602582949640052330119607572884627409855199438933371165612371913126069217589994125459136919607642253499125965829025897166253984742865334708136239893149026925493369542900083275726175272516369360617542513"
+          },
+          {
+            "numerator": "23105627122360728321165045491626102682007376331599431493384620388517631349854791640631124485134625795509611867570395484139662048233670723157567449290833271595143206971698923108311769675866492303989104186463910954358218383976442440103551276697282314247936211029490329838843606809150188566795944708517933138",
+            "denominator": "23105624522165235721702352698499082582749041350253484971965598650292384374467108050379939393737268138286602582949640052330119607572884627409855199438933371165612371913126069217589994125459136919607642253499125965829025897166253984742865334708136239893149026925493369542900083275726175272516369360617542513"
+          }
+        ],
+        "gate_denominator": 4294967296,
+        "gate_bits": 32,
+        "exp_bits": 32,
+        "exp_branches": {
+          "zero_anchor": 2,
+          "proved_tail": 0,
+          "finite_taylor": 2
+        },
+        "source": "recomputed_exact_states_scale_and_actual_A",
+        "query_scope": "positive_weight_training_states_at_time_zero",
+        "producer_reported_error_used": false,
+        "floating_exp_used": false,
+        "encoder_execution_authenticated": false,
+        "external_data_authenticated": false
+      },
+      "io": [
+        {
+          "name": "tight-two-hard.task.json",
+          "bytes": 829,
+          "sha256": "537e12cee962971798d5ab358126b0b4ac75f65769afcd70e812dcf8c55b3823",
+          "create_only": true,
+          "flushed": true,
+          "fsync": true,
+          "actual_readback": true
+        },
+        {
+          "name": "tight-two-hard.dataset.json",
+          "bytes": 303,
+          "sha256": "1ee297da0865b4ddfb816e44d69337aac574b304706eb6e31983027a248549dd",
+          "create_only": true,
+          "flushed": true,
+          "fsync": true,
+          "actual_readback": true
+        },
+        {
+          "name": "tight-two-hard.candidate.json",
+          "bytes": 1251,
+          "sha256": "71ce79566e72bc54843810367c284933145d737ab271a85dc37adfa81d954b0e",
+          "create_only": true,
+          "flushed": true,
+          "fsync": true,
+          "actual_readback": true
+        }
+      ],
+      "producer_numeric_accounting": {
+        "temporary_bits": 65536,
+        "work_limit": 2000000,
+        "attempted": 19971,
+        "admitted": 19971,
+        "computed": 19971,
+        "returned": 19971,
+        "refused": 0,
+        "peak_input_bits": 4044,
+        "peak_predicted_bits": 4045,
+        "peak_result_bits": 4044,
+        "evidence_reserved": 0,
+        "evidence_limit": 4194304,
+        "categories": {
+          "check": {
+            "attempted": 2124,
+            "admitted": 2124,
+            "computed": 2124,
+            "returned": 2124
+          },
+          "integer_input": {
+            "attempted": 11876,
+            "admitted": 11876,
+            "computed": 11876,
+            "returned": 11876
+          },
+          "dyadic_denominator_check": {
+            "attempted": 3,
+            "admitted": 3,
+            "computed": 3,
+            "returned": 3
+          },
+          "multiply": {
+            "attempted": 3546,
+            "admitted": 3546,
+            "computed": 3546,
+            "returned": 3546
+          },
+          "fraction_normalize": {
+            "attempted": 1295,
+            "admitted": 1295,
+            "computed": 1295,
+            "returned": 1295
+          },
+          "compare": {
+            "attempted": 234,
+            "admitted": 234,
+            "computed": 234,
+            "returned": 234
+          },
+          "subtract": {
+            "attempted": 42,
+            "admitted": 42,
+            "computed": 42,
+            "returned": 42
+          },
+          "power_two": {
+            "attempted": 9,
+            "admitted": 9,
+            "computed": 9,
+            "returned": 9
+          },
+          "divmod": {
+            "attempted": 22,
+            "admitted": 22,
+            "computed": 22,
+            "returned": 22
+          },
+          "add": {
+            "attempted": 663,
+            "admitted": 663,
+            "computed": 663,
+            "returned": 663
+          },
+          "signed_absolute": {
+            "attempted": 156,
+            "admitted": 156,
+            "computed": 156,
+            "returned": 156
+          },
+          "neumann_dyadic_grid_check": {
+            "attempted": 1,
+            "admitted": 1,
+            "computed": 1,
+            "returned": 1
+          }
+        },
+        "native_execution": false,
+        "primitive_instruction_count": false,
+        "evidence_reservation_is_complete_encoded_byte_bound": false
+      },
+      "producer_codec_accounting": {
+        "temporary_bits": 65536,
+        "work_limit": 2000000,
+        "attempted": 2283,
+        "admitted": 2283,
+        "computed": 2283,
+        "returned": 2283,
+        "refused": 0,
+        "peak_input_bits": 32,
+        "peak_predicted_bits": 256,
+        "peak_result_bits": 21,
+        "evidence_reserved": 2383,
+        "evidence_limit": 4194304,
+        "categories": {
+          "check": {
+            "attempted": 739,
+            "admitted": 739,
+            "computed": 739,
+            "returned": 739
+          },
+          "json_byte_scan": {
+            "attempted": 1132,
+            "admitted": 1132,
+            "computed": 1132,
+            "returned": 1132
+          },
+          "utf8_decode": {
+            "attempted": 2,
+            "admitted": 2,
+            "computed": 2,
+            "returned": 2
+          },
+          "json_decode": {
+            "attempted": 2,
+            "admitted": 2,
+            "computed": 2,
+            "returned": 2
+          },
+          "json_small_integer": {
+            "attempted": 15,
+            "admitted": 15,
+            "computed": 15,
+            "returned": 15
+          },
+          "sha256_actual_bytes": {
+            "attempted": 2,
+            "admitted": 2,
+            "computed": 2,
+            "returned": 2
+          },
+          "decimal_parse": {
+            "attempted": 22,
+            "admitted": 22,
+            "computed": 22,
+            "returned": 22
+          },
+          "integer_input": {
+            "attempted": 47,
+            "admitted": 47,
+            "computed": 47,
+            "returned": 47
+          },
+          "fraction_normalize": {
+            "attempted": 10,
+            "admitted": 10,
+            "computed": 10,
+            "returned": 10
+          },
+          "add": {
+            "attempted": 2,
+            "admitted": 2,
+            "computed": 2,
+            "returned": 2
+          },
+          "decimal_output": {
+            "attempted": 23,
+            "admitted": 23,
+            "computed": 23,
+            "returned": 23
+          },
+          "json_output_piece": {
+            "attempted": 285,
+            "admitted": 285,
+            "computed": 285,
+            "returned": 285
+          },
+          "json_output_join": {
+            "attempted": 1,
+            "admitted": 1,
+            "computed": 1,
+            "returned": 1
+          },
+          "sha256_candidate_bytes": {
+            "attempted": 1,
+            "admitted": 1,
+            "computed": 1,
+            "returned": 1
+          }
+        },
+        "native_execution": false,
+        "primitive_instruction_count": false,
+        "evidence_reservation_is_complete_encoded_byte_bound": false
+      },
+      "reader_numeric_after": {
+        "temporary_bits": 65536,
+        "work_limit": 2000000,
+        "attempted": 17619,
+        "admitted": 17619,
+        "computed": 17619,
+        "returned": 17619,
+        "refused": 0,
+        "peak_input_bits": 6092,
+        "peak_predicted_bits": 6093,
+        "peak_result_bits": 6092,
+        "evidence_reserved": 0,
+        "evidence_limit": 4194304,
+        "categories": {
+          "check": {
+            "attempted": 1970,
+            "admitted": 1970,
+            "computed": 1970,
+            "returned": 1970
+          },
+          "integer_input": {
+            "attempted": 10443,
+            "admitted": 10443,
+            "computed": 10443,
+            "returned": 10443
+          },
+          "multiply": {
+            "attempted": 3249,
+            "admitted": 3249,
+            "computed": 3249,
+            "returned": 3249
+          },
+          "fraction_normalize": {
+            "attempted": 1321,
+            "admitted": 1321,
+            "computed": 1321,
+            "returned": 1321
+          },
+          "compare": {
+            "attempted": 99,
+            "admitted": 99,
+            "computed": 99,
+            "returned": 99
+          },
+          "add": {
+            "attempted": 441,
+            "admitted": 441,
+            "computed": 441,
+            "returned": 441
+          },
+          "subtract": {
+            "attempted": 59,
+            "admitted": 59,
+            "computed": 59,
+            "returned": 59
+          },
+          "divmod": {
+            "attempted": 14,
+            "admitted": 14,
+            "computed": 14,
+            "returned": 14
+          },
+          "power_two": {
+            "attempted": 11,
+            "admitted": 11,
+            "computed": 11,
+            "returned": 11
+          },
+          "origin_absolute": {
+            "attempted": 8,
+            "admitted": 8,
+            "computed": 8,
+            "returned": 8
+          },
+          "residual_absolute": {
+            "attempted": 4,
+            "admitted": 4,
+            "computed": 4,
+            "returned": 4
+          }
+        },
+        "native_execution": false,
+        "primitive_instruction_count": false,
+        "evidence_reservation_is_complete_encoded_byte_bound": false
+      }
+    },
+    {
+      "call_id": 898,
+      "case": "tight-collision",
+      "candidate": {
+        "bytes": 1259,
+        "sha256": "edafb5087fe65dd1795f90e3e9fcd90a1e4e82962ea293ed510b4438334dd7a8"
+      },
+      "reader_risk": {
+        "status": "accepted",
+        "accepted": true,
+        "AZ": [
+          [
+            3377561965074160,
+            1126037662296336
+          ],
+          [
+            563156428351760,
+            3940443199018736
+          ]
+        ],
+        "residual_numerators": [
+          [
+            -20742159728640,
+            20742159728640
+          ],
+          [
+            20742159728640,
+            -20742159728640
+          ]
+        ],
+        "residual_denominator": 295147905179352825856,
+        "residual_max_abs": 20742159728640,
+        "residual_bound": {
+          "numerator": "19781265",
+          "denominator": "281474976710656"
+        },
+        "e_phi": {
+          "numerator": "889465957266276273768483969094489495563257559481055474881067109368306305094893009717695922144793306931113112716218087169659569258105413963462595903746607183985388955032021361629532993262891818369263855390230122710475707678642706961509463732377048302002363859927451740386813460644199019973533245569462035244578862958867077278422937304060978101986241949173699183809006754634047273958060990046091309904753312038914863745389565801502393124302004799538795952275996244346942051562192417001639936678779371503122905104009331775279769909980691555082154912821657382813913979604187228207355371397981144082833028593990899423999068750917518820808277826095645325900185173236433059315205828091759968230828625391770161816210194645908675587671379264934757542769904154869986074040529613661640734550881561213784282889417411415275242369279988877855375888485837230215424191682926561046197551862595350910272388383544829968377389411903",
+          "denominator": "5704544673443369376488084606787554624625588348246530332997190168849574279305195076439253785101636425924899820649894047270749456822599966766284129570984845331204552517213299844249815505635565448150543518829142480098146312552600180404477605758525735015299838881886518414277166007954772854996503411435633670696406511089044097543923757165050380706410244133966792211361585956078171226379544232374904082129109349769178448705876863778105469997427167411008123376488875556913747680455337309010952287300255172799169034534862443098001255051923518851877836946642715652624608508549701113367167374152366227100699557237068926156837172708259695419806662329972105616847717296223451035470105293259860398625071637179424878679722497795348518098065709266765084552479915916003571386362459596764375470989868226869270627323296793021350192697853624935259490118728147788372026077685222661966126854183086386213414840850352861957283580122453436792832"
+        },
+        "prediction_error_upper": {
+          "numerator": "52663251897007319418848933296116948429369843775673142109994333662292494893159045119269987586198125291948411325045650020294135562216232103131051777146063179523840866221498683844128494621732361423706626422191232997188002709405578395258364326721618763734297019959159688750190447990742094828684928708096257298176708792000098957773873518939779754053305880812793789845474710105673454512762920549852427365011125955956780430022143376673607795551183667621743697015372124830189962427542464480553956285527209059756568488014112385401409847114923616695482577587577347005740405725218617048561454416484921650553350934644210591214665874612797547461837732638939095308746795266137824849843241783312478840366047211366410049264127645835409848438877726696316353280018119473947866428851790937993349489828131360400303445970543472226074600761443654402547267470092826559708244433375876260968967888122713040882512266823959909442260265201632462651",
+          "denominator": "747706079437569310915046225580858359758925115981369223806607709811451399937090529059045872120841689618828469292222912563871672804651822843990393431128125647251643107536181637185511817954664834419988040099973363151424233478894410845975688741981485139925380481926629741596136702994647987650101695143691376485519394221463187953277174699137483499950603519127295388727585794435078058984019621625843427852826620692945757628776692289123840163502773686895656747203149896995798735972641971766683538201019046009132683694553490141741220502165719462953331844270354026020812686432626424331261362064898946118542892366177098289228961901217014798064898844914103827411464001450600174121137640998156422168585389628381577698308587231031920964149668645013433162462647538942420108753300304267100221733584008232209039664519157254894412457293070327514331888841935786917498202054357504749224179031485498813764710019937450322465073413810216867310075904"
+        },
+        "smoothing_excess_upper": {
+          "numerator": "1",
+          "denominator": "4096"
+        },
+        "original_label_transfer_upper": {
+          "numerator": "52663251897007319418848933296116948429369843775673142109994333662292494893159045119269987586198125291948411325045650020294135562216232103131051777146063179523840866221498683844128494621732361423706626422191232997188002709405578395258364326721618763734297019959159688750190447990742094828684928708096257298176708792000098957773873518939779754053305880812793789845474710105673454512762920549852427365011125955956780430022143376673607795551183667621743697015372124830189962427542464480553956285527209059756568488014112385401409847114923616695482577587577347005740405725218617048561454416484921650553350934644210591214665874612797547461837732638939095308746795266137824849843241783312478840366047211366410049264127645835409848438877726696316353280018119473947866428851790937993349489828131360400303445970543472226074600761443654402547267470092826559708244433375876260968967888122713040882512266823959909442260265201632462651",
+          "denominator": "93463259929696163864380778197607294969865639497671152975825963726431424992136316132380734015105211202353558661527864070483959100581477855498799178891015705906455388442022704648188977244333104302498505012496670393928029184861801355746961092747685642490672560240828717699517087874330998456262711892961422060689924277682898494159646837392185437493825439890911923590948224304384757373002452703230428481603327586618219703597086536140480020437846710861957093400393737124474841996580246470835442275127380751141585461819186267717652562770714932869166480533794253252601585804078303041407670258112368264817861545772137286153620237652126849758112355614262978426433000181325021765142205124769552771073173703547697212288573403878990120518708580626679145307830942367802513594162538033387527716698001029026129958064894656861801557161633790939291486105241973364687275256794688093653022378935687351720588752492181290308134176726277108413759488"
+        },
+        "original_label_nll_excess_upper": {
+          "numerator": "22870841945670484825371187360446335446931723236761794474098755009060589612113939350876285127992743828991547693924621839103291962852616099168267570061085444504342050935074698060843390517163994154025880701738761153389773252919806300013168787360824558824933652547505233345858854479809833514814698574450630940083802753148176489133468902179141302579694282416679962635291818534418358360030939850049468755881448525032670575253529598489095487785259853311654237202970874352485180684248891700524363105486547900256432706627463884777406430054808999024206830364158439957504174439924023070517230951025949830053351579882919915218563356707651579226688487052527361562699615980159941966730264414822754073340652595929065924768154118827229482240701714793756654563199681783488233411878690177995495233449301038837482812739157715557626845392175943395440507742382683980047812555174266524125476384620468257894541875668235407738576580755015379633979",
+          "denominator": "93463259929696163864380778197607294969865639497671152975825963726431424992136316132380734015105211202353558661527864070483959100581477855498799178891015705906455388442022704648188977244333104302498505012496670393928029184861801355746961092747685642490672560240828717699517087874330998456262711892961422060689924277682898494159646837392185437493825439890911923590948224304384757373002452703230428481603327586618219703597086536140480020437846710861957093400393737124474841996580246470835442275127380751141585461819186267717652562770714932869166480533794253252601585804078303041407670258112368264817861545772137286153620237652126849758112355614262978426433000181325021765142205124769552771073173703547697212288573403878990120518708580626679145307830942367802513594162538033387527716698001029026129958064894656861801557161633790939291486105241973364687275256794688093653022378935687351720588752492181290308134176726277108413759488"
+        },
+        "epsilon": {
+          "numerator": "1",
+          "denominator": "1024"
+        },
+        "mean_objective": "original_weighted_hard_labels_after_exact_collision_merge",
+        "q_tau_quadratic_kl_used": false,
+        "matrix_inverse_used": false,
+        "producer_algorithm_execution_verified": false,
+        "origin_argument_is_conditional_here": true
+      },
+      "gaussian_origin": {
+        "e_phi": {
+          "numerator": "889465957266276273768483969094489495563257559481055474881067109368306305094893009717695922144793306931113112716218087169659569258105413963462595903746607183985388955032021361629532993262891818369263855390230122710475707678642706961509463732377048302002363859927451740386813460644199019973533245569462035244578862958867077278422937304060978101986241949173699183809006754634047273958060990046091309904753312038914863745389565801502393124302004799538795952275996244346942051562192417001639936678779371503122905104009331775279769909980691555082154912821657382813913979604187228207355371397981144082833028593990899423999068750917518820808277826095645325900185173236433059315205828091759968230828625391770161816210194645908675587671379264934757542769904154869986074040529613661640734550881561213784282889417411415275242369279988877855375888485837230215424191682926561046197551862595350910272388383544829968377389411903",
+          "denominator": "5704544673443369376488084606787554624625588348246530332997190168849574279305195076439253785101636425924899820649894047270749456822599966766284129570984845331204552517213299844249815505635565448150543518829142480098146312552600180404477605758525735015299838881886518414277166007954772854996503411435633670696406511089044097543923757165050380706410244133966792211361585956078171226379544232374904082129109349769178448705876863778105469997427167411008123376488875556913747680455337309010952287300255172799169034534862443098001255051923518851877836946642715652624608508549701113367167374152366227100699557237068926156837172708259695419806662329972105616847717296223451035470105293259860398625071637179424878679722497795348518098065709266765084552479915916003571386362459596764375470989868226869270627323296793021350192697853624935259490118728147788372026077685222661966126854183086386213414840850352861957283580122453436792832"
+        },
+        "row_l1_error_upper": [
+          {
+            "numerator": "889465957266276273768483969094489495563257559481055474881067109368306305094893009717695922144793306931113112716218087169659569258105413963462595903746607183985388955032021361629532993262891818369263855390230122710475707678642706961509463732377048302002363859927451740386813460644199019973533245569462035244578862958867077278422937304060978101986241949173699183809006754634047273958060990046091309904753312038914863745389565801502393124302004799538795952275996244346942051562192417001639936678779371503122905104009331775279769909980691555082154912821657382813913979604187228207355371397981144082833028593990899423999068750917518820808277826095645325900185173236433059315205828091759968230828625391770161816210194645908675587671379264934757542769904154869986074040529613661640734550881561213784282889417411415275242369279988877855375888485837230215424191682926561046197551862595350910272388383544829968377389411903",
+            "denominator": "5704544673443369376488084606787554624625588348246530332997190168849574279305195076439253785101636425924899820649894047270749456822599966766284129570984845331204552517213299844249815505635565448150543518829142480098146312552600180404477605758525735015299838881886518414277166007954772854996503411435633670696406511089044097543923757165050380706410244133966792211361585956078171226379544232374904082129109349769178448705876863778105469997427167411008123376488875556913747680455337309010952287300255172799169034534862443098001255051923518851877836946642715652624608508549701113367167374152366227100699557237068926156837172708259695419806662329972105616847717296223451035470105293259860398625071637179424878679722497795348518098065709266765084552479915916003571386362459596764375470989868226869270627323296793021350192697853624935259490118728147788372026077685222661966126854183086386213414840850352861957283580122453436792832"
+          },
+          {
+            "numerator": "889465957266276273768483969094489495563257559481055474881067109368306305094893009717695922144793306931113112716218087169659569258105413963462595903746607183985388955032021361629532993262891818369263855390230122710475707678642706961509463732377048302002363859927451740386813460644199019973533245569462035244578862958867077278422937304060978101986241949173699183809006754634047273958060990046091309904753312038914863745389565801502393124302004799538795952275996244346942051562192417001639936678779371503122905104009331775279769909980691555082154912821657382813913979604187228207355371397981144082833028593990899423999068750917518820808277826095645325900185173236433059315205828091759968230828625391770161816210194645908675587671379264934757542769904154869986074040529613661640734550881561213784282889417411415275242369279988877855375888485837230215424191682926561046197551862595350910272388383544829968377389411903",
+            "denominator": "5704544673443369376488084606787554624625588348246530332997190168849574279305195076439253785101636425924899820649894047270749456822599966766284129570984845331204552517213299844249815505635565448150543518829142480098146312552600180404477605758525735015299838881886518414277166007954772854996503411435633670696406511089044097543923757165050380706410244133966792211361585956078171226379544232374904082129109349769178448705876863778105469997427167411008123376488875556913747680455337309010952287300255172799169034534862443098001255051923518851877836946642715652624608508549701113367167374152366227100699557237068926156837172708259695419806662329972105616847717296223451035470105293259860398625071637179424878679722497795348518098065709266765084552479915916003571386362459596764375470989868226869270627323296793021350192697853624935259490118728147788372026077685222661966126854183086386213414840850352861957283580122453436792832"
+          }
+        ],
+        "lower_normalizers": [
+          {
+            "numerator": "19902866927182013504369890671004662706283581592565846929945168057435979479577889829058493368383291526825111212659647595249015823726052787702179731926484937118273427564931558031840927292274231038572230119041707999668589412024162739098274677664076143111735260196436759461971625362741401491629505384339106694",
+            "denominator": "19902864687409658492951531532370496878209570272000526659019872104707301391867706934485690368862795327038954700164541431215053523354880606216526605816432547639370629049131178937852863204299578380738693602527487266975126576851030109233129361297187940449690854087053239207049976378504875188636207807434809819"
+          },
+          {
+            "numerator": "19902866927182013504369890671004662706283581592565846929945168057435979479577889829058493368383291526825111212659647595249015823726052787702179731926484937118273427564931558031840927292274231038572230119041707999668589412024162739098274677664076143111735260196436759461971625362741401491629505384339106694",
+            "denominator": "19902864687409658492951531532370496878209570272000526659019872104707301391867706934485690368862795327038954700164541431215053523354880606216526605816432547639370629049131178937852863204299578380738693602527487266975126576851030109233129361297187940449690854087053239207049976378504875188636207807434809819"
+          }
+        ],
+        "upper_normalizers": [
+          {
+            "numerator": "23105627122360728321165045491626102682007376331599431493384620388517631349854791640631124485134625795509611867570395484139662048233670723157567449290833271595143206971698923108311769675866492303989104186463910954358218383976442440103551276697282314247936211029490329838843606809150188566795944708517933138",
+            "denominator": "23105624522165235721702352698499082582749041350253484971965598650292384374467108050379939393737268138286602582949640052330119607572884627409855199438933371165612371913126069217589994125459136919607642253499125965829025897166253984742865334708136239893149026925493369542900083275726175272516369360617542513"
+          },
+          {
+            "numerator": "23105627122360728321165045491626102682007376331599431493384620388517631349854791640631124485134625795509611867570395484139662048233670723157567449290833271595143206971698923108311769675866492303989104186463910954358218383976442440103551276697282314247936211029490329838843606809150188566795944708517933138",
+            "denominator": "23105624522165235721702352698499082582749041350253484971965598650292384374467108050379939393737268138286602582949640052330119607572884627409855199438933371165612371913126069217589994125459136919607642253499125965829025897166253984742865334708136239893149026925493369542900083275726175272516369360617542513"
+          }
+        ],
+        "gate_denominator": 4294967296,
+        "gate_bits": 32,
+        "exp_bits": 32,
+        "exp_branches": {
+          "zero_anchor": 2,
+          "proved_tail": 0,
+          "finite_taylor": 2
+        },
+        "source": "recomputed_exact_states_scale_and_actual_A",
+        "query_scope": "positive_weight_training_states_at_time_zero",
+        "producer_reported_error_used": false,
+        "floating_exp_used": false,
+        "encoder_execution_authenticated": false,
+        "external_data_authenticated": false
+      },
+      "io": [
+        {
+          "name": "tight-collision.task.json",
+          "bytes": 830,
+          "sha256": "4579f420494dd6329d24fe19ecd64c74ffa712ef3ddd0675974cbf6eb69674e9",
+          "create_only": true,
+          "flushed": true,
+          "fsync": true,
+          "actual_readback": true
+        },
+        {
+          "name": "tight-collision.dataset.json",
+          "bytes": 421,
+          "sha256": "de9ba51049373fc03e3fadc17e2da913ab16b7f864009f1f248bdff71d03073c",
+          "create_only": true,
+          "flushed": true,
+          "fsync": true,
+          "actual_readback": true
+        },
+        {
+          "name": "tight-collision.candidate.json",
+          "bytes": 1259,
+          "sha256": "edafb5087fe65dd1795f90e3e9fcd90a1e4e82962ea293ed510b4438334dd7a8",
+          "create_only": true,
+          "flushed": true,
+          "fsync": true,
+          "actual_readback": true
+        }
+      ],
+      "producer_numeric_accounting": {
+        "temporary_bits": 65536,
+        "work_limit": 2000000,
+        "attempted": 19923,
+        "admitted": 19923,
+        "computed": 19923,
+        "returned": 19923,
+        "refused": 0,
+        "peak_input_bits": 4044,
+        "peak_predicted_bits": 4045,
+        "peak_result_bits": 4044,
+        "evidence_reserved": 0,
+        "evidence_limit": 4194304,
+        "categories": {
+          "check": {
+            "attempted": 2121,
+            "admitted": 2121,
+            "computed": 2121,
+            "returned": 2121
+          },
+          "integer_input": {
+            "attempted": 11847,
+            "admitted": 11847,
+            "computed": 11847,
+            "returned": 11847
+          },
+          "dyadic_denominator_check": {
+            "attempted": 3,
+            "admitted": 3,
+            "computed": 3,
+            "returned": 3
+          },
+          "multiply": {
+            "attempted": 3534,
+            "admitted": 3534,
+            "computed": 3534,
+            "returned": 3534
+          },
+          "fraction_normalize": {
+            "attempted": 1291,
+            "admitted": 1291,
+            "computed": 1291,
+            "returned": 1291
+          },
+          "compare": {
+            "attempted": 233,
+            "admitted": 233,
+            "computed": 233,
+            "returned": 233
+          },
+          "subtract": {
+            "attempted": 40,
+            "admitted": 40,
+            "computed": 40,
+            "returned": 40
+          },
+          "power_two": {
+            "attempted": 9,
+            "admitted": 9,
+            "computed": 9,
+            "returned": 9
+          },
+          "divmod": {
+            "attempted": 23,
+            "admitted": 23,
+            "computed": 23,
+            "returned": 23
+          },
+          "add": {
+            "attempted": 665,
+            "admitted": 665,
+            "computed": 665,
+            "returned": 665
+          },
+          "signed_absolute": {
+            "attempted": 156,
+            "admitted": 156,
+            "computed": 156,
+            "returned": 156
+          },
+          "neumann_dyadic_grid_check": {
+            "attempted": 1,
+            "admitted": 1,
+            "computed": 1,
+            "returned": 1
+          }
+        },
+        "native_execution": false,
+        "primitive_instruction_count": false,
+        "evidence_reservation_is_complete_encoded_byte_bound": false
+      },
+      "producer_codec_accounting": {
+        "temporary_bits": 65536,
+        "work_limit": 2000000,
+        "attempted": 2495,
+        "admitted": 2495,
+        "computed": 2495,
+        "returned": 2495,
+        "refused": 0,
+        "peak_input_bits": 32,
+        "peak_predicted_bits": 256,
+        "peak_result_bits": 21,
+        "evidence_reserved": 2510,
+        "evidence_limit": 4194304,
+        "categories": {
+          "check": {
+            "attempted": 808,
+            "admitted": 808,
+            "computed": 808,
+            "returned": 808
+          },
+          "json_byte_scan": {
+            "attempted": 1251,
+            "admitted": 1251,
+            "computed": 1251,
+            "returned": 1251
+          },
+          "utf8_decode": {
+            "attempted": 2,
+            "admitted": 2,
+            "computed": 2,
+            "returned": 2
+          },
+          "json_decode": {
+            "attempted": 2,
+            "admitted": 2,
+            "computed": 2,
+            "returned": 2
+          },
+          "json_small_integer": {
+            "attempted": 17,
+            "admitted": 17,
+            "computed": 17,
+            "returned": 17
+          },
+          "sha256_actual_bytes": {
+            "attempted": 2,
+            "admitted": 2,
+            "computed": 2,
+            "returned": 2
+          },
+          "decimal_parse": {
+            "attempted": 28,
+            "admitted": 28,
+            "computed": 28,
+            "returned": 28
+          },
+          "integer_input": {
+            "attempted": 55,
+            "admitted": 55,
+            "computed": 55,
+            "returned": 55
+          },
+          "fraction_normalize": {
+            "attempted": 12,
+            "admitted": 12,
+            "computed": 12,
+            "returned": 12
+          },
+          "add": {
+            "attempted": 4,
+            "admitted": 4,
+            "computed": 4,
+            "returned": 4
+          },
+          "decimal_output": {
+            "attempted": 23,
+            "admitted": 23,
+            "computed": 23,
+            "returned": 23
+          },
+          "json_output_piece": {
+            "attempted": 289,
+            "admitted": 289,
+            "computed": 289,
+            "returned": 289
+          },
+          "json_output_join": {
+            "attempted": 1,
+            "admitted": 1,
+            "computed": 1,
+            "returned": 1
+          },
+          "sha256_candidate_bytes": {
+            "attempted": 1,
+            "admitted": 1,
+            "computed": 1,
+            "returned": 1
+          }
+        },
+        "native_execution": false,
+        "primitive_instruction_count": false,
+        "evidence_reservation_is_complete_encoded_byte_bound": false
+      },
+      "reader_numeric_after": {
+        "temporary_bits": 65536,
+        "work_limit": 2000000,
+        "attempted": 17722,
+        "admitted": 17722,
+        "computed": 17722,
+        "returned": 17722,
+        "refused": 0,
+        "peak_input_bits": 6092,
+        "peak_predicted_bits": 6093,
+        "peak_result_bits": 6092,
+        "evidence_reserved": 0,
+        "evidence_limit": 4194304,
+        "categories": {
+          "check": {
+            "attempted": 1990,
+            "admitted": 1990,
+            "computed": 1990,
+            "returned": 1990
+          },
+          "integer_input": {
+            "attempted": 10501,
+            "admitted": 10501,
+            "computed": 10501,
+            "returned": 10501
+          },
+          "multiply": {
+            "attempted": 3264,
+            "admitted": 3264,
+            "computed": 3264,
+            "returned": 3264
+          },
+          "fraction_normalize": {
+            "attempted": 1325,
+            "admitted": 1325,
+            "computed": 1325,
+            "returned": 1325
+          },
+          "compare": {
+            "attempted": 101,
+            "admitted": 101,
+            "computed": 101,
+            "returned": 101
+          },
+          "add": {
+            "attempted": 444,
+            "admitted": 444,
+            "computed": 444,
+            "returned": 444
+          },
+          "subtract": {
+            "attempted": 59,
+            "admitted": 59,
+            "computed": 59,
+            "returned": 59
+          },
+          "divmod": {
+            "attempted": 15,
+            "admitted": 15,
+            "computed": 15,
+            "returned": 15
+          },
+          "power_two": {
+            "attempted": 11,
+            "admitted": 11,
+            "computed": 11,
+            "returned": 11
+          },
+          "origin_absolute": {
+            "attempted": 8,
+            "admitted": 8,
+            "computed": 8,
+            "returned": 8
+          },
+          "residual_absolute": {
+            "attempted": 4,
+            "admitted": 4,
+            "computed": 4,
+            "returned": 4
+          }
+        },
+        "native_execution": false,
+        "primitive_instruction_count": false,
+        "evidence_reservation_is_complete_encoded_byte_bound": false
+      }
+    }
+  ],
+  "actual_saved_field_load": {
+    "schema": "hepta.direct-probability-field.load-report.v1",
+    "status": "accepted",
+    "prepared": true,
+    "task_sha256": "537e12cee962971798d5ab358126b0b4ac75f65769afcd70e812dcf8c55b3823",
+    "dataset_sha256": "1ee297da0865b4ddfb816e44d69337aac574b304706eb6e31983027a248549dd",
+    "candidate_sha256": "71ce79566e72bc54843810367c284933145d737ab271a85dc37adfa81d954b0e",
+    "encoder_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "reader_risk": {
+      "status": "accepted",
+      "accepted": true,
+      "AZ": [
+        [
+          3940443135718688,
+          563156491651808
+        ],
+        [
+          563156491651808,
+          3940443135718688
+        ]
+      ],
+      "residual_numerators": [
+        [
+          -24890591674368,
+          24890591674368
+        ],
+        [
+          24890591674368,
+          -24890591674368
+        ]
+      ],
+      "residual_denominator": 295147905179352825856,
+      "residual_max_abs": 24890591674368,
+      "residual_bound": {
+        "numerator": "11868759",
+        "denominator": "140737488355328"
+      },
+      "e_phi": {
+        "numerator": "889465957266276273768483969094489495563257559481055474881067109368306305094893009717695922144793306931113112716218087169659569258105413963462595903746607183985388955032021361629532993262891818369263855390230122710475707678642706961509463732377048302002363859927451740386813460644199019973533245569462035244578862958867077278422937304060978101986241949173699183809006754634047273958060990046091309904753312038914863745389565801502393124302004799538795952275996244346942051562192417001639936678779371503122905104009331775279769909980691555082154912821657382813913979604187228207355371397981144082833028593990899423999068750917518820808277826095645325900185173236433059315205828091759968230828625391770161816210194645908675587671379264934757542769904154869986074040529613661640734550881561213784282889417411415275242369279988877855375888485837230215424191682926561046197551862595350910272388383544829968377389411903",
+        "denominator": "5704544673443369376488084606787554624625588348246530332997190168849574279305195076439253785101636425924899820649894047270749456822599966766284129570984845331204552517213299844249815505635565448150543518829142480098146312552600180404477605758525735015299838881886518414277166007954772854996503411435633670696406511089044097543923757165050380706410244133966792211361585956078171226379544232374904082129109349769178448705876863778105469997427167411008123376488875556913747680455337309010952287300255172799169034534862443098001255051923518851877836946642715652624608508549701113367167374152366227100699557237068926156837172708259695419806662329972105616847717296223451035470105293259860398625071637179424878679722497795348518098065709266765084552479915916003571386362459596764375470989868226869270627323296793021350192697853624935259490118728147788372026077685222661966126854183086386213414840850352861957283580122453436792832"
+      },
+      "prediction_error_upper": {
+        "numerator": "31586292730009311114933821704590453764905659535920255175676239074559584671493287289905020767728138940336439309236395998464331175423559422596729169350608320184622586442787814596085946158190121478582246238109368974048410878447661531466332699189938245793074206591910972154662670753053901251816360129901426326117667531127484912109020366240036064379805174417200064397342804650069733323228529232902724290989491990962511793111202455887291225163551349335737703302917602960140073217667242719884249876338289338875775360266688160127400961268790071096938773731673072175796224901817702226299313201566965371880288051714139197211869284173746502374414541324241256342832438252580050334510888804157522987964033209861111019693519157237983054870663909715488459113946277996630007975841410533043823836460973501441040754229637911440742464800083565971308534499210134370081067052060299301560436012321854414746056237845355146869994643002479782589",
+        "denominator": "373853039718784655457523112790429179879462557990684611903303854905725699968545264529522936060420844809414234646111456281935836402325911421995196715564062823625821553768090818592755908977332417209994020049986681575712116739447205422987844370990742569962690240963314870798068351497323993825050847571845688242759697110731593976638587349568741749975301759563647694363792897217539029492009810812921713926413310346472878814388346144561920081751386843447828373601574948497899367986320985883341769100509523004566341847276745070870610251082859731476665922135177013010406343216313212165630681032449473059271446183088549144614480950608507399032449422457051913705732000725300087060568820499078211084292694814190788849154293615515960482074834322506716581231323769471210054376650152133550110866792004116104519832259578627447206228646535163757165944420967893458749101027178752374612089515742749406882355009968725161232536706905108433655037952"
+      },
+      "smoothing_excess_upper": {
+        "numerator": "1",
+        "denominator": "4096"
+      },
+      "original_label_transfer_upper": {
+        "numerator": "31586292730009311114933821704590453764905659535920255175676239074559584671493287289905020767728138940336439309236395998464331175423559422596729169350608320184622586442787814596085946158190121478582246238109368974048410878447661531466332699189938245793074206591910972154662670753053901251816360129901426326117667531127484912109020366240036064379805174417200064397342804650069733323228529232902724290989491990962511793111202455887291225163551349335737703302917602960140073217667242719884249876338289338875775360266688160127400961268790071096938773731673072175796224901817702226299313201566965371880288051714139197211869284173746502374414541324241256342832438252580050334510888804157522987964033209861111019693519157237983054870663909715488459113946277996630007975841410533043823836460973501441040754229637911440742464800083565971308534499210134370081067052060299301560436012321854414746056237845355146869994643002479782589",
+        "denominator": "46731629964848081932190389098803647484932819748835576487912981863215712496068158066190367007552605601176779330763932035241979550290738927749399589445507852953227694221011352324094488622166552151249252506248335196964014592430900677873480546373842821245336280120414358849758543937165499228131355946480711030344962138841449247079823418696092718746912719945455961795474112152192378686501226351615214240801663793309109851798543268070240010218923355430978546700196868562237420998290123235417721137563690375570792730909593133858826281385357466434583240266897126626300792902039151520703835129056184132408930772886068643076810118826063424879056177807131489213216500090662510882571102562384776385536586851773848606144286701939495060259354290313339572653915471183901256797081269016693763858349000514513064979032447328430900778580816895469645743052620986682343637628397344046826511189467843675860294376246090645154067088363138554206879744"
+      },
+      "original_label_nll_excess_upper": {
+        "numerator": "11440675639616748064091103035279699703016082356028980921170056576773708143281883440168412590971000990790136080609024490539963244820623492955164988311320298982593727620869387503095716957429321017779669283896394329170341035983648022340421544216241408276392751970364947800708994686662599611244823183001168767718930689709215679999956534696340797477200293442350784487120514716806412186082316993982710888549208191529319409204864930012098231220017886171351984456280668716787635434128341860741788824476848634937213844429991574356129911065115827774852612667017104377425013242001219928960634061506299419573279402525851991510886214700693137341987739201268452490038267030699482121274721475323878320238107307568710868379138514747935019251002082443245657564073778110003772780700760604061794765816197427239982295400823223954141127860507333436490288771955505711114133222422505623233814144378494626841575737938551079061437154887909353368253",
+        "denominator": "46731629964848081932190389098803647484932819748835576487912981863215712496068158066190367007552605601176779330763932035241979550290738927749399589445507852953227694221011352324094488622166552151249252506248335196964014592430900677873480546373842821245336280120414358849758543937165499228131355946480711030344962138841449247079823418696092718746912719945455961795474112152192378686501226351615214240801663793309109851798543268070240010218923355430978546700196868562237420998290123235417721137563690375570792730909593133858826281385357466434583240266897126626300792902039151520703835129056184132408930772886068643076810118826063424879056177807131489213216500090662510882571102562384776385536586851773848606144286701939495060259354290313339572653915471183901256797081269016693763858349000514513064979032447328430900778580816895469645743052620986682343637628397344046826511189467843675860294376246090645154067088363138554206879744"
+      },
+      "epsilon": {
+        "numerator": "1",
+        "denominator": "1024"
+      },
+      "mean_objective": "original_weighted_hard_labels_after_exact_collision_merge",
+      "q_tau_quadratic_kl_used": false,
+      "matrix_inverse_used": false,
+      "producer_algorithm_execution_verified": false,
+      "origin_argument_is_conditional_here": true
+    },
+    "reader_scope": "provided_fixed_encoder_integer_weight_hard_label_empirical_mean_nll",
+    "reader_codec_accounting": {
+      "temporary_bits": 65536,
+      "work_limit": 20000000,
+      "attempted": 3289,
+      "admitted": 3289,
+      "computed": 3289,
+      "returned": 3289,
+      "refused": 0,
+      "peak_input_bits": 19,
+      "peak_predicted_bits": 256,
+      "peak_result_bits": 32,
+      "evidence_reserved": 2383,
+      "evidence_limit": 4194304,
+      "categories": {
+        "check": {
+          "attempted": 689,
+          "admitted": 689,
+          "computed": 689,
+          "returned": 689
+        },
+        "json_byte_scan": {
+          "attempted": 2383,
+          "admitted": 2383,
+          "computed": 2383,
+          "returned": 2383
+        },
+        "utf8_decode": {
+          "attempted": 3,
+          "admitted": 3,
+          "computed": 3,
+          "returned": 3
+        },
+        "json_decode": {
+          "attempted": 3,
+          "admitted": 3,
+          "computed": 3,
+          "returned": 3
+        },
+        "json_integer_parse": {
+          "attempted": 24,
+          "admitted": 24,
+          "computed": 24,
+          "returned": 24
+        },
+        "sha256_actual_bytes": {
+          "attempted": 3,
+          "admitted": 3,
+          "computed": 3,
+          "returned": 3
+        },
+        "decimal_parse": {
+          "attempted": 61,
+          "admitted": 61,
+          "computed": 61,
+          "returned": 61
+        },
+        "integer_input": {
+          "attempted": 78,
+          "admitted": 78,
+          "computed": 78,
+          "returned": 78
+        },
+        "fraction_normalize": {
+          "attempted": 25,
+          "admitted": 25,
+          "computed": 25,
+          "returned": 25
+        },
+        "subtract": {
+          "attempted": 6,
+          "admitted": 6,
+          "computed": 6,
+          "returned": 6
+        },
+        "dyadic_denominator_mask": {
+          "attempted": 6,
+          "admitted": 6,
+          "computed": 6,
+          "returned": 6
+        },
+        "multiply": {
+          "attempted": 6,
+          "admitted": 6,
+          "computed": 6,
+          "returned": 6
+        },
+        "compare": {
+          "attempted": 2,
+          "admitted": 2,
+          "computed": 2,
+          "returned": 2
+        }
+      },
+      "native_execution": false,
+      "primitive_instruction_count": false,
+      "evidence_reservation_is_complete_encoded_byte_bound": false
+    },
+    "reader_numeric_before": {
+      "temporary_bits": 65536,
+      "work_limit": 2000000,
+      "attempted": 0,
+      "admitted": 0,
+      "computed": 0,
+      "returned": 0,
+      "refused": 0,
+      "peak_input_bits": 0,
+      "peak_predicted_bits": 0,
+      "peak_result_bits": 0,
+      "evidence_reserved": 0,
+      "evidence_limit": 4194304,
+      "categories": {},
+      "native_execution": false,
+      "primitive_instruction_count": false,
+      "evidence_reservation_is_complete_encoded_byte_bound": false
+    },
+    "reader_numeric_after": {
+      "temporary_bits": 65536,
+      "work_limit": 2000000,
+      "attempted": 17619,
+      "admitted": 17619,
+      "computed": 17619,
+      "returned": 17619,
+      "refused": 0,
+      "peak_input_bits": 6092,
+      "peak_predicted_bits": 6093,
+      "peak_result_bits": 6092,
+      "evidence_reserved": 0,
+      "evidence_limit": 4194304,
+      "categories": {
+        "check": {
+          "attempted": 1970,
+          "admitted": 1970,
+          "computed": 1970,
+          "returned": 1970
+        },
+        "integer_input": {
+          "attempted": 10443,
+          "admitted": 10443,
+          "computed": 10443,
+          "returned": 10443
+        },
+        "multiply": {
+          "attempted": 3249,
+          "admitted": 3249,
+          "computed": 3249,
+          "returned": 3249
+        },
+        "fraction_normalize": {
+          "attempted": 1321,
+          "admitted": 1321,
+          "computed": 1321,
+          "returned": 1321
+        },
+        "compare": {
+          "attempted": 99,
+          "admitted": 99,
+          "computed": 99,
+          "returned": 99
+        },
+        "add": {
+          "attempted": 441,
+          "admitted": 441,
+          "computed": 441,
+          "returned": 441
+        },
+        "subtract": {
+          "attempted": 59,
+          "admitted": 59,
+          "computed": 59,
+          "returned": 59
+        },
+        "divmod": {
+          "attempted": 14,
+          "admitted": 14,
+          "computed": 14,
+          "returned": 14
+        },
+        "power_two": {
+          "attempted": 11,
+          "admitted": 11,
+          "computed": 11,
+          "returned": 11
+        },
+        "origin_absolute": {
+          "attempted": 8,
+          "admitted": 8,
+          "computed": 8,
+          "returned": 8
+        },
+        "residual_absolute": {
+          "attempted": 4,
+          "admitted": 4,
+          "computed": 4,
+          "returned": 4
+        }
+      },
+      "native_execution": false,
+      "primitive_instruction_count": false,
+      "evidence_reservation_is_complete_encoded_byte_bound": false
+    },
+    "reader_new_numeric_admitted_operations": 17619,
+    "context_extraction_codec_accounting": {
+      "temporary_bits": 65536,
+      "work_limit": 20000000,
+      "attempted": 3292,
+      "admitted": 3292,
+      "computed": 3292,
+      "returned": 3292,
+      "refused": 0,
+      "peak_input_bits": 19,
+      "peak_predicted_bits": 256,
+      "peak_result_bits": 32,
+      "evidence_reserved": 2383,
+      "evidence_limit": 4194304,
+      "categories": {
+        "check": {
+          "attempted": 692,
+          "admitted": 692,
+          "computed": 692,
+          "returned": 692
+        },
+        "json_byte_scan": {
+          "attempted": 2383,
+          "admitted": 2383,
+          "computed": 2383,
+          "returned": 2383
+        },
+        "utf8_decode": {
+          "attempted": 3,
+          "admitted": 3,
+          "computed": 3,
+          "returned": 3
+        },
+        "json_decode": {
+          "attempted": 3,
+          "admitted": 3,
+          "computed": 3,
+          "returned": 3
+        },
+        "json_integer_parse": {
+          "attempted": 24,
+          "admitted": 24,
+          "computed": 24,
+          "returned": 24
+        },
+        "sha256_actual_bytes": {
+          "attempted": 3,
+          "admitted": 3,
+          "computed": 3,
+          "returned": 3
+        },
+        "decimal_parse": {
+          "attempted": 61,
+          "admitted": 61,
+          "computed": 61,
+          "returned": 61
+        },
+        "integer_input": {
+          "attempted": 78,
+          "admitted": 78,
+          "computed": 78,
+          "returned": 78
+        },
+        "fraction_normalize": {
+          "attempted": 25,
+          "admitted": 25,
+          "computed": 25,
+          "returned": 25
+        },
+        "subtract": {
+          "attempted": 6,
+          "admitted": 6,
+          "computed": 6,
+          "returned": 6
+        },
+        "dyadic_denominator_mask": {
+          "attempted": 6,
+          "admitted": 6,
+          "computed": 6,
+          "returned": 6
+        },
+        "multiply": {
+          "attempted": 6,
+          "admitted": 6,
+          "computed": 6,
+          "returned": 6
+        },
+        "compare": {
+          "attempted": 2,
+          "admitted": 2,
+          "computed": 2,
+          "returned": 2
+        }
+      },
+      "native_execution": false,
+      "primitive_instruction_count": false,
+      "evidence_reservation_is_complete_encoded_byte_bound": false
+    },
+    "additional_scientific_recomputation_for_extraction": false,
+    "original_byte_sizes": {
+      "task": 829,
+      "dataset": 303,
+      "candidate": 1251
+    },
+    "all_context_payloads_deeply_immutable": true,
+    "context_is_trusted_process_object_not_authorization": true,
+    "load_cost_reported_separately_from_queries": true,
+    "stored_bytes_authenticated": false,
+    "disk_readback_performed": false,
+    "encoder_execution_authenticated": false,
+    "external_data_authenticated": false,
+    "native_execution": false,
+    "economic_credit_authorized": false,
+    "timing": {
+      "wall_ns": 127906617,
+      "process_cpu_ns": 126919731,
+      "scope": "API_entry_through_report_assembly_before_return",
+      "cold_import_included": false,
+      "outer_capture_or_disk_io_included": false,
+      "provider_total_included": false
+    }
+  },
+  "unseen_saved_field_queries": [
+    {
+      "call_id": 970,
+      "label": "midpoint",
+      "query": {
+        "bytes": 668,
+        "sha256": "d221082ec58f5cc7dfe3df2081c1d60dde053e889936473568181f6af534e05b"
+      },
+      "result": {
+        "bytes": 2237,
+        "sha256": "5a568a8065a20598010d47370c6147d2b73595abc4d878bd74acc0ddd7a33e93"
+      },
+      "semantic": {
+        "floor": {
+          "d": "8",
+          "n": "1"
+        },
+        "floor_verified": true,
+        "ideal_probability_enclosures": [
+          {
+            "lower": {
+              "d": "2",
+              "n": "1"
+            },
+            "upper": {
+              "d": "2",
+              "n": "1"
+            }
+          },
+          {
+            "lower": {
+              "d": "2",
+              "n": "1"
+            },
+            "upper": {
+              "d": "2",
+              "n": "1"
+            }
+          }
+        ],
+        "probability_denominator": "4503599627370496",
+        "probability_numerators": [
+          "2251799813685248",
+          "2251799813685248"
+        ],
+        "readout_column_spans": [
+          {
+            "d": "32768",
+            "n": "24573"
+          },
+          {
+            "d": "32768",
+            "n": "24573"
+          }
+        ],
+        "simplex_verified": true
+      },
+      "kernel": {
+        "exp_branches": {
+          "finite_taylor": 0,
+          "proved_tail": 0,
+          "zero_anchor": 2
+        },
+        "exp_intervals": [
+          {
+            "branch": "zero_anchor",
+            "lower": {
+              "d": "1",
+              "n": "1"
+            },
+            "taylor_terms": 0,
+            "upper": {
+              "d": "1",
+              "n": "1"
+            }
+          },
+          {
+            "branch": "zero_anchor",
+            "lower": {
+              "d": "1",
+              "n": "1"
+            },
+            "taylor_terms": 0,
+            "upper": {
+              "d": "1",
+              "n": "1"
+            }
+          }
+        ],
+        "gate_denominator": "4294967296",
+        "gate_numerators": [
+          "2147483648",
+          "2147483648"
+        ],
+        "gate_row_l1_error_upper": {
+          "d": "1",
+          "n": "0"
+        },
+        "ideal_gate_enclosures": [
+          {
+            "lower": {
+              "d": "2",
+              "n": "1"
+            },
+            "upper": {
+              "d": "2",
+              "n": "1"
+            }
+          },
+          {
+            "lower": {
+              "d": "2",
+              "n": "1"
+            },
+            "upper": {
+              "d": "2",
+              "n": "1"
+            }
+          }
+        ],
+        "lr_selected_indices": [],
+        "minimum_distance": {
+          "d": "1",
+          "n": "4"
+        },
+        "shifted_arguments": [
+          {
+            "d": "1",
+            "n": "0"
+          },
+          {
+            "d": "1",
+            "n": "0"
+          }
+        ]
+      },
+      "argmax": {
+        "possible_indices": [
+          0,
+          1
+        ],
+        "proved_tie_indices": [
+          0,
+          1
+        ],
+        "saved_argmax_indices": [
+          0,
+          1
+        ],
+        "status": "proved_tie",
+        "unique_index": null
+      },
+      "execution": {
+        "codec_accounting": {
+          "temporary_bits": 65536,
+          "work_limit": 20000000,
+          "attempted": 780,
+          "admitted": 780,
+          "computed": 780,
+          "returned": 780,
+          "refused": 0,
+          "peak_input_bits": 2,
+          "peak_predicted_bits": 256,
+          "peak_result_bits": 21,
+          "evidence_reserved": 668,
+          "evidence_limit": 4194304,
+          "categories": {
+            "check": {
+              "attempted": 93,
+              "admitted": 93,
+              "computed": 93,
+              "returned": 93
+            },
+            "json_byte_scan": {
+              "attempted": 668,
+              "admitted": 668,
+              "computed": 668,
+              "returned": 668
+            },
+            "utf8_decode": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            },
+            "json_decode": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            },
+            "json_integer_parse": {
+              "attempted": 6,
+              "admitted": 6,
+              "computed": 6,
+              "returned": 6
+            },
+            "sha256_actual_bytes": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            },
+            "decimal_parse": {
+              "attempted": 4,
+              "admitted": 4,
+              "computed": 4,
+              "returned": 4
+            },
+            "integer_input": {
+              "attempted": 4,
+              "admitted": 4,
+              "computed": 4,
+              "returned": 4
+            },
+            "fraction_normalize": {
+              "attempted": 2,
+              "admitted": 2,
+              "computed": 2,
+              "returned": 2
+            }
+          },
+          "native_execution": false,
+          "primitive_instruction_count": false,
+          "evidence_reservation_is_complete_encoded_byte_bound": false
+        },
+        "numeric_before": {
+          "temporary_bits": 65536,
+          "work_limit": 2000000,
+          "attempted": 0,
+          "admitted": 0,
+          "computed": 0,
+          "returned": 0,
+          "refused": 0,
+          "peak_input_bits": 0,
+          "peak_predicted_bits": 0,
+          "peak_result_bits": 0,
+          "evidence_reserved": 0,
+          "evidence_limit": 4194304,
+          "categories": {},
+          "native_execution": false,
+          "primitive_instruction_count": false,
+          "evidence_reservation_is_complete_encoded_byte_bound": false
+        },
+        "numeric_after": {
+          "temporary_bits": 65536,
+          "work_limit": 2000000,
+          "attempted": 2765,
+          "admitted": 2765,
+          "computed": 2765,
+          "returned": 2765,
+          "refused": 0,
+          "peak_input_bits": 53,
+          "peak_predicted_bits": 256,
+          "peak_result_bits": 53,
+          "evidence_reserved": 2237,
+          "evidence_limit": 4194304,
+          "categories": {
+            "check": {
+              "attempted": 886,
+              "admitted": 886,
+              "computed": 886,
+              "returned": 886
+            },
+            "integer_input": {
+              "attempted": 923,
+              "admitted": 923,
+              "computed": 923,
+              "returned": 923
+            },
+            "multiply": {
+              "attempted": 250,
+              "admitted": 250,
+              "computed": 250,
+              "returned": 250
+            },
+            "subtract": {
+              "attempted": 22,
+              "admitted": 22,
+              "computed": 22,
+              "returned": 22
+            },
+            "fraction_normalize": {
+              "attempted": 72,
+              "admitted": 72,
+              "computed": 72,
+              "returned": 72
+            },
+            "add": {
+              "attempted": 30,
+              "admitted": 30,
+              "computed": 30,
+              "returned": 30
+            },
+            "compare": {
+              "attempted": 54,
+              "admitted": 54,
+              "computed": 54,
+              "returned": 54
+            },
+            "power_two": {
+              "attempted": 4,
+              "admitted": 4,
+              "computed": 4,
+              "returned": 4
+            },
+            "divmod": {
+              "attempted": 2,
+              "admitted": 2,
+              "computed": 2,
+              "returned": 2
+            },
+            "signed_absolute": {
+              "attempted": 2,
+              "admitted": 2,
+              "computed": 2,
+              "returned": 2
+            },
+            "origin_absolute": {
+              "attempted": 4,
+              "admitted": 4,
+              "computed": 4,
+              "returned": 4
+            },
+            "decimal_output": {
+              "attempted": 44,
+              "admitted": 44,
+              "computed": 44,
+              "returned": 44
+            },
+            "json_output_piece": {
+              "attempted": 470,
+              "admitted": 470,
+              "computed": 470,
+              "returned": 470
+            },
+            "json_output_join": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            },
+            "sha256_result_bytes": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            }
+          },
+          "native_execution": false,
+          "primitive_instruction_count": false,
+          "evidence_reservation_is_complete_encoded_byte_bound": false
+        },
+        "new_numeric_admitted_operations": 2765,
+        "result_sha256": "5a568a8065a20598010d47370c6147d2b73595abc4d878bd74acc0ddd7a33e93",
+        "result_bytes": 2237,
+        "load_cost_included_in_query_totals": false,
+        "load_repeated": false,
+        "context_reused_explicitly": true,
+        "disk_readback_performed": false,
+        "native_execution": false,
+        "economic_credit_authorized": false,
+        "timing": {
+          "wall_ns": 24497659,
+          "process_cpu_ns": 24440973,
+          "scope": "API_entry_through_report_assembly_before_return",
+          "cold_import_included": false,
+          "outer_capture_or_disk_io_included": false,
+          "provider_total_included": false
+        }
+      }
+    },
+    {
+      "call_id": 982,
+      "label": "quarter",
+      "query": {
+        "bytes": 667,
+        "sha256": "cbb15c5575b95c4dfe1bfbc7626051f49d3038ae4f7db7b822c8d3e94bb7f321"
+      },
+      "result": {
+        "bytes": 8903,
+        "sha256": "21a7ca2dcc067379e9b6c8018b0a51ac40e872aed6e5dd7eec227c89a494726b"
+      },
+      "semantic": {
+        "floor": {
+          "d": "8",
+          "n": "1"
+        },
+        "floor_verified": true,
+        "ideal_probability_enclosures": [
+          {
+            "lower": {
+              "d": "11867154138514263744728129594991007661252773815619348433829541092479923038248829986350801879093612831062193842559239331541896121210351156211287709902770551641426883974094762992724604258690603145748422937673276279688336728449051388937172713798072630691588305311962148294355282615778422100866058312122836837469316448256",
+              "n": "10380232260925841683620843378271009819143394916948437745636732780156750094184807907333338507022805916032515049820106689481599710394630658720977635002945609752469752883934996927270608356769821078780769627028588797855541801778002171138208066050045983700823646795898551051066669972057177402171632802714793283506655610455"
+            },
+            "upper": {
+              "d": "5526074272819917530160457638553812942119675602586636521774130450785124226589142338536121826196840419928633534609917240004006829676381850713532282925569709223428221407390554897824583695591708247432682168517856057588167827785504697327116836699690963463666059687716024133542218532310063997686867747513035702272",
+              "n": "4833672317478897523815163720671669290974324940955075374809902292356912138637552624167142358745170934846933814020796993076819488710673700461350759563701651261526339274467474994169642985475752020918588334215351865227432642284126656308761938102631063137462432823886983525756044212125676307932740269815749820007"
+            }
+          },
+          {
+            "lower": {
+              "d": "5526074272819917530160457638553812942119675602586636521774130450785124226589142338536121826196840419928633534609917240004006829676381850713532282925569709223428221407390554897824583695591708247432682168517856057588167827785504697327116836699690963463666059687716024133542218532310063997686867747513035702272",
+              "n": "692401955341020006345293917882143651145350661631561146964228158428212087951589714368979467451669485081699720589120246927187340965708150252181523361868057961901882132923079903654940710115956226514093834302504192360735185501378041018354898597059900326203626863829040607786174320184387689754127477697285882265"
+            },
+            "upper": {
+              "d": "11867154138514263744728129594991007661252773815619348433829541092479923038248829986350801879093612831062193842559239331541896121210351156211287709902770551641426883974094762992724604258690603145748422937673276279688336728449051388937172713798072630691588305311962148294355282615778422100866058312122836837469316448256",
+              "n": "1486921877588422061107286216719997842109378898670910688192808312323172944064022079017463372070806915029678792739132642060296410815720497490310074899824941888957131090159766065453995901920782066967653310644687481832794926671049217798964647748026646990764658516063597243288612643721244698694425509408043553962660837801"
+            }
+          }
+        ],
+        "probability_denominator": "4503599627370496",
+        "probability_numerators": [
+          "3939310941624128",
+          "564288685746368"
+        ],
+        "readout_column_spans": [
+          {
+            "d": "32768",
+            "n": "24573"
+          },
+          {
+            "d": "32768",
+            "n": "24573"
+          }
+        ],
+        "simplex_verified": true
+      },
+      "kernel": {
+        "exp_branches": {
+          "finite_taylor": 1,
+          "proved_tail": 0,
+          "zero_anchor": 1
+        },
+        "exp_intervals": [
+          {
+            "branch": "zero_anchor",
+            "lower": {
+              "d": "1",
+              "n": "1"
+            },
+            "taylor_terms": 0,
+            "upper": {
+              "d": "1",
+              "n": "1"
+            }
+          },
+          {
+            "branch": "finite_taylor",
+            "lower": {
+              "d": "674343396373481435876642237030527358435949836109029165081989932946619125962585062518982232291802818171511761262089595656234277462339876334963496640271371276255365212681066353131379616463366256985746667087858348740059290553827124993262113924234275696950781253987601730152492940293224256769579955751102991",
+              "n": "226217007856153254273002050748635475143377097347363454891225596486858728472351853102951570116178401807762005722567430192337488390330050965737115291337369182650095838288492794472885439918441187188167936294002039746352486395616379676953055708468866485017047735545747086547407889156602323055267333984375"
+            },
+            "taylor_terms": 192,
+            "upper": {
+              "d": "8054650522252259718310128128313414297917485888952940899917463156754208931601211912411249654110710791456286490391772621638946948344380458128348880690285248339787690217282000371846724435482746753337579714219372874419299120213405084496104804659412684388824971988098852680464624290848710976255980361303",
+              "n": "2702034231031082455692144751599186287112876068696784019436289538907307945107581766856004707494874664752714441090854507140830716192234337451023223460510137034317505026080586644603927806863764016055325859629030228334019975819882462905997965963962046380442753138946585522717214189469814300537109375"
+            }
+          }
+        ],
+        "gate_denominator": "4294967296",
+        "gate_numerators": [
+          "4293526978",
+          "1440318"
+        ],
+        "gate_row_l1_error_upper": {
+          "d": "362156803543526115256595751800262684974755060291117811090989413222653901313746032298303280001636133760442927324195536240902591589671360968362051693810136463666591918154747405783831917074298191703748258595986214590098166761750835844029929009950946981554818887694157357615822833733472354152406564701014307784097792",
+          "n": "26466257023558836377904185898657953102639161859561449605560334648274339795917849968282198572260151333896064179320365826690339644464378673848667264162154894774105299741895384875158014350907612417793441715975648009953737567483589107969819320544195007027925359969878395419678337608551646544810866716205597"
+        },
+        "ideal_gate_enclosures": [
+          {
+            "lower": {
+              "d": "8057352556483290800765820273065013484204598765021637683936899446293116239546319494178105658818205666121039204832863476146087779060572692465799903913745758476822007722308080958491328363289610517353635040079001904647633140189224966959010802625376646435205414741237799265987341505038180790556517470678",
+              "n": "8054650522252259718310128128313414297917485888952940899917463156754208931601211912411249654110710791456286490391772621638946948344380458128348880690285248339787690217282000371846724435482746753337579714219372874419299120213405084496104804659412684388824971988098852680464624290848710976255980361303"
+            },
+            "upper": {
+              "d": "674569613381337589130915239081275993911093213206376528536881158543105984691057414372085183861918996573319523267812163086426614950730206385929233755562708645438015308519354845925852501903284698172934835024152350779805643040222741372939066979942744563435798301723147477239040348182380859092635223085087366",
+              "n": "674343396373481435876642237030527358435949836109029165081989932946619125962585062518982232291802818171511761262089595656234277462339876334963496640271371276255365212681066353131379616463366256985746667087858348740059290553827124993262113924234275696950781253987601730152492940293224256769579955751102991"
+            }
+          },
+          {
+            "lower": {
+              "d": "674569613381337589130915239081275993911093213206376528536881158543105984691057414372085183861918996573319523267812163086426614950730206385929233755562708645438015308519354845925852501903284698172934835024152350779805643040222741372939066979942744563435798301723147477239040348182380859092635223085087366",
+              "n": "226217007856153254273002050748635475143377097347363454891225596486858728472351853102951570116178401807762005722567430192337488390330050965737115291337369182650095838288492794472885439918441187188167936294002039746352486395616379676953055708468866485017047735545747086547407889156602323055267333984375"
+            },
+            "upper": {
+              "d": "8057352556483290800765820273065013484204598765021637683936899446293116239546319494178105658818205666121039204832863476146087779060572692465799903913745758476822007722308080958491328363289610517353635040079001904647633140189224966959010802625376646435205414741237799265987341505038180790556517470678",
+              "n": "2702034231031082455692144751599186287112876068696784019436289538907307945107581766856004707494874664752714441090854507140830716192234337451023223460510137034317505026080586644603927806863764016055325859629030228334019975819882462905997965963962046380442753138946585522717214189469814300537109375"
+            }
+          }
+        ],
+        "lr_selected_indices": [
+          1
+        ],
+        "minimum_distance": {
+          "d": "1",
+          "n": "1"
+        },
+        "shifted_arguments": [
+          {
+            "d": "1",
+            "n": "0"
+          },
+          {
+            "d": "1",
+            "n": "8"
+          }
+        ]
+      },
+      "argmax": {
+        "possible_indices": [
+          0
+        ],
+        "proved_tie_indices": [],
+        "saved_argmax_indices": [
+          0
+        ],
+        "status": "unique",
+        "unique_index": 0
+      },
+      "execution": {
+        "codec_accounting": {
+          "temporary_bits": 65536,
+          "work_limit": 20000000,
+          "attempted": 779,
+          "admitted": 779,
+          "computed": 779,
+          "returned": 779,
+          "refused": 0,
+          "peak_input_bits": 3,
+          "peak_predicted_bits": 256,
+          "peak_result_bits": 21,
+          "evidence_reserved": 667,
+          "evidence_limit": 4194304,
+          "categories": {
+            "check": {
+              "attempted": 93,
+              "admitted": 93,
+              "computed": 93,
+              "returned": 93
+            },
+            "json_byte_scan": {
+              "attempted": 667,
+              "admitted": 667,
+              "computed": 667,
+              "returned": 667
+            },
+            "utf8_decode": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            },
+            "json_decode": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            },
+            "json_integer_parse": {
+              "attempted": 6,
+              "admitted": 6,
+              "computed": 6,
+              "returned": 6
+            },
+            "sha256_actual_bytes": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            },
+            "decimal_parse": {
+              "attempted": 4,
+              "admitted": 4,
+              "computed": 4,
+              "returned": 4
+            },
+            "integer_input": {
+              "attempted": 4,
+              "admitted": 4,
+              "computed": 4,
+              "returned": 4
+            },
+            "fraction_normalize": {
+              "attempted": 2,
+              "admitted": 2,
+              "computed": 2,
+              "returned": 2
+            }
+          },
+          "native_execution": false,
+          "primitive_instruction_count": false,
+          "evidence_reservation_is_complete_encoded_byte_bound": false
+        },
+        "numeric_before": {
+          "temporary_bits": 65536,
+          "work_limit": 2000000,
+          "attempted": 0,
+          "admitted": 0,
+          "computed": 0,
+          "returned": 0,
+          "refused": 0,
+          "peak_input_bits": 0,
+          "peak_predicted_bits": 0,
+          "peak_result_bits": 0,
+          "evidence_reserved": 0,
+          "evidence_limit": 4194304,
+          "categories": {},
+          "native_execution": false,
+          "primitive_instruction_count": false,
+          "evidence_reservation_is_complete_encoded_byte_bound": false
+        },
+        "numeric_after": {
+          "temporary_bits": 65536,
+          "work_limit": 2000000,
+          "attempted": 9848,
+          "admitted": 9848,
+          "computed": 9848,
+          "returned": 9848,
+          "refused": 0,
+          "peak_input_bits": 3992,
+          "peak_predicted_bits": 3993,
+          "peak_result_bits": 3992,
+          "evidence_reserved": 8903,
+          "evidence_limit": 4194304,
+          "categories": {
+            "check": {
+              "attempted": 1648,
+              "admitted": 1648,
+              "computed": 1648,
+              "returned": 1648
+            },
+            "integer_input": {
+              "attempted": 5141,
+              "admitted": 5141,
+              "computed": 5141,
+              "returned": 5141
+            },
+            "multiply": {
+              "attempted": 1592,
+              "admitted": 1592,
+              "computed": 1592,
+              "returned": 1592
+            },
+            "subtract": {
+              "attempted": 22,
+              "admitted": 22,
+              "computed": 22,
+              "returned": 22
+            },
+            "fraction_normalize": {
+              "attempted": 651,
+              "admitted": 651,
+              "computed": 651,
+              "returned": 651
+            },
+            "add": {
+              "attempted": 223,
+              "admitted": 223,
+              "computed": 223,
+              "returned": 223
+            },
+            "compare": {
+              "attempted": 49,
+              "admitted": 49,
+              "computed": 49,
+              "returned": 49
+            },
+            "power_two": {
+              "attempted": 4,
+              "admitted": 4,
+              "computed": 4,
+              "returned": 4
+            },
+            "divmod": {
+              "attempted": 2,
+              "admitted": 2,
+              "computed": 2,
+              "returned": 2
+            },
+            "signed_absolute": {
+              "attempted": 2,
+              "admitted": 2,
+              "computed": 2,
+              "returned": 2
+            },
+            "origin_absolute": {
+              "attempted": 4,
+              "admitted": 4,
+              "computed": 4,
+              "returned": 4
+            },
+            "decimal_output": {
+              "attempted": 44,
+              "admitted": 44,
+              "computed": 44,
+              "returned": 44
+            },
+            "json_output_piece": {
+              "attempted": 464,
+              "admitted": 464,
+              "computed": 464,
+              "returned": 464
+            },
+            "json_output_join": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            },
+            "sha256_result_bytes": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            }
+          },
+          "native_execution": false,
+          "primitive_instruction_count": false,
+          "evidence_reservation_is_complete_encoded_byte_bound": false
+        },
+        "new_numeric_admitted_operations": 9848,
+        "result_sha256": "21a7ca2dcc067379e9b6c8018b0a51ac40e872aed6e5dd7eec227c89a494726b",
+        "result_bytes": 8903,
+        "load_cost_included_in_query_totals": false,
+        "load_repeated": false,
+        "context_reused_explicitly": true,
+        "disk_readback_performed": false,
+        "native_execution": false,
+        "economic_credit_authorized": false,
+        "timing": {
+          "wall_ns": 64289602,
+          "process_cpu_ns": 60944581,
+          "scope": "API_entry_through_report_assembly_before_return",
+          "cold_import_included": false,
+          "outer_capture_or_disk_io_included": false,
+          "provider_total_included": false
+        }
+      }
+    },
+    {
+      "call_id": 994,
+      "label": "right",
+      "query": {
+        "bytes": 665,
+        "sha256": "b8b8d2174584a573ec109462beae256b0231c55713e2e887c52f7d4e9bbbc281"
+      },
+      "result": {
+        "bytes": 2328,
+        "sha256": "cd18790c709afe5b3adc1d76e9851960fc1318e36b3bab20c8b00ada56ecdba8"
+      },
+      "semantic": {
+        "floor": {
+          "d": "8",
+          "n": "1"
+        },
+        "floor_verified": true,
+        "ideal_probability_enclosures": [
+          {
+            "lower": {
+              "d": "65536",
+              "n": "8195"
+            },
+            "upper": {
+              "d": "281474976776192",
+              "n": "35197257048061"
+            }
+          },
+          {
+            "lower": {
+              "d": "281474976776192",
+              "n": "246277719728131"
+            },
+            "upper": {
+              "d": "65536",
+              "n": "57341"
+            }
+          }
+        ],
+        "probability_denominator": "4503599627370496",
+        "probability_numerators": [
+          "563156111851520",
+          "3940443515518976"
+        ],
+        "readout_column_spans": [
+          {
+            "d": "32768",
+            "n": "24573"
+          },
+          {
+            "d": "32768",
+            "n": "24573"
+          }
+        ],
+        "simplex_verified": true
+      },
+      "kernel": {
+        "exp_branches": {
+          "finite_taylor": 0,
+          "proved_tail": 1,
+          "zero_anchor": 1
+        },
+        "exp_intervals": [
+          {
+            "branch": "proved_tail",
+            "lower": {
+              "d": "1",
+              "n": "0"
+            },
+            "taylor_terms": 0,
+            "upper": {
+              "d": "4294967296",
+              "n": "1"
+            }
+          },
+          {
+            "branch": "zero_anchor",
+            "lower": {
+              "d": "1",
+              "n": "1"
+            },
+            "taylor_terms": 0,
+            "upper": {
+              "d": "1",
+              "n": "1"
+            }
+          }
+        ],
+        "gate_denominator": "4294967296",
+        "gate_numerators": [
+          "0",
+          "4294967296"
+        ],
+        "gate_row_l1_error_upper": {
+          "d": "4294967297",
+          "n": "2"
+        },
+        "ideal_gate_enclosures": [
+          {
+            "lower": {
+              "d": "1",
+              "n": "0"
+            },
+            "upper": {
+              "d": "4294967297",
+              "n": "1"
+            }
+          },
+          {
+            "lower": {
+              "d": "4294967297",
+              "n": "4294967296"
+            },
+            "upper": {
+              "d": "1",
+              "n": "1"
+            }
+          }
+        ],
+        "lr_selected_indices": [
+          1
+        ],
+        "minimum_distance": {
+          "d": "1",
+          "n": "16"
+        },
+        "shifted_arguments": [
+          {
+            "d": "1",
+            "n": "48"
+          },
+          {
+            "d": "1",
+            "n": "0"
+          }
+        ]
+      },
+      "argmax": {
+        "possible_indices": [
+          1
+        ],
+        "proved_tie_indices": [],
+        "saved_argmax_indices": [
+          1
+        ],
+        "status": "unique",
+        "unique_index": 1
+      },
+      "execution": {
+        "codec_accounting": {
+          "temporary_bits": 65536,
+          "work_limit": 20000000,
+          "attempted": 777,
+          "admitted": 777,
+          "computed": 777,
+          "returned": 777,
+          "refused": 0,
+          "peak_input_bits": 2,
+          "peak_predicted_bits": 256,
+          "peak_result_bits": 21,
+          "evidence_reserved": 665,
+          "evidence_limit": 4194304,
+          "categories": {
+            "check": {
+              "attempted": 93,
+              "admitted": 93,
+              "computed": 93,
+              "returned": 93
+            },
+            "json_byte_scan": {
+              "attempted": 665,
+              "admitted": 665,
+              "computed": 665,
+              "returned": 665
+            },
+            "utf8_decode": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            },
+            "json_decode": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            },
+            "json_integer_parse": {
+              "attempted": 6,
+              "admitted": 6,
+              "computed": 6,
+              "returned": 6
+            },
+            "sha256_actual_bytes": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            },
+            "decimal_parse": {
+              "attempted": 4,
+              "admitted": 4,
+              "computed": 4,
+              "returned": 4
+            },
+            "integer_input": {
+              "attempted": 4,
+              "admitted": 4,
+              "computed": 4,
+              "returned": 4
+            },
+            "fraction_normalize": {
+              "attempted": 2,
+              "admitted": 2,
+              "computed": 2,
+              "returned": 2
+            }
+          },
+          "native_execution": false,
+          "primitive_instruction_count": false,
+          "evidence_reservation_is_complete_encoded_byte_bound": false
+        },
+        "numeric_before": {
+          "temporary_bits": 65536,
+          "work_limit": 2000000,
+          "attempted": 0,
+          "admitted": 0,
+          "computed": 0,
+          "returned": 0,
+          "refused": 0,
+          "peak_input_bits": 0,
+          "peak_predicted_bits": 0,
+          "peak_result_bits": 0,
+          "evidence_reserved": 0,
+          "evidence_limit": 4194304,
+          "categories": {},
+          "native_execution": false,
+          "primitive_instruction_count": false,
+          "evidence_reservation_is_complete_encoded_byte_bound": false
+        },
+        "numeric_after": {
+          "temporary_bits": 65536,
+          "work_limit": 2000000,
+          "attempted": 2712,
+          "admitted": 2712,
+          "computed": 2712,
+          "returned": 2712,
+          "refused": 0,
+          "peak_input_bits": 96,
+          "peak_predicted_bits": 256,
+          "peak_result_bits": 96,
+          "evidence_reserved": 2328,
+          "evidence_limit": 4194304,
+          "categories": {
+            "check": {
+              "attempted": 875,
+              "admitted": 875,
+              "computed": 875,
+              "returned": 875
+            },
+            "integer_input": {
+              "attempted": 899,
+              "admitted": 899,
+              "computed": 899,
+              "returned": 899
+            },
+            "multiply": {
+              "attempted": 242,
+              "admitted": 242,
+              "computed": 242,
+              "returned": 242
+            },
+            "subtract": {
+              "attempted": 22,
+              "admitted": 22,
+              "computed": 22,
+              "returned": 22
+            },
+            "fraction_normalize": {
+              "attempted": 72,
+              "admitted": 72,
+              "computed": 72,
+              "returned": 72
+            },
+            "add": {
+              "attempted": 31,
+              "admitted": 31,
+              "computed": 31,
+              "returned": 31
+            },
+            "compare": {
+              "attempted": 49,
+              "admitted": 49,
+              "computed": 49,
+              "returned": 49
+            },
+            "power_two": {
+              "attempted": 4,
+              "admitted": 4,
+              "computed": 4,
+              "returned": 4
+            },
+            "divmod": {
+              "attempted": 2,
+              "admitted": 2,
+              "computed": 2,
+              "returned": 2
+            },
+            "signed_absolute": {
+              "attempted": 2,
+              "admitted": 2,
+              "computed": 2,
+              "returned": 2
+            },
+            "origin_absolute": {
+              "attempted": 4,
+              "admitted": 4,
+              "computed": 4,
+              "returned": 4
+            },
+            "decimal_output": {
+              "attempted": 44,
+              "admitted": 44,
+              "computed": 44,
+              "returned": 44
+            },
+            "json_output_piece": {
+              "attempted": 464,
+              "admitted": 464,
+              "computed": 464,
+              "returned": 464
+            },
+            "json_output_join": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            },
+            "sha256_result_bytes": {
+              "attempted": 1,
+              "admitted": 1,
+              "computed": 1,
+              "returned": 1
+            }
+          },
+          "native_execution": false,
+          "primitive_instruction_count": false,
+          "evidence_reservation_is_complete_encoded_byte_bound": false
+        },
+        "new_numeric_admitted_operations": 2712,
+        "result_sha256": "cd18790c709afe5b3adc1d76e9851960fc1318e36b3bab20c8b00ada56ecdba8",
+        "result_bytes": 2328,
+        "load_cost_included_in_query_totals": false,
+        "load_repeated": false,
+        "context_reused_explicitly": true,
+        "disk_readback_performed": false,
+        "native_execution": false,
+        "economic_credit_authorized": false,
+        "timing": {
+          "wall_ns": 27896779,
+          "process_cpu_ns": 25816555,
+          "scope": "API_entry_through_report_assembly_before_return",
+          "cold_import_included": false,
+          "outer_capture_or_disk_io_included": false,
+          "provider_total_included": false
+        }
+      }
+    }
+  ],
+  "original_costs": {
+    "wall_run_entry_through_terminal_checkpoint_seconds": 15.410788247000028,
+    "cpu_run_entry_through_terminal_checkpoint_seconds": 4.698802987,
+    "setup_wall_seconds": 0.4073550299999624,
+    "process_max_rss_kib_linux": 113820,
+    "timing_scope": "run() entry through named phase; excludes interpreter startup, top-level stdlib imports and provider scheduling/transport"
+  },
+  "original_science_result_sha256": "ee92feb2d8343ee9f5a238bfdbc55a12ed8f579c6919986fa2f03da2f63e2cc8",
+  "original_science_not_reexecuted": true,
+  "check_counts": {
+    "actual_context_seal_binding": 1,
+    "actual_load_report_join": 1,
+    "actual_origin_error_used": 3,
+    "actual_query_bytes_join": 3,
+    "actual_query_probability_simplex_floor": 3,
+    "actual_query_result_join": 3,
+    "actual_saved_training_reconsumed": 3,
+    "actual_test_passed": 24,
+    "all_boundary_counts_reconstructed": 1,
+    "all_budget_ids_retained": 1,
+    "all_opaque_identity_references_bound": 1,
+    "all_prepared_context_seals": 1,
+    "all_zip_crc": 1,
+    "archive_input_total": 1,
+    "arguments_preserved_except_budget_state": 1005,
+    "base64_roundtrip": 1767,
+    "budget_identity": 1941,
+    "budget_keys": 1941,
+    "byte_length": 1767,
+    "bytes_keys": 1767,
+    "call_capture_binding": 2010,
+    "call_capture_name": 2010,
+    "call_order": 1005,
+    "call_parent_stack": 1005,
+    "canonical_fraction": 15391,
+    "canonical_hex_integer": 148512,
+    "capsule_complete_crc": 1,
+    "capsule_to_executed_source": 45,
+    "capture_completeness": 1,
+    "capture_identity": 2010,
+    "capture_total_bytes": 1,
+    "checkpoint_tests_match": 1,
+    "collision_and_zero_weight_original_mapping": 1,
+    "dataclass_keys": 913,
+    "dict_keys": 32724,
+    "dict_pair": 159505,
+    "direct_finite_algebra_execution_scope": 3,
+    "direct_query_scope": 3,
+    "distinct_final_budgets": 1,
+    "event_call_reference": 4020,
+    "event_sequence": 4020,
+    "event_stack_empty": 1,
+    "event_stack_top": 3015,
+    "exact_midpoint_tie": 1,
+    "far_nontraining_tail_query": 1,
+    "fifteen_actual_save_read_calls": 1,
+    "fifty_bound_source_records": 1,
+    "four_event_call_lifecycle": 1005,
+    "fraction_keys": 15391,
+    "frozen_input_binding": 6,
+    "hex_roundtrip": 148512,
+    "int_keys": 117730,
+    "ledger_counts": 1,
+    "ledger_evidence_complete": 1,
+    "load_cost_not_free": 1,
+    "loader_used_actual_originals": 1,
+    "manifest_completeness": 1,
+    "manifest_count": 1,
+    "manifest_member_identity": 2079,
+    "manifest_total_bytes": 1,
+    "negative_nonbudget_object_original_raise": 1,
+    "negative_opaque_budget_case_present": 1,
+    "no_fatal": 1,
+    "no_retry_native_quality_or_credit_claim": 1,
+    "no_training_replay_in_queries": 1,
+    "no_unknown_suffix": 1,
+    "nonbinary_target_retained": 1,
+    "nonnegative_final_budget_counter": 835,
+    "nonzero_gaussian_taylor_source": 2,
+    "not_symlink_member": 2080,
+    "one_actual_load_three_queries_one_training_read": 1,
+    "one_saved_field_query_root": 1,
+    "opaque_identity_contract": 156,
+    "original_delivery": 1005,
+    "original_invocation": 1005,
+    "original_zip_identity": 1,
+    "outcome_preserved": 1005,
+    "predeclared_test_order": 24,
+    "producer_actual_inputs_output": 3,
+    "producer_reader_actual_identity": 9,
+    "qualified_functional_result": 1,
+    "quarter_nontraining_taylor_query": 1,
+    "query_cost_separate": 3,
+    "quiescent_ledger": 1,
+    "reconstructed_outcomes": 1,
+    "reconstructed_totals": 1,
+    "record_identity": 2854,
+    "recorded_error_terms_join": 3,
+    "recorded_original_risk_accepted": 3,
+    "recorded_risk_terms_join": 3,
+    "return_capture_outcome": 1005,
+    "root_actual_saved_bytes": 9,
+    "root_case_identity": 3,
+    "root_no_native_credit_quality": 3,
+    "safe_member_path": 2080,
+    "same_prepared_context_and_actual_query": 3,
+    "saved_field_query_binding": 3,
+    "saved_io_complete": 1,
+    "saved_probability_in_recorded_ideal_enclosure": 6,
+    "saved_readback_actual_bytes": 15,
+    "saved_readback_io_flags": 15,
+    "saved_readback_io_identity": 15,
+    "sequence_keys": 13372,
+    "source_after_unchanged": 50,
+    "source_byte_identity": 104,
+    "static_boundary_count_match": 15,
+    "static_check_report_match": 15,
+    "terminal_flag_all_tests_passed": 1,
+    "terminal_flag_all_twenty_four_test_groups_completed": 1,
+    "terminal_flag_observer_quiescent": 1,
+    "terminal_flag_source_unchanged": 1,
+    "test_nonnegative_time": 24,
+    "thirty_five_functions_plus_budget_constructor": 1,
+    "three_actual_root_cases": 1,
+    "three_class_exact_risk": 1,
+    "tight_original_objective_epsilon": 2,
+    "twelve_levels_actually_completed": 2,
+    "twenty_four_tests": 1,
+    "two_exact_opaque_objects": 1,
+    "typed_dict_unique_key": 159505,
+    "typed_scalar": 174874,
+    "wire_rational_keys": 13,
+    "wire_rational_normalized": 13,
+    "zip_unique_members": 1
+  },
+  "checks": 1031329,
+  "typed_value_counts": {
+    "dict": 32724,
+    "tuple": 13072,
+    "bytes": 1767,
+    "int": 117730,
+    "Fraction": 15391,
+    "Budget": 1941,
+    "dataclass": 913,
+    "list": 300,
+    "opaque_identity": 156
+  },
+  "failures": [],
+  "qualified_metadata_review": true,
+  "metadata_wall_seconds": 0.45783403498353437,
+  "review_source_sha256": "18c0c8ff7167389f2a817d7350cac9a43216c8ca8079523aada2664e917e538a"
+}
