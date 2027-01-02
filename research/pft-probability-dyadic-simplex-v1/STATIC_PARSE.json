@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.dyadic-simplex-static-parse.v1",
+  "python_parser": "3.12.16",
+  "method": "ast.parse only; no import or execution of target modules",
+  "scientific_api_calls_executed": 0,
+  "test_runs": 0,
+  "files": [
+    {
+      "path": "dyadic_simplex_common.py",
+      "parsed": true,
+      "from_imports": [
+        "dataclasses",
+        "fractions"
+      ],
+      "test_names": []
+    },
+    {
+      "path": "dyadic_simplex_verifier.py",
+      "parsed": true,
+      "from_imports": [
+        "fractions",
+        "dyadic_simplex_common"
+      ],
+      "test_names": []
+    },
+    {
+      "path": "dyadic_simplex_writer.py",
+      "parsed": true,
+      "from_imports": [
+        "dataclasses",
+        "fractions",
+        "functools",
+        "dyadic_simplex_common"
+      ],
+      "test_names": []
+    },
+    {
+      "path": "test_dyadic_simplex_v1.py",
+      "parsed": true,
+      "from_imports": [
+        "fractions",
+        "unittest.mock",
+        "dyadic_simplex_common",
+        "dyadic_simplex_writer",
+        "dyadic_simplex_verifier"
+      ],
+      "test_names": [
+        "test_01_largest_remainders_and_ties",
+        "test_02_exact_slack_boundaries_and_dimension_one",
+        "test_03_actual_saved_gap_and_probability_contract",
+        "test_04_binary64_precision_and_maximum_dimension",
+        "test_05_invalid_inputs_and_budget_rejections",
+        "test_06_corrupted_outputs_and_independent_reader"
+      ]
+    }
+  ]
+}

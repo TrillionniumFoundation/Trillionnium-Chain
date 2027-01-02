@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.dyadic-simplex-source-freeze.v1",
+  "profile": "exact-rational-dyadic-simplex-v1",
+  "status": "source_static_no_scientific_execution",
+  "scientific_api_calls_executed": 0,
+  "test_runs": 0,
+  "tests_authored": 6,
+  "shared_components": [
+    "Fraction",
+    "bounded arithmetic/input validation",
+    "exact z construction",
+    "input identity"
+  ],
+  "theorem_sha256": "c01627cafc60bc73c7185ad023998059afe8754a4965b3fc6566f88ad16ee135",
+  "files": [
+    {
+      "path": "BRIDGE_INTERFACE.md",
+      "bytes": 3991,
+      "lines": 83,
+      "sha256": "2d8a251fc075b10cf7fcdb250142f08f963289f3316f95639df3c42219ceff16",
+      "git_blob_sha": "7e7adb8965b3dffb1322aa211edc7e39c030a2f0"
+    },
+    {
+      "path": "SPEC.md",
+      "bytes": 8671,
+      "lines": 159,
+      "sha256": "3d34a57dc1b452539a1c5ffe0834cce9178f85b43407cb1460f947b078e11214",
+      "git_blob_sha": "96fb76f11a9492a2d0cdef7ddf9de99c8293ac4b"
+    },
+    {
+      "path": "STATIC_REVIEW.md",
+      "bytes": 3440,
+      "lines": 55,
+      "sha256": "b2eee017ee9b9c13a416c316cb817805c4c1624b6328922a8f64271a6de8393a",
+      "git_blob_sha": "32a82717ead416ed74bb308194b29efeeffdfdef"
+    },
+    {
+      "path": "THEOREM_SOURCE.md",
+      "bytes": 9077,
+      "lines": 141,
+      "sha256": "c01627cafc60bc73c7185ad023998059afe8754a4965b3fc6566f88ad16ee135",
+      "git_blob_sha": "19bbb385d788c53e01445d3a284b73e67a88b98a"
+    },
+    {
+      "path": "dyadic_simplex_common.py",
+      "bytes": 14350,
+      "lines": 335,
+      "sha256": "390320be74b29e368b1857d5185d8bafbc8c27fba38c9ffa34885f6a92af0194",
+      "git_blob_sha": "f14be706e5b3bbadfd3490c220383c8095057bee"
+    },
+    {
+      "path": "dyadic_simplex_verifier.py",
+      "bytes": 12623,
+      "lines": 239,
+      "sha256": "6610d30c8fe0f4639dddaacd6d60e308688832eeb65075ba72245152d38c8383",
+      "git_blob_sha": "d0e91e115fa0649200f0bba39ca4ebd3a85765ee"
+    },
+    {
+      "path": "dyadic_simplex_writer.py",
+      "bytes": 7428,
+      "lines": 171,
+      "sha256": "ccc63ba58abd21bc7d3cde62de079b192b15bbce5edd61b9948b2c4cf7dd2a82",
+      "git_blob_sha": "7efec4bf04f0acb08ea6aace18fc6580b7171c89"
+    },
+    {
+      "path": "test_dyadic_simplex_v1.py",
+      "bytes": 10037,
+      "lines": 173,
+      "sha256": "324e290e653b309645997080d59775fa23bb717f368485dcea583d71e9b7c4c9",
+      "git_blob_sha": "cb3f3ce4be260632804839d475589037d4ba7084"
+    },
+    {
+      "path": "STATIC_PARSE.json",
+      "bytes": 1454,
+      "lines": 57,
+      "sha256": "2a2bf4d6cdcde137b436e33a60b46887746708b380846e9794be6557b9c1cb16",
+      "git_blob_sha": "291d47feab77f5431bcdb6ab450b163115180571"
+    }
+  ],
+  "self_excluded": true,
+  "branch_update_performed": false
+}
