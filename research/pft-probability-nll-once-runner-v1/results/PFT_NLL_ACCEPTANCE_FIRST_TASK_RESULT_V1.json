@@ -1,0 +1,1707 @@
+{
+  "actual_backend": "HeptaRuntime ROG operator CPU",
+  "additional_consensus_credit": 0,
+  "archive": {
+    "bytes": 312881,
+    "files": [
+      {
+        "bytes": 7152,
+        "path": "source/runner/RUNNER_SOURCE_FREEZE.json",
+        "sha256": "35534583eb379dee9f720ed2010aca5ea449b33b84b09241ee0360878c31063e"
+      },
+      {
+        "bytes": 3293,
+        "path": "source/runner/RUNNER_SPEC.md",
+        "sha256": "67a0fa4e6f5fd7d93a97b39482624f2537e94f3d3a3eb4fc74effd5ee3b17d9d"
+      },
+      {
+        "bytes": 17578,
+        "path": "source/runner/run_nll_once.py",
+        "sha256": "2a53de7f5c4ef9422ae26515f2f4232c580d2c9860e7ff61b3e8bca3690d46c3"
+      },
+      {
+        "bytes": 16162,
+        "path": "source/runner/stage1_run_audit.py",
+        "sha256": "16019150e529e0fc76b7be6ed01b6232012259e932195ba7a74abf6b252921e3"
+      },
+      {
+        "bytes": 12828,
+        "path": "source/runner/stage1_run_storage.py",
+        "sha256": "7a4171314f24e2b86494a811a312485bfb6230062c3c2ac50ffcf3f79509da3f"
+      },
+      {
+        "bytes": 12790,
+        "path": "source/source/PFT_PROBABILITY_NLL_ACCEPTANCE_V1.md",
+        "sha256": "0056c4e076cd6cbaf11b351ec11ecbf3d82d42524e3a55d200702c4b3a9b994a"
+      },
+      {
+        "bytes": 8312,
+        "path": "source/source/SOURCE_FREEZE.json",
+        "sha256": "eb026077d18342cf988bcdd0a9651c8da423d1327795cfe1ca275c22418d98ba"
+      },
+      {
+        "bytes": 1621,
+        "path": "source/source/STATIC_PARSE.json",
+        "sha256": "04ac85921985abf63354dcf9f81e73a856ef49e644cc226f58582491c4f48e25"
+      },
+      {
+        "bytes": 2520,
+        "path": "source/source/STATIC_REVIEW.md",
+        "sha256": "d1961720575fb081cb5ee8675531f9ba9d07fd5c64007106b0264208cf9c792b"
+      },
+      {
+        "bytes": 1621,
+        "path": "source/source/acceptance_profile_v1.json",
+        "sha256": "099abf676ff97abd47364b41356f78b868bcb3ce3fdde5c5e7da18f4b1d7efaa"
+      },
+      {
+        "bytes": 11882,
+        "path": "source/source/dependencies/gaussian_decoupling_field.py",
+        "sha256": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad"
+      },
+      {
+        "bytes": 19338,
+        "path": "source/source/dependencies/gaussian_probability_field.py",
+        "sha256": "b5ca7e5c9374ca30d13074b6492c43d1a3fa5a6354455e2c303e71614daeaa67"
+      },
+      {
+        "bytes": 7369,
+        "path": "source/source/dependencies/probability_interval_acceptance.py",
+        "sha256": "15ad7b27cfd70838770e2fe47c38624948d0c035b7ca2eb452f4b5903c3e33ba"
+      },
+      {
+        "bytes": 2386,
+        "path": "source/source/dependencies/stage1/config/pon/pft-probability-field-task-profile-v1.json",
+        "sha256": "cf0db65a20ffa463004467eeb05cb6df665b51471e6de48e276f53e806647d1c"
+      },
+      {
+        "bytes": 12466,
+        "path": "source/source/dependencies/stage1/docs/development/PFT_PROBABILITY_FIELD_TASK_V1.md",
+        "sha256": "6d43f8eb253556b514183c652136df800335e1bc02155fd5f6192789288c3a35"
+      },
+      {
+        "bytes": 9368,
+        "path": "source/source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/SOURCE_FREEZE.json",
+        "sha256": "31fe9af106d1d12edf76982af190e3f7dafb5e3767408163f1be23c29f9bf491"
+      },
+      {
+        "bytes": 3130,
+        "path": "source/source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_PARSE.json",
+        "sha256": "079d63c1cf9e0b42771403e8bde85c0700a4455766957c5537820769b13f187f"
+      },
+      {
+        "bytes": 4195,
+        "path": "source/source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_REVIEW.md",
+        "sha256": "af0c4f7187209032e8941898e679bdfbabded6de61124db740b50e6ac9acbbc5"
+      },
+      {
+        "bytes": 8330,
+        "path": "source/source/dependencies/stage1/scripts/pft_probability_adapter_v1.py",
+        "sha256": "0a08dc6f318e7127b15f6a1f613042e6c7bba3496716d801ec7173bb76a76bb5"
+      },
+      {
+        "bytes": 9317,
+        "path": "source/source/dependencies/stage1/scripts/pft_probability_arithmetic_v1.py",
+        "sha256": "8710023b0fa1c8f51d78f6faf159d65949ed07864b669d1d4c91120c620c0630"
+      },
+      {
+        "bytes": 12802,
+        "path": "source/source/dependencies/stage1/scripts/pft_probability_contract_v1.py",
+        "sha256": "a3223dcf3d039124839c9bdca821c7919c93b184de5fd04e00d50dce90bfe0bc"
+      },
+      {
+        "bytes": 8679,
+        "path": "source/source/dependencies/stage1/scripts/pft_probability_reports_v1.py",
+        "sha256": "b6ca138420287b6046db3879c979e0069df9bd0038b463f0356bd2e1d40c9a60"
+      },
+      {
+        "bytes": 13876,
+        "path": "source/source/dependencies/stage1/scripts/pft_probability_scalar_v1.py",
+        "sha256": "0fc6940ac56330468b6b1b17d7b0ea8693fd6e548800aaf104e65a738c7c5d30"
+      },
+      {
+        "bytes": 10478,
+        "path": "source/source/dependencies/stage1/scripts/pft_probability_task_v1.py",
+        "sha256": "d88e7d0d704f38771dd738dc365e3cf0be1c747ba9391fe9e5fc5a2e71a94009"
+      },
+      {
+        "bytes": 9563,
+        "path": "source/source/dependencies/stage1/scripts/pft_probability_types_v1.py",
+        "sha256": "15dc9379456bed3e493d8f75f037b8a2d53d7c024f35fad575fcac8f551354f6"
+      },
+      {
+        "bytes": 12714,
+        "path": "source/source/dependencies/stage1/scripts/test_pft_probability_task_v1.py",
+        "sha256": "4a8f33476a60eef9dfcd6b6eccd2061bb9a05bd0e31aa4a0128f9db41df40bb3"
+      },
+      {
+        "bytes": 13957,
+        "path": "source/source/pft_probability_nll_acceptance_v1.py",
+        "sha256": "bb2676829bb0be8132b2974b62b21b5b48e0f8d826542b2d716ba2498f51b60c"
+      },
+      {
+        "bytes": 15825,
+        "path": "source/source/pft_probability_nll_exact_v1.py",
+        "sha256": "4e04aaea87299ea5522f0b72630ec048b45e06fffa6f18de23295d23d9f3a1f7"
+      },
+      {
+        "bytes": 10930,
+        "path": "source/source/pft_probability_nll_runtime_v1.py",
+        "sha256": "e8d46d525cb8ced06d7d93c9c846d705f3b2ea6547c7d3cac93a50d646136db4"
+      },
+      {
+        "bytes": 12385,
+        "path": "source/source/test_pft_probability_nll_acceptance_v1.py",
+        "sha256": "65487978c3407dd7990a34b70d1133b036df775a727c3e3bd747aba65d791a8f"
+      },
+      {
+        "bytes": 0,
+        "path": "output/EMERGENCY.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 30172,
+        "path": "output/SUPERVISOR_RESULT.json",
+        "sha256": "52757fdbdc33359f15a83aa015667f7500a64ce5a9b59986c6ec127febf4b6f9"
+      },
+      {
+        "bytes": 4442,
+        "path": "output/SUPERVISOR_START.json",
+        "sha256": "13b63c09ceace0b7c84469ea571f82e384c2dd5fc11c827e84867621c89c96d3"
+      },
+      {
+        "bytes": 1122,
+        "path": "output/UNITTEST.log",
+        "sha256": "65033e69cca31755e9adec0ed624887a1bcf71ffb7719b72c29970024ed964cc"
+      },
+      {
+        "bytes": 24146,
+        "path": "output/WORKER_RESULT.json",
+        "sha256": "a3bf75ba4b5e6c35642a763a5dcff046fa0e6fb6328480a3c01ed4c0221eb426"
+      },
+      {
+        "bytes": 0,
+        "path": "output/WORKER_STDERR.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "path": "output/WORKER_STDOUT.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 3183,
+        "path": "output/checkpoints/000001.json",
+        "sha256": "385211aff42069d634bd002af8f5e83952c50c825ccc5854785e1f5d377a0d07"
+      },
+      {
+        "bytes": 5497,
+        "path": "output/checkpoints/000002.json",
+        "sha256": "cf2b956ca2bb5e5d668d0afcb1ca5e2ddfa33d016e13a04b195f894b587e76ed"
+      },
+      {
+        "bytes": 5524,
+        "path": "output/checkpoints/000003.json",
+        "sha256": "68db5c5ecea5d1cdcf71a9516b75e183354b31a0577feb1f2417ed2b46b0cedb"
+      },
+      {
+        "bytes": 5534,
+        "path": "output/checkpoints/000004.json",
+        "sha256": "67074894e7d3eab78739a2552d0ed50db8bc87e6801f7cb7416d5828d3f1ca51"
+      },
+      {
+        "bytes": 5557,
+        "path": "output/checkpoints/000005.json",
+        "sha256": "8f352165a8591e8a554cdd86e527566b2d75b5e0decd76ae39f537e47857fd20"
+      },
+      {
+        "bytes": 5568,
+        "path": "output/checkpoints/000006.json",
+        "sha256": "2c528da47e65e3b2ab5051f72046d8618fa5f672deb811caab6fbb22c892520c"
+      },
+      {
+        "bytes": 5602,
+        "path": "output/checkpoints/000007.json",
+        "sha256": "75dcca71200cf62f2c6c23ce47583dee71d1660a344df5481ef43b20372ffa28"
+      },
+      {
+        "bytes": 5482,
+        "path": "output/checkpoints/000008.json",
+        "sha256": "05b837f107eae57568c2f85e10066b734ce7bdb2328e0c87c285bcde3e7442e5"
+      },
+      {
+        "bytes": 15184,
+        "path": "output/cold/ACCEPTANCE_STDOUT.json",
+        "sha256": "3e34749176d61179af98641897f33b91b822e66f2cdec1fb02ed57fedf679f15"
+      },
+      {
+        "bytes": 2750,
+        "path": "output/cold/LAUNCH.json",
+        "sha256": "e962781f274c852c0d67f016cd7103b92e1cb2631ef438f95ac4805f238de658"
+      },
+      {
+        "bytes": 4259,
+        "path": "output/cold/OBSERVATION.json",
+        "sha256": "fab103164a418f9033168fa4c5c2e5724b2ce9a29087079e22c5b086ba4ab05b"
+      },
+      {
+        "bytes": 942,
+        "path": "output/cold/ORIGINAL_PROGRAM.py",
+        "sha256": "9bf56f5dbfd545079a7a950828204a7d81eee4d3760b0e57fccccf01d582db6f"
+      },
+      {
+        "bytes": 7380,
+        "path": "output/cold/changed_interval.py",
+        "sha256": "beb2b0ec4f82196672401dcd7e0a0ffcef3ef33e33816b3a6675e86b395ef491"
+      },
+      {
+        "bytes": 231,
+        "path": "output/cold/dataset.json",
+        "sha256": "bd707264fea14cc3aea398838c11a4111c14abc071bf63a89c8d3e4af3bad718"
+      },
+      {
+        "bytes": 1660,
+        "path": "output/cold/manifest.json",
+        "sha256": "a941a092e5bfac6b54c85325e07ef5200ae4af18084d9c1c8a4b3a24e105b7ea"
+      },
+      {
+        "bytes": 456,
+        "path": "output/cold/parent.json",
+        "sha256": "334c64bdfc502aec00cb33d45d1cfec02f859b55beaf0d78c9a7f4f33f850bc1"
+      },
+      {
+        "bytes": 167,
+        "path": "output/cold/partition.json",
+        "sha256": "1c8dc49102cb9f9b721c7190b435441eaf7b5ec87647866e6ce870dc0b6df9f3"
+      },
+      {
+        "bytes": 69,
+        "path": "output/cold/query.json",
+        "sha256": "c6e8635336e9314e74c6b131ae9e36f8a657659e4f46373d9c6c5c6e7e816e7a"
+      },
+      {
+        "bytes": 6647,
+        "path": "output/cold/result.json",
+        "sha256": "ffb03488ad38378f0524b95820b67321dd0b57c459e53538d3d2f393db30455c"
+      },
+      {
+        "bytes": 1218476,
+        "path": "output/trace/000001.jsonl",
+        "sha256": "54ea1b75a7eacda08b846acfe96d2b8287f5c9690afa9a0312c4ec5be176fd25"
+      }
+    ],
+    "path": "/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/PFT_NLL_ACCEPTANCE_FIRST_EVIDENCE_V1.zip",
+    "sha256": "26d3f200adc11c0c8b04c37bfea32b9b880b41c7e63d345887678ef6f9e4feb4"
+  },
+  "automatic_retry": false,
+  "command": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/nll_acceptance_first_source_v1/runner/run_nll_once.py",
+    "--source-root",
+    "/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/nll_acceptance_first_source_v1/source",
+    "--output",
+    "/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/nll_acceptance_first_once_v1",
+    "--freeze-sha256",
+    "35534583eb379dee9f720ed2010aca5ea449b33b84b09241ee0360878c31063e"
+  ],
+  "complete_supervisor_process_wall_seconds": 0.8698781700077234,
+  "native_adoption": false,
+  "nested_cpu_observations_overlap": true,
+  "os_reaped_child_peak_rss_kib": 65328,
+  "os_reaped_child_system_cpu_seconds": 0.057755999999999995,
+  "os_reaped_child_user_cpu_seconds": 0.503485,
+  "outer_wall_seconds_before_final_receipt_encoding": 0.8946628650010098,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "returncode": 0,
+  "runner_freeze_sha256": "35534583eb379dee9f720ed2010aca5ea449b33b84b09241ee0360878c31063e",
+  "schema": "pft.reference-nll-first.task.v1",
+  "scientific_launches": 1,
+  "source_archive_sha256": "8816a52811c3b91e8cbc8ded663862dd94eadd047f732fbb9cb931624b977d66",
+  "source_files": [
+    {
+      "bytes": 10930,
+      "path": "source/pft_probability_nll_runtime_v1.py",
+      "sha256": "e8d46d525cb8ced06d7d93c9c846d705f3b2ea6547c7d3cac93a50d646136db4"
+    },
+    {
+      "bytes": 15825,
+      "path": "source/pft_probability_nll_exact_v1.py",
+      "sha256": "4e04aaea87299ea5522f0b72630ec048b45e06fffa6f18de23295d23d9f3a1f7"
+    },
+    {
+      "bytes": 13957,
+      "path": "source/pft_probability_nll_acceptance_v1.py",
+      "sha256": "bb2676829bb0be8132b2974b62b21b5b48e0f8d826542b2d716ba2498f51b60c"
+    },
+    {
+      "bytes": 12385,
+      "path": "source/test_pft_probability_nll_acceptance_v1.py",
+      "sha256": "65487978c3407dd7990a34b70d1133b036df775a727c3e3bd747aba65d791a8f"
+    },
+    {
+      "bytes": 12790,
+      "path": "source/PFT_PROBABILITY_NLL_ACCEPTANCE_V1.md",
+      "sha256": "0056c4e076cd6cbaf11b351ec11ecbf3d82d42524e3a55d200702c4b3a9b994a"
+    },
+    {
+      "bytes": 2520,
+      "path": "source/STATIC_REVIEW.md",
+      "sha256": "d1961720575fb081cb5ee8675531f9ba9d07fd5c64007106b0264208cf9c792b"
+    },
+    {
+      "bytes": 1621,
+      "path": "source/acceptance_profile_v1.json",
+      "sha256": "099abf676ff97abd47364b41356f78b868bcb3ce3fdde5c5e7da18f4b1d7efaa"
+    },
+    {
+      "bytes": 1621,
+      "path": "source/STATIC_PARSE.json",
+      "sha256": "04ac85921985abf63354dcf9f81e73a856ef49e644cc226f58582491c4f48e25"
+    },
+    {
+      "bytes": 8312,
+      "path": "source/SOURCE_FREEZE.json",
+      "sha256": "eb026077d18342cf988bcdd0a9651c8da423d1327795cfe1ca275c22418d98ba"
+    },
+    {
+      "bytes": 9563,
+      "path": "source/dependencies/stage1/scripts/pft_probability_types_v1.py",
+      "sha256": "15dc9379456bed3e493d8f75f037b8a2d53d7c024f35fad575fcac8f551354f6"
+    },
+    {
+      "bytes": 12802,
+      "path": "source/dependencies/stage1/scripts/pft_probability_contract_v1.py",
+      "sha256": "a3223dcf3d039124839c9bdca821c7919c93b184de5fd04e00d50dce90bfe0bc"
+    },
+    {
+      "bytes": 9317,
+      "path": "source/dependencies/stage1/scripts/pft_probability_arithmetic_v1.py",
+      "sha256": "8710023b0fa1c8f51d78f6faf159d65949ed07864b669d1d4c91120c620c0630"
+    },
+    {
+      "bytes": 8330,
+      "path": "source/dependencies/stage1/scripts/pft_probability_adapter_v1.py",
+      "sha256": "0a08dc6f318e7127b15f6a1f613042e6c7bba3496716d801ec7173bb76a76bb5"
+    },
+    {
+      "bytes": 8679,
+      "path": "source/dependencies/stage1/scripts/pft_probability_reports_v1.py",
+      "sha256": "b6ca138420287b6046db3879c979e0069df9bd0038b463f0356bd2e1d40c9a60"
+    },
+    {
+      "bytes": 13876,
+      "path": "source/dependencies/stage1/scripts/pft_probability_scalar_v1.py",
+      "sha256": "0fc6940ac56330468b6b1b17d7b0ea8693fd6e548800aaf104e65a738c7c5d30"
+    },
+    {
+      "bytes": 10478,
+      "path": "source/dependencies/stage1/scripts/pft_probability_task_v1.py",
+      "sha256": "d88e7d0d704f38771dd738dc365e3cf0be1c747ba9391fe9e5fc5a2e71a94009"
+    },
+    {
+      "bytes": 12714,
+      "path": "source/dependencies/stage1/scripts/test_pft_probability_task_v1.py",
+      "sha256": "4a8f33476a60eef9dfcd6b6eccd2061bb9a05bd0e31aa4a0128f9db41df40bb3"
+    },
+    {
+      "bytes": 2386,
+      "path": "source/dependencies/stage1/config/pon/pft-probability-field-task-profile-v1.json",
+      "sha256": "cf0db65a20ffa463004467eeb05cb6df665b51471e6de48e276f53e806647d1c"
+    },
+    {
+      "bytes": 12466,
+      "path": "source/dependencies/stage1/docs/development/PFT_PROBABILITY_FIELD_TASK_V1.md",
+      "sha256": "6d43f8eb253556b514183c652136df800335e1bc02155fd5f6192789288c3a35"
+    },
+    {
+      "bytes": 4195,
+      "path": "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_REVIEW.md",
+      "sha256": "af0c4f7187209032e8941898e679bdfbabded6de61124db740b50e6ac9acbbc5"
+    },
+    {
+      "bytes": 3130,
+      "path": "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_PARSE.json",
+      "sha256": "079d63c1cf9e0b42771403e8bde85c0700a4455766957c5537820769b13f187f"
+    },
+    {
+      "bytes": 9368,
+      "path": "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/SOURCE_FREEZE.json",
+      "sha256": "31fe9af106d1d12edf76982af190e3f7dafb5e3767408163f1be23c29f9bf491"
+    },
+    {
+      "bytes": 7369,
+      "path": "source/dependencies/probability_interval_acceptance.py",
+      "sha256": "15ad7b27cfd70838770e2fe47c38624948d0c035b7ca2eb452f4b5903c3e33ba"
+    },
+    {
+      "bytes": 11882,
+      "path": "source/dependencies/gaussian_decoupling_field.py",
+      "sha256": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad"
+    },
+    {
+      "bytes": 19338,
+      "path": "source/dependencies/gaussian_probability_field.py",
+      "sha256": "b5ca7e5c9374ca30d13074b6492c43d1a3fa5a6354455e2c303e71614daeaa67"
+    },
+    {
+      "bytes": 17578,
+      "path": "runner/run_nll_once.py",
+      "sha256": "2a53de7f5c4ef9422ae26515f2f4232c580d2c9860e7ff61b3e8bca3690d46c3"
+    },
+    {
+      "bytes": 16162,
+      "path": "runner/stage1_run_audit.py",
+      "sha256": "16019150e529e0fc76b7be6ed01b6232012259e932195ba7a74abf6b252921e3"
+    },
+    {
+      "bytes": 12828,
+      "path": "runner/stage1_run_storage.py",
+      "sha256": "7a4171314f24e2b86494a811a312485bfb6230062c3c2ac50ffcf3f79509da3f"
+    },
+    {
+      "bytes": 3293,
+      "path": "runner/RUNNER_SPEC.md",
+      "sha256": "67a0fa4e6f5fd7d93a97b39482624f2537e94f3d3a3eb4fc74effd5ee3b17d9d"
+    },
+    {
+      "bytes": 7152,
+      "path": "runner/RUNNER_SOURCE_FREEZE.json",
+      "sha256": "35534583eb379dee9f720ed2010aca5ea449b33b84b09241ee0360878c31063e"
+    }
+  ],
+  "stderr": "",
+  "stdout": "{\"output\": \"/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/nll_acceptance_first_once_v1\", \"status\": \"passed\"}\n",
+  "supervisor": {
+    "additional_consensus_credit": 0,
+    "automatic_retry": false,
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/nll_acceptance_first_source_v1/runner/run_nll_once.py",
+      "--source-root",
+      "/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/nll_acceptance_first_source_v1/source",
+      "--output",
+      "/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/nll_acceptance_first_once_v1",
+      "--freeze-sha256",
+      "35534583eb379dee9f720ed2010aca5ea449b33b84b09241ee0360878c31063e",
+      "--worker"
+    ],
+    "native_activation": false,
+    "os_child_peak_rss_kib": 65328,
+    "os_child_system_cpu_seconds": 0.048111999999999995,
+    "os_child_user_cpu_seconds": 0.46394399999999997,
+    "retained_trace_suffix_unknown_if_incomplete": false,
+    "returncode": 0,
+    "schema": "trnm.pft.nll-once-supervisor.v1",
+    "source_verification": {
+      "runner/RUNNER_SPEC.md": "67a0fa4e6f5fd7d93a97b39482624f2537e94f3d3a3eb4fc74effd5ee3b17d9d",
+      "runner/run_nll_once.py": "2a53de7f5c4ef9422ae26515f2f4232c580d2c9860e7ff61b3e8bca3690d46c3",
+      "runner/stage1_run_audit.py": "16019150e529e0fc76b7be6ed01b6232012259e932195ba7a74abf6b252921e3",
+      "runner/stage1_run_storage.py": "7a4171314f24e2b86494a811a312485bfb6230062c3c2ac50ffcf3f79509da3f",
+      "source/PFT_PROBABILITY_NLL_ACCEPTANCE_V1.md": "0056c4e076cd6cbaf11b351ec11ecbf3d82d42524e3a55d200702c4b3a9b994a",
+      "source/SOURCE_FREEZE.json": "eb026077d18342cf988bcdd0a9651c8da423d1327795cfe1ca275c22418d98ba",
+      "source/STATIC_PARSE.json": "04ac85921985abf63354dcf9f81e73a856ef49e644cc226f58582491c4f48e25",
+      "source/STATIC_REVIEW.md": "d1961720575fb081cb5ee8675531f9ba9d07fd5c64007106b0264208cf9c792b",
+      "source/acceptance_profile_v1.json": "099abf676ff97abd47364b41356f78b868bcb3ce3fdde5c5e7da18f4b1d7efaa",
+      "source/dependencies/gaussian_decoupling_field.py": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad",
+      "source/dependencies/gaussian_probability_field.py": "b5ca7e5c9374ca30d13074b6492c43d1a3fa5a6354455e2c303e71614daeaa67",
+      "source/dependencies/probability_interval_acceptance.py": "15ad7b27cfd70838770e2fe47c38624948d0c035b7ca2eb452f4b5903c3e33ba",
+      "source/dependencies/stage1/config/pon/pft-probability-field-task-profile-v1.json": "cf0db65a20ffa463004467eeb05cb6df665b51471e6de48e276f53e806647d1c",
+      "source/dependencies/stage1/docs/development/PFT_PROBABILITY_FIELD_TASK_V1.md": "6d43f8eb253556b514183c652136df800335e1bc02155fd5f6192789288c3a35",
+      "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/SOURCE_FREEZE.json": "31fe9af106d1d12edf76982af190e3f7dafb5e3767408163f1be23c29f9bf491",
+      "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_PARSE.json": "079d63c1cf9e0b42771403e8bde85c0700a4455766957c5537820769b13f187f",
+      "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_REVIEW.md": "af0c4f7187209032e8941898e679bdfbabded6de61124db740b50e6ac9acbbc5",
+      "source/dependencies/stage1/scripts/pft_probability_adapter_v1.py": "0a08dc6f318e7127b15f6a1f613042e6c7bba3496716d801ec7173bb76a76bb5",
+      "source/dependencies/stage1/scripts/pft_probability_arithmetic_v1.py": "8710023b0fa1c8f51d78f6faf159d65949ed07864b669d1d4c91120c620c0630",
+      "source/dependencies/stage1/scripts/pft_probability_contract_v1.py": "a3223dcf3d039124839c9bdca821c7919c93b184de5fd04e00d50dce90bfe0bc",
+      "source/dependencies/stage1/scripts/pft_probability_reports_v1.py": "b6ca138420287b6046db3879c979e0069df9bd0038b463f0356bd2e1d40c9a60",
+      "source/dependencies/stage1/scripts/pft_probability_scalar_v1.py": "0fc6940ac56330468b6b1b17d7b0ea8693fd6e548800aaf104e65a738c7c5d30",
+      "source/dependencies/stage1/scripts/pft_probability_task_v1.py": "d88e7d0d704f38771dd738dc365e3cf0be1c747ba9391fe9e5fc5a2e71a94009",
+      "source/dependencies/stage1/scripts/pft_probability_types_v1.py": "15dc9379456bed3e493d8f75f037b8a2d53d7c024f35fad575fcac8f551354f6",
+      "source/dependencies/stage1/scripts/test_pft_probability_task_v1.py": "4a8f33476a60eef9dfcd6b6eccd2061bb9a05bd0e31aa4a0128f9db41df40bb3",
+      "source/pft_probability_nll_acceptance_v1.py": "bb2676829bb0be8132b2974b62b21b5b48e0f8d826542b2d716ba2498f51b60c",
+      "source/pft_probability_nll_exact_v1.py": "4e04aaea87299ea5522f0b72630ec048b45e06fffa6f18de23295d23d9f3a1f7",
+      "source/pft_probability_nll_runtime_v1.py": "e8d46d525cb8ced06d7d93c9c846d705f3b2ea6547c7d3cac93a50d646136db4",
+      "source/test_pft_probability_nll_acceptance_v1.py": "65487978c3407dd7990a34b70d1133b036df775a727c3e3bd747aba65d791a8f"
+    },
+    "status": "passed",
+    "supervisor_cost_before_final_receipt": {
+      "cpu_ns": 2751100,
+      "wall_ns": 818031446
+    },
+    "worker": {
+      "additional_consensus_credit": 0,
+      "audit": {
+        "abrupt_loss_after_checkpoint_leaves_all_later_calls_unknown": true,
+        "assigned_call_ids": 1422,
+        "audit_faults": [],
+        "call_edges": {
+          "nll.LogBounds.enclose -> log_engine.log_interval": 23,
+          "nll.LogBounds.enclose -> nll.Exact.check": 142,
+          "nll.accept_conditional_nll -> nll.Exact.check": 53,
+          "nll.accept_conditional_nll -> nll.acceptance_from_bound": 4,
+          "nll.accept_conditional_nll -> nll.evaluate_bound": 4,
+          "nll.accept_conditional_nll -> nll.reference_count_error": 4,
+          "nll.accept_conditional_nll -> private_stage1.unpack": 6,
+          "nll.accept_conditional_nll -> private_stage1.validate_task": 10,
+          "nll.accept_conditional_nll -> private_stage1.verify_result": 9,
+          "nll.evaluate_bound -> nll.Exact.check": 368,
+          "nll.evaluate_bound -> nll.LogBounds.enclose": 14,
+          "nll.reference_count_error -> nll.Exact.check": 750,
+          "private_stage1.verify_result -> private_stage1.unpack": 9
+        },
+        "cold_observations": [],
+        "counts": {
+          "external.original_cold_subprocess": {
+            "attempts": 1,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "inclusive_cpu_ns": 2503362,
+            "inclusive_wall_ns": 64458677,
+            "mode": "full",
+            "original_cpu_ns": 2262090,
+            "original_invocations": 1,
+            "original_raises": 0,
+            "original_returns": 1,
+            "original_wall_ns": 64208419,
+            "wrapper_returns": 1
+          },
+          "log_engine.log_interval": {
+            "attempts": 23,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "inclusive_cpu_ns": 10007784,
+            "inclusive_wall_ns": 7615348,
+            "mode": "full",
+            "original_cpu_ns": 7998968,
+            "original_invocations": 23,
+            "original_raises": 0,
+            "original_returns": 23,
+            "original_wall_ns": 6258596,
+            "wrapper_returns": 23
+          },
+          "nll.Exact.check": {
+            "attempts": 1314,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "inclusive_cpu_ns": 999364,
+            "inclusive_wall_ns": 1499049,
+            "mode": "aggregate",
+            "original_cpu_ns": 999364,
+            "original_invocations": 1314,
+            "original_raises": 1,
+            "original_returns": 1313,
+            "original_wall_ns": 996460,
+            "wrapper_returns": 1313
+          },
+          "nll.LogBounds.enclose": {
+            "attempts": 14,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "inclusive_cpu_ns": 12998372,
+            "inclusive_wall_ns": 10472200,
+            "mode": "full",
+            "original_cpu_ns": 12007364,
+            "original_invocations": 14,
+            "original_raises": 0,
+            "original_returns": 14,
+            "original_wall_ns": 9693334,
+            "wrapper_returns": 14
+          },
+          "nll.accept_conditional_nll": {
+            "attempts": 13,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "inclusive_cpu_ns": 133222643,
+            "inclusive_wall_ns": 134322590,
+            "mode": "full",
+            "original_cpu_ns": 132223630,
+            "original_invocations": 13,
+            "original_raises": 1,
+            "original_returns": 12,
+            "original_wall_ns": 131416249,
+            "wrapper_returns": 12
+          },
+          "nll.acceptance_from_bound": {
+            "attempts": 5,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "inclusive_cpu_ns": 999865,
+            "inclusive_wall_ns": 292076,
+            "mode": "full",
+            "original_cpu_ns": 0,
+            "original_invocations": 5,
+            "original_raises": 0,
+            "original_returns": 5,
+            "original_wall_ns": 9037,
+            "wrapper_returns": 5
+          },
+          "nll.evaluate_bound": {
+            "attempts": 5,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "inclusive_cpu_ns": 13998517,
+            "inclusive_wall_ns": 13225713,
+            "mode": "full",
+            "original_cpu_ns": 13998517,
+            "original_invocations": 5,
+            "original_raises": 0,
+            "original_returns": 5,
+            "original_wall_ns": 12730897,
+            "wrapper_returns": 5
+          },
+          "nll.reference_count_error": {
+            "attempts": 4,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "inclusive_cpu_ns": 2000440,
+            "inclusive_wall_ns": 2498686,
+            "mode": "full",
+            "original_cpu_ns": 2000440,
+            "original_invocations": 4,
+            "original_raises": 0,
+            "original_returns": 4,
+            "original_wall_ns": 2124927,
+            "wrapper_returns": 4
+          },
+          "private_stage1.unpack": {
+            "attempts": 15,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "inclusive_cpu_ns": 1999930,
+            "inclusive_wall_ns": 2963644,
+            "mode": "aggregate",
+            "original_cpu_ns": 1999930,
+            "original_invocations": 15,
+            "original_raises": 0,
+            "original_returns": 15,
+            "original_wall_ns": 2944292,
+            "wrapper_returns": 15
+          },
+          "private_stage1.validate_task": {
+            "attempts": 10,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "inclusive_cpu_ns": 4007174,
+            "inclusive_wall_ns": 4729589,
+            "mode": "full",
+            "original_cpu_ns": 2006262,
+            "original_invocations": 10,
+            "original_raises": 1,
+            "original_returns": 9,
+            "original_wall_ns": 2893935,
+            "wrapper_returns": 9
+          },
+          "private_stage1.verify_result": {
+            "attempts": 9,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "inclusive_cpu_ns": 9986294,
+            "inclusive_wall_ns": 9991461,
+            "mode": "full",
+            "original_cpu_ns": 8986239,
+            "original_invocations": 9,
+            "original_raises": 0,
+            "original_returns": 9,
+            "original_wall_ns": 8622198,
+            "wrapper_returns": 9
+          },
+          "stage1.execute_task": {
+            "attempts": 9,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "inclusive_cpu_ns": 187000556,
+            "inclusive_wall_ns": 320790504,
+            "mode": "full",
+            "original_cpu_ns": 185002100,
+            "original_invocations": 9,
+            "original_raises": 0,
+            "original_returns": 9,
+            "original_wall_ns": 319181603,
+            "wrapper_returns": 9
+          }
+        },
+        "counts_are_not_model_utility_payment_or_consensus": true,
+        "emergency_bytes": 0,
+        "execution_authentication": false,
+        "inclusive_timings_must_not_be_added": true,
+        "incomplete_calls": {},
+        "managed_bytes": 1260423,
+        "managed_bytes_unit": "reserved trace bytes plus attempted durable control writes",
+        "original_completions_buffered_before_encoding": true,
+        "original_timing_includes_nested_observers_but_excludes_own_return_serialization": true,
+        "outer_call_aggregate_observation_is_not_a_durability_checkpoint": true,
+        "phases": {
+          "capture_staging": {
+            "attempts": 186,
+            "cpu_ns": 5242429,
+            "wall_ns": 2285414
+          },
+          "checkpoint_io": {
+            "attempts": 8,
+            "cpu_ns": 7823145,
+            "wall_ns": 112399452
+          },
+          "event_io": {
+            "attempts": 591,
+            "cpu_ns": 11008749,
+            "wall_ns": 11534608
+          },
+          "serialization": {
+            "attempts": 186,
+            "cpu_ns": 2999484,
+            "wall_ns": 6938713
+          }
+        },
+        "trace_storage": {
+          "all_accepted_records_checkpointed": true,
+          "buffered_bytes": 0,
+          "captures_accepted": 186,
+          "checkpoint_attempts": 8,
+          "checkpoint_returns": 8,
+          "events_accepted": 591,
+          "hard_termination_suffix_after_last_checkpoint": "unknown-not-zero",
+          "io_profile": {
+            "buffer_pressure_writes_without_fsync": true,
+            "checkpoint_trace_and_marker_fsync": true,
+            "cold_checkpoints": [
+              "process-finalization"
+            ],
+            "hard_termination_uncheckpointed_suffix": "unknown-not-zero",
+            "main_checkpoints": [
+              "observers-ready",
+              "each-original-test-end",
+              "process-finalization"
+            ],
+            "maximum_buffer_bytes": 1048576,
+            "maximum_capture_payload_bytes": 8388608,
+            "maximum_checkpoint_bytes": 8388608,
+            "maximum_event_payload_bytes": 524288,
+            "maximum_segment_bytes": 16777216,
+            "maximum_segments": 64,
+            "maximum_trace_bytes": 268435456,
+            "maximum_trace_records": 1000000,
+            "normal_close_does_not_resync_an_unchanged_trace": true,
+            "per_event_or_capture_fsync": false,
+            "schema": "trnm.pft.stage1-observer-io-profile.v2"
+          },
+          "last_successful_checkpoint": {
+            "index": 8,
+            "marker_path": "checkpoints/000008.json",
+            "marker_sha256": "05b837f107eae57568c2f85e10066b734ce7bdb2328e0c87c285bcde3e7442e5",
+            "reason": "process-finalization",
+            "segments": [
+              {
+                "bytes": 1218476,
+                "path": "trace/000001.jsonl",
+                "sha256": "54ea1b75a7eacda08b846acfe96d2b8287f5c9690afa9a0312c4ec5be176fd25"
+              }
+            ],
+            "trace_bytes": 1218476,
+            "trace_prefix_sha256": "54ea1b75a7eacda08b846acfe96d2b8287f5c9690afa9a0312c4ec5be176fd25",
+            "trace_sequence": 777
+          },
+          "last_sync_completed_sequence": 777,
+          "nested_timing_values_must_not_be_added": true,
+          "normal_terminal_trace_complete": true,
+          "partial_append_possible": false,
+          "phases": {
+            "checkpoint_persist": {
+              "attempts": 8,
+              "cpu_ns": 1463030,
+              "returns": 8,
+              "wall_ns": 26506719
+            },
+            "event_encode": {
+              "attempts": 591,
+              "cpu_ns": 4019976,
+              "returns": 591,
+              "wall_ns": 3862273
+            },
+            "terminal_readback": {
+              "attempts": 1,
+              "cpu_ns": 5004593,
+              "returns": 1,
+              "wall_ns": 5188280
+            },
+            "trace_append": {
+              "attempts": 8,
+              "cpu_ns": 999824,
+              "returns": 8,
+              "wall_ns": 1345308
+            },
+            "trace_sync": {
+              "attempts": 8,
+              "cpu_ns": 5038057,
+              "returns": 8,
+              "wall_ns": 82648071
+            }
+          },
+          "records_accepted": 777,
+          "records_after_last_successful_checkpoint": 0,
+          "records_written_without_durability_claim": 777,
+          "segments": [
+            {
+              "bytes": 1218476,
+              "path": "trace/000001.jsonl",
+              "sha256": "54ea1b75a7eacda08b846acfe96d2b8287f5c9690afa9a0312c4ec5be176fd25"
+            }
+          ],
+          "terminal_readback": {
+            "bytes": 1218476,
+            "captures": 186,
+            "events": 591,
+            "sha256": "54ea1b75a7eacda08b846acfe96d2b8287f5c9690afa9a0312c4ec5be176fd25",
+            "status": "verified",
+            "trace_sequence": 777
+          },
+          "trace_bytes_written": 1218476
+        }
+      },
+      "cold_observations": [
+        {
+          "acceptance": "certified",
+          "cold_inner_counts_are_source_reported_not_individually_traced": true,
+          "completed": true,
+          "elapsed": {
+            "cpu_ns": 862998,
+            "wall_ns": 51365794
+          },
+          "original_subprocess_returned": true,
+          "os_child_peak_rss_kib": 65328,
+          "os_child_system_cpu_seconds": 0.002985,
+          "os_child_user_cpu_seconds": 0.046771,
+          "retained_report_sha256": "3e34749176d61179af98641897f33b91b822e66f2cdec1fb02ed57fedf679f15",
+          "returncode": 0,
+          "source_reported_operation_observation": {
+            "counts_are_not_billable_work": true,
+            "cpu_ns_before_report_encoding": 17997344,
+            "explicit_stage1_calls": {
+              "stage1.decode_result": {
+                "attempts": 1,
+                "raises": 0,
+                "returns": 1
+              },
+              "stage1.unpack": {
+                "attempts": 1,
+                "raises": 0,
+                "returns": 1
+              },
+              "stage1.validate_task": {
+                "attempts": 1,
+                "raises": 0,
+                "returns": 1
+              },
+              "stage1.verify_result": {
+                "attempts": 1,
+                "raises": 0,
+                "returns": 1
+              }
+            },
+            "fit_calls": 0,
+            "interval_engine_import_completed": true,
+            "neural_backprop_calls": 0,
+            "outer_arithmetic": {
+              "arithmetic_temporary_derived_bits_bound": 16514,
+              "checkpoints": 272,
+              "maximum_checkpoints": 2000000,
+              "maximum_exact_integer_bits": 8192,
+              "peak_exact_integer_bits": 258,
+              "peak_explicitly_checked_temporary_bits": 183,
+              "scope": "outer helper checkpoints, not all operations or billable work"
+            },
+            "outward_log": {
+              "cross_request_cache": false,
+              "endpoint_admission_refusals_before_invocation": 0,
+              "engine_internal_bigints_not_runtime_instrumented": true,
+              "engine_temporary_derived_bits_bound": 32768,
+              "frozen_log_module_import_initializes_log2_series": true,
+              "log_endpoint_requests": 5,
+              "maximum_public_log_calls": 4099,
+              "post_engine_return_validation_refusals": 0,
+              "public_log_budget_refusals_before_invocation": 0,
+              "public_log_interval_invocations": 5,
+              "public_log_interval_raises": 0,
+              "public_log_interval_returns": 5,
+              "ratios_requested": 3,
+              "source_declared_import_series_terms": 32,
+              "source_declared_series_terms_per_completed_call": 32
+            },
+            "phases": {
+              "interval_source_bytes": {
+                "cpu_ns": 0,
+                "returned": true,
+                "wall_ns": 19306
+              },
+              "isolated_log_engine_import": {
+                "cpu_ns": 1009973,
+                "returned": true,
+                "wall_ns": 984893
+              },
+              "isolated_stage1_reader_import": {
+                "cpu_ns": 11987998,
+                "returned": true,
+                "wall_ns": 12396711
+              },
+              "own_source_verification": {
+                "cpu_ns": 0,
+                "returned": true,
+                "wall_ns": 562834
+              },
+              "raw_input_admission": {
+                "cpu_ns": 0,
+                "returned": true,
+                "wall_ns": 9158
+              },
+              "stage1_context_unpack": {
+                "cpu_ns": 0,
+                "returned": true,
+                "wall_ns": 208450
+              },
+              "stage1_result_decode": {
+                "cpu_ns": 0,
+                "returned": true,
+                "wall_ns": 130324
+              },
+              "stage1_source_bytes": {
+                "cpu_ns": 999894,
+                "returned": true,
+                "wall_ns": 412212
+              },
+              "stage1_validate_task": {
+                "cpu_ns": 989997,
+                "returned": true,
+                "wall_ns": 500717
+              },
+              "stage1_verify_result": {
+                "cpu_ns": 999944,
+                "returned": true,
+                "wall_ns": 1417643
+              },
+              "strict_rational_bound": {
+                "cpu_ns": 1009543,
+                "returned": true,
+                "wall_ns": 1239590
+              },
+              "trusted_error_rederivation": {
+                "cpu_ns": 999995,
+                "returned": true,
+                "wall_ns": 210735
+              }
+            },
+            "producer_calls": 0,
+            "qr_calls": 0,
+            "report_encoding_excluded_from_these_totals": true,
+            "report_validation_encoding": {
+              "cpu_ns": 0,
+              "final_caller_encoding_excluded": true,
+              "wall_ns": 85149
+            },
+            "runtime": {
+              "platform": "linux",
+              "python": "3.14.4"
+            },
+            "stage1_validation_repeats": "validate_task, verify_result internal unpack, explicit context unpack when verified",
+            "svd_calls": 0,
+            "wall_ns_before_report_encoding": 18313926
+          },
+          "started": true,
+          "timeout_seconds": 30
+        }
+      ],
+      "frozen_plan_observed": true,
+      "native_activation": false,
+      "nested_times_must_not_be_added": true,
+      "original_fixture_changed": false,
+      "phases": {
+        "new_suite_imports": {
+          "cpu_ns": 17566838,
+          "wall_ns": 17878621
+        },
+        "observer_import": {
+          "cpu_ns": 5631699,
+          "wall_ns": 5657579
+        },
+        "original_new_six_groups": {
+          "cpu_ns": 351316523,
+          "wall_ns": 573336748
+        },
+        "source_before": {
+          "cpu_ns": 137588,
+          "wall_ns": 840413
+        }
+      },
+      "private_reference_instances": 11,
+      "schema": "trnm.pft.nll-once-worker.v1",
+      "science_retries": 0,
+      "source_after": {
+        "runner/RUNNER_SPEC.md": "67a0fa4e6f5fd7d93a97b39482624f2537e94f3d3a3eb4fc74effd5ee3b17d9d",
+        "runner/run_nll_once.py": "2a53de7f5c4ef9422ae26515f2f4232c580d2c9860e7ff61b3e8bca3690d46c3",
+        "runner/stage1_run_audit.py": "16019150e529e0fc76b7be6ed01b6232012259e932195ba7a74abf6b252921e3",
+        "runner/stage1_run_storage.py": "7a4171314f24e2b86494a811a312485bfb6230062c3c2ac50ffcf3f79509da3f",
+        "source/PFT_PROBABILITY_NLL_ACCEPTANCE_V1.md": "0056c4e076cd6cbaf11b351ec11ecbf3d82d42524e3a55d200702c4b3a9b994a",
+        "source/SOURCE_FREEZE.json": "eb026077d18342cf988bcdd0a9651c8da423d1327795cfe1ca275c22418d98ba",
+        "source/STATIC_PARSE.json": "04ac85921985abf63354dcf9f81e73a856ef49e644cc226f58582491c4f48e25",
+        "source/STATIC_REVIEW.md": "d1961720575fb081cb5ee8675531f9ba9d07fd5c64007106b0264208cf9c792b",
+        "source/acceptance_profile_v1.json": "099abf676ff97abd47364b41356f78b868bcb3ce3fdde5c5e7da18f4b1d7efaa",
+        "source/dependencies/gaussian_decoupling_field.py": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad",
+        "source/dependencies/gaussian_probability_field.py": "b5ca7e5c9374ca30d13074b6492c43d1a3fa5a6354455e2c303e71614daeaa67",
+        "source/dependencies/probability_interval_acceptance.py": "15ad7b27cfd70838770e2fe47c38624948d0c035b7ca2eb452f4b5903c3e33ba",
+        "source/dependencies/stage1/config/pon/pft-probability-field-task-profile-v1.json": "cf0db65a20ffa463004467eeb05cb6df665b51471e6de48e276f53e806647d1c",
+        "source/dependencies/stage1/docs/development/PFT_PROBABILITY_FIELD_TASK_V1.md": "6d43f8eb253556b514183c652136df800335e1bc02155fd5f6192789288c3a35",
+        "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/SOURCE_FREEZE.json": "31fe9af106d1d12edf76982af190e3f7dafb5e3767408163f1be23c29f9bf491",
+        "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_PARSE.json": "079d63c1cf9e0b42771403e8bde85c0700a4455766957c5537820769b13f187f",
+        "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_REVIEW.md": "af0c4f7187209032e8941898e679bdfbabded6de61124db740b50e6ac9acbbc5",
+        "source/dependencies/stage1/scripts/pft_probability_adapter_v1.py": "0a08dc6f318e7127b15f6a1f613042e6c7bba3496716d801ec7173bb76a76bb5",
+        "source/dependencies/stage1/scripts/pft_probability_arithmetic_v1.py": "8710023b0fa1c8f51d78f6faf159d65949ed07864b669d1d4c91120c620c0630",
+        "source/dependencies/stage1/scripts/pft_probability_contract_v1.py": "a3223dcf3d039124839c9bdca821c7919c93b184de5fd04e00d50dce90bfe0bc",
+        "source/dependencies/stage1/scripts/pft_probability_reports_v1.py": "b6ca138420287b6046db3879c979e0069df9bd0038b463f0356bd2e1d40c9a60",
+        "source/dependencies/stage1/scripts/pft_probability_scalar_v1.py": "0fc6940ac56330468b6b1b17d7b0ea8693fd6e548800aaf104e65a738c7c5d30",
+        "source/dependencies/stage1/scripts/pft_probability_task_v1.py": "d88e7d0d704f38771dd738dc365e3cf0be1c747ba9391fe9e5fc5a2e71a94009",
+        "source/dependencies/stage1/scripts/pft_probability_types_v1.py": "15dc9379456bed3e493d8f75f037b8a2d53d7c024f35fad575fcac8f551354f6",
+        "source/dependencies/stage1/scripts/test_pft_probability_task_v1.py": "4a8f33476a60eef9dfcd6b6eccd2061bb9a05bd0e31aa4a0128f9db41df40bb3",
+        "source/pft_probability_nll_acceptance_v1.py": "bb2676829bb0be8132b2974b62b21b5b48e0f8d826542b2d716ba2498f51b60c",
+        "source/pft_probability_nll_exact_v1.py": "4e04aaea87299ea5522f0b72630ec048b45e06fffa6f18de23295d23d9f3a1f7",
+        "source/pft_probability_nll_runtime_v1.py": "e8d46d525cb8ced06d7d93c9c846d705f3b2ea6547c7d3cac93a50d646136db4",
+        "source/test_pft_probability_nll_acceptance_v1.py": "65487978c3407dd7990a34b70d1133b036df775a727c3e3bd747aba65d791a8f"
+      },
+      "source_before": {
+        "runner/RUNNER_SPEC.md": "67a0fa4e6f5fd7d93a97b39482624f2537e94f3d3a3eb4fc74effd5ee3b17d9d",
+        "runner/run_nll_once.py": "2a53de7f5c4ef9422ae26515f2f4232c580d2c9860e7ff61b3e8bca3690d46c3",
+        "runner/stage1_run_audit.py": "16019150e529e0fc76b7be6ed01b6232012259e932195ba7a74abf6b252921e3",
+        "runner/stage1_run_storage.py": "7a4171314f24e2b86494a811a312485bfb6230062c3c2ac50ffcf3f79509da3f",
+        "source/PFT_PROBABILITY_NLL_ACCEPTANCE_V1.md": "0056c4e076cd6cbaf11b351ec11ecbf3d82d42524e3a55d200702c4b3a9b994a",
+        "source/SOURCE_FREEZE.json": "eb026077d18342cf988bcdd0a9651c8da423d1327795cfe1ca275c22418d98ba",
+        "source/STATIC_PARSE.json": "04ac85921985abf63354dcf9f81e73a856ef49e644cc226f58582491c4f48e25",
+        "source/STATIC_REVIEW.md": "d1961720575fb081cb5ee8675531f9ba9d07fd5c64007106b0264208cf9c792b",
+        "source/acceptance_profile_v1.json": "099abf676ff97abd47364b41356f78b868bcb3ce3fdde5c5e7da18f4b1d7efaa",
+        "source/dependencies/gaussian_decoupling_field.py": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad",
+        "source/dependencies/gaussian_probability_field.py": "b5ca7e5c9374ca30d13074b6492c43d1a3fa5a6354455e2c303e71614daeaa67",
+        "source/dependencies/probability_interval_acceptance.py": "15ad7b27cfd70838770e2fe47c38624948d0c035b7ca2eb452f4b5903c3e33ba",
+        "source/dependencies/stage1/config/pon/pft-probability-field-task-profile-v1.json": "cf0db65a20ffa463004467eeb05cb6df665b51471e6de48e276f53e806647d1c",
+        "source/dependencies/stage1/docs/development/PFT_PROBABILITY_FIELD_TASK_V1.md": "6d43f8eb253556b514183c652136df800335e1bc02155fd5f6192789288c3a35",
+        "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/SOURCE_FREEZE.json": "31fe9af106d1d12edf76982af190e3f7dafb5e3767408163f1be23c29f9bf491",
+        "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_PARSE.json": "079d63c1cf9e0b42771403e8bde85c0700a4455766957c5537820769b13f187f",
+        "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_REVIEW.md": "af0c4f7187209032e8941898e679bdfbabded6de61124db740b50e6ac9acbbc5",
+        "source/dependencies/stage1/scripts/pft_probability_adapter_v1.py": "0a08dc6f318e7127b15f6a1f613042e6c7bba3496716d801ec7173bb76a76bb5",
+        "source/dependencies/stage1/scripts/pft_probability_arithmetic_v1.py": "8710023b0fa1c8f51d78f6faf159d65949ed07864b669d1d4c91120c620c0630",
+        "source/dependencies/stage1/scripts/pft_probability_contract_v1.py": "a3223dcf3d039124839c9bdca821c7919c93b184de5fd04e00d50dce90bfe0bc",
+        "source/dependencies/stage1/scripts/pft_probability_reports_v1.py": "b6ca138420287b6046db3879c979e0069df9bd0038b463f0356bd2e1d40c9a60",
+        "source/dependencies/stage1/scripts/pft_probability_scalar_v1.py": "0fc6940ac56330468b6b1b17d7b0ea8693fd6e548800aaf104e65a738c7c5d30",
+        "source/dependencies/stage1/scripts/pft_probability_task_v1.py": "d88e7d0d704f38771dd738dc365e3cf0be1c747ba9391fe9e5fc5a2e71a94009",
+        "source/dependencies/stage1/scripts/pft_probability_types_v1.py": "15dc9379456bed3e493d8f75f037b8a2d53d7c024f35fad575fcac8f551354f6",
+        "source/dependencies/stage1/scripts/test_pft_probability_task_v1.py": "4a8f33476a60eef9dfcd6b6eccd2061bb9a05bd0e31aa4a0128f9db41df40bb3",
+        "source/pft_probability_nll_acceptance_v1.py": "bb2676829bb0be8132b2974b62b21b5b48e0f8d826542b2d716ba2498f51b60c",
+        "source/pft_probability_nll_exact_v1.py": "4e04aaea87299ea5522f0b72630ec048b45e06fffa6f18de23295d23d9f3a1f7",
+        "source/pft_probability_nll_runtime_v1.py": "e8d46d525cb8ced06d7d93c9c846d705f3b2ea6547c7d3cac93a50d646136db4",
+        "source/test_pft_probability_nll_acceptance_v1.py": "65487978c3407dd7990a34b70d1133b036df775a727c3e3bd747aba65d791a8f"
+      },
+      "source_unchanged": true,
+      "status": "passed",
+      "unittest": {
+        "errors": [],
+        "expected_failures": 0,
+        "failures": [],
+        "skipped": [],
+        "tests_run": 6,
+        "unexpected_successes": 0
+      },
+      "unobserved_helpers_are_not_zero_work": true,
+      "worker_cost_before_final_receipt": {
+        "cpu_ns": 382015852,
+        "wall_ns": 690341649
+      },
+      "worker_peak_rss_kib": 65328
+    },
+    "worker_result_sha256": "a3bf75ba4b5e6c35642a763a5dcff046fa0e6fb6328480a3c01ed4c0221eb426"
+  },
+  "supervisor_file_sha256": "52757fdbdc33359f15a83aa015667f7500a64ce5a9b59986c6ec127febf4b6f9",
+  "worker": {
+    "additional_consensus_credit": 0,
+    "audit": {
+      "abrupt_loss_after_checkpoint_leaves_all_later_calls_unknown": true,
+      "assigned_call_ids": 1422,
+      "audit_faults": [],
+      "call_edges": {
+        "nll.LogBounds.enclose -> log_engine.log_interval": 23,
+        "nll.LogBounds.enclose -> nll.Exact.check": 142,
+        "nll.accept_conditional_nll -> nll.Exact.check": 53,
+        "nll.accept_conditional_nll -> nll.acceptance_from_bound": 4,
+        "nll.accept_conditional_nll -> nll.evaluate_bound": 4,
+        "nll.accept_conditional_nll -> nll.reference_count_error": 4,
+        "nll.accept_conditional_nll -> private_stage1.unpack": 6,
+        "nll.accept_conditional_nll -> private_stage1.validate_task": 10,
+        "nll.accept_conditional_nll -> private_stage1.verify_result": 9,
+        "nll.evaluate_bound -> nll.Exact.check": 368,
+        "nll.evaluate_bound -> nll.LogBounds.enclose": 14,
+        "nll.reference_count_error -> nll.Exact.check": 750,
+        "private_stage1.verify_result -> private_stage1.unpack": 9
+      },
+      "cold_observations": [],
+      "counts": {
+        "external.original_cold_subprocess": {
+          "attempts": 1,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "inclusive_cpu_ns": 2503362,
+          "inclusive_wall_ns": 64458677,
+          "mode": "full",
+          "original_cpu_ns": 2262090,
+          "original_invocations": 1,
+          "original_raises": 0,
+          "original_returns": 1,
+          "original_wall_ns": 64208419,
+          "wrapper_returns": 1
+        },
+        "log_engine.log_interval": {
+          "attempts": 23,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "inclusive_cpu_ns": 10007784,
+          "inclusive_wall_ns": 7615348,
+          "mode": "full",
+          "original_cpu_ns": 7998968,
+          "original_invocations": 23,
+          "original_raises": 0,
+          "original_returns": 23,
+          "original_wall_ns": 6258596,
+          "wrapper_returns": 23
+        },
+        "nll.Exact.check": {
+          "attempts": 1314,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "inclusive_cpu_ns": 999364,
+          "inclusive_wall_ns": 1499049,
+          "mode": "aggregate",
+          "original_cpu_ns": 999364,
+          "original_invocations": 1314,
+          "original_raises": 1,
+          "original_returns": 1313,
+          "original_wall_ns": 996460,
+          "wrapper_returns": 1313
+        },
+        "nll.LogBounds.enclose": {
+          "attempts": 14,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "inclusive_cpu_ns": 12998372,
+          "inclusive_wall_ns": 10472200,
+          "mode": "full",
+          "original_cpu_ns": 12007364,
+          "original_invocations": 14,
+          "original_raises": 0,
+          "original_returns": 14,
+          "original_wall_ns": 9693334,
+          "wrapper_returns": 14
+        },
+        "nll.accept_conditional_nll": {
+          "attempts": 13,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "inclusive_cpu_ns": 133222643,
+          "inclusive_wall_ns": 134322590,
+          "mode": "full",
+          "original_cpu_ns": 132223630,
+          "original_invocations": 13,
+          "original_raises": 1,
+          "original_returns": 12,
+          "original_wall_ns": 131416249,
+          "wrapper_returns": 12
+        },
+        "nll.acceptance_from_bound": {
+          "attempts": 5,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "inclusive_cpu_ns": 999865,
+          "inclusive_wall_ns": 292076,
+          "mode": "full",
+          "original_cpu_ns": 0,
+          "original_invocations": 5,
+          "original_raises": 0,
+          "original_returns": 5,
+          "original_wall_ns": 9037,
+          "wrapper_returns": 5
+        },
+        "nll.evaluate_bound": {
+          "attempts": 5,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "inclusive_cpu_ns": 13998517,
+          "inclusive_wall_ns": 13225713,
+          "mode": "full",
+          "original_cpu_ns": 13998517,
+          "original_invocations": 5,
+          "original_raises": 0,
+          "original_returns": 5,
+          "original_wall_ns": 12730897,
+          "wrapper_returns": 5
+        },
+        "nll.reference_count_error": {
+          "attempts": 4,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "inclusive_cpu_ns": 2000440,
+          "inclusive_wall_ns": 2498686,
+          "mode": "full",
+          "original_cpu_ns": 2000440,
+          "original_invocations": 4,
+          "original_raises": 0,
+          "original_returns": 4,
+          "original_wall_ns": 2124927,
+          "wrapper_returns": 4
+        },
+        "private_stage1.unpack": {
+          "attempts": 15,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "inclusive_cpu_ns": 1999930,
+          "inclusive_wall_ns": 2963644,
+          "mode": "aggregate",
+          "original_cpu_ns": 1999930,
+          "original_invocations": 15,
+          "original_raises": 0,
+          "original_returns": 15,
+          "original_wall_ns": 2944292,
+          "wrapper_returns": 15
+        },
+        "private_stage1.validate_task": {
+          "attempts": 10,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "inclusive_cpu_ns": 4007174,
+          "inclusive_wall_ns": 4729589,
+          "mode": "full",
+          "original_cpu_ns": 2006262,
+          "original_invocations": 10,
+          "original_raises": 1,
+          "original_returns": 9,
+          "original_wall_ns": 2893935,
+          "wrapper_returns": 9
+        },
+        "private_stage1.verify_result": {
+          "attempts": 9,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "inclusive_cpu_ns": 9986294,
+          "inclusive_wall_ns": 9991461,
+          "mode": "full",
+          "original_cpu_ns": 8986239,
+          "original_invocations": 9,
+          "original_raises": 0,
+          "original_returns": 9,
+          "original_wall_ns": 8622198,
+          "wrapper_returns": 9
+        },
+        "stage1.execute_task": {
+          "attempts": 9,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "inclusive_cpu_ns": 187000556,
+          "inclusive_wall_ns": 320790504,
+          "mode": "full",
+          "original_cpu_ns": 185002100,
+          "original_invocations": 9,
+          "original_raises": 0,
+          "original_returns": 9,
+          "original_wall_ns": 319181603,
+          "wrapper_returns": 9
+        }
+      },
+      "counts_are_not_model_utility_payment_or_consensus": true,
+      "emergency_bytes": 0,
+      "execution_authentication": false,
+      "inclusive_timings_must_not_be_added": true,
+      "incomplete_calls": {},
+      "managed_bytes": 1260423,
+      "managed_bytes_unit": "reserved trace bytes plus attempted durable control writes",
+      "original_completions_buffered_before_encoding": true,
+      "original_timing_includes_nested_observers_but_excludes_own_return_serialization": true,
+      "outer_call_aggregate_observation_is_not_a_durability_checkpoint": true,
+      "phases": {
+        "capture_staging": {
+          "attempts": 186,
+          "cpu_ns": 5242429,
+          "wall_ns": 2285414
+        },
+        "checkpoint_io": {
+          "attempts": 8,
+          "cpu_ns": 7823145,
+          "wall_ns": 112399452
+        },
+        "event_io": {
+          "attempts": 591,
+          "cpu_ns": 11008749,
+          "wall_ns": 11534608
+        },
+        "serialization": {
+          "attempts": 186,
+          "cpu_ns": 2999484,
+          "wall_ns": 6938713
+        }
+      },
+      "trace_storage": {
+        "all_accepted_records_checkpointed": true,
+        "buffered_bytes": 0,
+        "captures_accepted": 186,
+        "checkpoint_attempts": 8,
+        "checkpoint_returns": 8,
+        "events_accepted": 591,
+        "hard_termination_suffix_after_last_checkpoint": "unknown-not-zero",
+        "io_profile": {
+          "buffer_pressure_writes_without_fsync": true,
+          "checkpoint_trace_and_marker_fsync": true,
+          "cold_checkpoints": [
+            "process-finalization"
+          ],
+          "hard_termination_uncheckpointed_suffix": "unknown-not-zero",
+          "main_checkpoints": [
+            "observers-ready",
+            "each-original-test-end",
+            "process-finalization"
+          ],
+          "maximum_buffer_bytes": 1048576,
+          "maximum_capture_payload_bytes": 8388608,
+          "maximum_checkpoint_bytes": 8388608,
+          "maximum_event_payload_bytes": 524288,
+          "maximum_segment_bytes": 16777216,
+          "maximum_segments": 64,
+          "maximum_trace_bytes": 268435456,
+          "maximum_trace_records": 1000000,
+          "normal_close_does_not_resync_an_unchanged_trace": true,
+          "per_event_or_capture_fsync": false,
+          "schema": "trnm.pft.stage1-observer-io-profile.v2"
+        },
+        "last_successful_checkpoint": {
+          "index": 8,
+          "marker_path": "checkpoints/000008.json",
+          "marker_sha256": "05b837f107eae57568c2f85e10066b734ce7bdb2328e0c87c285bcde3e7442e5",
+          "reason": "process-finalization",
+          "segments": [
+            {
+              "bytes": 1218476,
+              "path": "trace/000001.jsonl",
+              "sha256": "54ea1b75a7eacda08b846acfe96d2b8287f5c9690afa9a0312c4ec5be176fd25"
+            }
+          ],
+          "trace_bytes": 1218476,
+          "trace_prefix_sha256": "54ea1b75a7eacda08b846acfe96d2b8287f5c9690afa9a0312c4ec5be176fd25",
+          "trace_sequence": 777
+        },
+        "last_sync_completed_sequence": 777,
+        "nested_timing_values_must_not_be_added": true,
+        "normal_terminal_trace_complete": true,
+        "partial_append_possible": false,
+        "phases": {
+          "checkpoint_persist": {
+            "attempts": 8,
+            "cpu_ns": 1463030,
+            "returns": 8,
+            "wall_ns": 26506719
+          },
+          "event_encode": {
+            "attempts": 591,
+            "cpu_ns": 4019976,
+            "returns": 591,
+            "wall_ns": 3862273
+          },
+          "terminal_readback": {
+            "attempts": 1,
+            "cpu_ns": 5004593,
+            "returns": 1,
+            "wall_ns": 5188280
+          },
+          "trace_append": {
+            "attempts": 8,
+            "cpu_ns": 999824,
+            "returns": 8,
+            "wall_ns": 1345308
+          },
+          "trace_sync": {
+            "attempts": 8,
+            "cpu_ns": 5038057,
+            "returns": 8,
+            "wall_ns": 82648071
+          }
+        },
+        "records_accepted": 777,
+        "records_after_last_successful_checkpoint": 0,
+        "records_written_without_durability_claim": 777,
+        "segments": [
+          {
+            "bytes": 1218476,
+            "path": "trace/000001.jsonl",
+            "sha256": "54ea1b75a7eacda08b846acfe96d2b8287f5c9690afa9a0312c4ec5be176fd25"
+          }
+        ],
+        "terminal_readback": {
+          "bytes": 1218476,
+          "captures": 186,
+          "events": 591,
+          "sha256": "54ea1b75a7eacda08b846acfe96d2b8287f5c9690afa9a0312c4ec5be176fd25",
+          "status": "verified",
+          "trace_sequence": 777
+        },
+        "trace_bytes_written": 1218476
+      }
+    },
+    "cold_observations": [
+      {
+        "acceptance": "certified",
+        "cold_inner_counts_are_source_reported_not_individually_traced": true,
+        "completed": true,
+        "elapsed": {
+          "cpu_ns": 862998,
+          "wall_ns": 51365794
+        },
+        "original_subprocess_returned": true,
+        "os_child_peak_rss_kib": 65328,
+        "os_child_system_cpu_seconds": 0.002985,
+        "os_child_user_cpu_seconds": 0.046771,
+        "retained_report_sha256": "3e34749176d61179af98641897f33b91b822e66f2cdec1fb02ed57fedf679f15",
+        "returncode": 0,
+        "source_reported_operation_observation": {
+          "counts_are_not_billable_work": true,
+          "cpu_ns_before_report_encoding": 17997344,
+          "explicit_stage1_calls": {
+            "stage1.decode_result": {
+              "attempts": 1,
+              "raises": 0,
+              "returns": 1
+            },
+            "stage1.unpack": {
+              "attempts": 1,
+              "raises": 0,
+              "returns": 1
+            },
+            "stage1.validate_task": {
+              "attempts": 1,
+              "raises": 0,
+              "returns": 1
+            },
+            "stage1.verify_result": {
+              "attempts": 1,
+              "raises": 0,
+              "returns": 1
+            }
+          },
+          "fit_calls": 0,
+          "interval_engine_import_completed": true,
+          "neural_backprop_calls": 0,
+          "outer_arithmetic": {
+            "arithmetic_temporary_derived_bits_bound": 16514,
+            "checkpoints": 272,
+            "maximum_checkpoints": 2000000,
+            "maximum_exact_integer_bits": 8192,
+            "peak_exact_integer_bits": 258,
+            "peak_explicitly_checked_temporary_bits": 183,
+            "scope": "outer helper checkpoints, not all operations or billable work"
+          },
+          "outward_log": {
+            "cross_request_cache": false,
+            "endpoint_admission_refusals_before_invocation": 0,
+            "engine_internal_bigints_not_runtime_instrumented": true,
+            "engine_temporary_derived_bits_bound": 32768,
+            "frozen_log_module_import_initializes_log2_series": true,
+            "log_endpoint_requests": 5,
+            "maximum_public_log_calls": 4099,
+            "post_engine_return_validation_refusals": 0,
+            "public_log_budget_refusals_before_invocation": 0,
+            "public_log_interval_invocations": 5,
+            "public_log_interval_raises": 0,
+            "public_log_interval_returns": 5,
+            "ratios_requested": 3,
+            "source_declared_import_series_terms": 32,
+            "source_declared_series_terms_per_completed_call": 32
+          },
+          "phases": {
+            "interval_source_bytes": {
+              "cpu_ns": 0,
+              "returned": true,
+              "wall_ns": 19306
+            },
+            "isolated_log_engine_import": {
+              "cpu_ns": 1009973,
+              "returned": true,
+              "wall_ns": 984893
+            },
+            "isolated_stage1_reader_import": {
+              "cpu_ns": 11987998,
+              "returned": true,
+              "wall_ns": 12396711
+            },
+            "own_source_verification": {
+              "cpu_ns": 0,
+              "returned": true,
+              "wall_ns": 562834
+            },
+            "raw_input_admission": {
+              "cpu_ns": 0,
+              "returned": true,
+              "wall_ns": 9158
+            },
+            "stage1_context_unpack": {
+              "cpu_ns": 0,
+              "returned": true,
+              "wall_ns": 208450
+            },
+            "stage1_result_decode": {
+              "cpu_ns": 0,
+              "returned": true,
+              "wall_ns": 130324
+            },
+            "stage1_source_bytes": {
+              "cpu_ns": 999894,
+              "returned": true,
+              "wall_ns": 412212
+            },
+            "stage1_validate_task": {
+              "cpu_ns": 989997,
+              "returned": true,
+              "wall_ns": 500717
+            },
+            "stage1_verify_result": {
+              "cpu_ns": 999944,
+              "returned": true,
+              "wall_ns": 1417643
+            },
+            "strict_rational_bound": {
+              "cpu_ns": 1009543,
+              "returned": true,
+              "wall_ns": 1239590
+            },
+            "trusted_error_rederivation": {
+              "cpu_ns": 999995,
+              "returned": true,
+              "wall_ns": 210735
+            }
+          },
+          "producer_calls": 0,
+          "qr_calls": 0,
+          "report_encoding_excluded_from_these_totals": true,
+          "report_validation_encoding": {
+            "cpu_ns": 0,
+            "final_caller_encoding_excluded": true,
+            "wall_ns": 85149
+          },
+          "runtime": {
+            "platform": "linux",
+            "python": "3.14.4"
+          },
+          "stage1_validation_repeats": "validate_task, verify_result internal unpack, explicit context unpack when verified",
+          "svd_calls": 0,
+          "wall_ns_before_report_encoding": 18313926
+        },
+        "started": true,
+        "timeout_seconds": 30
+      }
+    ],
+    "frozen_plan_observed": true,
+    "native_activation": false,
+    "nested_times_must_not_be_added": true,
+    "original_fixture_changed": false,
+    "phases": {
+      "new_suite_imports": {
+        "cpu_ns": 17566838,
+        "wall_ns": 17878621
+      },
+      "observer_import": {
+        "cpu_ns": 5631699,
+        "wall_ns": 5657579
+      },
+      "original_new_six_groups": {
+        "cpu_ns": 351316523,
+        "wall_ns": 573336748
+      },
+      "source_before": {
+        "cpu_ns": 137588,
+        "wall_ns": 840413
+      }
+    },
+    "private_reference_instances": 11,
+    "schema": "trnm.pft.nll-once-worker.v1",
+    "science_retries": 0,
+    "source_after": {
+      "runner/RUNNER_SPEC.md": "67a0fa4e6f5fd7d93a97b39482624f2537e94f3d3a3eb4fc74effd5ee3b17d9d",
+      "runner/run_nll_once.py": "2a53de7f5c4ef9422ae26515f2f4232c580d2c9860e7ff61b3e8bca3690d46c3",
+      "runner/stage1_run_audit.py": "16019150e529e0fc76b7be6ed01b6232012259e932195ba7a74abf6b252921e3",
+      "runner/stage1_run_storage.py": "7a4171314f24e2b86494a811a312485bfb6230062c3c2ac50ffcf3f79509da3f",
+      "source/PFT_PROBABILITY_NLL_ACCEPTANCE_V1.md": "0056c4e076cd6cbaf11b351ec11ecbf3d82d42524e3a55d200702c4b3a9b994a",
+      "source/SOURCE_FREEZE.json": "eb026077d18342cf988bcdd0a9651c8da423d1327795cfe1ca275c22418d98ba",
+      "source/STATIC_PARSE.json": "04ac85921985abf63354dcf9f81e73a856ef49e644cc226f58582491c4f48e25",
+      "source/STATIC_REVIEW.md": "d1961720575fb081cb5ee8675531f9ba9d07fd5c64007106b0264208cf9c792b",
+      "source/acceptance_profile_v1.json": "099abf676ff97abd47364b41356f78b868bcb3ce3fdde5c5e7da18f4b1d7efaa",
+      "source/dependencies/gaussian_decoupling_field.py": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad",
+      "source/dependencies/gaussian_probability_field.py": "b5ca7e5c9374ca30d13074b6492c43d1a3fa5a6354455e2c303e71614daeaa67",
+      "source/dependencies/probability_interval_acceptance.py": "15ad7b27cfd70838770e2fe47c38624948d0c035b7ca2eb452f4b5903c3e33ba",
+      "source/dependencies/stage1/config/pon/pft-probability-field-task-profile-v1.json": "cf0db65a20ffa463004467eeb05cb6df665b51471e6de48e276f53e806647d1c",
+      "source/dependencies/stage1/docs/development/PFT_PROBABILITY_FIELD_TASK_V1.md": "6d43f8eb253556b514183c652136df800335e1bc02155fd5f6192789288c3a35",
+      "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/SOURCE_FREEZE.json": "31fe9af106d1d12edf76982af190e3f7dafb5e3767408163f1be23c29f9bf491",
+      "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_PARSE.json": "079d63c1cf9e0b42771403e8bde85c0700a4455766957c5537820769b13f187f",
+      "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_REVIEW.md": "af0c4f7187209032e8941898e679bdfbabded6de61124db740b50e6ac9acbbc5",
+      "source/dependencies/stage1/scripts/pft_probability_adapter_v1.py": "0a08dc6f318e7127b15f6a1f613042e6c7bba3496716d801ec7173bb76a76bb5",
+      "source/dependencies/stage1/scripts/pft_probability_arithmetic_v1.py": "8710023b0fa1c8f51d78f6faf159d65949ed07864b669d1d4c91120c620c0630",
+      "source/dependencies/stage1/scripts/pft_probability_contract_v1.py": "a3223dcf3d039124839c9bdca821c7919c93b184de5fd04e00d50dce90bfe0bc",
+      "source/dependencies/stage1/scripts/pft_probability_reports_v1.py": "b6ca138420287b6046db3879c979e0069df9bd0038b463f0356bd2e1d40c9a60",
+      "source/dependencies/stage1/scripts/pft_probability_scalar_v1.py": "0fc6940ac56330468b6b1b17d7b0ea8693fd6e548800aaf104e65a738c7c5d30",
+      "source/dependencies/stage1/scripts/pft_probability_task_v1.py": "d88e7d0d704f38771dd738dc365e3cf0be1c747ba9391fe9e5fc5a2e71a94009",
+      "source/dependencies/stage1/scripts/pft_probability_types_v1.py": "15dc9379456bed3e493d8f75f037b8a2d53d7c024f35fad575fcac8f551354f6",
+      "source/dependencies/stage1/scripts/test_pft_probability_task_v1.py": "4a8f33476a60eef9dfcd6b6eccd2061bb9a05bd0e31aa4a0128f9db41df40bb3",
+      "source/pft_probability_nll_acceptance_v1.py": "bb2676829bb0be8132b2974b62b21b5b48e0f8d826542b2d716ba2498f51b60c",
+      "source/pft_probability_nll_exact_v1.py": "4e04aaea87299ea5522f0b72630ec048b45e06fffa6f18de23295d23d9f3a1f7",
+      "source/pft_probability_nll_runtime_v1.py": "e8d46d525cb8ced06d7d93c9c846d705f3b2ea6547c7d3cac93a50d646136db4",
+      "source/test_pft_probability_nll_acceptance_v1.py": "65487978c3407dd7990a34b70d1133b036df775a727c3e3bd747aba65d791a8f"
+    },
+    "source_before": {
+      "runner/RUNNER_SPEC.md": "67a0fa4e6f5fd7d93a97b39482624f2537e94f3d3a3eb4fc74effd5ee3b17d9d",
+      "runner/run_nll_once.py": "2a53de7f5c4ef9422ae26515f2f4232c580d2c9860e7ff61b3e8bca3690d46c3",
+      "runner/stage1_run_audit.py": "16019150e529e0fc76b7be6ed01b6232012259e932195ba7a74abf6b252921e3",
+      "runner/stage1_run_storage.py": "7a4171314f24e2b86494a811a312485bfb6230062c3c2ac50ffcf3f79509da3f",
+      "source/PFT_PROBABILITY_NLL_ACCEPTANCE_V1.md": "0056c4e076cd6cbaf11b351ec11ecbf3d82d42524e3a55d200702c4b3a9b994a",
+      "source/SOURCE_FREEZE.json": "eb026077d18342cf988bcdd0a9651c8da423d1327795cfe1ca275c22418d98ba",
+      "source/STATIC_PARSE.json": "04ac85921985abf63354dcf9f81e73a856ef49e644cc226f58582491c4f48e25",
+      "source/STATIC_REVIEW.md": "d1961720575fb081cb5ee8675531f9ba9d07fd5c64007106b0264208cf9c792b",
+      "source/acceptance_profile_v1.json": "099abf676ff97abd47364b41356f78b868bcb3ce3fdde5c5e7da18f4b1d7efaa",
+      "source/dependencies/gaussian_decoupling_field.py": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad",
+      "source/dependencies/gaussian_probability_field.py": "b5ca7e5c9374ca30d13074b6492c43d1a3fa5a6354455e2c303e71614daeaa67",
+      "source/dependencies/probability_interval_acceptance.py": "15ad7b27cfd70838770e2fe47c38624948d0c035b7ca2eb452f4b5903c3e33ba",
+      "source/dependencies/stage1/config/pon/pft-probability-field-task-profile-v1.json": "cf0db65a20ffa463004467eeb05cb6df665b51471e6de48e276f53e806647d1c",
+      "source/dependencies/stage1/docs/development/PFT_PROBABILITY_FIELD_TASK_V1.md": "6d43f8eb253556b514183c652136df800335e1bc02155fd5f6192789288c3a35",
+      "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/SOURCE_FREEZE.json": "31fe9af106d1d12edf76982af190e3f7dafb5e3767408163f1be23c29f9bf491",
+      "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_PARSE.json": "079d63c1cf9e0b42771403e8bde85c0700a4455766957c5537820769b13f187f",
+      "source/dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_REVIEW.md": "af0c4f7187209032e8941898e679bdfbabded6de61124db740b50e6ac9acbbc5",
+      "source/dependencies/stage1/scripts/pft_probability_adapter_v1.py": "0a08dc6f318e7127b15f6a1f613042e6c7bba3496716d801ec7173bb76a76bb5",
+      "source/dependencies/stage1/scripts/pft_probability_arithmetic_v1.py": "8710023b0fa1c8f51d78f6faf159d65949ed07864b669d1d4c91120c620c0630",
+      "source/dependencies/stage1/scripts/pft_probability_contract_v1.py": "a3223dcf3d039124839c9bdca821c7919c93b184de5fd04e00d50dce90bfe0bc",
+      "source/dependencies/stage1/scripts/pft_probability_reports_v1.py": "b6ca138420287b6046db3879c979e0069df9bd0038b463f0356bd2e1d40c9a60",
+      "source/dependencies/stage1/scripts/pft_probability_scalar_v1.py": "0fc6940ac56330468b6b1b17d7b0ea8693fd6e548800aaf104e65a738c7c5d30",
+      "source/dependencies/stage1/scripts/pft_probability_task_v1.py": "d88e7d0d704f38771dd738dc365e3cf0be1c747ba9391fe9e5fc5a2e71a94009",
+      "source/dependencies/stage1/scripts/pft_probability_types_v1.py": "15dc9379456bed3e493d8f75f037b8a2d53d7c024f35fad575fcac8f551354f6",
+      "source/dependencies/stage1/scripts/test_pft_probability_task_v1.py": "4a8f33476a60eef9dfcd6b6eccd2061bb9a05bd0e31aa4a0128f9db41df40bb3",
+      "source/pft_probability_nll_acceptance_v1.py": "bb2676829bb0be8132b2974b62b21b5b48e0f8d826542b2d716ba2498f51b60c",
+      "source/pft_probability_nll_exact_v1.py": "4e04aaea87299ea5522f0b72630ec048b45e06fffa6f18de23295d23d9f3a1f7",
+      "source/pft_probability_nll_runtime_v1.py": "e8d46d525cb8ced06d7d93c9c846d705f3b2ea6547c7d3cac93a50d646136db4",
+      "source/test_pft_probability_nll_acceptance_v1.py": "65487978c3407dd7990a34b70d1133b036df775a727c3e3bd747aba65d791a8f"
+    },
+    "source_unchanged": true,
+    "status": "passed",
+    "unittest": {
+      "errors": [],
+      "expected_failures": 0,
+      "failures": [],
+      "skipped": [],
+      "tests_run": 6,
+      "unexpected_successes": 0
+    },
+    "unobserved_helpers_are_not_zero_work": true,
+    "worker_cost_before_final_receipt": {
+      "cpu_ns": 382015852,
+      "wall_ns": 690341649
+    },
+    "worker_peak_rss_kib": 65328
+  },
+  "worker_file_sha256": "a3bf75ba4b5e6c35642a763a5dcff046fa0e6fb6328480a3c01ed4c0221eb426"
+}
