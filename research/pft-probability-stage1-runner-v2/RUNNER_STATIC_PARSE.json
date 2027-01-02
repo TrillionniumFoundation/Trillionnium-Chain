@@ -1,0 +1,57 @@
+{
+  "earlier_budget_block_not_double_counted": true,
+  "known_pre_invocation_AuditFault_has_blocked_counter_and_no_active_entry": true,
+  "main_cold_storage_support_byte_unchanged_from_previous_review": true,
+  "observer_controls_executed": false,
+  "original_six_groups_executed_by_v2_author": false,
+  "original_stage1_13_unchanged": true,
+  "parser_python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "python_files": [
+    {
+      "bytes": 20344,
+      "git_blob_sha": "388c7385bacc6da8fbfebc3941b618ad7c638f4f",
+      "lines": 363,
+      "path": "run_stage1_once.py",
+      "sha256": "88fce2e5ecacf715f037dbcf72316eb0b67fe636c1da9fc2ba45aa40184129db"
+    },
+    {
+      "bytes": 6500,
+      "git_blob_sha": "007df4a207919bea1a1774fe18e0b835210c24f2",
+      "lines": 119,
+      "path": "run_stage1_cold.py",
+      "sha256": "f84e50db1d9c26a0ac140831e1175512c88cc88a9ec663d89ef21da3b777257c"
+    },
+    {
+      "bytes": 16162,
+      "git_blob_sha": "ce44f1ec41fa1fa371ccdfe61247bdb7e10076ac",
+      "lines": 325,
+      "path": "stage1_run_audit.py",
+      "sha256": "16019150e529e0fc76b7be6ed01b6232012259e932195ba7a74abf6b252921e3"
+    },
+    {
+      "bytes": 10988,
+      "git_blob_sha": "a2c15bbc0cc7e6d5b3e2c827a95eb5c4bf54f60f",
+      "lines": 212,
+      "path": "stage1_run_support.py",
+      "sha256": "e848b2af0fe4219fa00281e83d2144a55a98360baff09784902220b6ef1131fc"
+    },
+    {
+      "bytes": 12828,
+      "git_blob_sha": "ccd44b56c25b98a2d4dc2cfef4d6f113c1905aa8",
+      "lines": 240,
+      "path": "stage1_run_storage.py",
+      "sha256": "7a4171314f24e2b86494a811a312485bfb6230062c3c2ac50ffcf3f79509da3f"
+    },
+    {
+      "bytes": 8050,
+      "git_blob_sha": "c6654e443facb7b664bf468b5b017dbc0874c7b1",
+      "lines": 144,
+      "path": "test_stage1_buffered_observer_v2.py",
+      "sha256": "b1df87a6edfac2877221c6770c1a5f34f14d8de6b8b7a65dcbc254aa888c89ca"
+    }
+  ],
+  "review_revision": 1,
+  "schema": "trnm.pft.stage1-runner-static-parse.v2",
+  "source_modules_imported": false,
+  "status": "static-only-not-executed"
+}
