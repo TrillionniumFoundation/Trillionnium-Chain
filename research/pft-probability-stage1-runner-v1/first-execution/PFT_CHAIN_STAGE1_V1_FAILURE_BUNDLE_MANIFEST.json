@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "bytes": 1508086,
+      "path": "PFT_CHAIN_PROBABILITY_STAGE1_EVIDENCE_V1.zip",
+      "sha256": "cd2f00a63f410b5befeb07d74867602fbe44e9574a494f07c125025dda7e2e7e"
+    },
+    {
+      "bytes": 260031,
+      "path": "PFT_CHAIN_PROBABILITY_STAGE1_TASK_RESULT_V1.json",
+      "sha256": "f95529d6593cf60860f87923830447e6278d3c2678ade0390b39ed181e039a0b"
+    },
+    {
+      "bytes": 12614,
+      "path": "PFT_CHAIN_PROBABILITY_STAGE1_V1_RETAINED_TRACE_CHECK.json",
+      "sha256": "e6d8a6e0a25c8fb16cc6047485c2c7089327225b1d02cf6ac5ba517e6ad523cd"
+    },
+    {
+      "bytes": 9583,
+      "path": "verify_stage1_v1_retained_trace.py",
+      "sha256": "fcc89a0ac377222bf484b3ce7b8c1b9915c7a1e8694ca70a4b6a05961bd153e8"
+    },
+    {
+      "bytes": 7441,
+      "path": "PFT_CHAIN_PROBABILITY_STAGE1_FIRST_EXECUTION_ZH.md",
+      "sha256": "0151d46c0eb36c2821b58495113aeb82080a298d636e84b55eb1c3456958595f"
+    }
+  ],
+  "schema": "trnm.pft.stage1-v1-failure-bundle.v1",
+  "scientific_launches": 1,
+  "scientific_suite": "incomplete-timeout"
+}

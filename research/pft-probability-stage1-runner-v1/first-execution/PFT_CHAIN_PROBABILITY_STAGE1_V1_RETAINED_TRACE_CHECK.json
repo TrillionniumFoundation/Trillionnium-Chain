@@ -1,0 +1,380 @@
+{
+  "additional_consensus_credit": 0,
+  "archive_members_matched": 1422,
+  "archive_sha256": "cd2f00a63f410b5befeb07d74867602fbe44e9574a494f07c125025dda7e2e7e",
+  "cold_decode_observed_intervals_ns": {
+    "actual_original_decode": 402734,
+    "arguments_encoded_to_persisted": 15247856555,
+    "begin_to_arguments_encoded": 12862091858
+  },
+  "cold_parent_observation": {
+    "child_peak_rss_kib": 58036,
+    "child_receipt": {
+      "status": "missing-or-incomplete"
+    },
+    "child_system_cpu_seconds": 0.013269,
+    "child_user_cpu_seconds": 0.046952,
+    "exception_type": "TimeoutExpired",
+    "message": "Command '['/usr/bin/python3', '-I', '-B', '/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/chain_probability_stage1_source_v1/runner/run_stage1_cold.py', '--output', '/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/chain_probability_stage1_once_v1/cold_reader', '--freeze-sha256', 'bb2ef61daa298fe0212c991f2aaeebd5787d0ad464c906b63941322d0749dbd4', '--stage1-root', '/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/chain_probability_stage1_source_v1/stage1', '--base-module', '/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/chain_probability_stage1_source_v1/dependencies/gaussian_decoupling_field.py', '--probability-module', '/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/chain_probability_stage1_source_v1/dependencies/gaussian_probability_field.py', '--original-program', '/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/chain_probability_stage1_once_v1/cold_reader/ORIGINAL_PROGRAM.py', '--original-script-directory', '/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/chain_probability_stage1_source_v1/stage1/scripts', '--original-input-directory', '/var/tmp/pft-probability-cold-daree_cd']' timed out after 30 seconds",
+    "original_timeout_seconds": 30,
+    "parent_process_cpu_ns_during_child": 491201,
+    "returned": false,
+    "started": true,
+    "wall_ns": 30220155122
+  },
+  "cold_trace": {
+    "begun_without_original_completion": [
+      {
+        "call_id": 3,
+        "completion_after_last_record": "unknown",
+        "function": "stage1.contract.validate_task"
+      },
+      {
+        "call_id": 4,
+        "completion_after_last_record": "unknown",
+        "function": "stage1.contract._validate"
+      },
+      {
+        "call_id": 122,
+        "completion_after_last_record": "unknown",
+        "function": "stage1.types.decode"
+      }
+    ],
+    "bytes": 7390,
+    "capture_files_matched": 4,
+    "event_count": 19,
+    "event_kinds": {
+      "call_begin": 4,
+      "original_returned": 1,
+      "stage1_module_loaded": 6,
+      "value_persisted": 4,
+      "value_serialized": 4
+    },
+    "last_aggregate_checkpoint": null,
+    "per_function_full_events": {
+      "stage1.contract._validate": {
+        "begins": 1
+      },
+      "stage1.contract.validate_task": {
+        "begins": 1
+      },
+      "stage1.types.decode": {
+        "begins": 2,
+        "original_returned": 1
+      }
+    },
+    "process_complete": false,
+    "serialized_without_persisted": [],
+    "sha256": "93d048d48b28273a9d2fe4821eac9055568e2567ce0a91df8388f9be61c427ea"
+  },
+  "complete_outer_child_wall_seconds": 600.1259550499963,
+  "identity_and_record_consistency": "pass",
+  "main_trace": {
+    "begun_without_original_completion": [
+      {
+        "call_id": 28322,
+        "completion_after_last_record": "unknown",
+        "function": "stage1.task.execute_task"
+      },
+      {
+        "call_id": 28878,
+        "completion_after_last_record": "unknown",
+        "function": "stage1.adapter.produce"
+      },
+      {
+        "call_id": 29186,
+        "completion_after_last_record": "unknown",
+        "function": "stage1.adapter.OperationLedger.call"
+      },
+      {
+        "call_id": 29187,
+        "completion_after_last_record": "unknown",
+        "function": "producer.probability.update_from_counts"
+      },
+      {
+        "call_id": 29228,
+        "completion_after_last_record": "unknown",
+        "function": "producer.probability._parent_id"
+      },
+      {
+        "call_id": 29229,
+        "completion_after_last_record": "unknown",
+        "function": "producer.base.GaussianField.to_json"
+      }
+    ],
+    "bytes": 3065474,
+    "capture_files_matched": 1376,
+    "event_count": 4163,
+    "event_kinds": {
+      "call_begin": 691,
+      "cold_process_observed": 1,
+      "original_raised": 35,
+      "original_returned": 650,
+      "producer_runtime_observers_installed": 10,
+      "stage1_module_loaded": 7,
+      "subtest": 8,
+      "test_begin": 5,
+      "test_end": 4,
+      "value_persisted": 1376,
+      "value_serialized": 1376
+    },
+    "last_aggregate_checkpoint": {
+      "event_call_id": 27754,
+      "function": "fixture.bind",
+      "monotonic_ns": 116969159237788,
+      "not_a_final_process_total": true,
+      "sequence_index": 3822,
+      "totals": {
+        "attempts": 28321,
+        "blocked_before_original": 0,
+        "evidence_failures": 0,
+        "original_invocations": 28321,
+        "original_raises": 47,
+        "original_returns": 28274,
+        "wrapper_returns": 28273
+      }
+    },
+    "per_function_full_events": {
+      "external.cold_subprocess.run": {
+        "begins": 1,
+        "original_raised": 1
+      },
+      "fixture.bind": {
+        "begins": 14,
+        "original_raised": 8,
+        "original_returned": 6
+      },
+      "fixture.fixture": {
+        "begins": 6,
+        "original_returned": 6
+      },
+      "producer.base.GaussianField.__post_init__": {
+        "begins": 8,
+        "original_returned": 8
+      },
+      "producer.base.GaussianField._state": {
+        "begins": 16,
+        "original_returned": 16
+      },
+      "producer.base.GaussianField.evaluate": {
+        "begins": 4,
+        "original_returned": 4
+      },
+      "producer.base.GaussianField.features": {
+        "begins": 8,
+        "original_returned": 8
+      },
+      "producer.base.GaussianField.from_dict": {
+        "begins": 5,
+        "original_returned": 5
+      },
+      "producer.base.GaussianField.lam": {
+        "begins": 12,
+        "original_returned": 12
+      },
+      "producer.base.GaussianField.noise_fields": {
+        "begins": 4,
+        "original_returned": 4
+      },
+      "producer.base.GaussianField.to_dict": {
+        "begins": 20,
+        "original_returned": 20
+      },
+      "producer.base.GaussianField.to_json": {
+        "begins": 17,
+        "original_returned": 16
+      },
+      "producer.base.GaussianField.with_readout": {
+        "begins": 3,
+        "original_returned": 3
+      },
+      "producer.probability.ProbabilityCounts.__post_init__": {
+        "begins": 24,
+        "original_returned": 24
+      },
+      "producer.probability._gates": {
+        "begins": 8,
+        "original_returned": 8
+      },
+      "producer.probability._parent_id": {
+        "begins": 12,
+        "original_returned": 11
+      },
+      "producer.probability._posterior": {
+        "begins": 8,
+        "original_returned": 8
+      },
+      "producer.probability._surrogate": {
+        "begins": 3,
+        "original_returned": 3
+      },
+      "producer.probability.merge_counts": {
+        "begins": 4,
+        "original_returned": 4
+      },
+      "producer.probability.probability_outputs": {
+        "begins": 4,
+        "original_returned": 4
+      },
+      "producer.probability.responsibility_counts": {
+        "begins": 8,
+        "original_returned": 8
+      },
+      "producer.probability.update_from_counts": {
+        "begins": 4,
+        "original_returned": 3
+      },
+      "stage1.adapter.OperationLedger.call": {
+        "begins": 35,
+        "original_returned": 34
+      },
+      "stage1.adapter.load_producers": {
+        "begins": 5,
+        "original_returned": 5
+      },
+      "stage1.adapter.load_source": {
+        "begins": 10,
+        "original_returned": 10
+      },
+      "stage1.adapter.packet_record": {
+        "begins": 12,
+        "original_returned": 12
+      },
+      "stage1.adapter.produce": {
+        "begins": 5,
+        "original_returned": 4
+      },
+      "stage1.arithmetic.Arithmetic.rne": {
+        "begins": 80,
+        "original_returned": 80
+      },
+      "stage1.arithmetic.check_saved_count_update": {
+        "begins": 2,
+        "original_returned": 2
+      },
+      "stage1.arithmetic.coefficient_retention": {
+        "begins": 2,
+        "original_returned": 2
+      },
+      "stage1.arithmetic.reduction_envelope": {
+        "begins": 3,
+        "original_returned": 3
+      },
+      "stage1.contract._validate": {
+        "begins": 25,
+        "original_raised": 9,
+        "original_returned": 16
+      },
+      "stage1.contract.artifact": {
+        "begins": 30,
+        "original_returned": 30
+      },
+      "stage1.contract.dataset": {
+        "begins": 16,
+        "original_returned": 16
+      },
+      "stage1.contract.partition": {
+        "begins": 16,
+        "original_raised": 3,
+        "original_returned": 13
+      },
+      "stage1.contract.query": {
+        "begins": 19,
+        "original_returned": 19
+      },
+      "stage1.contract.same_basis": {
+        "begins": 5,
+        "original_returned": 5
+      },
+      "stage1.contract.unpack": {
+        "begins": 10,
+        "original_returned": 10
+      },
+      "stage1.contract.validate_task": {
+        "begins": 15,
+        "original_raised": 9,
+        "original_returned": 6
+      },
+      "stage1.reports.operation_receipt": {
+        "begins": 3,
+        "original_returned": 3
+      },
+      "stage1.reports.validate_reports": {
+        "begins": 3,
+        "original_returned": 3
+      },
+      "stage1.scalar.count_recompute": {
+        "begins": 4,
+        "original_raised": 2,
+        "original_returned": 2
+      },
+      "stage1.scalar.packet_values": {
+        "begins": 10,
+        "original_raised": 1,
+        "original_returned": 9
+      },
+      "stage1.scalar.point_check": {
+        "begins": 5,
+        "original_returned": 5
+      },
+      "stage1.scalar.scalar_gates": {
+        "begins": 8,
+        "original_returned": 8
+      },
+      "stage1.scalar.scalar_query": {
+        "begins": 5,
+        "original_returned": 5
+      },
+      "stage1.scalar.verify_science": {
+        "begins": 5,
+        "original_raised": 2,
+        "original_returned": 3
+      },
+      "stage1.task._binding": {
+        "begins": 19,
+        "original_returned": 19
+      },
+      "stage1.task.execute_task": {
+        "begins": 5,
+        "original_returned": 4
+      },
+      "stage1.task.verify_result": {
+        "begins": 5,
+        "original_returned": 5
+      },
+      "stage1.types.decode": {
+        "begins": 108,
+        "original_returned": 108
+      },
+      "stage1.types.rational": {
+        "begins": 18,
+        "original_returned": 18
+      },
+      "stage1.types.read_bounded": {
+        "begins": 10,
+        "original_returned": 10
+      }
+    },
+    "process_complete": false,
+    "serialized_without_persisted": [],
+    "sha256": "b2a828532ebe56d2ea96d332bb6bd98036ea42401ac6a535b5e67992a3c1f99f"
+  },
+  "native_adoption": false,
+  "nonexecuted_context_not_in_execution_archive": [
+    "context/CHAIN_AGENTS.md",
+    "context/PROJECT_PREFLIGHT_RECEIPT.json"
+  ],
+  "outer_child_cpu_seconds": 2.210511,
+  "outer_child_peak_rss_kib": 58036,
+  "receipt_sha256": "f95529d6593cf60860f87923830447e6278d3c2678ade0390b39ed181e039a0b",
+  "runner_file_pins_matched": 7,
+  "schema": "trnm.pft.stage1-v1-retained-failure-evidence-check.v1",
+  "scientific_reexecutions": 0,
+  "scientific_suite": "incomplete-timeout",
+  "scientific_targets_imported": 0,
+  "source_files_matched": 23,
+  "source_freezes_match_after_run": true,
+  "stage1_and_dependency_pins_matched": 14,
+  "unittest_log": "test_01_evaluate_and_independent_cold_reader (test_pft_probability_task_v1.ProbabilityTaskStage1Tests.test_01_evaluate_and_independent_cold_reader) ... ERROR\ntest_02_global_raw_counts_and_exact_retention (test_pft_probability_task_v1.ProbabilityTaskStage1Tests.test_02_global_raw_counts_and_exact_retention) ... ok\ntest_03_contract_partition_parent_and_discriminants (test_pft_probability_task_v1.ProbabilityTaskStage1Tests.test_03_contract_partition_parent_and_discriminants) ... ok\ntest_04_false_local_normalization_and_false_counts (test_pft_probability_task_v1.ProbabilityTaskStage1Tests.test_04_false_local_normalization_and_false_counts) ... ok\ntest_05_zero_weight_zero_mass_and_unobserved_column (test_pft_probability_task_v1.ProbabilityTaskStage1Tests.test_05_zero_weight_zero_mass_and_unobserved_column) ... ",
+  "unknown_unretained_suffix_is_not_zero": true
+}
