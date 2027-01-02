@@ -1,0 +1,204 @@
+{
+  "schema": "hepta.dyadic-first-run-expected-calls.v1",
+  "method": "static enumeration of original frozen six tests; no runtime observation",
+  "cases": [
+    {
+      "name": "test_01_largest_remainders_and_ties",
+      "quantize_row": {
+        "attempts": 3,
+        "returns": 3,
+        "raises": 0
+      },
+      "to_record": {
+        "attempts": 3,
+        "returns": 3,
+        "raises": 0
+      },
+      "verify_row": {
+        "attempts": 3,
+        "returns": 3,
+        "raises": 0
+      },
+      "verification_status": {
+        "verified": 3,
+        "refused": 0,
+        "budget_exhausted": 0
+      },
+      "budget_fail": {
+        "attempts": 0,
+        "budget_rejections": 0
+      }
+    },
+    {
+      "name": "test_02_exact_slack_boundaries_and_dimension_one",
+      "quantize_row": {
+        "attempts": 5,
+        "returns": 4,
+        "raises": 1
+      },
+      "to_record": {
+        "attempts": 4,
+        "returns": 4,
+        "raises": 0
+      },
+      "verify_row": {
+        "attempts": 4,
+        "returns": 4,
+        "raises": 0
+      },
+      "verification_status": {
+        "verified": 4,
+        "refused": 0,
+        "budget_exhausted": 0
+      },
+      "budget_fail": {
+        "attempts": 1,
+        "budget_rejections": 0
+      }
+    },
+    {
+      "name": "test_03_actual_saved_gap_and_probability_contract",
+      "quantize_row": {
+        "attempts": 2,
+        "returns": 2,
+        "raises": 0
+      },
+      "to_record": {
+        "attempts": 2,
+        "returns": 2,
+        "raises": 0
+      },
+      "verify_row": {
+        "attempts": 2,
+        "returns": 2,
+        "raises": 0
+      },
+      "verification_status": {
+        "verified": 2,
+        "refused": 0,
+        "budget_exhausted": 0
+      },
+      "budget_fail": {
+        "attempts": 0,
+        "budget_rejections": 0
+      }
+    },
+    {
+      "name": "test_04_binary64_precision_and_maximum_dimension",
+      "quantize_row": {
+        "attempts": 2,
+        "returns": 2,
+        "raises": 0
+      },
+      "to_record": {
+        "attempts": 2,
+        "returns": 2,
+        "raises": 0
+      },
+      "verify_row": {
+        "attempts": 2,
+        "returns": 2,
+        "raises": 0
+      },
+      "verification_status": {
+        "verified": 2,
+        "refused": 0,
+        "budget_exhausted": 0
+      },
+      "budget_fail": {
+        "attempts": 0,
+        "budget_rejections": 0
+      }
+    },
+    {
+      "name": "test_05_invalid_inputs_and_budget_rejections",
+      "quantize_row": {
+        "attempts": 19,
+        "returns": 0,
+        "raises": 19
+      },
+      "to_record": {
+        "attempts": 0,
+        "returns": 0,
+        "raises": 0
+      },
+      "verify_row": {
+        "attempts": 19,
+        "returns": 19,
+        "raises": 0
+      },
+      "verification_status": {
+        "verified": 0,
+        "refused": 16,
+        "budget_exhausted": 3
+      },
+      "budget_fail": {
+        "attempts": 38,
+        "budget_rejections": 6
+      }
+    },
+    {
+      "name": "test_06_corrupted_outputs_and_independent_reader",
+      "quantize_row": {
+        "attempts": 3,
+        "returns": 3,
+        "raises": 0
+      },
+      "to_record": {
+        "attempts": 3,
+        "returns": 3,
+        "raises": 0
+      },
+      "verify_row": {
+        "attempts": 12,
+        "returns": 12,
+        "raises": 0
+      },
+      "verification_status": {
+        "verified": 2,
+        "refused": 9,
+        "budget_exhausted": 1
+      },
+      "budget_fail": {
+        "attempts": 10,
+        "budget_rejections": 1
+      }
+    }
+  ],
+  "totals": {
+    "public_api_attempts": 90,
+    "quantize_row": {
+      "attempts": 34,
+      "returns": 14,
+      "raises": 20
+    },
+    "to_record": {
+      "attempts": 14,
+      "returns": 14,
+      "raises": 0
+    },
+    "verify_row": {
+      "attempts": 42,
+      "returns": 42,
+      "raises": 0
+    },
+    "verification_status": {
+      "verified": 13,
+      "refused": 25,
+      "budget_exhausted": 4
+    },
+    "budget_fail": {
+      "attempts": 49,
+      "budget_rejections": 7
+    },
+    "budget_init": {
+      "attempts": 103,
+      "returns": 103,
+      "raises": 0
+    },
+    "normal_capture_records": 229
+  },
+  "actual_budget_tick_categories": "runtime observation required; not predicted as CPU/work value",
+  "expected_refusals_are_learning_improvement": false,
+  "scientific_execution_performed": false
+}

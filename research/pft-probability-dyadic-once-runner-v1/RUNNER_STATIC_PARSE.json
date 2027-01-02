@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.dyadic-first-run-static-parse.v1",
+  "method": "ast.parse only; no target/runner imports",
+  "python_parser": "3.12.16",
+  "files": [
+    {
+      "path": "check_dyadic_evidence.py",
+      "lines": 208,
+      "ast_parse": true,
+      "from_imports": [
+        "pathlib"
+      ]
+    },
+    {
+      "path": "dyadic_run_budget.py",
+      "lines": 159,
+      "ast_parse": true,
+      "from_imports": [
+        "functools",
+        "dyadic_run_journal"
+      ]
+    },
+    {
+      "path": "dyadic_run_journal.py",
+      "lines": 272,
+      "ast_parse": true,
+      "from_imports": [
+        "fractions",
+        "functools",
+        "pathlib",
+        "stage1_run_storage"
+      ]
+    },
+    {
+      "path": "dyadic_run_suite.py",
+      "lines": 201,
+      "ast_parse": true,
+      "from_imports": [
+        "pathlib",
+        "dyadic_run_journal",
+        "dyadic_run_budget"
+      ]
+    },
+    {
+      "path": "run_dyadic_once.py",
+      "lines": 280,
+      "ast_parse": true,
+      "from_imports": [
+        "datetime",
+        "pathlib"
+      ]
+    },
+    {
+      "path": "stage1_run_storage.py",
+      "lines": 240,
+      "ast_parse": true,
+      "from_imports": [
+        "pathlib"
+      ]
+    }
+  ],
+  "scientific_calls_executed_by_preparation": 0,
+  "six_group_runs_by_preparation": 0
+}
