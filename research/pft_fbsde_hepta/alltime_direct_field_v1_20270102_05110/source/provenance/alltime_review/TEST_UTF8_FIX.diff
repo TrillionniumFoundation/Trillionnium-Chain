@@ -1,0 +1,19 @@
+--- /tmp/pft_alltime_static_review_05110/snapshot_current/direct_probability_alltime_v1/test_alltime_query.py	2027-01-02 14:52:26.250195358 -0500
++++ /tmp/pft_current_05110/source/direct_probability_alltime_v1/test_alltime_query.py	2027-01-02 14:53:05.605637939 -0500
+@@ -161,9 +161,12 @@
+             self.assertFalse(caught.exception.alltime_fields_completed_before_raise)
+             self.assertGreater(caught.exception.alltime_codec_accounting_at_raise["attempted"], 0)
+         duplicate = canonical(base)[:-1] + b',"t":{"n":"0","d":"1"}}'
+-        for raw in (duplicate, b"\xff"):
+-            with self.assertRaises(OracleRefusal):
+-                query_alltime_field_bytes(c, raw)
++        with self.assertRaises(OracleRefusal):
++            query_alltime_field_bytes(c, duplicate)
++        with self.assertRaises(UnicodeDecodeError) as caught:
++            query_alltime_field_bytes(c, b"\xff")
++        self.assertEqual(caught.exception.alltime_query_stage, "alltime_query_decode")
++        self.assertIsNone(caught.exception.alltime_numeric_accounting_at_raise)
+         with self.assertRaises(OracleRefusal):
+             query_alltime_field_bytes(None, canonical(base))
+ 
+

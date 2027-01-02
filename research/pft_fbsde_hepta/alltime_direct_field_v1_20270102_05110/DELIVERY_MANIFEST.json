@@ -1,0 +1,65 @@
+{
+  "files": [
+    {
+      "bytes": 8306,
+      "path": "ALLTIME_ONCE_SPEC_ZH.md",
+      "sha256": "5884fea727631800d5e5f3954053a54a21dd338685626f3b88a26c65f8f6d8f3"
+    },
+    {
+      "bytes": 12214,
+      "path": "FIRST_EXECUTION_PLAN.json",
+      "sha256": "e23fb14654be574924c6b82e33b7afec775303fb3d8e90dd10258453d6335a64"
+    },
+    {
+      "bytes": 2385,
+      "path": "PREPARATION_ZH.md",
+      "sha256": "a97e143e2314ebcaa795ed0ab58afe6cab0a060d8b0e99c2590acd219c6a9325"
+    },
+    {
+      "bytes": 927,
+      "path": "ROOT_ONCE_SOURCE_FREEZE.json",
+      "sha256": "1edde48b3095bb23816fbc78abbc7a13db8299ed9b8efc9a6df9ca7595b2cd58"
+    },
+    {
+      "bytes": 15516,
+      "path": "ROOT_OUTER_METADATA_REVIEW.json",
+      "sha256": "9ee57990f13e59de621db1f2863a469051fd11f6819f7e5dd95b51b772d53c7d"
+    },
+    {
+      "bytes": 11530,
+      "path": "STATIC_ASSEMBLY_RECEIPT.json",
+      "sha256": "d514c560a53732de4fb17ac9f0864d645a93c36cce5187594c92df441154d5c8"
+    },
+    {
+      "bytes": 23421,
+      "path": "assemble_alltime_once_static.py",
+      "sha256": "07a196c7e2e0c19d33ecca126c1e5f381446ae2942888c8ea90819cc567ac0ab"
+    },
+    {
+      "bytes": 18712,
+      "path": "heat_once_observer.py",
+      "sha256": "6bebfde3f5c782f78eacf69c925feeb0bbe425da16a62906f68bd6853e34f12d"
+    },
+    {
+      "bytes": 140500,
+      "path": "pft_alltime_field_v1_source_05110.zip",
+      "sha256": "8d84f9f4218fdeffd6b54272d55466fc5eabc9586522edec38f551b2ba92715c"
+    },
+    {
+      "bytes": 230558,
+      "path": "run_alltime_field_once.py",
+      "sha256": "959d631d9748a23e3611798fb6d8a7210c9ab35ba84a04c13868c20f32cbf9b2"
+    },
+    {
+      "bytes": 23315,
+      "path": "run_alltime_field_once.template.py",
+      "sha256": "3fb7896aa9d244f446b76e419252c2b2f63a99edec16695d5a3236e1fbdc135d"
+    }
+  ],
+  "git_ref_mutations": 0,
+  "schema": "pft.alltime-once-delivery.v1",
+  "scientific_calls": 0,
+  "scientific_imports": 0,
+  "scientific_tests": 0,
+  "status": "source_static_only"
+}

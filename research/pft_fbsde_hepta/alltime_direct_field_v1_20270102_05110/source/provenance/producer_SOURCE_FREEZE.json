@@ -1,0 +1,251 @@
+{
+  "schema": "hepta.direct-probability-field.producer-source-freeze.v1",
+  "status": "source_static_ready_not_scientifically_executed",
+  "scope": "Fixed rational hard-label FieldSolve producer and original six handwritten test groups",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "github_state": "immutable_blobs_only_no_ref_mutation",
+  "public_api": "direct_probability_field_v1.direct_producer.produce_field_bytes(task_bytes,dataset_bytes)",
+  "algorithm": "exact collisions / sorted floor-KKT / fixed rational exp midpoint gates / fixed L signed integer Neumann / LR readout",
+  "runtime_requirement": "CPython >= 3.11; standard library only",
+  "artifact_document_hard_cap_bytes": 262144,
+  "joint_caps_are_not_guaranteed_simultaneously_satisfiable": true,
+  "test_groups": 6,
+  "target_imports_executed": 0,
+  "scientific_api_calls_executed": 0,
+  "scientific_tests_executed": 0,
+  "model_quality_experiments": 0,
+  "root_is_only_first_execution_and_ref_operator": true,
+  "frozen_files": [
+    {
+      "path": "AST_STATIC_REPORT_V1.json",
+      "sha256": "354e7e6e6f5c866d09db863acf89bc25a1091b163b7403cec135335ff16c7eb9",
+      "git_blob": "cbcb454406ee58d8dcc6fbcb8d87e56ce9a86d36",
+      "bytes": 6942,
+      "lines": 230,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "AUTHOR_STATIC_REVIEW_V1_ZH.md",
+      "sha256": "2c1a3a8be74413695792a51cd53d38183593939b6e29a55cd9673402ada19249",
+      "git_blob": "89b16526c757c7f2cf9274c934efc3e97f5431d1",
+      "bytes": 4739,
+      "lines": 80,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "DIRECT_PROBABILITY_PRODUCER_SPEC_V1_ZH.md",
+      "sha256": "a6f2cb20073a9b47cbea2142b8fd35437ba29986824661c8a8c2c8be8871d3f5",
+      "git_blob": "ee1a5f44755e6a714c110ac1ec2c7093918092b8",
+      "bytes": 11872,
+      "lines": 230,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "DIRECT_PROBABILITY_WIRE_V1_ZH.md",
+      "sha256": "c871b359387b124d6d6e377405ba669765b33de1c9aab056e2d29380e5faf833",
+      "git_blob": "b2c3a1c7cb09e101fcd0247b05dcacea10e00118",
+      "bytes": 7695,
+      "lines": 153,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "FIXED_TEST_PLAN_V1_ZH.md",
+      "sha256": "87de9bb2d93cfc176d11ea993d636058e06cfd96952c181b7d87fb8b581db785",
+      "git_blob": "ef3594aa8c2030d564e50cd8e25c48b6a2abc321",
+      "bytes": 7973,
+      "lines": 178,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "common_dyadic_heat_v1/__init__.py",
+      "sha256": "eac2ea006ad87d2086f92f1bb5d5f2e5480e5cd5cf89137ba8cf47e16f6f8d08",
+      "git_blob": "2561e2fa9b61714cdcd261c66de3efc4f0571ebe",
+      "bytes": 87,
+      "lines": 1,
+      "role": "shared_dependency",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "common_dyadic_heat_v1/heat_independent_budget.py",
+      "sha256": "9a89ab263cbc96bfd9000eb156d262ba20cafdbe3e81eca63cfa0891f0456040",
+      "git_blob": "c732bd879491c8a20066c9a050bab2a27ee6da0b",
+      "bytes": 6520,
+      "lines": 148,
+      "role": "shared_dependency",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "sha256": "0f84fd406c9caed279046058f310f3e445c03b899edc05e4218dd6698e2edeca",
+      "git_blob": "29221b29b8dedefce6492e1ff8aec790ab94a75e",
+      "bytes": 3272,
+      "lines": 74,
+      "role": "shared_dependency",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "direct_probability_field_v1/__init__.py",
+      "sha256": "8dc189c400ac13ee9286505fe052b4ebbbaf240d7445ad77e542fde91c79fe02",
+      "git_blob": "3d61141b1e5ef46af728ee6e0aac890905d76fcc",
+      "bytes": 83,
+      "lines": 1,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "direct_probability_field_v1/direct_arithmetic.py",
+      "sha256": "1ad18384f5328d1e299b959cfcc57531de313974a252fd80cecb2217850df8f0",
+      "git_blob": "47c105c9c3943e8dc1df122a179b95b39ff9cbae",
+      "bytes": 6336,
+      "lines": 138,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "direct_probability_field_v1/direct_contract.py",
+      "sha256": "f5070fd4cb76b1014e7b1c0803dffe8ac6c989e85d9ba2c5f75e0cbf293cb0f5",
+      "git_blob": "b1c4f0118b4ab821aae993853e5f95ff5431d071",
+      "bytes": 11713,
+      "lines": 234,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "direct_probability_field_v1/direct_fixtures.py",
+      "sha256": "e7a179df42ec663566b6dc6af8394793922d831da94e3ab6543b39e73301d9f6",
+      "git_blob": "16580e8dc182313ff4f16b2a53fc683e994bad1b",
+      "bytes": 2791,
+      "lines": 68,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "direct_probability_field_v1/direct_gate.py",
+      "sha256": "87dc1267457266fe843d52b0839fc9d29af41c5095b3800528d31c035efbf9ef",
+      "git_blob": "12199c0dd4f4e00ce7bdf47c0340e9ceeb657b38",
+      "bytes": 3377,
+      "lines": 58,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "direct_probability_field_v1/direct_neumann.py",
+      "sha256": "20ad3dde24b56a889df47241c7b1135acd470695e4590055c3361c3a54009290",
+      "git_blob": "aef89c59a8b5a7766961c7d346dd9f84d78097e1",
+      "bytes": 7468,
+      "lines": 126,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "direct_probability_field_v1/direct_plan.py",
+      "sha256": "b50c4488de0872ccb9cdb31ec50507ed6a6ad955933d55fe466f42e599f394b6",
+      "git_blob": "df5713918f34be59634788ffa5a915e8a276ee9b",
+      "bytes": 6216,
+      "lines": 105,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "direct_probability_field_v1/direct_producer.py",
+      "sha256": "e3636654236719b7bc199ff293af6f08fa5e3a4cdc58eff1b6d20c11bb03f609",
+      "git_blob": "e66a53893d0de3793ff56215c310226b14796bec",
+      "bytes": 6562,
+      "lines": 113,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "direct_probability_field_v1/direct_targets.py",
+      "sha256": "6dd189ac513271ddb819d8089351daaa9b9d214840bcc93d8d4713adbdd4fc19",
+      "git_blob": "af86809df3836d8636abad18da1e21cfb2734425",
+      "bytes": 5172,
+      "lines": 99,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "direct_probability_field_v1/direct_types.py",
+      "sha256": "5977b1c0c093df83f55929d627c9a67ed3e3250f276f9d62f969c7e3e0016584",
+      "git_blob": "01a47c7d5aea1ec833d64fa0a717f9e7b2e032c8",
+      "bytes": 1517,
+      "lines": 60,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "direct_probability_field_v1/test_direct_producer.py",
+      "sha256": "fbd3b617c83ef7ff1cad6f2f4c86f652198f546e8a19f22bcce71a97389e088d",
+      "git_blob": "2dc3343722e81e8189ddef51b9366b8df593fa8a",
+      "bytes": 7673,
+      "lines": 131,
+      "role": "producer_or_documentation",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "heat_gate_origin_v1/__init__.py",
+      "sha256": "d25288cb5543aca84ece0bea5c1061f86e8add982c6014a9c4cbe20e1389e317",
+      "git_blob": "978541cfb1598ce661a7e2b24b4f446be2d308d8",
+      "bytes": 86,
+      "lines": 1,
+      "role": "shared_dependency",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "heat_gate_origin_v1/origin_rational_exp.py",
+      "sha256": "154128adfa5a1375433ee90cdb2351d395ab13b957087d13fb754b00bbea3576",
+      "git_blob": "abf51941dc44300d369a8884428ad50b2a0cebff",
+      "bytes": 3373,
+      "lines": 86,
+      "role": "shared_dependency",
+      "remote_exact_readback": true
+    },
+    {
+      "path": "IMMUTABLE_OBJECTS_V1.json",
+      "sha256": "b69462d4c33b66eb30c32d7c0fc9b109bafcfdabe1af9f905ad9da59c0f74897",
+      "git_blob": "4707e4e7ee9861e483a5edcbc70f498145764e18",
+      "bytes": 7504,
+      "lines": 201,
+      "role": "object_manifest",
+      "remote_exact_readback": true
+    }
+  ],
+  "scientific_expectations_are_static_not_observed": {
+    "producer": {
+      "attempts": 17,
+      "returns": 4,
+      "raises": 13
+    },
+    "dense_products": 160,
+    "fixed_neumann_levels": 20,
+    "stable_exp_calls": 14,
+    "stable_exp_zero_anchor": 8,
+    "stable_exp_proved_tail": 6,
+    "stable_exp_taylor": 0,
+    "oracle_budget_constructors": 30
+  },
+  "reviewed_math_snapshots": {
+    "PFT_POSITIVE_INTERPOLATION_NEUMANN_AND_RESIDUAL_ZH.md": {
+      "sha256": "c34f496d998d2222f7cb2597216b440b8ee77249ff9e35bab4be97b7f182095c",
+      "bytes": 17380,
+      "lines": 412
+    },
+    "PFT_FIXED_ENCODER_GLOBAL_EMPIRICAL_OPTIMUM_ZH.md": {
+      "sha256": "732ba1c31cdc63d390669bd9c0be61aba275da23657dff85194c69d1c57bd96e",
+      "bytes": 12662,
+      "lines": 294
+    }
+  },
+  "freeze_self_reference": "This file excludes its own bytes from frozen_files; its SHA256 and Git blob are supplied externally.",
+  "economic_scope": {
+    "native_execution": false,
+    "service_consumption_observed": false,
+    "payment_observed": false,
+    "economic_credit": 0
+  }
+}

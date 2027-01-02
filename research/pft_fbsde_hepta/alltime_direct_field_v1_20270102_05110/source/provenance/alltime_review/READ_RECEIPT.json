@@ -1,0 +1,449 @@
+{
+  "actual_execution": {
+    "branch_ref_mutations": 0,
+    "fit_calls": 0,
+    "model_calls": 0,
+    "scientific_calls": 0,
+    "scientific_imports": 0,
+    "tests_run": 0
+  },
+  "cohort_accounting": "independent new namespace; does not alter 941 or 688 ledger",
+  "files": [
+    {
+      "bytes": 65,
+      "git_blob": "1808ac89019683689dfddb70f0a4481b5820d0e8",
+      "lines": 1,
+      "path": "direct_probability_alltime_v1/__init__.py",
+      "read_level": "full_static_read",
+      "role": "new_core",
+      "sha256": "6475d87a1c41dcb8310c210021b85354a8990beabe1faea5a3d273ba8bdffdbf"
+    },
+    {
+      "bytes": 926,
+      "git_blob": "0332982e8f17ce9569755b54d2238f49f3f237a7",
+      "lines": 37,
+      "path": "direct_probability_alltime_v1/alltime_types.py",
+      "read_level": "full_static_read",
+      "role": "new_core",
+      "sha256": "cdab9874c5e9d915b1f32909761a26686a0b128dc4cd21ca55c85f913bc81e65"
+    },
+    {
+      "bytes": 2898,
+      "git_blob": "bbffbd1411e686b90d310a2a28b67ff4ab3d73b6",
+      "lines": 47,
+      "path": "direct_probability_alltime_v1/alltime_contract.py",
+      "read_level": "full_static_read",
+      "role": "new_core",
+      "sha256": "95d5c3cdcf23f29fb0f519317ace8e0d2f62b558ebd361c26b867271626f280d"
+    },
+    {
+      "bytes": 1775,
+      "git_blob": "89a5d79ccb8875f4b65e9878d35a8b84421988b0",
+      "lines": 30,
+      "path": "direct_probability_alltime_v1/alltime_geometry.py",
+      "read_level": "full_static_read",
+      "role": "new_core",
+      "sha256": "1f91de1e24e35ed83954baf081d417fb95bd2dcd7a52f41963d58120722c6a10"
+    },
+    {
+      "bytes": 5422,
+      "git_blob": "8e2582f6bef8d77dab2a78761afbf3e685732b06",
+      "lines": 92,
+      "path": "direct_probability_alltime_v1/alltime_fields.py",
+      "read_level": "full_static_read",
+      "role": "new_core",
+      "sha256": "d6b496e59b1741edcfc3ce6cdc83c050a513da265d6b4a792b33747a26480948"
+    },
+    {
+      "bytes": 3166,
+      "git_blob": "e8de53880285b025a34d32b751823ba94a65cf6e",
+      "lines": 60,
+      "path": "direct_probability_alltime_v1/alltime_coupling.py",
+      "read_level": "full_static_read",
+      "role": "new_core",
+      "sha256": "4665a5d924ef8668a9de2680218a67dfc64ea64a21a359e11bc52d0126aa1211"
+    },
+    {
+      "bytes": 5547,
+      "git_blob": "d87f8d276d6676f3490e2e9bd29684a0ab31f4cc",
+      "lines": 85,
+      "path": "direct_probability_alltime_v1/alltime_wire.py",
+      "read_level": "full_static_read",
+      "role": "new_core",
+      "sha256": "520fa431da8394c5b096648f18a053313b5d7c30320db3d0e1066d61e44cb6f5"
+    },
+    {
+      "bytes": 3454,
+      "git_blob": "dd8bd043b2269d35a14c3e97ca9aac5eff2c82f2",
+      "lines": 61,
+      "path": "direct_probability_alltime_v1/alltime_api.py",
+      "read_level": "full_static_read",
+      "role": "new_core",
+      "sha256": "81cb0863420a02dc37805fc47e50329d96853f9f4874a2241d50692be40a5fac"
+    },
+    {
+      "bytes": 3014,
+      "git_blob": "170b9bfda1a2cf601cbf2f3d865712f5f133bbdf",
+      "lines": 71,
+      "path": "direct_probability_alltime_v1/alltime_fixtures.py",
+      "read_level": "full_static_read",
+      "role": "test_support",
+      "sha256": "3a8c21e35fb5365a688011ea8a40234858f70ad258553706f92e5fda0cb9c685"
+    },
+    {
+      "bytes": 14140,
+      "full_read_parent_git_blob": "ab8ee8ec3562c963174c0e78b487dcd41064987f",
+      "full_read_parent_sha256": "d255093b8a2bf1c82432dcfd97356565c16ef85f07fc626fa7efdac98400db72",
+      "git_blob": "ad975b1d4540d13e92296e4d5749663cbd3b4fdd",
+      "lines": 244,
+      "path": "direct_probability_alltime_v1/test_alltime_query.py",
+      "read_level": "full_diff_against_full_read_original",
+      "role": "test_support",
+      "sha256": "8a174b8005ca86826bf3862bc423e8b9c8e6be6bce50155a0b9de2ccb56d9c38"
+    },
+    {
+      "bytes": 3506,
+      "git_blob": "7b39338c53e9f2129957b57371019da485f657c0",
+      "lines": 63,
+      "path": "direct_probability_inference_v1/inference_kernel.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "9e94ec6b63e055cb99b9d8557495c16016460175f9c3812874d808a99be9f7b5"
+    },
+    {
+      "bytes": 3746,
+      "git_blob": "0eef00b4cf4013bd61075d90bfc78a04f69ef568",
+      "lines": 67,
+      "path": "direct_probability_inference_v1/inference_semantic.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "ae87fb13ab83609b5467baf61e9952b29699351d886f74a7bb1db5985638ced8"
+    },
+    {
+      "bytes": 1446,
+      "git_blob": "b9fd65b2c7242af7eb1397d04be62587a2710176",
+      "lines": 51,
+      "path": "direct_probability_inference_v1/inference_types.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "83a982224ec0d62d5788202ed449f75f436129f8f9d19ad2b8db4e838ca73af9"
+    },
+    {
+      "bytes": 3079,
+      "git_blob": "5a3c6407afb4b774911625fe04df08dffafc0d16",
+      "lines": 60,
+      "path": "direct_probability_inference_v1/inference_contract.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "d3fbc6430a290680380e51c32dcd5ce30c4fb92662040cc227e748f5945ac5e6"
+    },
+    {
+      "bytes": 6051,
+      "git_blob": "084be4bf07018717cf560024eb342c19f4097fd3",
+      "lines": 132,
+      "path": "direct_probability_reader_v1/reader_bytes.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "621a3b53614247580fea11d3d9d2588682a9b89cd392cc355c98af63fd85cf04"
+    },
+    {
+      "bytes": 6520,
+      "git_blob": "c732bd879491c8a20066c9a050bab2a27ee6da0b",
+      "lines": 148,
+      "path": "common_dyadic_heat_v1/heat_independent_budget.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "9a89ab263cbc96bfd9000eb156d262ba20cafdbe3e81eca63cfa0891f0456040"
+    },
+    {
+      "bytes": 4800,
+      "git_blob": "3ec1bdc023c7a4f9f491ef9d7baec1da701dc746",
+      "lines": 85,
+      "path": "direct_probability_inference_v1/inference_load.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "2847743b3798d1303f8b033b8a69381917db29438917636e0246918c8d1f866d"
+    },
+    {
+      "bytes": 12191,
+      "git_blob": "544a36a32fbd7f35276cf34ade5908f155481f32",
+      "lines": 213,
+      "path": "direct_probability_reader_v1/reader_contract.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "2ec5da6c126a4efe9918526f6b66617354ae8712ddeed349e4a79b2f04189e25"
+    },
+    {
+      "bytes": 3272,
+      "git_blob": "29221b29b8dedefce6492e1ff8aec790ab94a75e",
+      "lines": 74,
+      "path": "common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "0f84fd406c9caed279046058f310f3e445c03b899edc05e4218dd6698e2edeca"
+    },
+    {
+      "bytes": 3373,
+      "git_blob": "abf51941dc44300d369a8884428ad50b2a0cebff",
+      "lines": 86,
+      "path": "heat_gate_origin_v1/origin_rational_exp.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "154128adfa5a1375433ee90cdb2351d395ab13b957087d13fb754b00bbea3576"
+    },
+    {
+      "bytes": 11713,
+      "git_blob": "b1c4f0118b4ab821aae993853e5f95ff5431d071",
+      "lines": 234,
+      "path": "direct_probability_field_v1/direct_contract.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "f5070fd4cb76b1014e7b1c0803dffe8ac6c989e85d9ba2c5f75e0cbf293cb0f5"
+    },
+    {
+      "bytes": 6336,
+      "git_blob": "47c105c9c3943e8dc1df122a179b95b39ff9cbae",
+      "lines": 138,
+      "path": "direct_probability_field_v1/direct_arithmetic.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "1ad18384f5328d1e299b959cfcc57531de313974a252fd80cecb2217850df8f0"
+    },
+    {
+      "bytes": 6845,
+      "git_blob": "e7eb8e01ea13c8c8a0613e0331508618fb604a86",
+      "lines": 106,
+      "path": "direct_probability_reader_v1/reader_verify.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "e09856bdc6c4dca5022449c1d807948fd4433157d2ac254e5635e6bd2b3c0bc4"
+    },
+    {
+      "bytes": 7470,
+      "git_blob": "4939aa7ceb0ef7253f084fbad0901cf53540606d",
+      "lines": 137,
+      "path": "direct_probability_reader_v1/reader_origin.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "a34e1ac6355b17bd83baa44494b6d05cd4800956461178eec05a422ba4c533e2"
+    },
+    {
+      "bytes": 5535,
+      "git_blob": "9283a8d098aa006f230e3a1a5ab513e1a6861e41",
+      "lines": 95,
+      "path": "direct_probability_reader_v1/reader_residual.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "a3cdeaab6b20e1bd59d768f3ab1766fdfe1c458d6c655e5e97861ecdc07e965c"
+    },
+    {
+      "bytes": 6035,
+      "git_blob": "71e691d9a52db6ae640586f39b1b78060138e452",
+      "lines": 106,
+      "path": "direct_probability_inference_v1/inference_api.py",
+      "read_level": "full_static_read",
+      "role": "dependency_full_static_read",
+      "sha256": "a7f30cfb83e27910dbfccb8a5d5a085272b023cc887761f4252cb0cab83cdba7"
+    }
+  ],
+  "findings": [
+    {
+      "final_test_sha256": "8a174b8005ca86826bf3862bc423e8b9c8e6be6bce50155a0b9de2ccb56d9c38",
+      "id": "ALLTIME-UTF8-TEST-01",
+      "original_test_sha256": "d255093b8a2bf1c82432dcfd97356565c16ef85f07fc626fa7efdac98400db72",
+      "severity": "P1_test_expectation_only",
+      "shared_parser_changed": false,
+      "status": "resolved_by_root_before_execution_static_diff_verified"
+    }
+  ],
+  "fixture_checks": [
+    {
+      "bytes": 2237,
+      "git_blob": "79ca4b7bfa7f23070b4036623989c260573262a5",
+      "manifest_matched": true,
+      "path": "midpoint.query-result.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "5a568a8065a20598010d47370c6147d2b73595abc4d878bd74acc0ddd7a33e93"
+    },
+    {
+      "bytes": 668,
+      "git_blob": "c951725a6eab6663901a832c2faa42aa5f10096b",
+      "manifest_matched": true,
+      "path": "midpoint.query.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "d221082ec58f5cc7dfe3df2081c1d60dde053e889936473568181f6af534e05b"
+    },
+    {
+      "bytes": 8903,
+      "git_blob": "0e199e93babb0ee5a0a219d4ee5ac87767127fb7",
+      "manifest_matched": true,
+      "path": "quarter.query-result.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "21a7ca2dcc067379e9b6c8018b0a51ac40e872aed6e5dd7eec227c89a494726b"
+    },
+    {
+      "bytes": 667,
+      "git_blob": "36a10705453f088cbfc978c445f1911a1cf20278",
+      "manifest_matched": true,
+      "path": "quarter.query.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "cbb15c5575b95c4dfe1bfbc7626051f49d3038ae4f7db7b822c8d3e94bb7f321"
+    },
+    {
+      "bytes": 2328,
+      "git_blob": "014f73745aa73241192621d48c66fc641a61699f",
+      "manifest_matched": true,
+      "path": "right.query-result.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "cd18790c709afe5b3adc1d76e9851960fc1318e36b3bab20c8b00ada56ecdba8"
+    },
+    {
+      "bytes": 665,
+      "git_blob": "3db5d1e5892473eea7d606e1dbc608b533fa0239",
+      "manifest_matched": true,
+      "path": "right.query.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "b8b8d2174584a573ec109462beae256b0231c55713e2e887c52f7d4e9bbbc281"
+    },
+    {
+      "bytes": 1138,
+      "git_blob": "cca88ab4814d21dc64acdb5eabd51a2556d9f4aa",
+      "manifest_matched": true,
+      "path": "three-class-tie.candidate.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "4d1b75173442f72f7d9a04098ebfdd080cd98f1cd4cd86574696713247575400"
+    },
+    {
+      "bytes": 303,
+      "git_blob": "9b1fea2ec3cc36e599a9bc668370c7190e9e9bfa",
+      "manifest_matched": true,
+      "path": "three-class-tie.dataset.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "7317210ba1b6b34cec6773cae183313292d53850e3b863cbed4dd38772eea3df"
+    },
+    {
+      "bytes": 818,
+      "git_blob": "ed021bf182d240efbdd2ab0a5756aebf7f68607d",
+      "manifest_matched": true,
+      "path": "three-class-tie.task.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "406084cbf40e6cec8002bee1a2a48d543d8c50fd2d51e97435e77cca03ed836d"
+    },
+    {
+      "bytes": 1259,
+      "git_blob": "e90c10941506f4c747e82765fefcad73332c75c8",
+      "manifest_matched": true,
+      "path": "tight-collision.candidate.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "edafb5087fe65dd1795f90e3e9fcd90a1e4e82962ea293ed510b4438334dd7a8"
+    },
+    {
+      "bytes": 421,
+      "git_blob": "ac5e1b74cae6da0c1f654c8723e499b58570120a",
+      "manifest_matched": true,
+      "path": "tight-collision.dataset.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "de9ba51049373fc03e3fadc17e2da913ab16b7f864009f1f248bdff71d03073c"
+    },
+    {
+      "bytes": 830,
+      "git_blob": "168f442dd87fea92d675b6c983f44c6212b031b3",
+      "manifest_matched": true,
+      "path": "tight-collision.task.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "4579f420494dd6329d24fe19ecd64c74ffa712ef3ddd0675974cbf6eb69674e9"
+    },
+    {
+      "bytes": 1251,
+      "git_blob": "5d8320fe3b27482671a3472369823bd5c0226089",
+      "manifest_matched": true,
+      "path": "tight-two-hard.candidate.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "71ce79566e72bc54843810367c284933145d737ab271a85dc37adfa81d954b0e"
+    },
+    {
+      "bytes": 303,
+      "git_blob": "79b851340ac8d1e3ceea27aef455fb7f066ef003",
+      "manifest_matched": true,
+      "path": "tight-two-hard.dataset.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "1ee297da0865b4ddfb816e44d69337aac574b304706eb6e31983027a248549dd"
+    },
+    {
+      "bytes": 829,
+      "git_blob": "2ba3a217fcb729f9b0fc66b97c8897d5c3e08611",
+      "manifest_matched": true,
+      "path": "tight-two-hard.task.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "537e12cee962971798d5ab358126b0b4ac75f65769afcd70e812dcf8c55b3823"
+    },
+    {
+      "bytes": 815,
+      "git_blob": "8a397eced0c454c2b54e640d9c52b038a2f76c32",
+      "manifest_matched": true,
+      "path": "one-state-d2.task.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "b7cfb44f27b072f0718c4446d592596e679dc38dc1d6da96763b224ab49bdf72"
+    },
+    {
+      "bytes": 341,
+      "git_blob": "649eccd203262ed6216bf33d1e5db4338512027f",
+      "manifest_matched": true,
+      "path": "one-state-d2.dataset.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "903b63f2c6ce457e9ff53da58dc260d72ab0e81f3d200b9a6e55268696988c33"
+    },
+    {
+      "bytes": 1157,
+      "git_blob": "5e5ea3cca63af6c94e4531dab994a830ea9a5dc6",
+      "manifest_matched": true,
+      "path": "one-state-d2.candidate.json",
+      "read_level": "fixture_byte_identity_and_relevant_field_review",
+      "sha256": "7e04c98c66659902c8449047e860614f3a0eca51444dab90eb270540b6a9b5c7"
+    }
+  ],
+  "identity_manifest": {
+    "bytes": 16337,
+    "git_blob": "4bb332fdfc114f0fb40770c95f46510ad3d82ea3",
+    "name": "FINAL_SOURCE_IDENTITY.json",
+    "sha256": "02bd4a934295bc4c5a736a4cf9bc850c474cea49c0bdd8d1d7e986f289f2af45"
+  },
+  "library_state": "no upload attempt for this new review; prior actual quota rejection and root instruction to preserve immutable Git instead",
+  "not_claimed": [
+    "test pass",
+    "numeric runtime result",
+    "arbitrary terminal problem solution",
+    "full FBSDE trajectory",
+    "encoder authentication",
+    "external data authenticity",
+    "native execution",
+    "economic credit"
+  ],
+  "planned_calls_only": {
+    "alltime_API_calls": 40,
+    "decode_raises": 20,
+    "decode_returns": 20,
+    "raises": 25,
+    "returns": 15
+  },
+  "reading_totals": {
+    "current_source_files": 26,
+    "current_source_lines": 2523,
+    "dependency_files": 16,
+    "fixture_byte_identity_checks": 18,
+    "full_diff_against_full_read_original": 1,
+    "full_static_read": 25,
+    "new_core_files": 8,
+    "reference_joins": 7,
+    "test_support_files": 2
+  },
+  "remaining_material_static_blockers": [],
+  "report": {
+    "bytes": 11000,
+    "path": "PFT_ALLTIME_QUERY_STATIC_REVIEW_ZH.md",
+    "sha256": "f11bbd9653b98909f8cf2789fc343f7c91b11d4e9b5b64588da21003c36bcd24"
+  },
+  "reviewer": "/root/pft_repository",
+  "schema": "pft.alltime.static-review-receipt.v1",
+  "scope": "independent_static_math_interface_and_test_expectation_review"
+}

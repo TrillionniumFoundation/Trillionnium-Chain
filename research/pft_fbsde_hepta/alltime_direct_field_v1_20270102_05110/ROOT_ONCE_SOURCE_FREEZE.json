@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "bytes": 140500,
+      "lines": 1047,
+      "path": "pft_alltime_field_v1_source_05110.zip",
+      "sha256": "8d84f9f4218fdeffd6b54272d55466fc5eabc9586522edec38f551b2ba92715c"
+    },
+    {
+      "bytes": 18712,
+      "lines": 380,
+      "path": "heat_once_observer.py",
+      "sha256": "6bebfde3f5c782f78eacf69c925feeb0bbe425da16a62906f68bd6853e34f12d"
+    },
+    {
+      "bytes": 12214,
+      "lines": 337,
+      "path": "FIRST_EXECUTION_PLAN.json",
+      "sha256": "e23fb14654be574924c6b82e33b7afec775303fb3d8e90dd10258453d6335a64"
+    },
+    {
+      "bytes": 23315,
+      "lines": 402,
+      "path": "run_alltime_field_once.template.py",
+      "sha256": "3fb7896aa9d244f446b76e419252c2b2f63a99edec16695d5a3236e1fbdc135d"
+    }
+  ],
+  "run_id": "pft-alltime-field-colab-20270102-05110-v1",
+  "schema": "pft.alltime-once-source-freeze.v1",
+  "status": "source_static_only_no_scientific_execution"
+}

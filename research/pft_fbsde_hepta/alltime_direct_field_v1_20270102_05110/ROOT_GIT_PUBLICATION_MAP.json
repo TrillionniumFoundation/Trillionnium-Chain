@@ -1,0 +1,24 @@
+{
+  "schema": "pft.alltime.root-publication-map.v1",
+  "source_prefix": "research/pft_fbsde_hepta/alltime_direct_field_v1_20270102_05110/source/",
+  "source_members": 80,
+  "scientific_source_sha256": "959d631d9748a23e3611798fb6d8a7210c9ab35ba84a04c13868c20f32cbf9b2",
+  "binary_objects": [
+    {
+      "path": "pft_alltime_field_v1_source_05110.zip",
+      "sha": "214024d7d41f30c736f3c5ae43f9a0e1a4a7e46c",
+      "bytes": 140500,
+      "sha256": "8d84f9f4218fdeffd6b54272d55466fc5eabc9586522edec38f551b2ba92715c"
+    },
+    {
+      "path": "PFT_ALLTIME_ONCE_SOURCE_STATIC_05110.zip",
+      "sha": "9970b658f47b35a123e9e6b75b0af034ef6c4017",
+      "bytes": 323183,
+      "sha256": "1c50874a5994b5aec585687a46dbf5e733a4700ee3b2ebed4f1c0b4d4acaba96"
+    }
+  ],
+  "binary_objects_are_decoded_original_zip_bytes": true,
+  "agent_base64_text_objects_not_used_as_zip_files": true,
+  "root_metadata_checks": 148,
+  "scientific_execution_before_publication": 0
+}

@@ -1,0 +1,616 @@
+{
+  "schema": "pft.alltime.root-outer-metadata-review.v1",
+  "scientific_imports": 0,
+  "scientific_calls": 0,
+  "tests_executed": 0,
+  "checks": [
+    {
+      "name": "rendered_source_cap",
+      "passed": true
+    },
+    {
+      "name": "rendered_identity",
+      "passed": true
+    },
+    {
+      "name": "CAPSULE_same_file",
+      "passed": true
+    },
+    {
+      "name": "CAPSULE_digest",
+      "passed": true
+    },
+    {
+      "name": "OBSERVER_bounded_end",
+      "passed": true
+    },
+    {
+      "name": "OBSERVER_same_file",
+      "passed": true
+    },
+    {
+      "name": "OBSERVER_digest",
+      "passed": true
+    },
+    {
+      "name": "PLAN_bounded_end",
+      "passed": true
+    },
+    {
+      "name": "PLAN_same_file",
+      "passed": true
+    },
+    {
+      "name": "PLAN_digest",
+      "passed": true
+    },
+    {
+      "name": "TEMPLATE_bounded_end",
+      "passed": true
+    },
+    {
+      "name": "TEMPLATE_same_file",
+      "passed": true
+    },
+    {
+      "name": "TEMPLATE_digest",
+      "passed": true
+    },
+    {
+      "name": "ROOT_FREEZE_bounded_end",
+      "passed": true
+    },
+    {
+      "name": "ROOT_FREEZE_same_file",
+      "passed": true
+    },
+    {
+      "name": "ROOT_FREEZE_digest",
+      "passed": true
+    },
+    {
+      "name": "archive_crc",
+      "passed": true
+    },
+    {
+      "name": "member_count",
+      "passed": true
+    },
+    {
+      "name": "combined_freeze_digest",
+      "passed": true
+    },
+    {
+      "name": "complete_manifest",
+      "passed": true
+    },
+    {
+      "name": "FROZEN_COMPONENTS.json",
+      "passed": true
+    },
+    {
+      "name": "common_dyadic_heat_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "name": "common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/alltime_api.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/alltime_contract.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/alltime_coupling.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/alltime_fields.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/alltime_fixtures.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/alltime_geometry.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/alltime_types.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/alltime_wire.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/test_alltime_query.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/INPUT_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/midpoint.query-result.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/midpoint.query.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/one-state-d2.candidate.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/one-state-d2.dataset.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/one-state-d2.task.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/quarter.query-result.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/quarter.query.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/right.query-result.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/right.query.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/three-class-tie.candidate.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/three-class-tie.dataset.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/three-class-tie.task.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/tight-collision.candidate.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/tight-collision.dataset.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/tight-collision.task.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/tight-two-hard.candidate.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/tight-two-hard.dataset.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_alltime_v1/testdata/tight-two-hard.task.json",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_field_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_field_v1/direct_arithmetic.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_field_v1/direct_contract.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_field_v1/direct_fixtures.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_field_v1/direct_gate.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_field_v1/direct_neumann.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_field_v1/direct_plan.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_field_v1/direct_producer.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_field_v1/direct_targets.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_field_v1/direct_types.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_field_v1/test_direct_producer.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_inference_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_inference_v1/inference_api.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_inference_v1/inference_contract.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_inference_v1/inference_fixtures.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_inference_v1/inference_kernel.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_inference_v1/inference_load.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_inference_v1/inference_semantic.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_inference_v1/inference_types.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_inference_v1/test_inference_v1.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_reader_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_reader_v1/reader_bytes.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_reader_v1/reader_contract.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_reader_v1/reader_fixtures.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_reader_v1/reader_origin.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_reader_v1/reader_plan.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_reader_v1/reader_residual.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_reader_v1/reader_targets.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_reader_v1/reader_verify.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_reader_v1/test_reader_v1.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_root_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_root_v1/test_root_direct_integration.py",
+      "passed": true
+    },
+    {
+      "name": "direct_probability_root_v1/test_root_saved_field_query.py",
+      "passed": true
+    },
+    {
+      "name": "heat_gate_origin_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "heat_gate_origin_v1/origin_rational_exp.py",
+      "passed": true
+    },
+    {
+      "name": "provenance/ROOT_DIRECT_INTEGRATION_INDEPENDENT_STATIC_REVIEW_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "provenance/ROOT_SAVED_QUERY_INDEPENDENT_STATIC_REVIEW_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "provenance/alltime_pre_utf8_snapshot.json",
+      "passed": true
+    },
+    {
+      "name": "provenance/alltime_review/FINAL_SOURCE_IDENTITY.json",
+      "passed": true
+    },
+    {
+      "name": "provenance/alltime_review/PFT_ALLTIME_QUERY_STATIC_REVIEW_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "provenance/alltime_review/READ_RECEIPT.json",
+      "passed": true
+    },
+    {
+      "name": "provenance/alltime_review/TEST_UTF8_FIX.diff",
+      "passed": true
+    },
+    {
+      "name": "provenance/direct_v1_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "provenance/inference_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "provenance/producer_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "provenance/reader_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "48_python",
+      "passed": true
+    },
+    {
+      "name": "9_new_tests",
+      "passed": true
+    },
+    {
+      "name": "old_observer_identity",
+      "passed": true
+    },
+    {
+      "name": "authorized_utf8_test_fix",
+      "passed": true
+    },
+    {
+      "name": "45_function_boundaries",
+      "passed": true
+    },
+    {
+      "name": "old_source_FROZEN_COMPONENTS.json",
+      "passed": true
+    },
+    {
+      "name": "old_source_common_dyadic_heat_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_field_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_field_v1/direct_arithmetic.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_field_v1/direct_contract.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_field_v1/direct_fixtures.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_field_v1/direct_gate.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_field_v1/direct_neumann.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_field_v1/direct_plan.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_field_v1/direct_producer.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_field_v1/direct_targets.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_field_v1/direct_types.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_field_v1/test_direct_producer.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_inference_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_inference_v1/inference_api.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_inference_v1/inference_contract.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_inference_v1/inference_fixtures.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_inference_v1/inference_kernel.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_inference_v1/inference_load.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_inference_v1/inference_semantic.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_inference_v1/inference_types.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_inference_v1/test_inference_v1.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_reader_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_reader_v1/reader_bytes.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_reader_v1/reader_contract.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_reader_v1/reader_fixtures.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_reader_v1/reader_origin.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_reader_v1/reader_plan.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_reader_v1/reader_residual.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_reader_v1/reader_targets.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_reader_v1/reader_verify.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_reader_v1/test_reader_v1.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_root_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_root_v1/test_root_direct_integration.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_direct_probability_root_v1/test_root_saved_field_query.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_heat_gate_origin_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_heat_gate_origin_v1/origin_rational_exp.py",
+      "passed": true
+    },
+    {
+      "name": "old_source_provenance/ROOT_DIRECT_INTEGRATION_INDEPENDENT_STATIC_REVIEW_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "old_source_provenance/ROOT_SAVED_QUERY_INDEPENDENT_STATIC_REVIEW_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "old_source_provenance/inference_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "old_source_provenance/producer_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "old_source_provenance/reader_SOURCE_FREEZE.json",
+      "passed": true
+    }
+  ],
+  "checks_passed": 148,
+  "source_sha256": "959d631d9748a23e3611798fb6d8a7210c9ab35ba84a04c13868c20f32cbf9b2",
+  "rendered_bytes": 230558,
+  "provenance_names": [
+    "provenance/ROOT_DIRECT_INTEGRATION_INDEPENDENT_STATIC_REVIEW_ZH.md",
+    "provenance/ROOT_SAVED_QUERY_INDEPENDENT_STATIC_REVIEW_ZH.md",
+    "provenance/alltime_pre_utf8_snapshot.json",
+    "provenance/alltime_review/FINAL_SOURCE_IDENTITY.json",
+    "provenance/alltime_review/PFT_ALLTIME_QUERY_STATIC_REVIEW_ZH.md",
+    "provenance/alltime_review/READ_RECEIPT.json",
+    "provenance/alltime_review/TEST_UTF8_FIX.diff",
+    "provenance/direct_v1_SOURCE_FREEZE.json",
+    "provenance/inference_SOURCE_FREEZE.json",
+    "provenance/producer_SOURCE_FREEZE.json",
+    "provenance/reader_SOURCE_FREEZE.json"
+  ]
+}
