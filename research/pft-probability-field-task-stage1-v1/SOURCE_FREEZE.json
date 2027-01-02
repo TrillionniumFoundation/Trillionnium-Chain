@@ -1,0 +1,224 @@
+{
+  "schema": "trnm.pft.probability-stage1-source-freeze.v1",
+  "status": "source-candidate-static-only-awaiting-root-review-and-first-execution",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "candidate_branch": "dot/pft-raw-statistics-synthetic-relation-20261226",
+  "fresh_remote_base": "996a9d7221a8d4b662844d2e873db42f8a71720f",
+  "old_product_freeze": "881370f8639256a27357b2073c1869d9abf5a7cd",
+  "profile_sha256": "cf0db65a20ffa463004467eeb05cb6df665b51471e6de48e276f53e806647d1c",
+  "files": [
+    {
+      "archive_path": "scripts/pft_probability_types_v1.py",
+      "repository_path": "scripts/pft_probability_types_v1.py",
+      "bytes": 9563,
+      "lines": 240,
+      "sha256": "15dc9379456bed3e493d8f75f037b8a2d53d7c024f35fad575fcac8f551354f6",
+      "git_blob_sha": "223c7c9ab9d793afd7f7c8f32828c9d27ff64601"
+    },
+    {
+      "archive_path": "scripts/pft_probability_contract_v1.py",
+      "repository_path": "scripts/pft_probability_contract_v1.py",
+      "bytes": 12802,
+      "lines": 219,
+      "sha256": "a3223dcf3d039124839c9bdca821c7919c93b184de5fd04e00d50dce90bfe0bc",
+      "git_blob_sha": "62f82429d49697f619a5448d76fb277e0b1abc90"
+    },
+    {
+      "archive_path": "scripts/pft_probability_arithmetic_v1.py",
+      "repository_path": "scripts/pft_probability_arithmetic_v1.py",
+      "bytes": 9317,
+      "lines": 204,
+      "sha256": "8710023b0fa1c8f51d78f6faf159d65949ed07864b669d1d4c91120c620c0630",
+      "git_blob_sha": "48694d4f627eddad08b4ea28d256ee23470cadea"
+    },
+    {
+      "archive_path": "scripts/pft_probability_adapter_v1.py",
+      "repository_path": "scripts/pft_probability_adapter_v1.py",
+      "bytes": 8330,
+      "lines": 155,
+      "sha256": "0a08dc6f318e7127b15f6a1f613042e6c7bba3496716d801ec7173bb76a76bb5",
+      "git_blob_sha": "6d408dc1a681c1378e8cc25aa756f71521e8ca67"
+    },
+    {
+      "archive_path": "scripts/pft_probability_reports_v1.py",
+      "repository_path": "scripts/pft_probability_reports_v1.py",
+      "bytes": 8679,
+      "lines": 132,
+      "sha256": "b6ca138420287b6046db3879c979e0069df9bd0038b463f0356bd2e1d40c9a60",
+      "git_blob_sha": "2fe1de2275548902161324205d774be9490b5672"
+    },
+    {
+      "archive_path": "scripts/pft_probability_scalar_v1.py",
+      "repository_path": "scripts/pft_probability_scalar_v1.py",
+      "bytes": 13876,
+      "lines": 239,
+      "sha256": "0fc6940ac56330468b6b1b17d7b0ea8693fd6e548800aaf104e65a738c7c5d30",
+      "git_blob_sha": "993927ff5ade641e7202964150418d7e184ec701"
+    },
+    {
+      "archive_path": "scripts/pft_probability_task_v1.py",
+      "repository_path": "scripts/pft_probability_task_v1.py",
+      "bytes": 10478,
+      "lines": 191,
+      "sha256": "d88e7d0d704f38771dd738dc365e3cf0be1c747ba9391fe9e5fc5a2e71a94009",
+      "git_blob_sha": "e242ef2889d300fcf01c8d4e54a083b4d2b62f7b"
+    },
+    {
+      "archive_path": "scripts/test_pft_probability_task_v1.py",
+      "repository_path": "scripts/test_pft_probability_task_v1.py",
+      "bytes": 12714,
+      "lines": 217,
+      "sha256": "4a8f33476a60eef9dfcd6b6eccd2061bb9a05bd0e31aa4a0128f9db41df40bb3",
+      "git_blob_sha": "49a5e9bb45a9a812519ad0b3d327fb0066ad02a9"
+    },
+    {
+      "archive_path": "config/pon/pft-probability-field-task-profile-v1.json",
+      "repository_path": "config/pon/pft-probability-field-task-profile-v1.json",
+      "bytes": 2386,
+      "lines": 1,
+      "sha256": "cf0db65a20ffa463004467eeb05cb6df665b51471e6de48e276f53e806647d1c",
+      "git_blob_sha": "0b6fc21a0639c64391170b318cb713e31e96042d"
+    },
+    {
+      "archive_path": "docs/development/PFT_PROBABILITY_FIELD_TASK_V1.md",
+      "repository_path": "docs/development/PFT_PROBABILITY_FIELD_TASK_V1.md",
+      "bytes": 12466,
+      "lines": 144,
+      "sha256": "6d43f8eb253556b514183c652136df800335e1bc02155fd5f6192789288c3a35",
+      "git_blob_sha": "74fee452934fc03517e2e0e5c8d7557579e247c4"
+    },
+    {
+      "archive_path": "research/pft-probability-field-task-stage1-v1/STATIC_REVIEW.md",
+      "repository_path": "research/pft-probability-field-task-stage1-v1/STATIC_REVIEW.md",
+      "bytes": 4195,
+      "lines": 50,
+      "sha256": "af0c4f7187209032e8941898e679bdfbabded6de61124db740b50e6ac9acbbc5",
+      "git_blob_sha": "cd37be8b98651af56dcfaea565826835854a65c3"
+    },
+    {
+      "archive_path": "research/pft-probability-field-task-stage1-v1/STATIC_PARSE.json",
+      "repository_path": "research/pft-probability-field-task-stage1-v1/STATIC_PARSE.json",
+      "bytes": 3130,
+      "lines": 87,
+      "sha256": "079d63c1cf9e0b42771403e8bde85c0700a4455766957c5537820769b13f187f",
+      "git_blob_sha": "94877434cc738d23eca878fbfc2c6e5536a5ffac"
+    },
+    {
+      "archive_path": "dependencies/gaussian_decoupling_field.py",
+      "repository_path": null,
+      "bytes": 11882,
+      "lines": 261,
+      "sha256": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad",
+      "git_blob_sha": "738a1c3a332f01a54247f95745529dcc7cc3f17b"
+    },
+    {
+      "archive_path": "dependencies/gaussian_probability_field.py",
+      "repository_path": null,
+      "bytes": 19338,
+      "lines": 363,
+      "sha256": "b5ca7e5c9374ca30d13074b6492c43d1a3fa5a6354455e2c303e71614daeaa67",
+      "git_blob_sha": "a1b24c83ca29bf317094c6b7c6e59a453e822a13"
+    },
+    {
+      "archive_path": "context/CHAIN_AGENTS.md",
+      "repository_path": null,
+      "bytes": 1416,
+      "lines": 22,
+      "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631",
+      "git_blob_sha": "daadb4de994624fd8ee740547a81c07034698955"
+    },
+    {
+      "archive_path": "context/PROJECT_PREFLIGHT_RECEIPT.json",
+      "repository_path": null,
+      "bytes": 773,
+      "lines": 15,
+      "sha256": "ff3eafe06443471747a425795190db3415395f30adfcd7f404b417e3421e5114",
+      "git_blob_sha": "596461d95ee86011b161740e9260163fd8366d20"
+    }
+  ],
+  "original_nine": [
+    {
+      "path": "scripts/pft_field_task_v1.py",
+      "sha256": "73b2173a0487544cc1fc8af4101177c07aa90e848a690c2ff16a5983323903c1",
+      "expected": "73b2173a0487544cc1fc8af4101177c07aa90e848a690c2ff16a5983323903c1",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/pft_field_contract_v1.py",
+      "sha256": "fe4b26665081ca6133c30ee445af4272d762aa6a6d5ca9ee33d410cb87ee8c15",
+      "expected": "fe4b26665081ca6133c30ee445af4272d762aa6a6d5ca9ee33d410cb87ee8c15",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/pft_fixed_numeric_v1.py",
+      "sha256": "8346e532e4cfc1d52cfaeb836c53df88e3033bcef1db16fd009e5b7aa6afece3",
+      "expected": "8346e532e4cfc1d52cfaeb836c53df88e3033bcef1db16fd009e5b7aa6afece3",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/pft_gaussian_scalar_v1.py",
+      "sha256": "06610223ece446cc0384366e4f3ab76c4eace7423d57c195d5bd80d8fee0a6fc",
+      "expected": "06610223ece446cc0384366e4f3ab76c4eace7423d57c195d5bd80d8fee0a6fc",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/pft_gaussian_adapter_v1.py",
+      "sha256": "2e05afbf7a6353fe95e54ac708207da5a01bb9210a9a7695a48b92081345b083",
+      "expected": "2e05afbf7a6353fe95e54ac708207da5a01bb9210a9a7695a48b92081345b083",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/test_pft_field_task_v1.py",
+      "sha256": "eef7b442892d0a41a7e79531d0b25dfc8370d1c9feb9c656a107e824947a85a6",
+      "expected": "eef7b442892d0a41a7e79531d0b25dfc8370d1c9feb9c656a107e824947a85a6",
+      "unchanged": true
+    },
+    {
+      "path": "config/pon/pft-field-task-profile-v1.json",
+      "sha256": "d7c243e310c784dac0a06bc613490580db8e18af41ecc015e6a26a0ab8db81b9",
+      "expected": "d7c243e310c784dac0a06bc613490580db8e18af41ecc015e6a26a0ab8db81b9",
+      "unchanged": true
+    },
+    {
+      "path": "docs/development/PFT_FIELD_TASK_V1.md",
+      "sha256": "50c4c1befc5485342b6812388e1123f6a83ec7216bf75adaff4884c271085cf0",
+      "expected": "50c4c1befc5485342b6812388e1123f6a83ec7216bf75adaff4884c271085cf0",
+      "unchanged": true
+    },
+    {
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "sha256": "413434cbcb5a74c027563afd9d4fa9d7bf47a65ad2a33076e136fd64f2d1b594",
+      "expected": "413434cbcb5a74c027563afd9d4fa9d7bf47a65ad2a33076e136fd64f2d1b594",
+      "unchanged": true
+    }
+  ],
+  "target_modules_imported": false,
+  "tests_executed": false,
+  "scientific_functions_called": false,
+  "planned_test_groups": 6,
+  "planned_execute_task_calls": 8,
+  "planned_verify_result_calls": 12,
+  "planned_cold_reader_processes": 1,
+  "ast_parser_python": "3.12.16",
+  "strict_log_nll_gate_implemented": false,
+  "global_convergence_training_loop_implemented": false,
+  "additional_consensus_credit": 0,
+  "production_activation": false,
+  "branch_update_performed": false,
+  "source_identity_note": "freeze itself is externally hash-bound; archive includes two exact producer dependencies as read-only material",
+  "assembly_observations": [
+    {
+      "operation": "initial STATIC_PARSE metadata write",
+      "status": "failed-before-content-persisted",
+      "observed_message": "Failed to write file STATIC_PARSE.json",
+      "observed_later_bytes": 0,
+      "cause": "not established from tool output",
+      "scientific_execution": false
+    },
+    {
+      "operation": "STATIC_PARSE metadata retry",
+      "status": "written-after-observing-2924544-free-workspace-bytes",
+      "scientific_execution": false
+    }
+  ]
+}
