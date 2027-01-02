@@ -1,0 +1,43 @@
+{
+  "schema": "pft.retained-evidence-checker-attempt-history.v1",
+  "first": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "kind": "stage1",
+        "chunk_id": "2b3e99",
+        "wall_time_seconds": 2.494333956,
+        "exit_code": 0,
+        "original_token_count": 459,
+        "output": "{\"archive_sha256\": \"8662e367d3a89df75c072493e7c39b53bee2c32ad087b72b78c7cc1899b72e9b\", \"checker_cost_before_final_encoding\": {\"cpu_ns\": 2368472402, \"wall_ns\": 2388670517}, \"checker_sha256\": \"bcb3c5de1e31e25cb9a8bbf8ad92dde2996a44507bfe53c0fe49de1794a2b91c\", \"details\": {\"cold\": {\"aggregate_calls_individually_reconstructed\": false, \"captures\": 56, \"checkpoint_prefixes\": 1, \"events\": 175, \"full_calls\": 28, \"records\": 231, \"totals\": {\"attempts\": 1451, \"blocked_before_original\": 0, \"evidence_failures\": 0, \"original_invocations\": 1451, \"original_raises\": 0, \"original_returns\": 1451, \"wrapper_returns\": 1451}, \"trace_bytes\": 238732, \"trace_sha256\": \"f163b534563c528fa8c3a1537e201e780cf9e7001f1aa6f35ae6f9e71ff0f988\"}, \"combined_totals\": {\"attempts\": 62935, \"blocked_before_original\": 0, \"evidence_failures\": 0, \"original_invocations\": 62935, \"original_raises\": 71, \"original_returns\": 62864, \"wrapper_returns\": 62864}, \"main\": {\"aggregate_calls_individually_reconstructed\": false, \"captures\": 2588, \"checkpoint_prefixes\": 8, \"events\": 7816, \"full_calls\": 1294, \"records\": 10404, \"totals\": {\"attempts\": 61484, \"blocked_before_original\": 0, \"evidence_failures\": 0, \"original_invocations\": 61484, \"original_raises\": 71, \"original_returns\": 61413, \"wrapper_returns\": 61413}, \"trace_bytes\": 10287008, \"trace_sha256\": \"f2331b37cf40b1a2db9e4e6af164f2e9ac453b0caca178fde11a9d8a7f717b5e\"}, \"original_test_groups\": 6, \"source_files\": 25}, \"kind\": \"stage1-v2\", \"numerical_results_independently_recomputed\": false, \"receipt_sha256\": \"b597a51dd7867723f2550066028ad821681b2b68b354f4def12080f091603bda\", \"schema\": \"pft.retained-evidence-independent-check.v1\", \"scientific_functions_executed\": 0, \"scope\": \"retained-byte identity, source pins, trace/capture consistency, checkpoint coverage and counters\", \"source_imports\": 0, \"status\": \"verified\"}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "kind": "gaussian",
+        "chunk_id": "1e6f99",
+        "wall_time_seconds": 0.199002617,
+        "exit_code": 1,
+        "original_token_count": 185,
+        "output": "Traceback (most recent call last):\n  File \"/tmp/pft_verified_success_05110/verify_retained_evidence.py\", line 283, in <module>\n    main()\n  File \"/tmp/pft_verified_success_05110/verify_retained_evidence.py\", line 267, in main\n    details = stage1(z, receipt, pin) if args.kind == \"stage1-v2\" else gaussian(z, receipt, pin)\n                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/pft_verified_success_05110/verify_retained_evidence.py\", line 207, in gaussian\n    require(worker[\"status\"] == final[\"status\"] == \"passed\", \"Gaussian status\")\n  File \"/tmp/pft_verified_success_05110/verify_retained_evidence.py\", line 37, in require\n    raise ValueError(name)\nValueError: Gaussian status\n"
+      }
+    }
+  ],
+  "gaussian_corrected": {
+    "chunk_id": "f64df6",
+    "wall_time_seconds": 0.067389938,
+    "exit_code": 0,
+    "original_token_count": 267,
+    "output": "{\"archive_sha256\": \"049db8d675abe596a1f547630e3c443675d091720b5a4a6ca7fedfd167f8920b\", \"checker_cost_before_final_encoding\": {\"cpu_ns\": 22467325, \"wall_ns\": 22465080}, \"checker_sha256\": \"4bca7729f35a038791638d3e7f18cdac1beed46970089ffc0231224fe1a1a904\", \"details\": {\"cases\": 37, \"declared_work_units\": 1970, \"events\": 212, \"journal_bytes\": 127519, \"journal_sha256\": \"a74dd31b470bb78d6c16f814ae7be133d14f097ce0880d7ff210d842c5743a73\", \"source_files\": 7, \"totals\": {\"attempts\": 68, \"blocked_before_original\": 0, \"evidence_failures\": 0, \"original_invocations\": 68, \"original_raises\": 22, \"original_returns\": 46, \"wrapper_returns\": 46}, \"unique_budgets\": 38}, \"kind\": \"gaussian-first\", \"numerical_results_independently_recomputed\": false, \"receipt_sha256\": \"dc4a0d5930ae9710de39dce9233a050c156feda6601d001a30005fcf81ed40ed\", \"schema\": \"pft.retained-evidence-independent-check.v1\", \"scientific_functions_executed\": 0, \"scope\": \"retained-byte identity, source pins, trace/capture consistency, checkpoint coverage and counters\", \"source_imports\": 0, \"status\": \"verified\"}\n"
+  },
+  "stage_final": {
+    "chunk_id": "44a224",
+    "wall_time_seconds": 1.684916107,
+    "exit_code": 0,
+    "original_token_count": 459,
+    "output": "{\"archive_sha256\": \"8662e367d3a89df75c072493e7c39b53bee2c32ad087b72b78c7cc1899b72e9b\", \"checker_cost_before_final_encoding\": {\"cpu_ns\": 1499998507, \"wall_ns\": 1500360454}, \"checker_sha256\": \"4bca7729f35a038791638d3e7f18cdac1beed46970089ffc0231224fe1a1a904\", \"details\": {\"cold\": {\"aggregate_calls_individually_reconstructed\": false, \"captures\": 56, \"checkpoint_prefixes\": 1, \"events\": 175, \"full_calls\": 28, \"records\": 231, \"totals\": {\"attempts\": 1451, \"blocked_before_original\": 0, \"evidence_failures\": 0, \"original_invocations\": 1451, \"original_raises\": 0, \"original_returns\": 1451, \"wrapper_returns\": 1451}, \"trace_bytes\": 238732, \"trace_sha256\": \"f163b534563c528fa8c3a1537e201e780cf9e7001f1aa6f35ae6f9e71ff0f988\"}, \"combined_totals\": {\"attempts\": 62935, \"blocked_before_original\": 0, \"evidence_failures\": 0, \"original_invocations\": 62935, \"original_raises\": 71, \"original_returns\": 62864, \"wrapper_returns\": 62864}, \"main\": {\"aggregate_calls_individually_reconstructed\": false, \"captures\": 2588, \"checkpoint_prefixes\": 8, \"events\": 7816, \"full_calls\": 1294, \"records\": 10404, \"totals\": {\"attempts\": 61484, \"blocked_before_original\": 0, \"evidence_failures\": 0, \"original_invocations\": 61484, \"original_raises\": 71, \"original_returns\": 61413, \"wrapper_returns\": 61413}, \"trace_bytes\": 10287008, \"trace_sha256\": \"f2331b37cf40b1a2db9e4e6af164f2e9ac453b0caca178fde11a9d8a7f717b5e\"}, \"original_test_groups\": 6, \"source_files\": 25}, \"kind\": \"stage1-v2\", \"numerical_results_independently_recomputed\": false, \"receipt_sha256\": \"b597a51dd7867723f2550066028ad821681b2b68b354f4def12080f091603bda\", \"schema\": \"pft.retained-evidence-independent-check.v1\", \"scientific_functions_executed\": 0, \"scope\": \"retained-byte identity, source pins, trace/capture consistency, checkpoint coverage and counters\", \"source_imports\": 0, \"status\": \"verified\"}\n"
+  },
+  "scientific_executions_in_all_checks": 0,
+  "correction": "Gaussian status predicate matches the pre-frozen runner literal passed_fixed_suite; no scientific source or outputs changed."
+}
