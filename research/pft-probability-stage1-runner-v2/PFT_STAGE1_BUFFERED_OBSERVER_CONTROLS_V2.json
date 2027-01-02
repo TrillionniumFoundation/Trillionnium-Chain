@@ -1,0 +1,107 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-B",
+    "-c",
+    "import runpy,sys;sys.path.insert(0,sys.argv[1]);sys.argv=[sys.argv[1]+'/test_stage1_buffered_observer_v2.py','-v'];runpy.run_path(sys.argv[0],run_name='__main__')",
+    "/workspace/scratch/05110bb45cdf/pft_continuation/chain/.probability_stage1/runner_source_v2_review_fix1"
+  ],
+  "automatic_retry": false,
+  "child_max_rss_kib": 25224,
+  "child_system_cpu_seconds": 0.197298,
+  "child_user_cpu_seconds": 0.490324,
+  "child_wall_ns": 690082326,
+  "control_timeout_seconds": 30,
+  "exit_code": 0,
+  "expected_groups": 6,
+  "frozen_commit": "ded5ebd09214f86522aacfd555df928b653930be",
+  "fsync_mocked": true,
+  "only_observer_controls": true,
+  "outer_before_write_cpu_ns": 58214947,
+  "outer_before_write_wall_ns": 742733329,
+  "pft_scientific_calls": 0,
+  "schema": "pft.stage1.buffered-observer-controls.actual.v1",
+  "source_after": {
+    "RUNNER_SPEC.md": {
+      "bytes": 10509,
+      "sha256": "c3b6640c48dc9a0728935efd51f6aaa368c18d04c264218e6eb4b6be20e99947"
+    },
+    "RUNNER_STATIC_PARSE.json": {
+      "bytes": 2059,
+      "sha256": "d3f90f2cbde3f3722fff5071e6d2fa37572858d695034d129f533db4be8a3b1a"
+    },
+    "RUNNER_STATIC_REVIEW.md": {
+      "bytes": 2571,
+      "sha256": "3e1c019f8634151de63303e350def05afff4ba6394303dd0381f1e5fa07b49e3"
+    },
+    "run_stage1_cold.py": {
+      "bytes": 6500,
+      "sha256": "f84e50db1d9c26a0ac140831e1175512c88cc88a9ec663d89ef21da3b777257c"
+    },
+    "run_stage1_once.py": {
+      "bytes": 20344,
+      "sha256": "88fce2e5ecacf715f037dbcf72316eb0b67fe636c1da9fc2ba45aa40184129db"
+    },
+    "stage1_run_audit.py": {
+      "bytes": 16162,
+      "sha256": "16019150e529e0fc76b7be6ed01b6232012259e932195ba7a74abf6b252921e3"
+    },
+    "stage1_run_storage.py": {
+      "bytes": 12828,
+      "sha256": "7a4171314f24e2b86494a811a312485bfb6230062c3c2ac50ffcf3f79509da3f"
+    },
+    "stage1_run_support.py": {
+      "bytes": 10988,
+      "sha256": "e848b2af0fe4219fa00281e83d2144a55a98360baff09784902220b6ef1131fc"
+    },
+    "test_stage1_buffered_observer_v2.py": {
+      "bytes": 8050,
+      "sha256": "b1df87a6edfac2877221c6770c1a5f34f14d8de6b8b7a65dcbc254aa888c89ca"
+    }
+  },
+  "source_before": {
+    "RUNNER_SPEC.md": {
+      "bytes": 10509,
+      "sha256": "c3b6640c48dc9a0728935efd51f6aaa368c18d04c264218e6eb4b6be20e99947"
+    },
+    "RUNNER_STATIC_PARSE.json": {
+      "bytes": 2059,
+      "sha256": "d3f90f2cbde3f3722fff5071e6d2fa37572858d695034d129f533db4be8a3b1a"
+    },
+    "RUNNER_STATIC_REVIEW.md": {
+      "bytes": 2571,
+      "sha256": "3e1c019f8634151de63303e350def05afff4ba6394303dd0381f1e5fa07b49e3"
+    },
+    "run_stage1_cold.py": {
+      "bytes": 6500,
+      "sha256": "f84e50db1d9c26a0ac140831e1175512c88cc88a9ec663d89ef21da3b777257c"
+    },
+    "run_stage1_once.py": {
+      "bytes": 20344,
+      "sha256": "88fce2e5ecacf715f037dbcf72316eb0b67fe636c1da9fc2ba45aa40184129db"
+    },
+    "stage1_run_audit.py": {
+      "bytes": 16162,
+      "sha256": "16019150e529e0fc76b7be6ed01b6232012259e932195ba7a74abf6b252921e3"
+    },
+    "stage1_run_storage.py": {
+      "bytes": 12828,
+      "sha256": "7a4171314f24e2b86494a811a312485bfb6230062c3c2ac50ffcf3f79509da3f"
+    },
+    "stage1_run_support.py": {
+      "bytes": 10988,
+      "sha256": "e848b2af0fe4219fa00281e83d2144a55a98360baff09784902220b6ef1131fc"
+    },
+    "test_stage1_buffered_observer_v2.py": {
+      "bytes": 8050,
+      "sha256": "b1df87a6edfac2877221c6770c1a5f34f14d8de6b8b7a65dcbc254aa888c89ca"
+    }
+  },
+  "source_freeze_sha256": "1ff9f0a405acf1a87e30751f18190acfb81bc94e73ad689e6a4a81e37d1b14db",
+  "source_unchanged": true,
+  "status": "passed",
+  "stderr": "test_01_full_return_raise_and_batched_sync (__main__.BufferedObserverV2Controls.test_01_full_return_raise_and_batched_sync) ... ok\ntest_02_uncheckpointed_suffix_is_unknown (__main__.BufferedObserverV2Controls.test_02_uncheckpointed_suffix_is_unknown) ... ok\ntest_03_pressure_and_record_budget (__main__.BufferedObserverV2Controls.test_03_pressure_and_record_budget) ... ok\ntest_04_encoding_failure_retains_original_return (__main__.BufferedObserverV2Controls.test_04_encoding_failure_retains_original_return) ... ok\ntest_05_segment_rotation_and_readback_refusal (__main__.BufferedObserverV2Controls.test_05_segment_rotation_and_readback_refusal) ... ok\ntest_06_unencodable_arguments_are_known_blocked (__main__.BufferedObserverV2Controls.test_06_unencodable_arguments_are_known_blocked) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.112s\n\nOK\n",
+  "stdout": "",
+  "timeout": false
+}
