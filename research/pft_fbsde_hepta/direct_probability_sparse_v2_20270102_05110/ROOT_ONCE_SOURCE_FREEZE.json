@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "bytes": 15644,
+      "lines": 439,
+      "path": "FIRST_EXECUTION_PLAN.json",
+      "sha256": "acf424196d29a7ded7c9b8a8096213b656c7a55a9cbd4d74261a07231e7db192"
+    },
+    {
+      "bytes": 100563,
+      "lines": 759,
+      "path": "pft_direct_probability_sparse_v2_source_05110.zip",
+      "sha256": "587670c983fca67d9ba8de70b9de9a51a25546658eee7e6df6f2ad2c92cadfff"
+    },
+    {
+      "bytes": 28339,
+      "lines": 466,
+      "path": "run_sparse_probability_once.template.py",
+      "sha256": "7bb0f2f79200b4f0cd4d07b1e20eb40ee72e007e3021c94c17c476cff5db616c"
+    },
+    {
+      "bytes": 6821,
+      "lines": 137,
+      "path": "sparse_once_bytes.py",
+      "sha256": "95cbc6a9a99c9384f8adab084d0ccc23349cecf4023f644bfd857874d84fff58"
+    },
+    {
+      "bytes": 19306,
+      "lines": 393,
+      "path": "sparse_once_observer.py",
+      "sha256": "f5bf0e54c394c63893ed76b2ee179057cb51dcb2e6aeb9a9fa07d78a7385957d"
+    },
+    {
+      "bytes": 8485,
+      "lines": 167,
+      "path": "verify_sparse_bytes_pool.py",
+      "sha256": "861428640e02c0c318167740391211b820dbd98c12e70ccef4ac9585041e1ec8"
+    }
+  ],
+  "observer_executions": 0,
+  "renderer_and_this_freeze_excluded_to_avoid_self_reference": true,
+  "schema": "hepta.sparse-once.root-source-freeze.v2",
+  "scientific_calls": 0
+}

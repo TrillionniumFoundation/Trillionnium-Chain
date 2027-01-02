@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.sparse-once.static-call-forecast.v1",
+  "status": "manual source control-flow prediction, not observed execution",
+  "columns": [
+    "attempts",
+    "original_returns",
+    "original_raises"
+  ],
+  "selected_public_totals": {
+    "producer": [
+      18,
+      5,
+      13
+    ],
+    "reader": [
+      28,
+      12,
+      16
+    ],
+    "prepare": [
+      12,
+      7,
+      5
+    ],
+    "query": [
+      17,
+      9,
+      8
+    ],
+    "exp": [
+      51,
+      51,
+      0
+    ],
+    "log": [
+      23,
+      22,
+      1
+    ],
+    "budget_constructor": [
+      165,
+      165,
+      0
+    ]
+  },
+  "all_38_boundary_totals": {
+    "attempts": 674,
+    "original_returns": 595,
+    "original_raises": 79
+  },
+  "expected_observer_failures": 0,
+  "expected_scientific_retry_count": 0,
+  "count_is_not_learning_benefit_or_payment": true,
+  "root_once_ledger_remains_execution_authority": true,
+  "normal_capture_count_prediction": 1348,
+  "normal_event_count_prediction": 2696,
+  "nested_exception_events_are_not_distinct_failed_tasks": true,
+  "groups": [
+    {"group":"P1","method":"direct_probability_sparse_v2.test_sparse_producer_v2.SparseProducerTests.test_01_single_active_and_zero_weight","producer":[1,1,0],"reader":[0,0,0],"prepare":[0,0,0],"query":[0,0,0],"exp":[1,1,0],"log":[0,0,0],"budget_constructor":[3,3,0]},
+    {"group":"P2","method":"direct_probability_sparse_v2.test_sparse_producer_v2.SparseProducerTests.test_02_collision_full_V_kkt","producer":[1,1,0],"reader":[0,0,0],"prepare":[0,0,0],"query":[0,0,0],"exp":[1,1,0],"log":[0,0,0],"budget_constructor":[3,3,0]},
+    {"group":"P3","method":"direct_probability_sparse_v2.test_sparse_producer_v2.SparseProducerTests.test_03_two_hard_states_fixed_L17","producer":[1,1,0],"reader":[0,0,0],"prepare":[0,0,0],"query":[0,0,0],"exp":[4,4,0],"log":[0,0,0],"budget_constructor":[3,3,0]},
+    {"group":"P4","method":"direct_probability_sparse_v2.test_sparse_producer_v2.SparseProducerTests.test_04_complete_active_support","producer":[1,1,0],"reader":[0,0,0],"prepare":[0,0,0],"query":[0,0,0],"exp":[1,1,0],"log":[0,0,0],"budget_constructor":[3,3,0]},
+    {"group":"P5","method":"direct_probability_sparse_v2.test_sparse_producer_v2.SparseProducerTests.test_05_invalid_source_contracts","producer":[7,0,7],"reader":[0,0,0],"prepare":[0,0,0],"query":[0,0,0],"exp":[0,0,0],"log":[0,0,0],"budget_constructor":[14,14,0]},
+    {"group":"P6","method":"direct_probability_sparse_v2.test_sparse_producer_v2.SparseProducerTests.test_06_budget_precision_support_and_serialization","producer":[6,0,6],"reader":[0,0,0],"prepare":[0,0,0],"query":[0,0,0],"exp":[1,1,0],"log":[0,0,0],"budget_constructor":[18,18,0]},
+    {"group":"R1","method":"direct_probability_sparse_reader_v2.test_sparse_independent_reader.SparseIndependentReaderTests.test_01_one_active_and_zero_weight","producer":[0,0,0],"reader":[1,1,0],"prepare":[0,0,0],"query":[0,0,0],"exp":[0,0,0],"log":[1,1,0],"budget_constructor":[3,3,0]},
+    {"group":"R2","method":"direct_probability_sparse_reader_v2.test_sparse_independent_reader.SparseIndependentReaderTests.test_02_full_support_signed_logs","producer":[0,0,0],"reader":[1,1,0],"prepare":[0,0,0],"query":[0,0,0],"exp":[0,0,0],"log":[2,2,0],"budget_constructor":[3,3,0]},
+    {"group":"R3","method":"direct_probability_sparse_reader_v2.test_sparse_independent_reader.SparseIndependentReaderTests.test_03_two_state_gaussian_source","producer":[0,0,0],"reader":[1,1,0],"prepare":[0,0,0],"query":[0,0,0],"exp":[4,4,0],"log":[2,2,0],"budget_constructor":[3,3,0]},
+    {"group":"R4","method":"direct_probability_sparse_reader_v2.test_sparse_independent_reader.SparseIndependentReaderTests.test_04_well_formed_inconclusive","producer":[0,0,0],"reader":[1,1,0],"prepare":[0,0,0],"query":[0,0,0],"exp":[4,4,0],"log":[2,2,0],"budget_constructor":[3,3,0]},
+    {"group":"R5","method":"direct_probability_sparse_reader_v2.test_sparse_independent_reader.SparseIndependentReaderTests.test_05_actual_candidate_and_binding_rejections","producer":[0,0,0],"reader":[5,0,5],"prepare":[0,0,0],"query":[0,0,0],"exp":[0,0,0],"log":[0,0,0],"budget_constructor":[14,14,0]},
+    {"group":"R6","method":"direct_probability_sparse_reader_v2.test_sparse_independent_reader.SparseIndependentReaderTests.test_06_complete_vocabulary_and_byte_cap","producer":[0,0,0],"reader":[3,0,3],"prepare":[0,0,0],"query":[0,0,0],"exp":[0,0,0],"log":[0,0,0],"budget_constructor":[6,6,0]},
+    {"group":"R7","method":"direct_probability_sparse_reader_v2.test_sparse_independent_reader.SparseIndependentReaderTests.test_07_fixed_budget_and_log_profile_refusals","producer":[0,0,0],"reader":[3,0,3],"prepare":[0,0,0],"query":[0,0,0],"exp":[0,0,0],"log":[1,0,1],"budget_constructor":[8,8,0]},
+    {"group":"Q1","method":"direct_probability_sparse_v2.test_sparse_query_v2.SparseQueryTests.test_01_constant_inactive_and_immutable_load","producer":[0,0,0],"reader":[1,1,0],"prepare":[1,1,0],"query":[2,2,0],"exp":[1,1,0],"log":[1,1,0],"budget_constructor":[9,9,0]},
+    {"group":"Q2","method":"direct_probability_sparse_v2.test_sparse_query_v2.SparseQueryTests.test_02_collision_constant_argmax","producer":[0,0,0],"reader":[1,1,0],"prepare":[1,1,0],"query":[1,1,0],"exp":[1,1,0],"log":[2,2,0],"budget_constructor":[7,7,0]},
+    {"group":"Q3","method":"direct_probability_sparse_v2.test_sparse_query_v2.SparseQueryTests.test_03_symmetric_unseen_point_exact_tie","producer":[0,0,0],"reader":[1,1,0],"prepare":[1,1,0],"query":[1,1,0],"exp":[6,6,0],"log":[2,2,0],"budget_constructor":[7,7,0]},
+    {"group":"Q4","method":"direct_probability_sparse_v2.test_sparse_query_v2.SparseQueryTests.test_04_far_shift_and_unresolved_active_winner","producer":[0,0,0],"reader":[1,1,0],"prepare":[1,1,0],"query":[2,2,0],"exp":[8,8,0],"log":[2,2,0],"budget_constructor":[9,9,0]},
+    {"group":"Q5","method":"direct_probability_sparse_v2.test_sparse_query_v2.SparseQueryTests.test_05_query_binding_budget_and_serialization","producer":[0,0,0],"reader":[1,1,0],"prepare":[1,1,0],"query":[8,0,8],"exp":[1,1,0],"log":[2,2,0],"budget_constructor":[15,15,0]},
+    {"group":"Q6","method":"direct_probability_sparse_v2.test_sparse_query_v2.SparseQueryTests.test_06_invalid_candidate_and_inconclusive_load","producer":[0,0,0],"reader":[6,1,5],"prepare":[6,1,5],"query":[0,0,0],"exp":[0,0,0],"log":[2,2,0],"budget_constructor":[17,17,0]},
+    {"group":"I1","method":"direct_probability_sparse_root_v2.test_sparse_saved_integration.SparseSavedIntegrationTests.test_20_actual_saved_large_vocabulary_query","producer":[1,1,0],"reader":[2,2,0],"prepare":[1,1,0],"query":[3,3,0],"exp":[18,18,0],"log":[4,4,0],"budget_constructor":[17,17,0]}
+  ]
+}

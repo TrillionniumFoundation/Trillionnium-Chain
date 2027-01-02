@@ -1,0 +1,290 @@
+{
+  "files": [
+    {
+      "bytes": 4827,
+      "lines": 165,
+      "path": "FROZEN_COMPONENTS.json",
+      "sha256": "39f7e6f4b9626213b658bdac6068075be30e1916158d5a0bd5234bf6f23175fc"
+    },
+    {
+      "bytes": 3331,
+      "lines": 51,
+      "path": "SPARSE_READER_V2_PREPARATION_ZH.md",
+      "sha256": "073f1e3eff94c9e28d225388572cc20b1c9453cf34d13751b4a6330c901af3fd"
+    },
+    {
+      "bytes": 9771,
+      "lines": 179,
+      "path": "SPARSE_READER_V2_SPEC_ZH.md",
+      "sha256": "61f1d00af188b7783b7d4c19d2756a0ac361e8c729d32e6beb89e5f6875ad2f6"
+    },
+    {
+      "bytes": 5867,
+      "lines": 98,
+      "path": "SPARSE_V2_FIXED_TEST_PLAN_ZH.md",
+      "sha256": "0ea9551d01fddc2ae19f8eb6f3c8f2d76c888ae9cf7230967a6821817914cd29"
+    },
+    {
+      "bytes": 7628,
+      "lines": 139,
+      "path": "SPARSE_V2_IMPLEMENTATION_SPEC_ZH.md",
+      "sha256": "ba743cdb6f11d0ede9600f275df671612bfed5dd91190889cdee90e659a9c00b"
+    },
+    {
+      "bytes": 5486,
+      "lines": 94,
+      "path": "SPARSE_V2_READER_INDEPENDENT_STATIC_REVIEW_ZH.md",
+      "sha256": "f5ee1073391f26ff52fa9db009d5641444319fa18936c4ff308836431a3f2138"
+    },
+    {
+      "bytes": 11191,
+      "lines": 179,
+      "path": "SPARSE_V2_WIRE_ZH.md",
+      "sha256": "db96d4cb5aa26d31c6abe7d7c1eb95c3fd4d236bc94e2ba1a2992865f252b6df"
+    },
+    {
+      "bytes": 5481,
+      "lines": 154,
+      "path": "STATIC_PARSE_RECEIPT.json",
+      "sha256": "195fa825fbccf877f2389185c8d53811fbe9301aa56e83a73f95b715bee35c80"
+    },
+    {
+      "bytes": 87,
+      "lines": 1,
+      "path": "common_dyadic_heat_v1/__init__.py",
+      "sha256": "eac2ea006ad87d2086f92f1bb5d5f2e5480e5cd5cf89137ba8cf47e16f6f8d08"
+    },
+    {
+      "bytes": 6520,
+      "lines": 148,
+      "path": "common_dyadic_heat_v1/heat_independent_budget.py",
+      "sha256": "9a89ab263cbc96bfd9000eb156d262ba20cafdbe3e81eca63cfa0891f0456040"
+    },
+    {
+      "bytes": 3272,
+      "lines": 74,
+      "path": "common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "sha256": "0f84fd406c9caed279046058f310f3e445c03b899edc05e4218dd6698e2edeca"
+    },
+    {
+      "bytes": 78,
+      "lines": 1,
+      "path": "direct_probability_sparse_reader_v2/__init__.py",
+      "sha256": "7091b2883ca931c4e0ff97310ba1d7ddfaec9c068e0d4a10996be1b617042f1d"
+    },
+    {
+      "bytes": 5190,
+      "lines": 86,
+      "path": "direct_probability_sparse_reader_v2/sparse_independent_reader.py",
+      "sha256": "12154eca0ddd364e9b93a976169687be46d693afb7523c28dcd07f94b521e804"
+    },
+    {
+      "bytes": 5964,
+      "lines": 116,
+      "path": "direct_probability_sparse_reader_v2/sparse_reader_acceptance.py",
+      "sha256": "a62ccd1a423e8054ab44b6e9926ae990af5c5f210aee99328038d5ef857801fd"
+    },
+    {
+      "bytes": 6689,
+      "lines": 97,
+      "path": "direct_probability_sparse_reader_v2/sparse_reader_candidate.py",
+      "sha256": "58c8d44657ffbf55be669db74db0b91611034de34c3e17018984fca3ea37fbd4"
+    },
+    {
+      "bytes": 5310,
+      "lines": 150,
+      "path": "direct_probability_sparse_reader_v2/sparse_reader_codec.py",
+      "sha256": "8a5d36ea164fb7fb5257d8c2aad5c91029a258f89282d1ffa0dff3c41106df82"
+    },
+    {
+      "bytes": 5628,
+      "lines": 109,
+      "path": "direct_probability_sparse_reader_v2/sparse_reader_hand_fixtures.py",
+      "sha256": "e396b3e8404754bc9caa739ccc0efe0dfb45260f5daeefda841f031e5a8ceb44"
+    },
+    {
+      "bytes": 7869,
+      "lines": 147,
+      "path": "direct_probability_sparse_reader_v2/sparse_reader_inputs.py",
+      "sha256": "1982c8ba191945dfa0aca6c0f64cd71a6023a6b2e41db379a0af3914ec5d0fd4"
+    },
+    {
+      "bytes": 10204,
+      "lines": 215,
+      "path": "direct_probability_sparse_reader_v2/sparse_reader_rebuild.py",
+      "sha256": "cb2139fb546afd46eb612986348cc72e14a2da7801a9731f1271ce0587f64526"
+    },
+    {
+      "bytes": 3342,
+      "lines": 72,
+      "path": "direct_probability_sparse_reader_v2/sparse_reader_source.py",
+      "sha256": "a3af3ddce66a2e4b2ab64352fb7a0ca189c98c84b386c931dab0afc1f1510792"
+    },
+    {
+      "bytes": 7654,
+      "lines": 135,
+      "path": "direct_probability_sparse_reader_v2/test_sparse_independent_reader.py",
+      "sha256": "d921d2fbce49f0ab2cbcded2d7420858b17ec225a565fcd1667dbbe226c8b4af"
+    },
+    {
+      "bytes": 82,
+      "lines": 1,
+      "path": "direct_probability_sparse_root_v2/__init__.py",
+      "sha256": "646e58ee48f1917ced94ddd531f3397f4c2b51b7aaa7758b5c6cbb03e913eeb4"
+    },
+    {
+      "bytes": 8903,
+      "lines": 165,
+      "path": "direct_probability_sparse_root_v2/test_sparse_saved_integration.py",
+      "sha256": "a28a2c8b9f39195d343867a2abac86e9fad116ceddff674d99b1eaf4f87ea79c"
+    },
+    {
+      "bytes": 84,
+      "lines": 1,
+      "path": "direct_probability_sparse_v2/__init__.py",
+      "sha256": "a057d7c06548e9736bb4e7713bf19eb25717dfbd55010666d6b6829a85d83e98"
+    },
+    {
+      "bytes": 8732,
+      "lines": 178,
+      "path": "direct_probability_sparse_v2/sparse_arithmetic.py",
+      "sha256": "45658f2e319812cd359834ef48438f63c1939666e9433c6753f5ef902cf61180"
+    },
+    {
+      "bytes": 7427,
+      "lines": 172,
+      "path": "direct_probability_sparse_v2/sparse_codec.py",
+      "sha256": "3c38df3930356877944d5ca110676d4ca41f27e1da7f9102830d0529e6c6fec3"
+    },
+    {
+      "bytes": 5239,
+      "lines": 75,
+      "path": "direct_probability_sparse_v2/sparse_contract.py",
+      "sha256": "385f28eeca178d07ec0d7f993e917b177cd6b693962519734f120881eb5b2de2"
+    },
+    {
+      "bytes": 6412,
+      "lines": 107,
+      "path": "direct_probability_sparse_v2/sparse_fixtures.py",
+      "sha256": "efec24204ffbb7fa2277c3351a68e0024d5a604fa1a9d9ad949302c224ceeb5e"
+    },
+    {
+      "bytes": 3365,
+      "lines": 58,
+      "path": "direct_probability_sparse_v2/sparse_gate.py",
+      "sha256": "808941fc8423e63d6a05cf54de8d631ed2280e32c0abb9e8eef64615c2d3c1a5"
+    },
+    {
+      "bytes": 7437,
+      "lines": 122,
+      "path": "direct_probability_sparse_v2/sparse_load.py",
+      "sha256": "2b52b9f47fe10ebfeec4b1238e4c47b530eb9cf83e621b7376d5c317981c87cf"
+    },
+    {
+      "bytes": 2607,
+      "lines": 43,
+      "path": "direct_probability_sparse_v2/sparse_manifest.py",
+      "sha256": "c2f3a76aca68c4ab0a46b698863b6125d78ef096737c44ea142ca465d0cce3ff"
+    },
+    {
+      "bytes": 8213,
+      "lines": 135,
+      "path": "direct_probability_sparse_v2/sparse_neumann.py",
+      "sha256": "2f60fb48ceb084858363a13714c303f2f76823fd1cb119b7ac73db3ae66558c0"
+    },
+    {
+      "bytes": 6934,
+      "lines": 114,
+      "path": "direct_probability_sparse_v2/sparse_plan.py",
+      "sha256": "e84615709ad413d64212dfcd262096c645a18ea460fef43c01beccc5f0c257c0"
+    },
+    {
+      "bytes": 7884,
+      "lines": 130,
+      "path": "direct_probability_sparse_v2/sparse_producer.py",
+      "sha256": "d1b930582e9de76c3deabbbe5838e85367cfd3fbd404a4eda3fc61c5ab7121f8"
+    },
+    {
+      "bytes": 7679,
+      "lines": 131,
+      "path": "direct_probability_sparse_v2/sparse_query_api.py",
+      "sha256": "f08911d73c78a335a0ef8f6383bc6e5a69c3dd87f63f046b18c2c1242ec7fe8c"
+    },
+    {
+      "bytes": 2975,
+      "lines": 47,
+      "path": "direct_probability_sparse_v2/sparse_query_contract.py",
+      "sha256": "20d69e5805e130c7a6343e8c32b1426f223703dea1c16255cfc65f9c36a2261a"
+    },
+    {
+      "bytes": 3488,
+      "lines": 63,
+      "path": "direct_probability_sparse_v2/sparse_query_kernel.py",
+      "sha256": "7cc9121bdf36b177a39c416da028b276f90dcd3574194a6558d611888946cbc1"
+    },
+    {
+      "bytes": 4812,
+      "lines": 80,
+      "path": "direct_probability_sparse_v2/sparse_query_semantic.py",
+      "sha256": "e0c915d78ad45ebdd9d14ce9a5ce8ccffb1663aa7a34378c00aec052c7e7b1ae"
+    },
+    {
+      "bytes": 1502,
+      "lines": 55,
+      "path": "direct_probability_sparse_v2/sparse_query_types.py",
+      "sha256": "59844f854e833540eef95f8028b2f553da303f45631675630a3d7cba08f362df"
+    },
+    {
+      "bytes": 7005,
+      "lines": 124,
+      "path": "direct_probability_sparse_v2/sparse_targets.py",
+      "sha256": "c6f2b855a6766fcd79bf891f3719857e4e6d38938cf798b318fcba9bb7fda58b"
+    },
+    {
+      "bytes": 3006,
+      "lines": 84,
+      "path": "direct_probability_sparse_v2/sparse_types.py",
+      "sha256": "6ee9e3a8627bad1cdfc636a70c4f1e56667c5ea93deb3b2d45ed6b6b653ff894"
+    },
+    {
+      "bytes": 8089,
+      "lines": 128,
+      "path": "direct_probability_sparse_v2/test_sparse_producer_v2.py",
+      "sha256": "e4e47d14d101afd8758e9e970343b2bf6c1eaa940ad12de343786be310694687"
+    },
+    {
+      "bytes": 7302,
+      "lines": 129,
+      "path": "direct_probability_sparse_v2/test_sparse_query_v2.py",
+      "sha256": "7c8b52bfc3d5f5c43bc56d2e488fb6ff17445d2cb0a5be4a58d845277840d291"
+    },
+    {
+      "bytes": 86,
+      "lines": 1,
+      "path": "heat_gate_origin_v1/__init__.py",
+      "sha256": "d25288cb5543aca84ece0bea5c1061f86e8add982c6014a9c4cbe20e1389e317"
+    },
+    {
+      "bytes": 3373,
+      "lines": 86,
+      "path": "heat_gate_origin_v1/origin_rational_exp.py",
+      "sha256": "154128adfa5a1375433ee90cdb2351d395ab13b957087d13fb754b00bbea3576"
+    },
+    {
+      "bytes": 7599,
+      "lines": 206,
+      "path": "provenance/independent_reader_SOURCE_FREEZE.json",
+      "sha256": "ea2751e2bcb7ab06becc073839d598c5f1883f71138c742b7e6290d1a13443d7"
+    },
+    {
+      "bytes": 8174,
+      "lines": 221,
+      "path": "provenance/producer_query_SOURCE_FREEZE.json",
+      "sha256": "13ba055cf1816fe214644cca005531e9bd65c62fda228333914306e9f590f075"
+    }
+  ],
+  "original_sources_modified": false,
+  "schema": "hepta.sparse-once.scientific-source-freeze.v1",
+  "scientific_calls": 0,
+  "test_executions": 0
+}

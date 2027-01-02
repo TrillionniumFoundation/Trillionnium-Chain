@@ -1,0 +1,1287 @@
+{
+  "scope": "source bytes, AST, static topology and embedding identities only",
+  "scientific_imports": 0,
+  "scientific_calls": 0,
+  "observer_executions": 0,
+  "test_executions": 0,
+  "checks": [
+    {
+      "check": "root:FIRST_EXECUTION_PLAN.json",
+      "passed": true
+    },
+    {
+      "check": "root:pft_direct_probability_sparse_v2_source_05110.zip",
+      "passed": true
+    },
+    {
+      "check": "root:run_sparse_probability_once.template.py",
+      "passed": true
+    },
+    {
+      "check": "root:sparse_once_bytes.py",
+      "passed": true
+    },
+    {
+      "check": "root:sparse_once_observer.py",
+      "passed": true
+    },
+    {
+      "check": "root:verify_sparse_bytes_pool.py",
+      "passed": true
+    },
+    {
+      "check": "48 unique capsule members",
+      "passed": true
+    },
+    {
+      "check": "capsule complete source coverage",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:FROZEN_COMPONENTS.json",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:SPARSE_READER_V2_PREPARATION_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:SPARSE_READER_V2_SPEC_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:SPARSE_V2_FIXED_TEST_PLAN_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:SPARSE_V2_IMPLEMENTATION_SPEC_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:SPARSE_V2_READER_INDEPENDENT_STATIC_REVIEW_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:SPARSE_V2_WIRE_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:STATIC_PARSE_RECEIPT.json",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:common_dyadic_heat_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_reader_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_reader_v2/sparse_independent_reader.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_reader_v2/sparse_reader_acceptance.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_reader_v2/sparse_reader_candidate.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_reader_v2/sparse_reader_codec.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_reader_v2/sparse_reader_hand_fixtures.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_reader_v2/sparse_reader_inputs.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_reader_v2/sparse_reader_rebuild.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_reader_v2/sparse_reader_source.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_reader_v2/test_sparse_independent_reader.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_root_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_root_v2/test_sparse_saved_integration.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_arithmetic.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_codec.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_contract.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_fixtures.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_gate.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_load.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_manifest.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_neumann.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_plan.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_producer.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_query_api.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_query_contract.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_query_kernel.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_query_semantic.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_query_types.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_targets.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/test_sparse_producer_v2.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:direct_probability_sparse_v2/test_sparse_query_v2.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:heat_gate_origin_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:heat_gate_origin_v1/origin_rational_exp.py",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:provenance/independent_reader_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "capsule/disk:provenance/producer_query_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "science:FROZEN_COMPONENTS.json",
+      "passed": true
+    },
+    {
+      "check": "science:SPARSE_READER_V2_PREPARATION_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "science:SPARSE_READER_V2_SPEC_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "science:SPARSE_V2_FIXED_TEST_PLAN_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "science:SPARSE_V2_IMPLEMENTATION_SPEC_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "science:SPARSE_V2_READER_INDEPENDENT_STATIC_REVIEW_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "science:SPARSE_V2_WIRE_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "science:STATIC_PARSE_RECEIPT.json",
+      "passed": true
+    },
+    {
+      "check": "science:common_dyadic_heat_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "science:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "science:common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_reader_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_reader_v2/sparse_independent_reader.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_reader_v2/sparse_reader_acceptance.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_reader_v2/sparse_reader_candidate.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_reader_v2/sparse_reader_codec.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_reader_v2/sparse_reader_hand_fixtures.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_reader_v2/sparse_reader_inputs.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_reader_v2/sparse_reader_rebuild.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_reader_v2/sparse_reader_source.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_reader_v2/test_sparse_independent_reader.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_root_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_root_v2/test_sparse_saved_integration.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_arithmetic.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_codec.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_contract.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_fixtures.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_gate.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_load.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_manifest.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_neumann.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_plan.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_producer.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_query_api.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_query_contract.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_query_kernel.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_query_semantic.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_query_types.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_targets.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/test_sparse_producer_v2.py",
+      "passed": true
+    },
+    {
+      "check": "science:direct_probability_sparse_v2/test_sparse_query_v2.py",
+      "passed": true
+    },
+    {
+      "check": "science:heat_gate_origin_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "science:heat_gate_origin_v1/origin_rational_exp.py",
+      "passed": true
+    },
+    {
+      "check": "science:provenance/independent_reader_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "science:provenance/producer_query_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:FROZEN_COMPONENTS.json",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:STATIC_PARSE_RECEIPT.json",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:SPARSE_V2_READER_INDEPENDENT_STATIC_REVIEW_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:SPARSE_READER_V2_PREPARATION_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:SPARSE_READER_V2_SPEC_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:SPARSE_V2_FIXED_TEST_PLAN_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:SPARSE_V2_IMPLEMENTATION_SPEC_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:SPARSE_V2_WIRE_ZH.md",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_root_v2/test_sparse_saved_integration.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_root_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_reader_v2/test_sparse_independent_reader.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_reader_v2/sparse_reader_hand_fixtures.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_reader_v2/sparse_independent_reader.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_reader_v2/sparse_reader_acceptance.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_reader_v2/sparse_reader_source.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_reader_v2/sparse_reader_candidate.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_reader_v2/sparse_reader_rebuild.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_reader_v2/sparse_reader_inputs.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_reader_v2/sparse_reader_codec.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_reader_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:provenance/independent_reader_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:provenance/producer_query_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:heat_gate_origin_v1/origin_rational_exp.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:heat_gate_origin_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:common_dyadic_heat_v1/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/test_sparse_query_v2.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/test_sparse_producer_v2.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_fixtures.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_query_api.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_query_semantic.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_query_kernel.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_load.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_query_contract.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_query_types.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_producer.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_neumann.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_gate.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_plan.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_targets.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_arithmetic.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_contract.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_manifest.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_codec.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "v2 same scientific byte:direct_probability_sparse_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "37 unique Python modules",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:common_dyadic_heat_v1/heat_reference_log_bounds.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_reader_codec.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_codec.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_codec.py:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_fixtures.py:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_fixtures.py:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_types.py:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_reader_inputs.py:direct_probability_sparse_reader_v2/sparse_reader_codec.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_manifest.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_manifest.py:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_manifest.py:direct_probability_sparse_v2/sparse_codec.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_contract.py:direct_probability_sparse_v2/sparse_codec.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_contract.py:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_contract.py:direct_probability_sparse_v2/sparse_query_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:heat_gate_origin_v1/origin_rational_exp.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:heat_gate_origin_v1/origin_rational_exp.py:common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_reader_candidate.py:direct_probability_sparse_reader_v2/sparse_reader_codec.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_reader_candidate.py:direct_probability_sparse_reader_v2/sparse_reader_inputs.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_reader_rebuild.py:common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_reader_rebuild.py:heat_gate_origin_v1/origin_rational_exp.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_reader_source.py:common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_reader_source.py:heat_gate_origin_v1/origin_rational_exp.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_arithmetic.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_arithmetic.py:common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_arithmetic.py:heat_gate_origin_v1/origin_rational_exp.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_arithmetic.py:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_contract.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_contract.py:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_contract.py:direct_probability_sparse_v2/sparse_codec.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_contract.py:direct_probability_sparse_v2/sparse_manifest.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_semantic.py:common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_semantic.py:heat_gate_origin_v1/origin_rational_exp.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_reader_acceptance.py:common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_reader_acceptance.py:heat_gate_origin_v1/origin_rational_exp.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_reader_acceptance.py:direct_probability_sparse_reader_v2/sparse_reader_source.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_gate.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_gate.py:common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_gate.py:heat_gate_origin_v1/origin_rational_exp.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_gate.py:direct_probability_sparse_v2/sparse_arithmetic.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_neumann.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_neumann.py:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_neumann.py:direct_probability_sparse_v2/sparse_arithmetic.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_plan.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_plan.py:common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_plan.py:heat_gate_origin_v1/origin_rational_exp.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_plan.py:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_plan.py:direct_probability_sparse_v2/sparse_arithmetic.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_kernel.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_kernel.py:common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_kernel.py:heat_gate_origin_v1/origin_rational_exp.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_kernel.py:direct_probability_sparse_v2/sparse_arithmetic.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_targets.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_targets.py:common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_targets.py:heat_gate_origin_v1/origin_rational_exp.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_targets.py:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_targets.py:direct_probability_sparse_v2/sparse_arithmetic.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_independent_reader.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_independent_reader.py:direct_probability_sparse_reader_v2/sparse_reader_inputs.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_independent_reader.py:direct_probability_sparse_reader_v2/sparse_reader_rebuild.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_independent_reader.py:direct_probability_sparse_reader_v2/sparse_reader_candidate.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_independent_reader.py:direct_probability_sparse_reader_v2/sparse_reader_source.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/sparse_independent_reader.py:direct_probability_sparse_reader_v2/sparse_reader_acceptance.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_producer.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_producer.py:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_producer.py:direct_probability_sparse_v2/sparse_contract.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_producer.py:direct_probability_sparse_v2/sparse_codec.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_producer.py:direct_probability_sparse_v2/sparse_targets.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_producer.py:direct_probability_sparse_v2/sparse_plan.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_producer.py:direct_probability_sparse_v2/sparse_gate.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_producer.py:direct_probability_sparse_v2/sparse_neumann.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/test_sparse_independent_reader.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/test_sparse_independent_reader.py:direct_probability_sparse_reader_v2/sparse_independent_reader.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_reader_v2/test_sparse_independent_reader.py:direct_probability_sparse_reader_v2/sparse_reader_hand_fixtures.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_load.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_load.py:direct_probability_sparse_reader_v2/sparse_independent_reader.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_load.py:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_load.py:direct_probability_sparse_v2/sparse_codec.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_load.py:direct_probability_sparse_v2/sparse_contract.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_load.py:direct_probability_sparse_v2/sparse_query_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/test_sparse_producer_v2.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/test_sparse_producer_v2.py:direct_probability_sparse_v2/sparse_fixtures.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/test_sparse_producer_v2.py:direct_probability_sparse_v2/sparse_producer.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_api.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_api.py:direct_probability_sparse_v2/sparse_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_api.py:direct_probability_sparse_v2/sparse_codec.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_api.py:direct_probability_sparse_v2/sparse_query_types.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_api.py:direct_probability_sparse_v2/sparse_query_contract.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_api.py:direct_probability_sparse_v2/sparse_query_kernel.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_api.py:direct_probability_sparse_v2/sparse_query_semantic.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/sparse_query_api.py:direct_probability_sparse_v2/sparse_load.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_root_v2/test_sparse_saved_integration.py:direct_probability_sparse_v2/sparse_fixtures.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_root_v2/test_sparse_saved_integration.py:direct_probability_sparse_v2/sparse_producer.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_root_v2/test_sparse_saved_integration.py:direct_probability_sparse_reader_v2/sparse_independent_reader.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_root_v2/test_sparse_saved_integration.py:direct_probability_sparse_v2/sparse_load.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_root_v2/test_sparse_saved_integration.py:direct_probability_sparse_v2/sparse_query_api.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/test_sparse_query_v2.py:common_dyadic_heat_v1/heat_independent_budget.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/test_sparse_query_v2.py:direct_probability_sparse_v2/sparse_fixtures.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/test_sparse_query_v2.py:direct_probability_sparse_v2/sparse_load.py",
+      "passed": true
+    },
+    {
+      "check": "dependency before caller:direct_probability_sparse_v2/test_sparse_query_v2.py:direct_probability_sparse_v2/sparse_query_api.py",
+      "passed": true
+    },
+    {
+      "check": "suite:SparseProducerTests",
+      "passed": true
+    },
+    {
+      "check": "suite:SparseIndependentReaderTests",
+      "passed": true
+    },
+    {
+      "check": "suite:SparseQueryTests",
+      "passed": true
+    },
+    {
+      "check": "suite:SparseSavedIntegrationTests",
+      "passed": true
+    },
+    {
+      "check": "only fixed20",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:common_dyadic_heat_v1.heat_reference_log_bounds",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_reader_v2.sparse_independent_reader",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_reader_v2.sparse_reader_acceptance",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_reader_v2.sparse_reader_candidate",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_reader_v2.sparse_reader_hand_fixtures",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_reader_v2.sparse_reader_inputs",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_reader_v2.sparse_reader_rebuild",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_reader_v2.sparse_reader_source",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_root_v2.test_sparse_saved_integration",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_arithmetic",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_codec",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_contract",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_fixtures",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_gate",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_load",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_manifest",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_neumann",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_plan",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_producer",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_query_api",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_query_contract",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_query_kernel",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_query_semantic",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:direct_probability_sparse_v2.sparse_targets",
+      "passed": true
+    },
+    {
+      "check": "wrapped definitions:heat_gate_origin_v1.origin_rational_exp",
+      "passed": true
+    },
+    {
+      "check": "38 total selected boundaries",
+      "passed": true
+    },
+    {
+      "check": "AST+line cap:run_sparse_probability_once.template.py",
+      "passed": true
+    },
+    {
+      "check": "AST+line cap:run_sparse_probability_once.py",
+      "passed": true
+    },
+    {
+      "check": "AST+line cap:sparse_once_bytes.py",
+      "passed": true
+    },
+    {
+      "check": "AST+line cap:sparse_once_observer.py",
+      "passed": true
+    },
+    {
+      "check": "AST+line cap:verify_sparse_bytes_pool.py",
+      "passed": true
+    },
+    {
+      "check": "AST+line cap:prepare_sparse_once.py",
+      "passed": true
+    },
+    {
+      "check": "AST+line cap:render_sparse_frozen_runner.py",
+      "passed": true
+    },
+    {
+      "check": "bounded exact embed:CAPSULE",
+      "passed": true
+    },
+    {
+      "check": "bounded exact embed:OBSERVER",
+      "passed": true
+    },
+    {
+      "check": "bounded exact embed:POOL",
+      "passed": true
+    },
+    {
+      "check": "bounded exact embed:JOIN_READER",
+      "passed": true
+    },
+    {
+      "check": "bounded exact embed:PLAN",
+      "passed": true
+    },
+    {
+      "check": "bounded exact embed:TEMPLATE",
+      "passed": true
+    },
+    {
+      "check": "bounded exact embed:ROOT_FREEZE",
+      "passed": true
+    },
+    {
+      "check": "provider source cap",
+      "passed": true
+    },
+    {
+      "check": "static all-boundary sum",
+      "passed": true
+    }
+  ],
+  "passed": 298,
+  "failed": 0,
+  "static_total_not_observed": {
+    "attempts": 674,
+    "original_returns": 595,
+    "original_raises": 79
+  },
+  "identities": [
+    {
+      "path": "run_sparse_probability_once.template.py",
+      "bytes": 28339,
+      "lines": 466,
+      "sha256": "7bb0f2f79200b4f0cd4d07b1e20eb40ee72e007e3021c94c17c476cff5db616c",
+      "git_blob": "07329c842a365a584fbb9258c658142700db393e"
+    },
+    {
+      "path": "run_sparse_probability_once.py",
+      "bytes": 183894,
+      "lines": 466,
+      "sha256": "eb6566f557f375ac35e79c7c8c87deb2852c642eacbde277a1cdf924396ba54d",
+      "git_blob": "52cc728a48432c1efada2bdd75b79c70f0d0d3d3"
+    },
+    {
+      "path": "ROOT_ONCE_SOURCE_FREEZE.json",
+      "bytes": 1315,
+      "lines": 44,
+      "sha256": "a61db357432496d1d8297e5dfc431e1ded4605a5808f580850ba4778a1bbefad",
+      "git_blob": "34f8ebf29e0f0c5b4e3d44b0ee322dcf3702be20"
+    },
+    {
+      "path": "FIRST_EXECUTION_PLAN.json",
+      "bytes": 15644,
+      "lines": 439,
+      "sha256": "acf424196d29a7ded7c9b8a8096213b656c7a55a9cbd4d74261a07231e7db192",
+      "git_blob": "1aeb8fc4508f84075ed0eae0498a593bbc64eb27"
+    },
+    {
+      "path": "pft_direct_probability_sparse_v2_source_05110.zip",
+      "bytes": 100563,
+      "lines": 759,
+      "sha256": "587670c983fca67d9ba8de70b9de9a51a25546658eee7e6df6f2ad2c92cadfff",
+      "git_blob": "9821caff646f32cbb4f091efa1db220318cff4cd"
+    },
+    {
+      "path": "sparse_once_bytes.py",
+      "bytes": 6821,
+      "lines": 137,
+      "sha256": "95cbc6a9a99c9384f8adab084d0ccc23349cecf4023f644bfd857874d84fff58",
+      "git_blob": "b368b9d563d3df8410d678654056629529a8c9cb"
+    },
+    {
+      "path": "sparse_once_observer.py",
+      "bytes": 19306,
+      "lines": 393,
+      "sha256": "f5bf0e54c394c63893ed76b2ee179057cb51dcb2e6aeb9a9fa07d78a7385957d",
+      "git_blob": "f08d491334134503a38344d684af1e198188368e"
+    },
+    {
+      "path": "verify_sparse_bytes_pool.py",
+      "bytes": 8485,
+      "lines": 167,
+      "sha256": "861428640e02c0c318167740391211b820dbd98c12e70ccef4ac9585041e1ec8",
+      "git_blob": "afc90f63a0b1cca91bac5aef7b6a52836cc1c69a"
+    },
+    {
+      "path": "source/direct_probability_sparse_root_v2/test_sparse_saved_integration.py",
+      "bytes": 8903,
+      "lines": 165,
+      "sha256": "a28a2c8b9f39195d343867a2abac86e9fad116ceddff674d99b1eaf4f87ea79c",
+      "git_blob": "f9a97552fea853ad6be7a901a3de30ff9fc7ac24"
+    },
+    {
+      "path": "prepare_sparse_once.py",
+      "bytes": 19285,
+      "lines": 304,
+      "sha256": "e161b50976bb8598694897fab9c9f9371b7d0982e588b45d059538b676b8ca21",
+      "git_blob": "d98ac4fcf18fbe9924345154429ebcf403e95138"
+    },
+    {
+      "path": "render_sparse_frozen_runner.py",
+      "bytes": 5077,
+      "lines": 102,
+      "sha256": "49b10f03b466f9c14c47176f6a3fd09fae9fc1cf6ddcf08df3db15a2353b3a27",
+      "git_blob": "2fd2cc176ebd0d04e25b236abb3b2cef279c87b6"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "scope": "stdlib source-data decoding only; target functions not invoked",
+  "scientific_calls": 0,
+  "observer_executions": 0,
+  "target_runner_executions": 0,
+  "inputs": [
+    {
+      "input": "CAPSULE",
+      "compressed_bytes": 95525,
+      "original_bytes": 100563,
+      "sha256": "587670c983fca67d9ba8de70b9de9a51a25546658eee7e6df6f2ad2c92cadfff",
+      "full_original_identity_verified": true
+    },
+    {
+      "input": "OBSERVER",
+      "compressed_bytes": 4766,
+      "original_bytes": 19306,
+      "sha256": "f5bf0e54c394c63893ed76b2ee179057cb51dcb2e6aeb9a9fa07d78a7385957d",
+      "full_original_identity_verified": true
+    },
+    {
+      "input": "POOL",
+      "compressed_bytes": 1918,
+      "original_bytes": 6821,
+      "sha256": "95cbc6a9a99c9384f8adab084d0ccc23349cecf4023f644bfd857874d84fff58",
+      "full_original_identity_verified": true
+    },
+    {
+      "input": "JOIN_READER",
+      "compressed_bytes": 2508,
+      "original_bytes": 8485,
+      "sha256": "861428640e02c0c318167740391211b820dbd98c12e70ccef4ac9585041e1ec8",
+      "full_original_identity_verified": true
+    },
+    {
+      "input": "PLAN",
+      "compressed_bytes": 3048,
+      "original_bytes": 15644,
+      "sha256": "acf424196d29a7ded7c9b8a8096213b656c7a55a9cbd4d74261a07231e7db192",
+      "full_original_identity_verified": true
+    },
+    {
+      "input": "TEMPLATE",
+      "compressed_bytes": 8090,
+      "original_bytes": 28339,
+      "sha256": "7bb0f2f79200b4f0cd4d07b1e20eb40ee72e007e3021c94c17c476cff5db616c",
+      "full_original_identity_verified": true
+    },
+    {
+      "input": "ROOT_FREEZE",
+      "compressed_bytes": 621,
+      "original_bytes": 1315,
+      "sha256": "a61db357432496d1d8297e5dfc431e1ded4605a5808f580850ba4778a1bbefad",
+      "full_original_identity_verified": true
+    }
+  ]
+}

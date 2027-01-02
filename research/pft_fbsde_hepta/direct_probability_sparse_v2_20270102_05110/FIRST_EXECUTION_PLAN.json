@@ -1,0 +1,439 @@
+{
+  "additional_scientific_test_groups": 1,
+  "artifact_name": "pft_direct_probability_sparse_v2_05110_artifacts.zip",
+  "budget_constructors": {
+    "common_dyadic_heat_v1.heat_independent_budget": "OracleBudget"
+  },
+  "byte_join_reader_sha256": "861428640e02c0c318167740391211b820dbd98c12e70ccef4ac9585041e1ec8",
+  "byte_join_scope": "independent post-run evidence reader; no scientific reexecution",
+  "byte_pool_sha256": "95cbc6a9a99c9384f8adab084d0ccc23349cecf4023f644bfd857874d84fff58",
+  "counter_prediction_scope": "static only; complete actual original ledger is execution authority",
+  "economic_credit": 0,
+  "embedded_encoding": "base64-zlib-single-stream-v1",
+  "expected_boundary_counts": {
+    "common_dyadic_heat_v1.heat_independent_budget.OracleBudget.__init__": {
+      "attempts": 165,
+      "original_raises": 0,
+      "original_returns": 165
+    },
+    "common_dyadic_heat_v1.heat_reference_log_bounds.log_ratio_bounds": {
+      "attempts": 23,
+      "original_raises": 1,
+      "original_returns": 22
+    },
+    "direct_probability_sparse_reader_v2.sparse_independent_reader.verify_sparse_field_bytes": {
+      "attempts": 28,
+      "original_raises": 16,
+      "original_returns": 12
+    },
+    "direct_probability_sparse_reader_v2.sparse_reader_acceptance.verify_saved_risk": {
+      "attempts": 13,
+      "original_raises": 1,
+      "original_returns": 12
+    },
+    "direct_probability_sparse_reader_v2.sparse_reader_candidate.read_candidate": {
+      "attempts": 21,
+      "original_raises": 8,
+      "original_returns": 13
+    },
+    "direct_probability_sparse_reader_v2.sparse_reader_hand_fixtures.fixture": {
+      "attempts": 10,
+      "original_raises": 0,
+      "original_returns": 10
+    },
+    "direct_probability_sparse_reader_v2.sparse_reader_hand_fixtures.rebind": {
+      "attempts": 3,
+      "original_raises": 0,
+      "original_returns": 3
+    },
+    "direct_probability_sparse_reader_v2.sparse_reader_inputs.parse_inputs": {
+      "attempts": 28,
+      "original_raises": 6,
+      "original_returns": 22
+    },
+    "direct_probability_sparse_reader_v2.sparse_reader_rebuild.rebuild_sources": {
+      "attempts": 21,
+      "original_raises": 0,
+      "original_returns": 21
+    },
+    "direct_probability_sparse_reader_v2.sparse_reader_source.verify_gaussian_rows": {
+      "attempts": 13,
+      "original_raises": 0,
+      "original_returns": 13
+    },
+    "direct_probability_sparse_root_v2.test_sparse_saved_integration.run_actual_sparse_case": {
+      "attempts": 1,
+      "original_raises": 0,
+      "original_returns": 1
+    },
+    "direct_probability_sparse_root_v2.test_sparse_saved_integration.save_read_bytes": {
+      "attempts": 10,
+      "original_raises": 0,
+      "original_returns": 10
+    },
+    "direct_probability_sparse_v2.sparse_arithmetic.common_sparse_target": {
+      "attempts": 8,
+      "original_raises": 0,
+      "original_returns": 8
+    },
+    "direct_probability_sparse_v2.sparse_arithmetic.largest_remainder": {
+      "attempts": 17,
+      "original_raises": 0,
+      "original_returns": 17
+    },
+    "direct_probability_sparse_v2.sparse_arithmetic.sparse_largest_remainder": {
+      "attempts": 8,
+      "original_raises": 0,
+      "original_returns": 8
+    },
+    "direct_probability_sparse_v2.sparse_codec.encode_canonical": {
+      "attempts": 16,
+      "original_raises": 2,
+      "original_returns": 14
+    },
+    "direct_probability_sparse_v2.sparse_contract.decode_inputs": {
+      "attempts": 24,
+      "original_raises": 7,
+      "original_returns": 17
+    },
+    "direct_probability_sparse_v2.sparse_fixtures.fixture": {
+      "attempts": 16,
+      "original_raises": 0,
+      "original_returns": 16
+    },
+    "direct_probability_sparse_v2.sparse_fixtures.hand_candidate": {
+      "attempts": 7,
+      "original_raises": 0,
+      "original_returns": 7
+    },
+    "direct_probability_sparse_v2.sparse_fixtures.query_bytes": {
+      "attempts": 10,
+      "original_raises": 0,
+      "original_returns": 10
+    },
+    "direct_probability_sparse_v2.sparse_gate.build_gate_matrix": {
+      "attempts": 6,
+      "original_raises": 0,
+      "original_returns": 6
+    },
+    "direct_probability_sparse_v2.sparse_load._extract": {
+      "attempts": 6,
+      "original_raises": 0,
+      "original_returns": 6
+    },
+    "direct_probability_sparse_v2.sparse_load.prepare_sparse_field_bytes": {
+      "attempts": 12,
+      "original_raises": 5,
+      "original_returns": 7
+    },
+    "direct_probability_sparse_v2.sparse_manifest.verify_vocabulary_bytes": {
+      "attempts": 19,
+      "original_raises": 2,
+      "original_returns": 17
+    },
+    "direct_probability_sparse_v2.sparse_neumann.build_readout": {
+      "attempts": 6,
+      "original_raises": 0,
+      "original_returns": 6
+    },
+    "direct_probability_sparse_v2.sparse_neumann.neumann_integer_matrix": {
+      "attempts": 6,
+      "original_raises": 0,
+      "original_returns": 6
+    },
+    "direct_probability_sparse_v2.sparse_plan.admit_basic": {
+      "attempts": 11,
+      "original_raises": 2,
+      "original_returns": 9
+    },
+    "direct_probability_sparse_v2.sparse_plan.admit_matrix_plan": {
+      "attempts": 8,
+      "original_raises": 2,
+      "original_returns": 6
+    },
+    "direct_probability_sparse_v2.sparse_producer.candidate_object": {
+      "attempts": 6,
+      "original_raises": 0,
+      "original_returns": 6
+    },
+    "direct_probability_sparse_v2.sparse_producer.produce_sparse_field_bytes": {
+      "attempts": 18,
+      "original_raises": 13,
+      "original_returns": 5
+    },
+    "direct_probability_sparse_v2.sparse_query_api._wire_result": {
+      "attempts": 10,
+      "original_raises": 0,
+      "original_returns": 10
+    },
+    "direct_probability_sparse_v2.sparse_query_api.query_sparse_field_bytes": {
+      "attempts": 17,
+      "original_raises": 8,
+      "original_returns": 9
+    },
+    "direct_probability_sparse_v2.sparse_query_contract.decode_query_bytes": {
+      "attempts": 17,
+      "original_raises": 5,
+      "original_returns": 12
+    },
+    "direct_probability_sparse_v2.sparse_query_kernel.shifted_gate": {
+      "attempts": 9,
+      "original_raises": 0,
+      "original_returns": 9
+    },
+    "direct_probability_sparse_v2.sparse_query_semantic.semantic_probabilities": {
+      "attempts": 9,
+      "original_raises": 0,
+      "original_returns": 9
+    },
+    "direct_probability_sparse_v2.sparse_targets.build_targets": {
+      "attempts": 9,
+      "original_raises": 1,
+      "original_returns": 8
+    },
+    "direct_probability_sparse_v2.sparse_targets.floor_kkt_sparse": {
+      "attempts": 12,
+      "original_raises": 0,
+      "original_returns": 12
+    },
+    "heat_gate_origin_v1.origin_rational_exp.stable_exp_bounds": {
+      "attempts": 51,
+      "original_raises": 0,
+      "original_returns": 51
+    }
+  },
+  "families": [
+    "common_dyadic_heat_v1",
+    "heat_gate_origin_v1",
+    "direct_probability_sparse_v2",
+    "direct_probability_sparse_reader_v2",
+    "direct_probability_sparse_root_v2"
+  ],
+  "limits": {
+    "archive_input_bytes": 201326592,
+    "artifact_bytes": 33554432,
+    "calls": 10000,
+    "capture_bytes": 67108864,
+    "events": 80000,
+    "local_cpu_hard_limit_seconds": null,
+    "local_rss_hard_limit_bytes": null,
+    "max_single_archive_member_bytes": 8388608,
+    "metadata_bytes": 8388608,
+    "opaque_objects": 64,
+    "provider_source_bytes": 262144,
+    "provider_wall_timeout_seconds": 600,
+    "python_source_count": 37,
+    "raw_objects": 1024,
+    "raw_references": 50000,
+    "raw_threshold_bytes": 65536,
+    "raw_total_bytes": 67108864,
+    "single_capture_bytes": 8388608,
+    "single_raw_bytes": 8388608,
+    "source_capsule_bytes": 1048576,
+    "source_member_bytes": 131072,
+    "source_member_count": 48,
+    "source_total_uncompressed_bytes": 2097152
+  },
+  "load_order": [
+    "common_dyadic_heat_v1/__init__.py",
+    "direct_probability_sparse_reader_v2/__init__.py",
+    "direct_probability_sparse_root_v2/__init__.py",
+    "direct_probability_sparse_v2/__init__.py",
+    "heat_gate_origin_v1/__init__.py",
+    "common_dyadic_heat_v1/heat_independent_budget.py",
+    "direct_probability_sparse_reader_v2/sparse_reader_hand_fixtures.py",
+    "direct_probability_sparse_v2/sparse_types.py",
+    "common_dyadic_heat_v1/heat_reference_log_bounds.py",
+    "direct_probability_sparse_reader_v2/sparse_reader_codec.py",
+    "direct_probability_sparse_v2/sparse_codec.py",
+    "direct_probability_sparse_v2/sparse_fixtures.py",
+    "direct_probability_sparse_v2/sparse_query_types.py",
+    "direct_probability_sparse_reader_v2/sparse_reader_inputs.py",
+    "direct_probability_sparse_v2/sparse_manifest.py",
+    "direct_probability_sparse_v2/sparse_query_contract.py",
+    "heat_gate_origin_v1/origin_rational_exp.py",
+    "direct_probability_sparse_reader_v2/sparse_reader_candidate.py",
+    "direct_probability_sparse_reader_v2/sparse_reader_rebuild.py",
+    "direct_probability_sparse_reader_v2/sparse_reader_source.py",
+    "direct_probability_sparse_v2/sparse_arithmetic.py",
+    "direct_probability_sparse_v2/sparse_contract.py",
+    "direct_probability_sparse_v2/sparse_query_semantic.py",
+    "direct_probability_sparse_reader_v2/sparse_reader_acceptance.py",
+    "direct_probability_sparse_v2/sparse_gate.py",
+    "direct_probability_sparse_v2/sparse_neumann.py",
+    "direct_probability_sparse_v2/sparse_plan.py",
+    "direct_probability_sparse_v2/sparse_query_kernel.py",
+    "direct_probability_sparse_v2/sparse_targets.py",
+    "direct_probability_sparse_reader_v2/sparse_independent_reader.py",
+    "direct_probability_sparse_v2/sparse_producer.py",
+    "direct_probability_sparse_reader_v2/test_sparse_independent_reader.py",
+    "direct_probability_sparse_v2/sparse_load.py",
+    "direct_probability_sparse_v2/test_sparse_producer_v2.py",
+    "direct_probability_sparse_v2/sparse_query_api.py",
+    "direct_probability_sparse_root_v2/test_sparse_saved_integration.py",
+    "direct_probability_sparse_v2/test_sparse_query_v2.py"
+  ],
+  "native_pon_eligibility": false,
+  "no_external_module_aliases": true,
+  "observed_boundaries": {
+    "common_dyadic_heat_v1.heat_reference_log_bounds": [
+      "log_ratio_bounds"
+    ],
+    "direct_probability_sparse_reader_v2.sparse_independent_reader": [
+      "verify_sparse_field_bytes"
+    ],
+    "direct_probability_sparse_reader_v2.sparse_reader_acceptance": [
+      "verify_saved_risk"
+    ],
+    "direct_probability_sparse_reader_v2.sparse_reader_candidate": [
+      "read_candidate"
+    ],
+    "direct_probability_sparse_reader_v2.sparse_reader_hand_fixtures": [
+      "fixture",
+      "rebind"
+    ],
+    "direct_probability_sparse_reader_v2.sparse_reader_inputs": [
+      "parse_inputs"
+    ],
+    "direct_probability_sparse_reader_v2.sparse_reader_rebuild": [
+      "rebuild_sources"
+    ],
+    "direct_probability_sparse_reader_v2.sparse_reader_source": [
+      "verify_gaussian_rows"
+    ],
+    "direct_probability_sparse_root_v2.test_sparse_saved_integration": [
+      "save_read_bytes",
+      "run_actual_sparse_case"
+    ],
+    "direct_probability_sparse_v2.sparse_arithmetic": [
+      "largest_remainder",
+      "common_sparse_target",
+      "sparse_largest_remainder"
+    ],
+    "direct_probability_sparse_v2.sparse_codec": [
+      "encode_canonical"
+    ],
+    "direct_probability_sparse_v2.sparse_contract": [
+      "decode_inputs"
+    ],
+    "direct_probability_sparse_v2.sparse_fixtures": [
+      "fixture",
+      "hand_candidate",
+      "query_bytes"
+    ],
+    "direct_probability_sparse_v2.sparse_gate": [
+      "build_gate_matrix"
+    ],
+    "direct_probability_sparse_v2.sparse_load": [
+      "_extract",
+      "prepare_sparse_field_bytes"
+    ],
+    "direct_probability_sparse_v2.sparse_manifest": [
+      "verify_vocabulary_bytes"
+    ],
+    "direct_probability_sparse_v2.sparse_neumann": [
+      "neumann_integer_matrix",
+      "build_readout"
+    ],
+    "direct_probability_sparse_v2.sparse_plan": [
+      "admit_basic",
+      "admit_matrix_plan"
+    ],
+    "direct_probability_sparse_v2.sparse_producer": [
+      "candidate_object",
+      "produce_sparse_field_bytes"
+    ],
+    "direct_probability_sparse_v2.sparse_query_api": [
+      "_wire_result",
+      "query_sparse_field_bytes"
+    ],
+    "direct_probability_sparse_v2.sparse_query_contract": [
+      "decode_query_bytes"
+    ],
+    "direct_probability_sparse_v2.sparse_query_kernel": [
+      "shifted_gate"
+    ],
+    "direct_probability_sparse_v2.sparse_query_semantic": [
+      "semantic_probabilities"
+    ],
+    "direct_probability_sparse_v2.sparse_targets": [
+      "floor_kkt_sparse",
+      "build_targets"
+    ],
+    "heat_gate_origin_v1.origin_rational_exp": [
+      "stable_exp_bounds"
+    ]
+  },
+  "observer_sha256": "f5bf0e54c394c63893ed76b2ee179057cb51dcb2e6aeb9a9fa07d78a7385957d",
+  "opaque_bindings": {
+    "direct_probability_sparse_v2.sparse_query_types": [
+      "_CONTEXT_SEAL"
+    ]
+  },
+  "original_fixture_mutations": 0,
+  "original_source_freeze_sha256": "f60f53e55a9c01daf41e7af857d572a78c6aa4e118f8761ee795b141efbaeed2",
+  "private_prefix": "_pft_direct_probability_sparse_once_05110_v2",
+  "quality_experiment": false,
+  "run_id": "pft-direct-probability-sparse-colab-20270102-05110-v2",
+  "schema": "hepta.sparse-probability-first-execution-plan.v2",
+  "scientific_io_scope": "one additional group; ten create-fsync-full-readback operations",
+  "scientific_retry_count": 0,
+  "source_capsule_sha256": "587670c983fca67d9ba8de70b9de9a51a25546658eee7e6df6f2ad2c92cadfff",
+  "static_byte_prediction": {
+    "different_python_bytes_instances_not_collapsed_as_scientific_calls": true,
+    "distinct_vocabulary_contents": 10,
+    "largest_negative_original_bytes": 4194305,
+    "normal_byte_values_losslessly_reconstructed": true,
+    "pre_run_numerical_measurement_performed": false,
+    "unique_large_contents": 2
+  },
+  "status": "source_static_preparation_only",
+  "test_group_count": 20,
+  "test_suites": [
+    {
+      "class": "SparseProducerTests",
+      "methods": [
+        "test_01_single_active_and_zero_weight",
+        "test_02_collision_full_V_kkt",
+        "test_03_two_hard_states_fixed_L17",
+        "test_04_complete_active_support",
+        "test_05_invalid_source_contracts",
+        "test_06_budget_precision_support_and_serialization"
+      ],
+      "module": "direct_probability_sparse_v2.test_sparse_producer_v2"
+    },
+    {
+      "class": "SparseIndependentReaderTests",
+      "methods": [
+        "test_01_one_active_and_zero_weight",
+        "test_02_full_support_signed_logs",
+        "test_03_two_state_gaussian_source",
+        "test_04_well_formed_inconclusive",
+        "test_05_actual_candidate_and_binding_rejections",
+        "test_06_complete_vocabulary_and_byte_cap",
+        "test_07_fixed_budget_and_log_profile_refusals"
+      ],
+      "module": "direct_probability_sparse_reader_v2.test_sparse_independent_reader"
+    },
+    {
+      "class": "SparseQueryTests",
+      "methods": [
+        "test_01_constant_inactive_and_immutable_load",
+        "test_02_collision_constant_argmax",
+        "test_03_symmetric_unseen_point_exact_tie",
+        "test_04_far_shift_and_unresolved_active_winner",
+        "test_05_query_binding_budget_and_serialization",
+        "test_06_invalid_candidate_and_inconclusive_load"
+      ],
+      "module": "direct_probability_sparse_v2.test_sparse_query_v2"
+    },
+    {
+      "class": "SparseSavedIntegrationTests",
+      "methods": [
+        "test_20_actual_saved_large_vocabulary_query"
+      ],
+      "module": "direct_probability_sparse_root_v2.test_sparse_saved_integration"
+    }
+  ],
+  "work_name": "pft_direct_probability_sparse_v2_05110_once"
+}

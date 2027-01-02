@@ -1,0 +1,165 @@
+{
+  "components": [
+    {
+      "component": "producer_query",
+      "freeze_sha256": "13ba055cf1816fe214644cca005531e9bd65c62fda228333914306e9f590f075",
+      "original_bytes_unchanged": true,
+      "original_member_count": 28
+    },
+    {
+      "component": "independent_reader",
+      "freeze_sha256": "ea2751e2bcb7ab06becc073839d598c5f1883f71138c742b7e6290d1a13443d7",
+      "original_bytes_unchanged": true,
+      "original_member_count": 20
+    }
+  ],
+  "new_integration_groups": 1,
+  "observed_function_origins": {
+    "SPARSE_READER_V2_PREPARATION_ZH.md": [
+      "independent_reader"
+    ],
+    "SPARSE_READER_V2_SPEC_ZH.md": [
+      "independent_reader"
+    ],
+    "SPARSE_V2_FIXED_TEST_PLAN_ZH.md": [
+      "producer_query"
+    ],
+    "SPARSE_V2_IMPLEMENTATION_SPEC_ZH.md": [
+      "producer_query"
+    ],
+    "SPARSE_V2_READER_INDEPENDENT_STATIC_REVIEW_ZH.md": [
+      "independent_reader"
+    ],
+    "SPARSE_V2_WIRE_ZH.md": [
+      "producer_query",
+      "independent_reader"
+    ],
+    "STATIC_PARSE_RECEIPT.json": [
+      "independent_reader"
+    ],
+    "common_dyadic_heat_v1/__init__.py": [
+      "producer_query",
+      "independent_reader"
+    ],
+    "common_dyadic_heat_v1/heat_independent_budget.py": [
+      "producer_query",
+      "independent_reader"
+    ],
+    "common_dyadic_heat_v1/heat_reference_log_bounds.py": [
+      "producer_query",
+      "independent_reader"
+    ],
+    "direct_probability_sparse_reader_v2/__init__.py": [
+      "independent_reader"
+    ],
+    "direct_probability_sparse_reader_v2/sparse_independent_reader.py": [
+      "independent_reader"
+    ],
+    "direct_probability_sparse_reader_v2/sparse_reader_acceptance.py": [
+      "independent_reader"
+    ],
+    "direct_probability_sparse_reader_v2/sparse_reader_candidate.py": [
+      "independent_reader"
+    ],
+    "direct_probability_sparse_reader_v2/sparse_reader_codec.py": [
+      "independent_reader"
+    ],
+    "direct_probability_sparse_reader_v2/sparse_reader_hand_fixtures.py": [
+      "independent_reader"
+    ],
+    "direct_probability_sparse_reader_v2/sparse_reader_inputs.py": [
+      "independent_reader"
+    ],
+    "direct_probability_sparse_reader_v2/sparse_reader_rebuild.py": [
+      "independent_reader"
+    ],
+    "direct_probability_sparse_reader_v2/sparse_reader_source.py": [
+      "independent_reader"
+    ],
+    "direct_probability_sparse_reader_v2/test_sparse_independent_reader.py": [
+      "independent_reader"
+    ],
+    "direct_probability_sparse_root_v2/__init__.py": [
+      "new_actual_saved_integration"
+    ],
+    "direct_probability_sparse_root_v2/test_sparse_saved_integration.py": [
+      "new_actual_saved_integration"
+    ],
+    "direct_probability_sparse_v2/__init__.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_arithmetic.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_codec.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_contract.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_fixtures.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_gate.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_load.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_manifest.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_neumann.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_plan.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_producer.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_query_api.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_query_contract.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_query_kernel.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_query_semantic.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_query_types.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_targets.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/sparse_types.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/test_sparse_producer_v2.py": [
+      "producer_query"
+    ],
+    "direct_probability_sparse_v2/test_sparse_query_v2.py": [
+      "producer_query"
+    ],
+    "heat_gate_origin_v1/__init__.py": [
+      "producer_query",
+      "independent_reader"
+    ],
+    "heat_gate_origin_v1/origin_rational_exp.py": [
+      "producer_query",
+      "independent_reader"
+    ]
+  },
+  "original_groups": {
+    "producer": 6,
+    "query_load": 6,
+    "reader": 7
+  },
+  "schema": "hepta.sparse-once.frozen-components.v1",
+  "scientific_calls": 0,
+  "source_preparation_only": true
+}

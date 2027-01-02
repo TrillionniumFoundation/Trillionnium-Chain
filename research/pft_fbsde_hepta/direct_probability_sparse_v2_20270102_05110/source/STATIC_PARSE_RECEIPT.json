@@ -1,0 +1,154 @@
+{
+  "schema": "pft.sparse-reader-static-parse.v0",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "scientific_imports": 0,
+  "scientific_calls": 0,
+  "fixtures_executed": 0,
+  "tests_executed": 0,
+  "git_ref_updates": 0,
+  "static_actions": [
+    "write exact source bytes",
+    "AST parse only",
+    "hash source identities",
+    "reject future imports",
+    "check per-source line cap"
+  ],
+  "members": [
+    {
+      "path": "direct_probability_sparse_reader_v2/__init__.py",
+      "bytes": 78,
+      "lines": 1,
+      "sha256": "7091b2883ca931c4e0ff97310ba1d7ddfaec9c068e0d4a10996be1b617042f1d",
+      "git_blob_sha": "5409456088145ad6ac1faf034cdc62c52107c97d",
+      "ast_parsed": true
+    },
+    {
+      "path": "direct_probability_sparse_reader_v2/sparse_reader_codec.py",
+      "bytes": 5310,
+      "lines": 150,
+      "sha256": "8a5d36ea164fb7fb5257d8c2aad5c91029a258f89282d1ffa0dff3c41106df82",
+      "git_blob_sha": "3443cd64d3263bab3a58befe79e2647eebd224ad",
+      "ast_parsed": true
+    },
+    {
+      "path": "direct_probability_sparse_reader_v2/sparse_reader_inputs.py",
+      "bytes": 7869,
+      "lines": 147,
+      "sha256": "1982c8ba191945dfa0aca6c0f64cd71a6023a6b2e41db379a0af3914ec5d0fd4",
+      "git_blob_sha": "946a9d3cf1a9208c040d465c3b5d2c04b51f3dba",
+      "ast_parsed": true
+    },
+    {
+      "path": "direct_probability_sparse_reader_v2/sparse_reader_rebuild.py",
+      "bytes": 10204,
+      "lines": 215,
+      "sha256": "cb2139fb546afd46eb612986348cc72e14a2da7801a9731f1271ce0587f64526",
+      "git_blob_sha": "ee78d96d43499c27687bc62fe791145636775a5a",
+      "ast_parsed": true
+    },
+    {
+      "path": "direct_probability_sparse_reader_v2/sparse_reader_candidate.py",
+      "bytes": 6689,
+      "lines": 97,
+      "sha256": "58c8d44657ffbf55be669db74db0b91611034de34c3e17018984fca3ea37fbd4",
+      "git_blob_sha": "b701289c3eaf2d6fae9d61e3c35ff65e206c1584",
+      "ast_parsed": true
+    },
+    {
+      "path": "direct_probability_sparse_reader_v2/sparse_reader_source.py",
+      "bytes": 3342,
+      "lines": 72,
+      "sha256": "a3af3ddce66a2e4b2ab64352fb7a0ca189c98c84b386c931dab0afc1f1510792",
+      "git_blob_sha": "1a2c1749d7aee7f198c1739086cd596b3781c8bc",
+      "ast_parsed": true
+    },
+    {
+      "path": "direct_probability_sparse_reader_v2/sparse_reader_acceptance.py",
+      "bytes": 5964,
+      "lines": 116,
+      "sha256": "a62ccd1a423e8054ab44b6e9926ae990af5c5f210aee99328038d5ef857801fd",
+      "git_blob_sha": "17d985b6100b36a023c3d0b84f98ea306d106659",
+      "ast_parsed": true
+    },
+    {
+      "path": "direct_probability_sparse_reader_v2/sparse_independent_reader.py",
+      "bytes": 5190,
+      "lines": 86,
+      "sha256": "12154eca0ddd364e9b93a976169687be46d693afb7523c28dcd07f94b521e804",
+      "git_blob_sha": "3fefb87d56caa684e1aa484257fb27880a23c4f9",
+      "ast_parsed": true
+    },
+    {
+      "path": "direct_probability_sparse_reader_v2/sparse_reader_hand_fixtures.py",
+      "bytes": 5628,
+      "lines": 109,
+      "sha256": "e396b3e8404754bc9caa739ccc0efe0dfb45260f5daeefda841f031e5a8ceb44",
+      "git_blob_sha": "b060ee43b22fbc22066440e10714b4b2cdc10ff9",
+      "ast_parsed": true
+    },
+    {
+      "path": "direct_probability_sparse_reader_v2/test_sparse_independent_reader.py",
+      "bytes": 7654,
+      "lines": 135,
+      "sha256": "d921d2fbce49f0ab2cbcded2d7420858b17ec225a565fcd1667dbbe226c8b4af",
+      "git_blob_sha": "1ce82d4be51ee95a748451e1d0d5224f834591ee",
+      "ast_parsed": true
+    },
+    {
+      "path": "SPARSE_READER_V2_SPEC_ZH.md",
+      "bytes": 9771,
+      "lines": 179,
+      "sha256": "61f1d00af188b7783b7d4c19d2756a0ac361e8c729d32e6beb89e5f6875ad2f6",
+      "git_blob_sha": "4651dbf1e2b8c210d31c3c3e8661aa35aa7bdc07",
+      "ast_parsed": false
+    },
+    {
+      "path": "common_dyadic_heat_v1/__init__.py",
+      "bytes": 87,
+      "lines": 1,
+      "sha256": "eac2ea006ad87d2086f92f1bb5d5f2e5480e5cd5cf89137ba8cf47e16f6f8d08",
+      "git_blob_sha": "2561e2fa9b61714cdcd261c66de3efc4f0571ebe",
+      "ast_parsed": true
+    },
+    {
+      "path": "common_dyadic_heat_v1/heat_independent_budget.py",
+      "bytes": 6520,
+      "lines": 148,
+      "sha256": "9a89ab263cbc96bfd9000eb156d262ba20cafdbe3e81eca63cfa0891f0456040",
+      "git_blob_sha": "c732bd879491c8a20066c9a050bab2a27ee6da0b",
+      "ast_parsed": true
+    },
+    {
+      "path": "common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "bytes": 3272,
+      "lines": 74,
+      "sha256": "0f84fd406c9caed279046058f310f3e445c03b899edc05e4218dd6698e2edeca",
+      "git_blob_sha": "29221b29b8dedefce6492e1ff8aec790ab94a75e",
+      "ast_parsed": true
+    },
+    {
+      "path": "heat_gate_origin_v1/__init__.py",
+      "bytes": 86,
+      "lines": 1,
+      "sha256": "d25288cb5543aca84ece0bea5c1061f86e8add982c6014a9c4cbe20e1389e317",
+      "git_blob_sha": "978541cfb1598ce661a7e2b24b4f446be2d308d8",
+      "ast_parsed": true
+    },
+    {
+      "path": "heat_gate_origin_v1/origin_rational_exp.py",
+      "bytes": 3373,
+      "lines": 86,
+      "sha256": "154128adfa5a1375433ee90cdb2351d395ab13b957087d13fb754b00bbea3576",
+      "git_blob_sha": "abf51941dc44300d369a8884428ad50b2a0cebff",
+      "ast_parsed": true
+    },
+    {
+      "path": "SPARSE_V2_WIRE_ZH.md",
+      "bytes": 11191,
+      "lines": 179,
+      "sha256": "db96d4cb5aa26d31c6abe7d7c1eb95c3fd4d236bc94e2ba1a2992865f252b6df",
+      "git_blob_sha": "49587827c01c1378a2a3e668d03557465036a1df",
+      "ast_parsed": false
+    }
+  ]
+}

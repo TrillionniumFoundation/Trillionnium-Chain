@@ -1,0 +1,221 @@
+{
+  "schema": "hepta.direct-probability-sparse-v2.producer-query-source-freeze.v1",
+  "state": "source_static_only_no_scientific_import_or_execution",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "files": [
+    {
+      "path": "direct_probability_sparse_v2/__init__.py",
+      "git_blob": "295dc48ff10a11197401aac8f8b8fcfd5c8954d9",
+      "bytes": 84,
+      "lines": 1,
+      "sha256": "a057d7c06548e9736bb4e7713bf19eb25717dfbd55010666d6b6829a85d83e98"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_types.py",
+      "git_blob": "49a12f2a731ee260f8f466bde0044c78e3f70037",
+      "bytes": 3006,
+      "lines": 84,
+      "sha256": "6ee9e3a8627bad1cdfc636a70c4f1e56667c5ea93deb3b2d45ed6b6b653ff894"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_codec.py",
+      "git_blob": "cfe2102cc03f043bc046e6640ff73734f49e7f70",
+      "bytes": 7427,
+      "lines": 172,
+      "sha256": "3c38df3930356877944d5ca110676d4ca41f27e1da7f9102830d0529e6c6fec3"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_manifest.py",
+      "git_blob": "123abb994198efccfcd4f2e5f54cb80d9ba9fe60",
+      "bytes": 2607,
+      "lines": 43,
+      "sha256": "c2f3a76aca68c4ab0a46b698863b6125d78ef096737c44ea142ca465d0cce3ff"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_contract.py",
+      "git_blob": "25d3304c08925ffe38169b8c3a5dc5be0fec978f",
+      "bytes": 5239,
+      "lines": 75,
+      "sha256": "385f28eeca178d07ec0d7f993e917b177cd6b693962519734f120881eb5b2de2"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_arithmetic.py",
+      "git_blob": "44b0730dcba0d4c4c90a46ae756c202b11b4fe70",
+      "bytes": 8732,
+      "lines": 178,
+      "sha256": "45658f2e319812cd359834ef48438f63c1939666e9433c6753f5ef902cf61180"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_targets.py",
+      "git_blob": "9ad1b36a3549ce188d765619530c59c066d0c6de",
+      "bytes": 7005,
+      "lines": 124,
+      "sha256": "c6f2b855a6766fcd79bf891f3719857e4e6d38938cf798b318fcba9bb7fda58b"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_plan.py",
+      "git_blob": "369999897600772f8168260eca466a6dead94923",
+      "bytes": 6934,
+      "lines": 114,
+      "sha256": "e84615709ad413d64212dfcd262096c645a18ea460fef43c01beccc5f0c257c0"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_gate.py",
+      "git_blob": "c5c2effdb9a12b953de2fc44a96f668b0337f35a",
+      "bytes": 3365,
+      "lines": 58,
+      "sha256": "808941fc8423e63d6a05cf54de8d631ed2280e32c0abb9e8eef64615c2d3c1a5"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_neumann.py",
+      "git_blob": "34bf82c0d93a262de6bf3b665fda6276e6fd4686",
+      "bytes": 8213,
+      "lines": 135,
+      "sha256": "2f60fb48ceb084858363a13714c303f2f76823fd1cb119b7ac73db3ae66558c0"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_producer.py",
+      "git_blob": "cab6340b4529fea297ea4db94d123e442fbc6b53",
+      "bytes": 7884,
+      "lines": 130,
+      "sha256": "d1b930582e9de76c3deabbbe5838e85367cfd3fbd404a4eda3fc61c5ab7121f8"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_query_types.py",
+      "git_blob": "6bd6e8416fe9e58667ba1782cfc2e686c3f6fcd4",
+      "bytes": 1502,
+      "lines": 55,
+      "sha256": "59844f854e833540eef95f8028b2f553da303f45631675630a3d7cba08f362df"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_query_contract.py",
+      "git_blob": "32b2eaf7afb10169f443cfd3e73e3f33156bfab0",
+      "bytes": 2975,
+      "lines": 47,
+      "sha256": "20d69e5805e130c7a6343e8c32b1426f223703dea1c16255cfc65f9c36a2261a"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_load.py",
+      "git_blob": "6c7d31ae85a860e85ce7a05093086a1313276f48",
+      "bytes": 7437,
+      "lines": 122,
+      "sha256": "2b52b9f47fe10ebfeec4b1238e4c47b530eb9cf83e621b7376d5c317981c87cf"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_query_kernel.py",
+      "git_blob": "3d761f772a885fb7ff5dfb36b2c9b83631aa393d",
+      "bytes": 3488,
+      "lines": 63,
+      "sha256": "7cc9121bdf36b177a39c416da028b276f90dcd3574194a6558d611888946cbc1"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_query_semantic.py",
+      "git_blob": "8d8abedce1083497416da9a6ed72cdddb210a01c",
+      "bytes": 4812,
+      "lines": 80,
+      "sha256": "e0c915d78ad45ebdd9d14ce9a5ce8ccffb1663aa7a34378c00aec052c7e7b1ae"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_query_api.py",
+      "git_blob": "864f9863bc12419b3a46672977a3f3cd5dd066fd",
+      "bytes": 7679,
+      "lines": 131,
+      "sha256": "f08911d73c78a335a0ef8f6383bc6e5a69c3dd87f63f046b18c2c1242ec7fe8c"
+    },
+    {
+      "path": "direct_probability_sparse_v2/sparse_fixtures.py",
+      "git_blob": "f02ed22d6259b6c98743230f456da3cef757d9aa",
+      "bytes": 6412,
+      "lines": 107,
+      "sha256": "efec24204ffbb7fa2277c3351a68e0024d5a604fa1a9d9ad949302c224ceeb5e"
+    },
+    {
+      "path": "direct_probability_sparse_v2/test_sparse_producer_v2.py",
+      "git_blob": "35f9c47274f2fec56d17d4fd731a7f2bed23dca7",
+      "bytes": 8089,
+      "lines": 128,
+      "sha256": "e4e47d14d101afd8758e9e970343b2bf6c1eaa940ad12de343786be310694687"
+    },
+    {
+      "path": "direct_probability_sparse_v2/test_sparse_query_v2.py",
+      "git_blob": "ef2b1fa4e53056b60fc3cdddfee148d274a2af35",
+      "bytes": 7302,
+      "lines": 129,
+      "sha256": "7c8b52bfc3d5f5c43bc56d2e488fb6ff17445d2cb0a5be4a58d845277840d291"
+    },
+    {
+      "path": "SPARSE_V2_WIRE_ZH.md",
+      "git_blob": "49587827c01c1378a2a3e668d03557465036a1df",
+      "bytes": 11191,
+      "lines": 179,
+      "sha256": "db96d4cb5aa26d31c6abe7d7c1eb95c3fd4d236bc94e2ba1a2992865f252b6df"
+    },
+    {
+      "path": "SPARSE_V2_IMPLEMENTATION_SPEC_ZH.md",
+      "git_blob": "35b714092c99ceb64bc647cecd5cc40789fae6c9",
+      "bytes": 7628,
+      "lines": 139,
+      "sha256": "ba743cdb6f11d0ede9600f275df671612bfed5dd91190889cdee90e659a9c00b"
+    },
+    {
+      "path": "SPARSE_V2_FIXED_TEST_PLAN_ZH.md",
+      "git_blob": "57ca3613652a2740ec527a7d9fa2e32339ccb450",
+      "bytes": 5867,
+      "lines": 98,
+      "sha256": "0ea9551d01fddc2ae19f8eb6f3c8f2d76c888ae9cf7230967a6821817914cd29"
+    },
+    {
+      "path": "common_dyadic_heat_v1/__init__.py",
+      "git_blob": "2561e2fa9b61714cdcd261c66de3efc4f0571ebe",
+      "frozen_shared": true,
+      "bytes": 87,
+      "lines": 1,
+      "sha256": "eac2ea006ad87d2086f92f1bb5d5f2e5480e5cd5cf89137ba8cf47e16f6f8d08"
+    },
+    {
+      "path": "common_dyadic_heat_v1/heat_independent_budget.py",
+      "git_blob": "c732bd879491c8a20066c9a050bab2a27ee6da0b",
+      "frozen_shared": true,
+      "bytes": 6520,
+      "lines": 148,
+      "sha256": "9a89ab263cbc96bfd9000eb156d262ba20cafdbe3e81eca63cfa0891f0456040"
+    },
+    {
+      "path": "common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "git_blob": "29221b29b8dedefce6492e1ff8aec790ab94a75e",
+      "frozen_shared": true,
+      "bytes": 3272,
+      "lines": 74,
+      "sha256": "0f84fd406c9caed279046058f310f3e445c03b899edc05e4218dd6698e2edeca"
+    },
+    {
+      "path": "heat_gate_origin_v1/__init__.py",
+      "git_blob": "978541cfb1598ce661a7e2b24b4f446be2d308d8",
+      "frozen_shared": true,
+      "bytes": 86,
+      "lines": 1,
+      "sha256": "d25288cb5543aca84ece0bea5c1061f86e8add982c6014a9c4cbe20e1389e317"
+    },
+    {
+      "path": "heat_gate_origin_v1/origin_rational_exp.py",
+      "git_blob": "abf51941dc44300d369a8884428ad50b2a0cebff",
+      "frozen_shared": true,
+      "bytes": 3373,
+      "lines": 86,
+      "sha256": "154128adfa5a1375433ee90cdb2351d395ab13b957087d13fb754b00bbea3576"
+    }
+  ],
+  "new_python_files": 20,
+  "unchanged_shared_python_files": 5,
+  "fixed_test_groups": {
+    "producer": 6,
+    "query_load": 6
+  },
+  "independent_reader_dependency": "direct_probability_sparse_reader_v2.sparse_independent_reader.verify_sparse_field_bytes",
+  "independent_reader_snapshot_bundled": false,
+  "combined_runner_must_bind_independent_reader_snapshot": true,
+  "scientific_calls": 0,
+  "tests_executed": 0,
+  "git_refs_changed": false,
+  "freeze_does_not_authorize_scientific_execution": true
+}
