@@ -1,0 +1,210 @@
+{
+  "acceptance_profile_sha256": "099abf676ff97abd47364b41356f78b868bcb3ce3fdde5c5e7da18f4b1d7efaa",
+  "additional_consensus_credit": 0,
+  "archive_dependencies": [
+    {
+      "bytes": 9563,
+      "git_blob_sha": "223c7c9ab9d793afd7f7c8f32828c9d27ff64601",
+      "lines": 240,
+      "path": "dependencies/stage1/scripts/pft_probability_types_v1.py",
+      "sha256": "15dc9379456bed3e493d8f75f037b8a2d53d7c024f35fad575fcac8f551354f6"
+    },
+    {
+      "bytes": 12802,
+      "git_blob_sha": "62f82429d49697f619a5448d76fb277e0b1abc90",
+      "lines": 219,
+      "path": "dependencies/stage1/scripts/pft_probability_contract_v1.py",
+      "sha256": "a3223dcf3d039124839c9bdca821c7919c93b184de5fd04e00d50dce90bfe0bc"
+    },
+    {
+      "bytes": 9317,
+      "git_blob_sha": "48694d4f627eddad08b4ea28d256ee23470cadea",
+      "lines": 204,
+      "path": "dependencies/stage1/scripts/pft_probability_arithmetic_v1.py",
+      "sha256": "8710023b0fa1c8f51d78f6faf159d65949ed07864b669d1d4c91120c620c0630"
+    },
+    {
+      "bytes": 8330,
+      "git_blob_sha": "6d408dc1a681c1378e8cc25aa756f71521e8ca67",
+      "lines": 155,
+      "path": "dependencies/stage1/scripts/pft_probability_adapter_v1.py",
+      "sha256": "0a08dc6f318e7127b15f6a1f613042e6c7bba3496716d801ec7173bb76a76bb5"
+    },
+    {
+      "bytes": 8679,
+      "git_blob_sha": "2fe1de2275548902161324205d774be9490b5672",
+      "lines": 132,
+      "path": "dependencies/stage1/scripts/pft_probability_reports_v1.py",
+      "sha256": "b6ca138420287b6046db3879c979e0069df9bd0038b463f0356bd2e1d40c9a60"
+    },
+    {
+      "bytes": 13876,
+      "git_blob_sha": "993927ff5ade641e7202964150418d7e184ec701",
+      "lines": 239,
+      "path": "dependencies/stage1/scripts/pft_probability_scalar_v1.py",
+      "sha256": "0fc6940ac56330468b6b1b17d7b0ea8693fd6e548800aaf104e65a738c7c5d30"
+    },
+    {
+      "bytes": 10478,
+      "git_blob_sha": "e242ef2889d300fcf01c8d4e54a083b4d2b62f7b",
+      "lines": 191,
+      "path": "dependencies/stage1/scripts/pft_probability_task_v1.py",
+      "sha256": "d88e7d0d704f38771dd738dc365e3cf0be1c747ba9391fe9e5fc5a2e71a94009"
+    },
+    {
+      "bytes": 12714,
+      "git_blob_sha": "49a5e9bb45a9a812519ad0b3d327fb0066ad02a9",
+      "lines": 217,
+      "path": "dependencies/stage1/scripts/test_pft_probability_task_v1.py",
+      "sha256": "4a8f33476a60eef9dfcd6b6eccd2061bb9a05bd0e31aa4a0128f9db41df40bb3"
+    },
+    {
+      "bytes": 2386,
+      "git_blob_sha": "0b6fc21a0639c64391170b318cb713e31e96042d",
+      "lines": 1,
+      "path": "dependencies/stage1/config/pon/pft-probability-field-task-profile-v1.json",
+      "sha256": "cf0db65a20ffa463004467eeb05cb6df665b51471e6de48e276f53e806647d1c"
+    },
+    {
+      "bytes": 12466,
+      "git_blob_sha": "74fee452934fc03517e2e0e5c8d7557579e247c4",
+      "lines": 144,
+      "path": "dependencies/stage1/docs/development/PFT_PROBABILITY_FIELD_TASK_V1.md",
+      "sha256": "6d43f8eb253556b514183c652136df800335e1bc02155fd5f6192789288c3a35"
+    },
+    {
+      "bytes": 4195,
+      "git_blob_sha": "cd37be8b98651af56dcfaea565826835854a65c3",
+      "lines": 50,
+      "path": "dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_REVIEW.md",
+      "sha256": "af0c4f7187209032e8941898e679bdfbabded6de61124db740b50e6ac9acbbc5"
+    },
+    {
+      "bytes": 3130,
+      "git_blob_sha": "94877434cc738d23eca878fbfc2c6e5536a5ffac",
+      "lines": 87,
+      "path": "dependencies/stage1/research/pft-probability-field-task-stage1-v1/STATIC_PARSE.json",
+      "sha256": "079d63c1cf9e0b42771403e8bde85c0700a4455766957c5537820769b13f187f"
+    },
+    {
+      "bytes": 9368,
+      "git_blob_sha": "c40e2197d14cbe33d92775589f28c69f316afdff",
+      "lines": 224,
+      "path": "dependencies/stage1/research/pft-probability-field-task-stage1-v1/SOURCE_FREEZE.json",
+      "sha256": "31fe9af106d1d12edf76982af190e3f7dafb5e3767408163f1be23c29f9bf491"
+    },
+    {
+      "bytes": 7369,
+      "git_blob_sha": "b0d0af450d39d53fd73b3233874b15e5e3fc9b27",
+      "lines": 184,
+      "path": "dependencies/probability_interval_acceptance.py",
+      "sha256": "15ad7b27cfd70838770e2fe47c38624948d0c035b7ca2eb452f4b5903c3e33ba"
+    },
+    {
+      "bytes": 11882,
+      "git_blob_sha": "738a1c3a332f01a54247f95745529dcc7cc3f17b",
+      "lines": 261,
+      "path": "dependencies/gaussian_decoupling_field.py",
+      "sha256": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad"
+    },
+    {
+      "bytes": 19338,
+      "git_blob_sha": "a1b24c83ca29bf317094c6b7c6e59a453e822a13",
+      "lines": 363,
+      "path": "dependencies/gaussian_probability_field.py",
+      "sha256": "b5ca7e5c9374ca30d13074b6492c43d1a3fa5a6354455e2c303e71614daeaa67"
+    }
+  ],
+  "branch_updated_by_author": false,
+  "cross_zero_interval_is_inconclusive": true,
+  "execution_authority": "root after independent static review and explicit first-run audit plan",
+  "files": [
+    {
+      "bytes": 10930,
+      "git_blob_sha": "ec35ff3f5fcb9599400f6231800b5388ea88dcee",
+      "lines": 204,
+      "path": "pft_probability_nll_runtime_v1.py",
+      "sha256": "e8d46d525cb8ced06d7d93c9c846d705f3b2ea6547c7d3cac93a50d646136db4"
+    },
+    {
+      "bytes": 15825,
+      "git_blob_sha": "07290f2da0f69a6eda3d00094ceac23a4f486304",
+      "lines": 315,
+      "path": "pft_probability_nll_exact_v1.py",
+      "sha256": "4e04aaea87299ea5522f0b72630ec048b45e06fffa6f18de23295d23d9f3a1f7"
+    },
+    {
+      "bytes": 13957,
+      "git_blob_sha": "32eb0cf9ae979a0905cb0544b11da07881961901",
+      "lines": 239,
+      "path": "pft_probability_nll_acceptance_v1.py",
+      "sha256": "bb2676829bb0be8132b2974b62b21b5b48e0f8d826542b2d716ba2498f51b60c"
+    },
+    {
+      "bytes": 12385,
+      "git_blob_sha": "a1ce2811dabcb3e139177e10af903f72ffa110ca",
+      "lines": 209,
+      "path": "test_pft_probability_nll_acceptance_v1.py",
+      "sha256": "65487978c3407dd7990a34b70d1133b036df775a727c3e3bd747aba65d791a8f"
+    },
+    {
+      "bytes": 12790,
+      "git_blob_sha": "7c4ad7af199ac4c74547720e2ae59b1cf016b26f",
+      "lines": 212,
+      "path": "PFT_PROBABILITY_NLL_ACCEPTANCE_V1.md",
+      "sha256": "0056c4e076cd6cbaf11b351ec11ecbf3d82d42524e3a55d200702c4b3a9b994a"
+    },
+    {
+      "bytes": 2520,
+      "git_blob_sha": "d1dbc971e4aece3596982097a8db45cf7f58b46d",
+      "lines": 27,
+      "path": "STATIC_REVIEW.md",
+      "sha256": "d1961720575fb081cb5ee8675531f9ba9d07fd5c64007106b0264208cf9c792b"
+    },
+    {
+      "bytes": 1621,
+      "git_blob_sha": "251aaceaad62fcac079f44a28597d47189eff858",
+      "lines": 1,
+      "path": "acceptance_profile_v1.json",
+      "sha256": "099abf676ff97abd47364b41356f78b868bcb3ce3fdde5c5e7da18f4b1d7efaa"
+    },
+    {
+      "bytes": 1621,
+      "git_blob_sha": "bd480a90540c6bd2329cbadf5997ea6e2bee7d2d",
+      "lines": 43,
+      "path": "STATIC_PARSE.json",
+      "sha256": "04ac85921985abf63354dcf9f81e73a856ef49e644cc226f58582491c4f48e25"
+    }
+  ],
+  "intended_repository_directory": "research/pft-probability-nll-acceptance-v1",
+  "interval_source_sha256": "15ad7b27cfd70838770e2fe47c38624948d0c035b7ca2eb452f4b5903c3e33ba",
+  "native_activation": false,
+  "nonunit_actual_B_row_masses_corrected": true,
+  "observed_new_numeric_calls_by_author": 0,
+  "observed_new_test_runs": 0,
+  "planned_complete_path_only": {
+    "FieldEvaluate": 1,
+    "FieldUpdate": 8,
+    "arbitrary_bad_coefficient_math_helper_case": 1,
+    "expected_signature_TypeError_before_body": 1,
+    "fresh_cold_nll_request": 1,
+    "nll_api_call_requests": 14,
+    "producer_tasks": 9
+  },
+  "planned_synthetic_groups": [
+    "full-source nonincrease certificate",
+    "identity and failed sufficient gate",
+    "zero total weight and evaluate",
+    "forged counts and saved operation order",
+    "quantized row mass and near-zero interval",
+    "budget source identity and cold independence"
+  ],
+  "reference_is_not_ideal_Gaussian": true,
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "schema": "trnm.pft.probability-nll-acceptance-source-freeze.v1",
+  "source_counts_and_Ctilde_RNE_envelope_separate": true,
+  "stage1_freeze_sha256": "31fe9af106d1d12edf76982af190e3f7dafb5e3767408163f1be23c29f9bf491",
+  "stage1_profile_unchanged": true,
+  "stage1_source_parent_commit": "29abf1dd04347cf14b2c665a765fbdd72a2a1ebd",
+  "status": "frozen-for-independent-static-review-not-executed"
+}
