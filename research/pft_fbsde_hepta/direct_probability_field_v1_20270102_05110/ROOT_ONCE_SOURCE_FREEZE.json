@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.direct-probability-first-execution-root-source.v1",
+  "status": "static_preparation_only_not_run",
+  "run_id": "pft-direct-probability-colab-20270102-05110-v1",
+  "scientific_imports": 0,
+  "scientific_calls": 0,
+  "files": [
+    {
+      "path": "pft_direct_probability_v1_source_05110.zip",
+      "bytes": 85814,
+      "sha256": "3c80f543fdece2c447557781bc36d832720b627efa7f17fb63d41631624db84c"
+    },
+    {
+      "path": "heat_once_observer.py",
+      "bytes": 18712,
+      "sha256": "6bebfde3f5c782f78eacf69c925feeb0bbe425da16a62906f68bd6853e34f12d"
+    },
+    {
+      "path": "FIRST_EXECUTION_PLAN.json",
+      "bytes": 11052,
+      "sha256": "2c4cb91e54d90ba3fee93240e7b6fc783b7b414a6c24273d1bf444bbdbf47887"
+    },
+    {
+      "path": "run_direct_probability_once.template.py",
+      "bytes": 23979,
+      "sha256": "35e4ad9baec7dfa110789d906d57add003b0265c89397c41a50ba135ac5ab3a0"
+    }
+  ],
+  "observer_change": {
+    "previous_sha256": "43c479f8d3ac21c4af2a56c31b0414810127dd465c7eb1f5e3678806ac742a61",
+    "current_sha256": "6bebfde3f5c782f78eacf69c925feeb0bbe425da16a62906f68bd6853e34f12d",
+    "scope": "bounded exact builtins.object identity capture for seal and negative budget input; no repr fallback"
+  },
+  "execution_source_self_reference": "rendered runner identity recorded outside this non-self-referential freeze"
+}

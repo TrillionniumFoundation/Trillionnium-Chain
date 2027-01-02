@@ -1,0 +1,194 @@
+{
+  "schema": "hepta.direct-probability-inference.source-freeze.v1",
+  "status": "frozen_source_pending_root_review_and_unique_first_scientific_execution",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "namespace": "direct_probability_inference_v1",
+  "entrypoints": [
+    "direct_probability_inference_v1.inference_load.prepare_field_bytes",
+    "direct_probability_inference_v1.inference_api.query_field_bytes"
+  ],
+  "test_class": "direct_probability_inference_v1.test_inference_v1.DirectProbabilityInferenceV1Tests",
+  "frozen_reader_source_sha256": "8a9bcdce007d3759c0410b76d8a9e9691b7118e28d15422a58130915ac85ab85",
+  "frozen_producer_source_sha256": "51d2abe5ab0b863bd72fbcede3047d14992864f9306c16e16f30f0309d8ac395",
+  "target_imports": 0,
+  "scientific_api_calls": 0,
+  "fixture_runs": 0,
+  "test_runs": 0,
+  "git_refs_changed": false,
+  "source_only_immutable_git_blobs_created": true,
+  "maximum_new_python_lines": 157,
+  "all_python_ast_parsed": 27,
+  "static_expected_counts": {
+    "status": "static_prediction_only_not_execution",
+    "test_groups": 6,
+    "prepare_field_bytes": {
+      "attempts": 9,
+      "returns": 8,
+      "raises": 1,
+      "accepted_contexts": 7,
+      "inconclusive_no_context": 1
+    },
+    "query_field_bytes": {
+      "attempts": 22,
+      "returns": 6,
+      "raises": 16
+    },
+    "verify_field_bytes": {
+      "attempts": 9,
+      "returns": 8,
+      "raises": 1
+    },
+    "decode_query_bytes": {
+      "attempts": 22,
+      "returns": 10,
+      "raises": 12
+    },
+    "shifted_gate": {
+      "attempts": 9,
+      "returns": 7,
+      "raises": 2
+    },
+    "semantic_probabilities": {
+      "attempts": 7,
+      "returns": 7,
+      "raises": 0
+    },
+    "query_output_encode_canonical": {
+      "attempts": 7,
+      "returns": 6,
+      "raises": 1
+    },
+    "query_largest_remainder": {
+      "attempts": 7,
+      "returns": 7,
+      "raises": 0
+    },
+    "stable_exp_bounds": {
+      "attempts": 39,
+      "returns": 38,
+      "raises": 1,
+      "zero_anchor": 24,
+      "proved_tail": 13,
+      "finite_taylor_attempts": 2,
+      "finite_taylor_returns": 1
+    },
+    "OracleBudget_constructions": 56,
+    "group_details": [
+      {
+        "group": 1,
+        "prepare": 1,
+        "queries": 2,
+        "query_returns": 2,
+        "query_raises": 0,
+        "exp_load": 1,
+        "exp_query": 2,
+        "budgets": 7
+      },
+      {
+        "group": 2,
+        "prepare": 1,
+        "queries": 1,
+        "query_returns": 1,
+        "query_raises": 0,
+        "exp_load": 4,
+        "exp_query": 2,
+        "budgets": 5
+      },
+      {
+        "group": 3,
+        "prepare": 1,
+        "queries": 1,
+        "query_returns": 1,
+        "query_raises": 0,
+        "exp_load": 4,
+        "exp_query": 2,
+        "budgets": 5
+      },
+      {
+        "group": 4,
+        "prepare": 2,
+        "queries": 2,
+        "query_returns": 2,
+        "query_raises": 0,
+        "exp_load": 5,
+        "exp_query": 3,
+        "budgets": 10
+      },
+      {
+        "group": 5,
+        "prepare": 1,
+        "queries": 10,
+        "query_returns": 0,
+        "query_raises": 10,
+        "exp_load": 4,
+        "exp_query": 0,
+        "budgets": 13
+      },
+      {
+        "group": 6,
+        "prepare": 3,
+        "queries": 6,
+        "query_returns": 0,
+        "query_raises": 6,
+        "exp_load": 8,
+        "exp_query": 4,
+        "budgets": 16
+      }
+    ],
+    "limits_of_prediction": "Predicted normal paths only. Unexpected observer/platform/budget failures invalidate equality; preserve actual calls and original exceptions.",
+    "scientific_calls_performed": 0,
+    "target_imports_performed": 0
+  },
+  "scope": {
+    "physical_time_zero_semantic_probability_only": true,
+    "accepted_reader_required": true,
+    "context_payloads_deeply_immutable": true,
+    "load_and_query_costs_separate": true,
+    "actual_saved_gate_and_readout": true,
+    "rigorous_ideal_probability_intervals": true,
+    "full_fbsde_trajectory": false,
+    "new_model_quality_evaluation": false,
+    "native_execution": false,
+    "economic_permissions": false
+  },
+  "inventory_excludes": [
+    "SOURCE_FREEZE.json",
+    "IMMUTABLE_OBJECTS_V1.json",
+    "DIRECT_PROBABILITY_INFERENCE_V1_SOURCE.zip"
+  ],
+  "source_inventory": [
+    {"path":"AUTHOR_STATIC_REVIEW_ZH.md","sha256":"481d282276c5bc0cb11c0f6f376fb1690b2a255ddca11f314564d01df6d17409","bytes":3872,"lines":64,"git_blob":"9c6439e4c3b09c10d1c95fbb34d1430cfaeb5cad","role":"new_source_or_static_document","remote_exact_readback":true},
+    {"path":"common_dyadic_heat_v1/__init__.py","sha256":"eac2ea006ad87d2086f92f1bb5d5f2e5480e5cd5cf89137ba8cf47e16f6f8d08","bytes":87,"lines":1,"git_blob":"2561e2fa9b61714cdcd261c66de3efc4f0571ebe","role":"frozen_reader_or_shared_dependency","copied_bytes_match_frozen_source":true},
+    {"path":"common_dyadic_heat_v1/heat_independent_budget.py","sha256":"9a89ab263cbc96bfd9000eb156d262ba20cafdbe3e81eca63cfa0891f0456040","bytes":6520,"lines":148,"git_blob":"c732bd879491c8a20066c9a050bab2a27ee6da0b","role":"frozen_reader_or_shared_dependency","copied_bytes_match_frozen_source":true},
+    {"path":"common_dyadic_heat_v1/heat_reference_log_bounds.py","sha256":"0f84fd406c9caed279046058f310f3e445c03b899edc05e4218dd6698e2edeca","bytes":3272,"lines":74,"git_blob":"29221b29b8dedefce6492e1ff8aec790ab94a75e","role":"frozen_reader_or_shared_dependency","copied_bytes_match_frozen_source":true},
+    {"path":"direct_probability_field_v1/__init__.py","sha256":"8dc189c400ac13ee9286505fe052b4ebbbaf240d7445ad77e542fde91c79fe02","bytes":83,"lines":1,"git_blob":"3d61141b1e5ef46af728ee6e0aac890905d76fcc","role":"frozen_producer_generic_helper","copied_bytes_match_frozen_source":true},
+    {"path":"direct_probability_field_v1/direct_arithmetic.py","sha256":"1ad18384f5328d1e299b959cfcc57531de313974a252fd80cecb2217850df8f0","bytes":6336,"lines":138,"git_blob":"47c105c9c3943e8dc1df122a179b95b39ff9cbae","role":"frozen_producer_generic_helper","copied_bytes_match_frozen_source":true},
+    {"path":"direct_probability_field_v1/direct_contract.py","sha256":"f5070fd4cb76b1014e7b1c0803dffe8ac6c989e85d9ba2c5f75e0cbf293cb0f5","bytes":11713,"lines":234,"git_blob":"b1c4f0118b4ab821aae993853e5f95ff5431d071","role":"frozen_producer_generic_helper","copied_bytes_match_frozen_source":true},
+    {"path":"direct_probability_field_v1/direct_types.py","sha256":"5977b1c0c093df83f55929d627c9a67ed3e3250f276f9d62f969c7e3e0016584","bytes":1517,"lines":60,"git_blob":"01a47c7d5aea1ec833d64fa0a717f9e7b2e032c8","role":"frozen_producer_generic_helper","copied_bytes_match_frozen_source":true},
+    {"path":"DIRECT_PROBABILITY_INFERENCE_V1_SPEC_ZH.md","sha256":"78a1e9e6bee0a448dac9f684cd2f225fc3bcba8d2ce8c4ad70596ffd62774685","bytes":7305,"lines":130,"git_blob":"0c41a026878e0d803320152e3f98dc6aa6c0daf0","role":"new_source_or_static_document","remote_exact_readback":true},
+    {"path":"direct_probability_inference_v1/__init__.py","sha256":"5bdffed2d19a74d64d42f7f4f45ff5c7c49b98c1ec5f0dbd6ac838dd2c77275f","bytes":154,"lines":4,"git_blob":"3391264911ad5c6bc56c289d25094973c764ad79","role":"new_source_or_static_document","remote_exact_readback":true},
+    {"path":"direct_probability_inference_v1/inference_api.py","sha256":"a7f30cfb83e27910dbfccb8a5d5a085272b023cc887761f4252cb0cab83cdba7","bytes":6035,"lines":106,"git_blob":"71e691d9a52db6ae640586f39b1b78060138e452","role":"new_source_or_static_document","remote_exact_readback":true},
+    {"path":"direct_probability_inference_v1/inference_contract.py","sha256":"d3fbc6430a290680380e51c32dcd5ce30c4fb92662040cc227e748f5945ac5e6","bytes":3079,"lines":60,"git_blob":"5a3c6407afb4b774911625fe04df08dffafc0d16","role":"new_source_or_static_document","remote_exact_readback":true},
+    {"path":"direct_probability_inference_v1/inference_fixtures.py","sha256":"3adb319c54b54087a0b1a9dc681ee4a113acf89d8354ce2649a04873affb8c67","bytes":2168,"lines":57,"git_blob":"d4cbdc5683f357bee140c91a62805b46cf18f741","role":"new_source_or_static_document","remote_exact_readback":true},
+    {"path":"direct_probability_inference_v1/inference_kernel.py","sha256":"9e94ec6b63e055cb99b9d8557495c16016460175f9c3812874d808a99be9f7b5","bytes":3506,"lines":63,"git_blob":"7b39338c53e9f2129957b57371019da485f657c0","role":"new_source_or_static_document","remote_exact_readback":true},
+    {"path":"direct_probability_inference_v1/inference_load.py","sha256":"2847743b3798d1303f8b033b8a69381917db29438917636e0246918c8d1f866d","bytes":4800,"lines":85,"git_blob":"3ec1bdc023c7a4f9f491ef9d7baec1da701dc746","role":"new_source_or_static_document","remote_exact_readback":true},
+    {"path":"direct_probability_inference_v1/inference_semantic.py","sha256":"ae87fb13ab83609b5467baf61e9952b29699351d886f74a7bb1db5985638ced8","bytes":3746,"lines":67,"git_blob":"0eef00b4cf4013bd61075d90bfc78a04f69ef568","role":"new_source_or_static_document","remote_exact_readback":true},
+    {"path":"direct_probability_inference_v1/inference_types.py","sha256":"83a982224ec0d62d5788202ed449f75f436129f8f9d19ad2b8db4e838ca73af9","bytes":1446,"lines":51,"git_blob":"b9fd65b2c7242af7eb1397d04be62587a2710176","role":"new_source_or_static_document","remote_exact_readback":true},
+    {"path":"direct_probability_inference_v1/test_inference_v1.py","sha256":"b2beca2abaebce7424fb2096de02bff7204ef40d8ad7060468dd86ec0cf54074","bytes":9128,"lines":157,"git_blob":"ede7c2ea2fb63934ab4304e85ba5cc4c9dcfefc9","role":"new_source_or_static_document","remote_exact_readback":true},
+    {"path":"direct_probability_reader_v1/__init__.py","sha256":"3668f693ab0982550646f3a83a7bee5b44faf05ff31ca798b9d5ceb175d6fe33","bytes":76,"lines":1,"git_blob":"14d5791cf2f1a56b78fd705298725fd9090f03eb","role":"frozen_reader_or_shared_dependency","copied_bytes_match_frozen_source":true},
+    {"path":"direct_probability_reader_v1/reader_bytes.py","sha256":"621a3b53614247580fea11d3d9d2588682a9b89cd392cc355c98af63fd85cf04","bytes":6051,"lines":132,"git_blob":"084be4bf07018717cf560024eb342c19f4097fd3","role":"frozen_reader_or_shared_dependency","copied_bytes_match_frozen_source":true},
+    {"path":"direct_probability_reader_v1/reader_contract.py","sha256":"2ec5da6c126a4efe9918526f6b66617354ae8712ddeed349e4a79b2f04189e25","bytes":12191,"lines":213,"git_blob":"544a36a32fbd7f35276cf34ade5908f155481f32","role":"frozen_reader_or_shared_dependency","copied_bytes_match_frozen_source":true},
+    {"path":"direct_probability_reader_v1/reader_fixtures.py","sha256":"c496e5ce1882679a1219e66ff4b26697ca19452a5276ec315433649a91bd41f3","bytes":6236,"lines":115,"git_blob":"bf0c508d17cd50382528790fd38e1b5a82f9b0d4","role":"frozen_reader_or_shared_dependency","copied_bytes_match_frozen_source":true},
+    {"path":"direct_probability_reader_v1/reader_origin.py","sha256":"a34e1ac6355b17bd83baa44494b6d05cd4800956461178eec05a422ba4c533e2","bytes":7470,"lines":137,"git_blob":"4939aa7ceb0ef7253f084fbad0901cf53540606d","role":"frozen_reader_or_shared_dependency","copied_bytes_match_frozen_source":true},
+    {"path":"direct_probability_reader_v1/reader_plan.py","sha256":"2c93a681440e2df878fecbbed94ba38b1d91bcc11daee529a65fec458a8798ea","bytes":4982,"lines":79,"git_blob":"63d283ec3e0785e918c4c64b86395b398afc44fb","role":"frozen_reader_or_shared_dependency","copied_bytes_match_frozen_source":true},
+    {"path":"direct_probability_reader_v1/reader_residual.py","sha256":"a3cdeaab6b20e1bd59d768f3ab1766fdfe1c458d6c655e5e97861ecdc07e965c","bytes":5535,"lines":95,"git_blob":"9283a8d098aa006f230e3a1a5ab513e1a6861e41","role":"frozen_reader_or_shared_dependency","copied_bytes_match_frozen_source":true},
+    {"path":"direct_probability_reader_v1/reader_targets.py","sha256":"827dee1228d670df9e657e9863691952526375423840ba5c3912bcb19dfac458","bytes":7525,"lines":154,"git_blob":"6c2576de94ac484a669fccdee3c319114bd33795","role":"frozen_reader_or_shared_dependency","copied_bytes_match_frozen_source":true},
+    {"path":"direct_probability_reader_v1/reader_verify.py","sha256":"e09856bdc6c4dca5022449c1d807948fd4433157d2ac254e5635e6bd2b3c0bc4","bytes":6845,"lines":106,"git_blob":"e7eb8e01ea13c8c8a0613e0331508618fb604a86","role":"frozen_reader_or_shared_dependency","copied_bytes_match_frozen_source":true},
+    {"path":"DIRECT_PROBABILITY_WIRE_V1_ZH.md","sha256":"c871b359387b124d6d6e377405ba669765b33de1c9aab056e2d29380e5faf833","bytes":7695,"lines":153,"git_blob":"b2c3a1c7cb09e101fcd0247b05dcacea10e00118","role":"frozen_dense_wire","copied_bytes_match_frozen_source":true},
+    {"path":"heat_gate_origin_v1/__init__.py","sha256":"d25288cb5543aca84ece0bea5c1061f86e8add982c6014a9c4cbe20e1389e317","bytes":86,"lines":1,"git_blob":"978541cfb1598ce661a7e2b24b4f446be2d308d8","role":"frozen_reader_or_shared_dependency","copied_bytes_match_frozen_source":true},
+    {"path":"heat_gate_origin_v1/origin_rational_exp.py","sha256":"154128adfa5a1375433ee90cdb2351d395ab13b957087d13fb754b00bbea3576","bytes":3373,"lines":86,"git_blob":"abf51941dc44300d369a8884428ad50b2a0cebff","role":"frozen_reader_or_shared_dependency","copied_bytes_match_frozen_source":true},
+    {"path":"HEPTA_COLAB_RECONCILE_FOLLOWUP_ZH.md","sha256":"5190b4a1a85e3a47c21bd7d40272536f104ad78c2ee084d1009e69d11c959533","bytes":1500,"lines":28,"git_blob":"47ab313df028f76dfd5bc73ec4cbfbcf5dcc4711","role":"new_source_or_static_document","remote_exact_readback":true},
+    {"path":"STATIC_EXPECTED_COUNTS.json","sha256":"7d05456339a3888509e9f92ff2bdab44a2a9f1f5cb85cd6794789988a3343adb","bytes":2433,"lines":121,"git_blob":"7fe2ccabfbafd012972e9efc2e0fa4e71d374fc8","role":"new_source_or_static_document","remote_exact_readback":true},
+    {"path":"STATIC_PARSE_RECEIPT.json","sha256":"667aacddd3aeec4bbb71e3bdc77d1433e3fc6814e3202488229d072c987733ce","bytes":11895,"lines":1,"git_blob":"e6f46ff029b3e572b2d22b2ab9f6b0aec3d5d83e","role":"new_source_or_static_document","remote_exact_readback":true}
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "schema": "hepta.direct-probability-first-execution-plan.v1",
+  "run_id": "pft-direct-probability-colab-20270102-05110-v1",
+  "artifact_name": "pft_direct_probability_v1_05110_artifacts.zip",
+  "work_name": "pft_direct_probability_v1_05110_once",
+  "private_prefix": "_pft_direct_probability_once_05110_v1",
+  "source_capsule_sha256": "3c80f543fdece2c447557781bc36d832720b627efa7f17fb63d41631624db84c",
+  "original_source_freeze_sha256": "496b478d5d48a12058fb9df341dfbb5ad8fd0783eb571aceeee929562fdf2178",
+  "observer_sha256": "6bebfde3f5c782f78eacf69c925feeb0bbe425da16a62906f68bd6853e34f12d",
+  "families": [
+    "common_dyadic_heat_v1",
+    "heat_gate_origin_v1",
+    "direct_probability_field_v1",
+    "direct_probability_reader_v1",
+    "direct_probability_inference_v1",
+    "direct_probability_root_v1"
+  ],
+  "load_order": [
+    "common_dyadic_heat_v1/__init__.py",
+    "direct_probability_field_v1/__init__.py",
+    "direct_probability_inference_v1/__init__.py",
+    "direct_probability_reader_v1/__init__.py",
+    "direct_probability_root_v1/__init__.py",
+    "heat_gate_origin_v1/__init__.py",
+    "common_dyadic_heat_v1/heat_independent_budget.py",
+    "direct_probability_field_v1/direct_fixtures.py",
+    "direct_probability_field_v1/direct_types.py",
+    "direct_probability_inference_v1/inference_types.py",
+    "direct_probability_reader_v1/reader_fixtures.py",
+    "common_dyadic_heat_v1/heat_reference_log_bounds.py",
+    "direct_probability_field_v1/direct_contract.py",
+    "direct_probability_inference_v1/inference_fixtures.py",
+    "direct_probability_reader_v1/reader_bytes.py",
+    "direct_probability_inference_v1/inference_contract.py",
+    "heat_gate_origin_v1/origin_rational_exp.py",
+    "direct_probability_field_v1/direct_arithmetic.py",
+    "direct_probability_inference_v1/inference_semantic.py",
+    "direct_probability_reader_v1/reader_contract.py",
+    "direct_probability_reader_v1/reader_targets.py",
+    "direct_probability_field_v1/direct_gate.py",
+    "direct_probability_field_v1/direct_neumann.py",
+    "direct_probability_field_v1/direct_plan.py",
+    "direct_probability_field_v1/direct_targets.py",
+    "direct_probability_inference_v1/inference_kernel.py",
+    "direct_probability_reader_v1/reader_origin.py",
+    "direct_probability_field_v1/direct_producer.py",
+    "direct_probability_reader_v1/reader_plan.py",
+    "direct_probability_reader_v1/reader_residual.py",
+    "direct_probability_field_v1/test_direct_producer.py",
+    "direct_probability_reader_v1/reader_verify.py",
+    "direct_probability_inference_v1/inference_load.py",
+    "direct_probability_reader_v1/test_reader_v1.py",
+    "direct_probability_root_v1/test_root_direct_integration.py",
+    "direct_probability_inference_v1/inference_api.py",
+    "direct_probability_inference_v1/test_inference_v1.py",
+    "direct_probability_root_v1/test_root_saved_field_query.py"
+  ],
+  "observed_boundaries": {
+    "heat_gate_origin_v1.origin_rational_exp": [
+      "stable_exp_bounds"
+    ],
+    "direct_probability_field_v1.direct_arithmetic": [
+      "largest_remainder",
+      "common_target"
+    ],
+    "direct_probability_field_v1.direct_contract": [
+      "decode_inputs",
+      "encode_canonical"
+    ],
+    "direct_probability_field_v1.direct_targets": [
+      "floor_kkt_sorted",
+      "build_targets"
+    ],
+    "direct_probability_field_v1.direct_plan": [
+      "admit_basic",
+      "squared_distances",
+      "admit_matrix_plan"
+    ],
+    "direct_probability_field_v1.direct_gate": [
+      "build_gate_matrix"
+    ],
+    "direct_probability_field_v1.direct_neumann": [
+      "neumann_integer_matrix",
+      "build_readout"
+    ],
+    "direct_probability_field_v1.direct_producer": [
+      "candidate_object",
+      "produce_field_bytes"
+    ],
+    "direct_probability_reader_v1.reader_contract": [
+      "decode_task_bytes",
+      "decode_dataset_bytes",
+      "decode_candidate_bytes"
+    ],
+    "direct_probability_reader_v1.reader_targets": [
+      "_floor_optimum",
+      "_common_target",
+      "rebuild_empirical_targets"
+    ],
+    "direct_probability_reader_v1.reader_origin": [
+      "verify_gaussian_matrix",
+      "derive_heat_model"
+    ],
+    "direct_probability_reader_v1.reader_plan": [
+      "verify_solver_plan"
+    ],
+    "direct_probability_reader_v1.reader_residual": [
+      "residual_and_original_risk"
+    ],
+    "direct_probability_reader_v1.reader_verify": [
+      "verify_field_bytes"
+    ],
+    "direct_probability_inference_v1.inference_contract": [
+      "decode_query_bytes"
+    ],
+    "direct_probability_inference_v1.inference_load": [
+      "prepare_field_bytes"
+    ],
+    "direct_probability_inference_v1.inference_kernel": [
+      "shifted_gate"
+    ],
+    "direct_probability_inference_v1.inference_semantic": [
+      "semantic_probabilities"
+    ],
+    "direct_probability_inference_v1.inference_api": [
+      "query_field_bytes"
+    ],
+    "direct_probability_root_v1.test_root_direct_integration": [
+      "save_read_bytes",
+      "run_fixed_case"
+    ],
+    "direct_probability_root_v1.test_root_saved_field_query": [
+      "read_saved_training",
+      "run_saved_field_queries"
+    ]
+  },
+  "budget_constructors": {
+    "common_dyadic_heat_v1.heat_independent_budget": "OracleBudget"
+  },
+  "opaque_bindings": {
+    "direct_probability_inference_v1.inference_types": [
+      "_CONTEXT_SEAL"
+    ]
+  },
+  "test_suites": [
+    {
+      "module": "direct_probability_field_v1.test_direct_producer",
+      "class": "DirectProducerTests",
+      "methods": [
+        "test_01_single_state_and_three_class_tie",
+        "test_02_separated_labels_and_signed_algebra",
+        "test_03_exact_collision_and_zero_weight",
+        "test_04_identity_schema_and_zero_total_refusals",
+        "test_05_invalid_fixed_numerical_plans",
+        "test_06_budget_and_late_serialization_refusals"
+      ]
+    },
+    {
+      "module": "direct_probability_reader_v1.test_reader_v1",
+      "class": "DirectProbabilityIndependentReaderTests",
+      "methods": [
+        "test_01_collision_zero_row_and_original_label_bound",
+        "test_02_two_states_tail_source_and_canonical_heat",
+        "test_03_positive_frequency_floor_active_set",
+        "test_04_taylor_origin_is_not_the_producer_recipe_claim",
+        "test_05_valid_but_inconclusive_and_undefined_zero_weight",
+        "test_06_binding_and_reconstructed_target_tampering",
+        "test_07_actual_saved_probability_and_representation_rejections",
+        "test_08_fixed_plan_codec_caps_and_retained_budget"
+      ]
+    },
+    {
+      "module": "direct_probability_inference_v1.test_inference_v1",
+      "class": "DirectProbabilityInferenceV1Tests",
+      "methods": [
+        "test_01_constant_context_reuse",
+        "test_02_two_centers_unseen_symmetric_point",
+        "test_03_far_from_both_centers_shift",
+        "test_04_proved_tie_and_inconclusive_argmax",
+        "test_05_query_contract_rejections",
+        "test_06_load_and_query_budget_boundaries"
+      ]
+    },
+    {
+      "module": "direct_probability_root_v1.test_root_direct_integration",
+      "class": "RootDirectProbabilityIntegrationTests",
+      "methods": [
+        "test_01_three_classes_nonbinary_target_actual_bytes",
+        "test_02_tight_nonzero_gaussian_gate",
+        "test_03_tight_collision_and_zero_weight"
+      ]
+    },
+    {
+      "module": "direct_probability_root_v1.test_root_saved_field_query",
+      "class": "RootSavedFieldQueryTests",
+      "methods": [
+        "test_04_actual_saved_field_to_unseen_queries"
+      ]
+    }
+  ],
+  "test_group_count": 24,
+  "expected_boundary_counts": {
+    "direct_probability_field_v1.direct_producer.produce_field_bytes": {
+      "attempts": 20,
+      "original_returns": 7,
+      "original_raises": 13
+    },
+    "direct_probability_reader_v1.reader_verify.verify_field_bytes": {
+      "attempts": 45,
+      "original_returns": 17,
+      "original_raises": 28
+    },
+    "direct_probability_inference_v1.inference_load.prepare_field_bytes": {
+      "attempts": 10,
+      "original_returns": 9,
+      "original_raises": 1
+    },
+    "direct_probability_inference_v1.inference_api.query_field_bytes": {
+      "attempts": 25,
+      "original_returns": 9,
+      "original_raises": 16
+    },
+    "direct_probability_inference_v1.inference_contract.decode_query_bytes": {
+      "attempts": 25,
+      "original_returns": 13,
+      "original_raises": 12
+    },
+    "direct_probability_inference_v1.inference_kernel.shifted_gate": {
+      "attempts": 12,
+      "original_returns": 10,
+      "original_raises": 2
+    },
+    "direct_probability_inference_v1.inference_semantic.semantic_probabilities": {
+      "attempts": 10,
+      "original_returns": 10,
+      "original_raises": 0
+    },
+    "heat_gate_origin_v1.origin_rational_exp.stable_exp_bounds": {
+      "attempts": 103,
+      "original_returns": 102,
+      "original_raises": 1
+    },
+    "direct_probability_field_v1.direct_arithmetic.largest_remainder": {
+      "attempts": 38,
+      "original_returns": 38,
+      "original_raises": 0
+    },
+    "direct_probability_field_v1.direct_contract.encode_canonical": {
+      "attempts": 18,
+      "original_returns": 16,
+      "original_raises": 2
+    },
+    "direct_probability_field_v1.direct_neumann.neumann_integer_matrix": {
+      "attempts": 9,
+      "original_returns": 9,
+      "original_raises": 0
+    },
+    "direct_probability_root_v1.test_root_direct_integration.save_read_bytes": {
+      "attempts": 15,
+      "original_returns": 15,
+      "original_raises": 0
+    },
+    "direct_probability_root_v1.test_root_direct_integration.run_fixed_case": {
+      "attempts": 3,
+      "original_returns": 3,
+      "original_raises": 0
+    },
+    "direct_probability_root_v1.test_root_saved_field_query.read_saved_training": {
+      "attempts": 1,
+      "original_returns": 1,
+      "original_raises": 0
+    },
+    "direct_probability_root_v1.test_root_saved_field_query.run_saved_field_queries": {
+      "attempts": 1,
+      "original_returns": 1,
+      "original_raises": 0
+    }
+  },
+  "limits": {
+    "source_capsule_bytes": 1048576,
+    "source_member_bytes": 131072,
+    "source_total_uncompressed_bytes": 2097152,
+    "source_member_count": 45,
+    "python_source_count": 38,
+    "capture_bytes": 25165824,
+    "single_capture_bytes": 8388608,
+    "metadata_bytes": 4194304,
+    "calls": 10000,
+    "events": 80000,
+    "opaque_objects": 64,
+    "archive_input_bytes": 31457280,
+    "artifact_bytes": 33554432,
+    "provider_wall_timeout_seconds": 600,
+    "local_cpu_hard_limit_seconds": null,
+    "local_rss_hard_limit_bytes": null
+  },
+  "status": "source_static_preparation_only",
+  "original_fixture_mutations": 0,
+  "additional_scientific_test_groups": 4,
+  "scientific_retry_count": 0,
+  "quality_experiment": false,
+  "native_pon_eligibility": false,
+  "economic_credit": 0,
+  "counter_prediction_scope": "static counts only; original ledger is execution authority",
+  "scientific_io_scope": "15 create-flush-fsync-readbacks plus three later training-file reads",
+  "no_external_module_aliases": true
+}

@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.direct-probability-independent-reader.source-freeze.v1",
+  "status": "frozen_source_pending_root_review_and_first_scientific_execution",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "entrypoint": "direct_probability_reader_v1.reader_verify.verify_field_bytes",
+  "wire_blob": "b2c3a1c7cb09e101fcd0247b05dcacea10e00118",
+  "scientific_imports": 0,
+  "scientific_api_calls": 0,
+  "fixture_runs": 0,
+  "test_runs": 0,
+  "git_ref_changed": false,
+  "planned_test_groups": 8,
+  "planned_main_calls": {
+    "attempts": 32,
+    "returns": 5,
+    "raises": 27,
+    "accepted": 4,
+    "inconclusive": 1
+  },
+  "planned_nested_exp": {
+    "attempts": 22,
+    "zero_anchor": 12,
+    "proved_tail": 8,
+    "finite_taylor": 2
+  },
+  "maximum_negative_bytes": 262145,
+  "source_inventory": [
+    {
+      "path": "direct_probability_reader_v1/__init__.py",
+      "sha256": "3668f693ab0982550646f3a83a7bee5b44faf05ff31ca798b9d5ceb175d6fe33",
+      "bytes": 76,
+      "lines": 1,
+      "ast_parse": true,
+      "git_blob": "14d5791cf2f1a56b78fd705298725fd9090f03eb",
+      "git_readback_exact": true
+    },
+    {
+      "path": "direct_probability_reader_v1/reader_targets.py",
+      "sha256": "827dee1228d670df9e657e9863691952526375423840ba5c3912bcb19dfac458",
+      "bytes": 7525,
+      "lines": 154,
+      "ast_parse": true,
+      "git_blob": "6c2576de94ac484a669fccdee3c319114bd33795",
+      "git_readback_exact": true
+    },
+    {
+      "path": "direct_probability_reader_v1/reader_origin.py",
+      "sha256": "a34e1ac6355b17bd83baa44494b6d05cd4800956461178eec05a422ba4c533e2",
+      "bytes": 7470,
+      "lines": 137,
+      "ast_parse": true,
+      "git_blob": "4939aa7ceb0ef7253f084fbad0901cf53540606d",
+      "git_readback_exact": true
+    },
+    {
+      "path": "direct_probability_reader_v1/reader_residual.py",
+      "sha256": "a3cdeaab6b20e1bd59d768f3ab1766fdfe1c458d6c655e5e97861ecdc07e965c",
+      "bytes": 5535,
+      "lines": 95,
+      "ast_parse": true,
+      "git_blob": "9283a8d098aa006f230e3a1a5ab513e1a6861e41",
+      "git_readback_exact": true
+    },
+    {
+      "path": "direct_probability_reader_v1/reader_bytes.py",
+      "sha256": "621a3b53614247580fea11d3d9d2588682a9b89cd392cc355c98af63fd85cf04",
+      "bytes": 6051,
+      "lines": 132,
+      "ast_parse": true,
+      "git_blob": "084be4bf07018717cf560024eb342c19f4097fd3",
+      "git_readback_exact": true
+    },
+    {
+      "path": "direct_probability_reader_v1/reader_contract.py",
+      "sha256": "2ec5da6c126a4efe9918526f6b66617354ae8712ddeed349e4a79b2f04189e25",
+      "bytes": 12191,
+      "lines": 213,
+      "ast_parse": true,
+      "git_blob": "544a36a32fbd7f35276cf34ade5908f155481f32",
+      "git_readback_exact": true
+    },
+    {
+      "path": "direct_probability_reader_v1/reader_plan.py",
+      "sha256": "2c93a681440e2df878fecbbed94ba38b1d91bcc11daee529a65fec458a8798ea",
+      "bytes": 4982,
+      "lines": 79,
+      "ast_parse": true,
+      "git_blob": "63d283ec3e0785e918c4c64b86395b398afc44fb",
+      "git_readback_exact": true
+    },
+    {
+      "path": "direct_probability_reader_v1/reader_verify.py",
+      "sha256": "e09856bdc6c4dca5022449c1d807948fd4433157d2ac254e5635e6bd2b3c0bc4",
+      "bytes": 6845,
+      "lines": 106,
+      "ast_parse": true,
+      "git_blob": "e7eb8e01ea13c8c8a0613e0331508618fb604a86",
+      "git_readback_exact": true
+    },
+    {
+      "path": "common_dyadic_heat_v1/__init__.py",
+      "sha256": "eac2ea006ad87d2086f92f1bb5d5f2e5480e5cd5cf89137ba8cf47e16f6f8d08",
+      "bytes": 87,
+      "lines": 1,
+      "ast_parse": true,
+      "git_blob": "2561e2fa9b61714cdcd261c66de3efc4f0571ebe",
+      "git_readback_exact": true
+    },
+    {
+      "path": "common_dyadic_heat_v1/heat_independent_budget.py",
+      "sha256": "9a89ab263cbc96bfd9000eb156d262ba20cafdbe3e81eca63cfa0891f0456040",
+      "bytes": 6520,
+      "lines": 148,
+      "ast_parse": true,
+      "git_blob": "c732bd879491c8a20066c9a050bab2a27ee6da0b",
+      "git_readback_exact": true
+    },
+    {
+      "path": "common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "sha256": "0f84fd406c9caed279046058f310f3e445c03b899edc05e4218dd6698e2edeca",
+      "bytes": 3272,
+      "lines": 74,
+      "ast_parse": true,
+      "git_blob": "29221b29b8dedefce6492e1ff8aec790ab94a75e",
+      "git_readback_exact": true
+    },
+    {
+      "path": "heat_gate_origin_v1/__init__.py",
+      "sha256": "d25288cb5543aca84ece0bea5c1061f86e8add982c6014a9c4cbe20e1389e317",
+      "bytes": 86,
+      "lines": 1,
+      "ast_parse": true,
+      "git_blob": "978541cfb1598ce661a7e2b24b4f446be2d308d8",
+      "git_readback_exact": true
+    },
+    {
+      "path": "heat_gate_origin_v1/origin_rational_exp.py",
+      "sha256": "154128adfa5a1375433ee90cdb2351d395ab13b957087d13fb754b00bbea3576",
+      "bytes": 3373,
+      "lines": 86,
+      "ast_parse": true,
+      "git_blob": "abf51941dc44300d369a8884428ad50b2a0cebff",
+      "git_readback_exact": true
+    },
+    {
+      "path": "direct_probability_reader_v1/reader_fixtures.py",
+      "sha256": "c496e5ce1882679a1219e66ff4b26697ca19452a5276ec315433649a91bd41f3",
+      "bytes": 6236,
+      "lines": 115,
+      "ast_parse": true,
+      "git_blob": "bf0c508d17cd50382528790fd38e1b5a82f9b0d4",
+      "git_readback_exact": true
+    },
+    {
+      "path": "direct_probability_reader_v1/test_reader_v1.py",
+      "sha256": "189a524c9433cf0c5295b582646dea1e3db99589e9e6028a8611f8f7bb50952e",
+      "bytes": 11011,
+      "lines": 193,
+      "ast_parse": true,
+      "git_blob": "564eb78ccc796bf1c1f225d546ebedc13116f2fa",
+      "git_readback_exact": true
+    },
+    {
+      "path": "DIRECT_PROBABILITY_READER_SPEC_V1_ZH.md",
+      "sha256": "a75dc10dc7cb16006850948885679b5a10991128ad8dca8c565841295d577a06",
+      "bytes": 15648,
+      "lines": 257,
+      "ast_parse": false,
+      "git_blob": "869204dfad40912d999e6e13671e05cb95411db9",
+      "git_readback_exact": true
+    },
+    {
+      "path": "DIRECT_PROBABILITY_WIRE_V1_ZH.md",
+      "bytes": 7695,
+      "lines": 153,
+      "sha256": "c871b359387b124d6d6e377405ba669765b33de1c9aab056e2d29380e5faf833",
+      "ast_parse": false,
+      "git_blob": "b2c3a1c7cb09e101fcd0247b05dcacea10e00118",
+      "git_readback_exact": true
+    }
+  ],
+  "inventory_excludes": [
+    "SOURCE_FREEZE_V1.json",
+    "STATIC_PARSE_RECEIPT_V1.json",
+    "PREPARATION_RECEIPT_V1_ZH.md"
+  ]
+}
