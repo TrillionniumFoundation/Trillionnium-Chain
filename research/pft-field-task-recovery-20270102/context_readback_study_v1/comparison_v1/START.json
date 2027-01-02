@@ -1,0 +1,29 @@
+{
+  "automatic_retry": false,
+  "cold_probe_sha256": "7e8f1b35bfe48b6394b25343fbe6e3aa528d222fc6f3ef799b0f05126f2cd926",
+  "control_receipt_sha256": "b9707879bee8e550c140480c4b818b460ab980ea005f884669077ffc30c14497",
+  "diagnostic_receipt_sha256": "222d486172c0af998fa310e72b0d2e23d6533305425971d48dcf0062783ef20f",
+  "expected_fits": 12,
+  "expected_operations": 36,
+  "expected_svd_calls": 30,
+  "plan_sha256": "ae07216b0aa0a3f2d4fa176cf8198ab890176b3634c197a0595694139edb9acb",
+  "product_pins": {
+    "config/pon/pft-field-task-profile-v1.json": "d7c243e310c784dac0a06bc613490580db8e18af41ecc015e6a26a0ab8db81b9",
+    "docs/development/PFT_FIELD_TASK_V1.md": "50c4c1befc5485342b6812388e1123f6a83ec7216bf75adaff4884c271085cf0",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "413434cbcb5a74c027563afd9d4fa9d7bf47a65ad2a33076e136fd64f2d1b594",
+    "scripts/pft_field_contract_v1.py": "fe4b26665081ca6133c30ee445af4272d762aa6a6d5ca9ee33d410cb87ee8c15",
+    "scripts/pft_field_task_v1.py": "73b2173a0487544cc1fc8af4101177c07aa90e848a690c2ff16a5983323903c1",
+    "scripts/pft_fixed_numeric_v1.py": "8346e532e4cfc1d52cfaeb836c53df88e3033bcef1db16fd009e5b7aa6afece3",
+    "scripts/pft_gaussian_adapter_v1.py": "2e05afbf7a6353fe95e54ac708207da5a01bb9210a9a7695a48b92081345b083",
+    "scripts/pft_gaussian_scalar_v1.py": "06610223ece446cc0384366e4f3ab76c4eace7423d57c195d5bd80d8fee0a6fc",
+    "scripts/test_pft_field_task_v1.py": "eef7b442892d0a41a7e79531d0b25dfc8370d1c9feb9c656a107e824947a85a6"
+  },
+  "runner_sha256": "c8ae40d73a4e3ec4d06657c9714dec34feabb18ab075f9fe9595873e3f786bc4",
+  "source_pins": {
+    "/workspace/scratch/05110bb45cdf/pft_continuation/chain/research/pft-field-task-recovery-20270102/context_readback_study_v1/context_readback_v1.py": "384a9ef022363230793fa8b32e2d79f4d7afbf1f612352ab7fc5b87197a495d7",
+    "/workspace/scratch/05110bb45cdf/pft_continuation/chain/research/pft-field-task-recovery-20270102/evidence/PFT_Chain_Recovery_and_Vector_Evidence_20270102.zip": "37073b1228634799805a65f87bd8962d5c45e289fdf6e62d0dd9f54a350fe0a8",
+    "/workspace/scratch/05110bb45cdf/pft_continuation/chain/research/pft-field-task-recovery-20270102/vector_readback_study_v1/run_fixed_workload_benchmark.py": "ad2975b839a5d6a99381bcee23f3091cbdf0d0e6b30611ada2c5746115c7fd6a",
+    "/workspace/scratch/05110bb45cdf/pft_continuation/chain/research/pft-field-task-recovery-20270102/vector_readback_study_v1/vector_readback_v1.py": "1abe6707e0c1184888a78001aa7447fa108ce741dba13bfaec3cf08974ea4fc6",
+    "/workspace/scratch/05110bb45cdf/pft_continuation/private_ci/tools/parameter_field/gaussian_decoupling_field.py": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad"
+  }
+}
