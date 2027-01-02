@@ -1,0 +1,48 @@
+{
+  "actual_consumer_use": "not-observed",
+  "additional_consensus_credit": 0,
+  "authorizes_hia": false,
+  "entry_point": "vector_readback_v1.verify_result_vector(task, result_raw)",
+  "fixture_tests": {
+    "final_run": 7,
+    "final_status": "PASS",
+    "first_run": 6,
+    "purpose": "mathematical controls; not timing benchmark"
+  },
+  "formal_timing_run_by_this_child": false,
+  "frozen_scalar_profile_replaced": false,
+  "import_audit": {
+    "future_import": false,
+    "producer_numerics_imported": false,
+    "scalar_numerics_imported": false
+  },
+  "native_payment": "not-observed",
+  "observed_product_sha256": {
+    "config/pon/pft-field-task-profile-v1.json": "d7c243e310c784dac0a06bc613490580db8e18af41ecc015e6a26a0ab8db81b9",
+    "scripts/pft_field_contract_v1.py": "fe4b26665081ca6133c30ee445af4272d762aa6a6d5ca9ee33d410cb87ee8c15",
+    "scripts/pft_field_task_v1.py": "73b2173a0487544cc1fc8af4101177c07aa90e848a690c2ff16a5983323903c1",
+    "scripts/pft_fixed_numeric_v1.py": "8346e532e4cfc1d52cfaeb836c53df88e3033bcef1db16fd009e5b7aa6afece3",
+    "scripts/pft_gaussian_adapter_v1.py": "2e05afbf7a6353fe95e54ac708207da5a01bb9210a9a7695a48b92081345b083",
+    "scripts/pft_gaussian_scalar_v1.py": "06610223ece446cc0384366e4f3ab76c4eace7423d57c195d5bd80d8fee0a6fc",
+    "scripts/test_pft_field_task_v1.py": "eef7b442892d0a41a7e79531d0b25dfc8370d1c9feb9c656a107e824947a85a6"
+  },
+  "preflight": {
+    "command": "bash scripts/project-preflight.sh",
+    "mode": "--dev",
+    "result": "PASS"
+  },
+  "product_files_modified_by_this_study": [],
+  "rank_admission_profile": "numpy-svd-absolute-1e-12-with-factor-ten-ambiguity-refusal-v1",
+  "real_dataset_accessed_by_this_child": false,
+  "research_profile": "trnm.pft.research.numpy-reference-center-readback.v1",
+  "schema": "trnm.pft.research-vector-source-freeze.v1",
+  "scope": "research-only-before-real-workload-timing",
+  "source_root": "/workspace/scratch/05110bb45cdf/pft_continuation/chain/.recovery/vector_readback_study_v1",
+  "source_sha256": {
+    "PLAN.md": "e31ebdbb7078a0070ee5af50e40b45c81a3d01ef151e065167640441c134a251",
+    "check_fixtures.py": "23c62279d5006943d0738162902811bb51ae1d2d361143c92c2d6e89f9c5464b",
+    "fixture_checks.log": "051ffad69da8461b11a7afd2d3867ca8dd69d3f9c53bb400e80cdcdf55096bdc",
+    "fixture_checks_v2.log": "85325387f2148c320d341f0201294b5b57472e897e4eae2dbf193f6c6941a017",
+    "vector_readback_v1.py": "1abe6707e0c1184888a78001aa7447fa108ce741dba13bfaec3cf08974ea4fc6"
+  }
+}
