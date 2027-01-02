@@ -1,0 +1,164 @@
+{
+  "additional_consensus_credit": 0,
+  "branch_updated_by_author": false,
+  "controls": {
+    "automatically_run_with_original_suite": false,
+    "execution_count": 0,
+    "groups": 6,
+    "mocked_fsync": true,
+    "source": "test_stage1_buffered_observer_v2.py"
+  },
+  "dependencies": {
+    "base_source_sha256": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad",
+    "distribution_versions_not_newly_pinned": true,
+    "platform": "linux",
+    "probability_source_sha256": "b5ca7e5c9374ca30d13074b6492c43d1a3fa5a6354455e2c303e71614daeaa67",
+    "python_minimum": "3.9"
+  },
+  "execution_authority": "root after independent static review",
+  "files": [
+    {
+      "bytes": 20344,
+      "git_blob_sha": "388c7385bacc6da8fbfebc3941b618ad7c638f4f",
+      "lines": 363,
+      "path": "run_stage1_once.py",
+      "sha256": "88fce2e5ecacf715f037dbcf72316eb0b67fe636c1da9fc2ba45aa40184129db"
+    },
+    {
+      "bytes": 6500,
+      "git_blob_sha": "007df4a207919bea1a1774fe18e0b835210c24f2",
+      "lines": 119,
+      "path": "run_stage1_cold.py",
+      "sha256": "f84e50db1d9c26a0ac140831e1175512c88cc88a9ec663d89ef21da3b777257c"
+    },
+    {
+      "bytes": 16162,
+      "git_blob_sha": "ce44f1ec41fa1fa371ccdfe61247bdb7e10076ac",
+      "lines": 325,
+      "path": "stage1_run_audit.py",
+      "sha256": "16019150e529e0fc76b7be6ed01b6232012259e932195ba7a74abf6b252921e3"
+    },
+    {
+      "bytes": 10988,
+      "git_blob_sha": "a2c15bbc0cc7e6d5b3e2c827a95eb5c4bf54f60f",
+      "lines": 212,
+      "path": "stage1_run_support.py",
+      "sha256": "e848b2af0fe4219fa00281e83d2144a55a98360baff09784902220b6ef1131fc"
+    },
+    {
+      "bytes": 12828,
+      "git_blob_sha": "ccd44b56c25b98a2d4dc2cfef4d6f113c1905aa8",
+      "lines": 240,
+      "path": "stage1_run_storage.py",
+      "sha256": "7a4171314f24e2b86494a811a312485bfb6230062c3c2ac50ffcf3f79509da3f"
+    },
+    {
+      "bytes": 8050,
+      "git_blob_sha": "c6654e443facb7b664bf468b5b017dbc0874c7b1",
+      "lines": 144,
+      "path": "test_stage1_buffered_observer_v2.py",
+      "sha256": "b1df87a6edfac2877221c6770c1a5f34f14d8de6b8b7a65dcbc254aa888c89ca"
+    },
+    {
+      "bytes": 10509,
+      "git_blob_sha": "5b58a9a0d29ae0dcead89e183114d5f0d403197f",
+      "lines": 162,
+      "path": "RUNNER_SPEC.md",
+      "sha256": "c3b6640c48dc9a0728935efd51f6aaa368c18d04c264218e6eb4b6be20e99947"
+    },
+    {
+      "bytes": 2571,
+      "git_blob_sha": "03568305f8b61cf2e3be52183ef7a31328e3b589",
+      "lines": 28,
+      "path": "RUNNER_STATIC_REVIEW.md",
+      "sha256": "3e1c019f8634151de63303e350def05afff4ba6394303dd0381f1e5fa07b49e3"
+    },
+    {
+      "bytes": 2059,
+      "git_blob_sha": "1f6dbe3094a4ad73e0beb0603c27fbe7bc804452",
+      "lines": 57,
+      "path": "RUNNER_STATIC_PARSE.json",
+      "sha256": "d3f90f2cbde3f3722fff5071e6d2fa37572858d695034d129f533db4be8a3b1a"
+    }
+  ],
+  "intended_repository_directory": "research/pft-probability-stage1-runner-v2",
+  "native_activation": false,
+  "observer_io_profile": {
+    "buffer_pressure_writes_without_fsync": true,
+    "checkpoint_trace_and_marker_fsync": true,
+    "cold_checkpoints": [
+      "process-finalization"
+    ],
+    "hard_termination_uncheckpointed_suffix": "unknown-not-zero",
+    "main_checkpoints": [
+      "observers-ready",
+      "each-original-test-end",
+      "process-finalization"
+    ],
+    "maximum_buffer_bytes": 1048576,
+    "maximum_capture_payload_bytes": 8388608,
+    "maximum_checkpoint_bytes": 8388608,
+    "maximum_event_payload_bytes": 524288,
+    "maximum_segment_bytes": 16777216,
+    "maximum_segments": 64,
+    "maximum_trace_bytes": 268435456,
+    "maximum_trace_records": 1000000,
+    "normal_close_does_not_resync_an_unchanged_trace": true,
+    "per_event_or_capture_fsync": false,
+    "schema": "trnm.pft.stage1-observer-io-profile.v2"
+  },
+  "original_six_group_execution_count_for_v2": 0,
+  "prior_v1_evidence": {
+    "artifact_zip_sha256": "cd2f00a63f410b5befeb07d74867602fbe44e9574a494f07c125025dda7e2e7e",
+    "job_id": "1a2d5a068c0-2493-d78",
+    "outer_receipt_sha256": "f95529d6593cf60860f87923830447e6278d3c2678ade0390b39ed181e039a0b",
+    "runner_commit": "0eabe74e1a9880ab104e0b105a1cfcb37b4fe09e",
+    "scope": "parent-observed failed/incomplete result; not replayed or replaced"
+  },
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "review_fix": {
+    "executed": false,
+    "expected_counts": {
+      "attempts": 1,
+      "blocked_before_original": 1,
+      "evidence_failures": 1,
+      "original_invocations": 0
+    },
+    "known_blocked_removed_from_active": true,
+    "new_observer_control": "test_06_unencodable_arguments_are_known_blocked",
+    "original_budget_block_path_unchanged": true,
+    "per_call_invoked_flag": true,
+    "scope": "before-original AuditFault accounting only"
+  },
+  "review_revision": 1,
+  "runtime_limits": {
+    "address_space_bytes": 2147483648,
+    "audited_calls": 100000,
+    "cpu_seconds": 360,
+    "managed_bytes": 268435456,
+    "minimum_output_free_bytes": 536870912,
+    "per_file_bytes": 33554432,
+    "single_capture_bytes": 8388608,
+    "wall_seconds": 600
+  },
+  "schema": "trnm.pft.stage1-once-runner-freeze.v2",
+  "stage1_freeze_sha256": "31fe9af106d1d12edf76982af190e3f7dafb5e3767408163f1be23c29f9bf491",
+  "stage1_parent_commit": "29abf1dd04347cf14b2c665a765fbdd72a2a1ebd",
+  "status": "frozen-proposed-observer-repair-not-executed",
+  "supersedes_unexecuted_v2_freeze_sha256": "ffc43b72d4b0f0350398d7191939bdd174fd4ca813321116065005ccdcd20831",
+  "test_methods": [
+    "test_01_evaluate_and_independent_cold_reader",
+    "test_02_global_raw_counts_and_exact_retention",
+    "test_03_contract_partition_parent_and_discriminants",
+    "test_04_false_local_normalization_and_false_counts",
+    "test_05_zero_weight_zero_mass_and_unobserved_column",
+    "test_06_rounding_budget_json_and_effect_separation"
+  ],
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}
