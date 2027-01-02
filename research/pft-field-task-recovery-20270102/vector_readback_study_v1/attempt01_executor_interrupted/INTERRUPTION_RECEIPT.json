@@ -1,0 +1,27 @@
+{
+  "additional_consensus_credit": 0,
+  "at_most_one_next_operation_may_have_been_incomplete": true,
+  "cold_import_probes_completed": 3,
+  "complete_operation_events": 20,
+  "completed_full_study": false,
+  "last_completed_operation": {
+    "case": "02_update_train1000",
+    "engine": "scalar",
+    "phase": "warmup",
+    "repetition": 0,
+    "seconds": 6.525597080006264
+  },
+  "native_payment": "not-observed",
+  "not_to_be_combined_with_a_new_environment_timing_sample": true,
+  "numeric_failure_observed": false,
+  "observed_complete_operation_wall_seconds": 10.190867990022525,
+  "observed_fit_calls": 1,
+  "observed_numeric_readback_passes": 13,
+  "observed_svd_calls": 1,
+  "reason": "executor transport disconnected; recovery timed out after 45 seconds; subsequent environment has no running benchmark process",
+  "schema": "trnm.pft.interrupted-cost-attempt.v1",
+  "source_runner_sha256": "ad2975b839a5d6a99381bcee23f3091cbdf0d0e6b30611ada2c5746115c7fd6a",
+  "status": "infrastructure-interrupted",
+  "timing_events_sha256": "8bb811a8023617ed5dd6ee65b04f147ca0b3d9132341b840efc2592068833d13",
+  "total_cost_is_lower_bound": true
+}
