@@ -185,15 +185,21 @@ def verified_current_mapping(root, previous_raw, observations):
     """Explicit current source only; retain the exact prior mapping identity."""
     require(sha(previous_raw) == current_mapping.PREVIOUS_CURRENT_CONTRACT_SHA256,
             'preceding selected mapping differs from reviewed historical identity')
+    prior_raw = read_regular(root, current_mapping.PRIOR_CONTINUATION_CONTRACT, 128 * 1024)
+    require(sha(prior_raw) == current_mapping.PRIOR_CONTINUATION_CONTRACT_SHA256,
+            'unreviewed preceding selected source continuation')
     current_raw = read_regular(root, current_mapping.CONTRACT, 128 * 1024)
     require(sha(current_raw) == current_mapping.CONTRACT_SHA256,
             'unreviewed selected current source continuation')
     previous = lifetime.strict_json(previous_raw)
+    prior = lifetime.strict_json(prior_raw)
     current = lifetime.strict_json(current_raw)
     try:
-        current_mapping.verify_current_continuation(previous, current)
+        current_mapping.verify_current_continuation(previous, prior)
+        current_mapping.verify_latest_continuation(prior, current)
     except current_mapping.AuditError as error:
         raise UpstreamSecurityError(str(error)) from error
+    observations[current_mapping.PRIOR_CONTINUATION_CONTRACT] = prior_raw
     observations[current_mapping.CONTRACT] = current_raw
     return current, current_raw
 

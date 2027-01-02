@@ -1,0 +1,54 @@
+{
+  "schema": "chain-ci-failure-readback-v1",
+  "source_commit": "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f",
+  "runs": [
+    {
+      "run_id": 52996836910,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/52996836910",
+      "job_id": 164092942861,
+      "kind": "source-continuation-caller-mismatch",
+      "original_tests": 42,
+      "failures": 3,
+      "errors": 26,
+      "reason": "preceding reviewed changes were removed or altered",
+      "safe_fix": "Validate exact v2->20261226->20261231 source continuation, bind both observations, update current caller descriptor to exact unchanged-algorithm result; preserve old rejection"
+    },
+    {
+      "run_id": 52996836623,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/52996836623",
+      "kind": "cancelled-macos-without-steps-or-logs",
+      "cancelled_jobs": [
+        164092942086,
+        164092942087
+      ],
+      "linux_cleanup_passed": true,
+      "aggregate_owner_passed": true,
+      "cancellation_cause": "unobserved",
+      "source_failure_inferred": false
+    },
+    {
+      "run_id": 52996837075,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/52996837075",
+      "kind": "original-business-confirmation-target-not-met",
+      "all_original_named_tests_passed": true,
+      "test_count_per_lane": 5,
+      "host_errors": [],
+      "failure": "CONFIRMATION_TARGET",
+      "pressure_confirmed_enabled": 0,
+      "pressure_confirmed_disabled": 0,
+      "baseline_confirmed_each": 1,
+      "pressure_window_ns": 4000000000,
+      "threshold_changed": false,
+      "artifact_zip_sha256": {
+        "enabled": "12f6d7d0736f48c1fe7f5201d271b72dabda81906cb5a21d85fda0fcce5f518b",
+        "disabled": "4c44751edaa0aab93097523621580e8241f6aa2861feeaf3dd6ccfb9b64db89c"
+      },
+      "artifact_ids": {
+        "enabled": 18347968024,
+        "disabled": 18346769755
+      }
+    }
+  ],
+  "qualification_promoted": false,
+  "original_failure_reclassified": false
+}

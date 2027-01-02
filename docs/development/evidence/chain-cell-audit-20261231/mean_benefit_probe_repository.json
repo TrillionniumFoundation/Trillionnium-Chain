@@ -1,0 +1,565 @@
+{
+  "existing_v3": {
+    "cost_removes_gain": {
+      "all_strata_crossed": false,
+      "alpha_hex": [
+        "1",
+        "28"
+      ],
+      "authority": false,
+      "budget": {
+        "allocated_alpha": [
+          "1",
+          "28"
+        ],
+        "allocated_candidates": 1,
+        "rational_encoding": "signed-hex-ratio",
+        "total_alpha": [
+          "1",
+          "14"
+        ]
+      },
+      "closed_clusters": 80,
+      "per_stratum_wealth": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "status": "exhausted"
+    },
+    "large_wins": {
+      "all_strata_crossed": true,
+      "alpha_hex": [
+        "1",
+        "28"
+      ],
+      "authority": false,
+      "budget": {
+        "allocated_alpha": [
+          "1",
+          "28"
+        ],
+        "allocated_candidates": 1,
+        "rational_encoding": "signed-hex-ratio",
+        "total_alpha": [
+          "1",
+          "14"
+        ]
+      },
+      "closed_clusters": 80,
+      "per_stratum_wealth": [
+        705.8900096570399,
+        705.8900096570399,
+        705.8900096570399,
+        705.8900096570399
+      ],
+      "status": "crossed"
+    },
+    "small_wins": {
+      "all_strata_crossed": false,
+      "alpha_hex": [
+        "1",
+        "28"
+      ],
+      "authority": false,
+      "budget": {
+        "allocated_alpha": [
+          "1",
+          "28"
+        ],
+        "allocated_candidates": 1,
+        "rational_encoding": "signed-hex-ratio",
+        "total_alpha": [
+          "1",
+          "14"
+        ]
+      },
+      "closed_clusters": 80,
+      "per_stratum_wealth": [
+        1.0024884053310423,
+        1.0024884053310423,
+        1.0024884053310423,
+        1.0024884053310423
+      ],
+      "status": "exhausted"
+    }
+  },
+  "fixture_only": true,
+  "legacy_actual": {
+    "result": {
+      "caller_future_window_claim": false,
+      "cluster_gate": true,
+      "clusters": 20,
+      "comparisons": 4,
+      "exploratory_score": 1000,
+      "future_window_observed": false,
+      "losses": 0,
+      "mean_gain_denominator": 1000,
+      "mean_gain_numerator": 1,
+      "public_reward_eligible": false,
+      "reason": "independent time/source-owner receipts must be verified by the accepting owner",
+      "wins": 20
+    },
+    "rows": 20000
+  },
+  "mathematical_null": {
+    "exact_legacy_false_positive_probability": [
+      "12157665459056928801",
+      "100000000000000000000"
+    ],
+    "family_alpha": [
+      "1",
+      "20"
+    ],
+    "justification": "For n=20 any negative group makes the sample mean negative; all positive groups pass the exact legacy sign gate.",
+    "negative": [
+      "-1",
+      "1"
+    ],
+    "negative_probability": [
+      "1",
+      "10"
+    ],
+    "per_comparison_alpha": [
+      "1",
+      "80"
+    ],
+    "positive": [
+      "1",
+      "1000"
+    ],
+    "positive_probability": [
+      "9",
+      "10"
+    ],
+    "probability_decimal": 0.1215766545905693,
+    "true_mean": [
+      "-991",
+      "10000"
+    ]
+  },
+  "new_fixed_window": {
+    "cost_removes_gain": {
+      "adoption_authorized": false,
+      "alpha_per_test": [
+        "1",
+        "320"
+      ],
+      "candidate_ordinal": 1,
+      "candidate_sha256": "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7",
+      "cluster_rule_sha256": "68dd65302d26126bf4b0d508cfc116597f2dee7f0f8786b9fe7c7cae9307771e",
+      "clusters": 20,
+      "comparison_count": 4,
+      "complete_cost_authenticity_verified": false,
+      "complete_cost_rule_sha256": "e827f6ca5d5116d76c5a0b252cc9784cecc6907ca4b08dcc94f2f7c0985fe6cb",
+      "confidence_radius_upper": [
+        "303797853733",
+        "200000000000"
+      ],
+      "directional_sign_tail_only": [
+        "1",
+        "1"
+      ],
+      "estimand": "equal-weight-mean-of-complete-cluster-net-gains",
+      "frozen_plan": {
+        "candidate_ordinal": 1,
+        "candidate_sha256": "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7",
+        "cluster_roster": [
+          "b428766a5771694edb3df30cb2582e0f63f6b89ddff1c75e22d442b96ff9bc28",
+          "4e1df61d3f80279f3e66880ca3ef76bb5e9d8fe6e1f11a345721d6822972e1f6",
+          "806ba4b14eacb2dc9b89bc0da79702d716d855c661a55b6b918b02c5a2f3dde2",
+          "cee7d4ca07ec2a85a54e3edfdb14823dabeddd61bbaf883ddc598742aeba007e",
+          "a86089c39c33ed5e1dff32ed1242989c641ca8048faf769eedab3ed02f87d304",
+          "4bb13c980be0eed0de490667db80372c445e3574a56f5e707bde2eb0df6a14e4",
+          "d0d364f29ba0a2778c7b6bc65dfb6cfbdefc00d848b6130dca6e2f50c3b45ec2",
+          "9097c4b50dab0241f66e6c676fb7f50ced1bb9a3d3b5fd0d79635c064a973cd4",
+          "18a025b4067a175f3881b45f7563789ce692bfa553017078443a962821c2094d",
+          "ca926d370dabc66a5bc372369e677e6d4961800370486718b158ea871bd15a7c",
+          "57c744aad12f4754fd28727e35a88c8df4b271372a04db412a93defe3e55fbb4",
+          "a4cc74b2a915a84a3223a94e501d1810a1ff17fa1ec7659f2022a9ba5cdab6b9",
+          "c232fbe04c4589f6919eb12c0f311378d8ba2710e4a225272214bab1fbe5a4e3",
+          "2cf322a43d96be1edbd80594303012bf6f52f5b27676cd6855f0a3a6b2f03b7b",
+          "a052597576b296651e8691e71093141752bae4e96fe4bb73e8be24ce627eb901",
+          "a2bc426d5fbebc3c31b9e989367d68ce92f59e006f5e5a000b725c328c91fda5",
+          "ab77b851a08aeed90ae43f9ac280c9c64860990af5533ee62b554d2c59d2068f",
+          "23b7acd55785ed9498aea426499cb7f2a95d3a9cd9bc3332fc79a5a331589c68",
+          "cd76654a2b2b5195507f4307cb9653899fe18e3bebf88479f167a9adc4c23e60",
+          "8e5b555acb57d154adb45bad9836840a49c1d3830e4c451d14f9cea822e1e505"
+        ],
+        "cluster_rule_sha256": "68dd65302d26126bf4b0d508cfc116597f2dee7f0f8786b9fe7c7cae9307771e",
+        "comparison_count": 4,
+        "comparison_roster": [
+          [
+            "e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c",
+            "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7"
+          ],
+          [
+            "7b39ba55f974c061e4d290be5e33b9cdddd02388bfe76c2f435f8b017fe69484",
+            "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7"
+          ],
+          [
+            "5a1e310338a18acdd9985af198d87a26e0d14467f8e799b8550df3a85547a839",
+            "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7"
+          ],
+          [
+            "ac308126337b9ea6701fdc82554e2199fac53abf3ecba40586d34d89b13e97d3",
+            "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7"
+          ]
+        ],
+        "complete_cost_rule_sha256": "e827f6ca5d5116d76c5a0b252cc9784cecc6907ca4b08dcc94f2f7c0985fe6cb",
+        "cost_cap": [
+          "1",
+          "1"
+        ],
+        "cost_weight": [
+          "1",
+          "1"
+        ],
+        "look_ordinal": 1,
+        "maximum_clusters": 4096,
+        "parent_sha256": "e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c",
+        "planned_clusters": 20,
+        "required_mean_gain": [
+          "0",
+          "1"
+        ],
+        "risk_allocation_sha256": "460ff4d6ff91d1ddddc2c4ae9aef8f36de5adfb57e89ce2211d9c1ec9276d370",
+        "schema": "trnm-fixed-window-mean-net-benefit-v1/plan",
+        "total_alpha": [
+          "1",
+          "20"
+        ]
+      },
+      "future_drift_stability_verified": false,
+      "gain_range": [
+        [
+          "-2",
+          "1"
+        ],
+        [
+          "2",
+          "1"
+        ]
+      ],
+      "look_ordinal": 1,
+      "mean_gate": false,
+      "mean_net_gain_interval": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "mean_net_gain_lower_bound": [
+        "-303797853733",
+        "200000000000"
+      ],
+      "numeric_method": "rational-log-series-upper-and-integer-sqrt-ceiling-v1",
+      "observation_sha256": "4acf52782867455800b27581d45b7b73739078d047ef1f997fe13ff8e9cf75e5",
+      "parent_sha256": "e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c",
+      "plan_sha256": "f8bce74c2b593ec459ba0e9efd153c92a2f5e14fb416451fda7e22df7ea9d4e2",
+      "quality_only": false,
+      "required_mean_gain": [
+        "0",
+        "1"
+      ],
+      "risk_allocation_rule": "alpha/[K*j*(j+1)*t*(t+1)]",
+      "risk_allocation_sha256": "460ff4d6ff91d1ddddc2c4ae9aef8f36de5adfb57e89ce2211d9c1ec9276d370",
+      "risk_budget_consumed": false,
+      "sampling_authenticity_verified": false,
+      "schema": "trnm-fixed-window-mean-net-benefit-v1",
+      "settlement_authorized": false,
+      "useful_work_authorized": false
+    },
+    "large_wins": {
+      "adoption_authorized": false,
+      "alpha_per_test": [
+        "1",
+        "320"
+      ],
+      "candidate_ordinal": 1,
+      "candidate_sha256": "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7",
+      "cluster_rule_sha256": "68dd65302d26126bf4b0d508cfc116597f2dee7f0f8786b9fe7c7cae9307771e",
+      "clusters": 20,
+      "comparison_count": 4,
+      "complete_cost_authenticity_verified": false,
+      "complete_cost_rule_sha256": "e827f6ca5d5116d76c5a0b252cc9784cecc6907ca4b08dcc94f2f7c0985fe6cb",
+      "confidence_radius_upper": [
+        "759494634333",
+        "1000000000000"
+      ],
+      "directional_sign_tail_only": [
+        "1",
+        "1048576"
+      ],
+      "estimand": "equal-weight-mean-of-complete-cluster-net-gains",
+      "frozen_plan": {
+        "candidate_ordinal": 1,
+        "candidate_sha256": "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7",
+        "cluster_roster": [
+          "b428766a5771694edb3df30cb2582e0f63f6b89ddff1c75e22d442b96ff9bc28",
+          "4e1df61d3f80279f3e66880ca3ef76bb5e9d8fe6e1f11a345721d6822972e1f6",
+          "806ba4b14eacb2dc9b89bc0da79702d716d855c661a55b6b918b02c5a2f3dde2",
+          "cee7d4ca07ec2a85a54e3edfdb14823dabeddd61bbaf883ddc598742aeba007e",
+          "a86089c39c33ed5e1dff32ed1242989c641ca8048faf769eedab3ed02f87d304",
+          "4bb13c980be0eed0de490667db80372c445e3574a56f5e707bde2eb0df6a14e4",
+          "d0d364f29ba0a2778c7b6bc65dfb6cfbdefc00d848b6130dca6e2f50c3b45ec2",
+          "9097c4b50dab0241f66e6c676fb7f50ced1bb9a3d3b5fd0d79635c064a973cd4",
+          "18a025b4067a175f3881b45f7563789ce692bfa553017078443a962821c2094d",
+          "ca926d370dabc66a5bc372369e677e6d4961800370486718b158ea871bd15a7c",
+          "57c744aad12f4754fd28727e35a88c8df4b271372a04db412a93defe3e55fbb4",
+          "a4cc74b2a915a84a3223a94e501d1810a1ff17fa1ec7659f2022a9ba5cdab6b9",
+          "c232fbe04c4589f6919eb12c0f311378d8ba2710e4a225272214bab1fbe5a4e3",
+          "2cf322a43d96be1edbd80594303012bf6f52f5b27676cd6855f0a3a6b2f03b7b",
+          "a052597576b296651e8691e71093141752bae4e96fe4bb73e8be24ce627eb901",
+          "a2bc426d5fbebc3c31b9e989367d68ce92f59e006f5e5a000b725c328c91fda5",
+          "ab77b851a08aeed90ae43f9ac280c9c64860990af5533ee62b554d2c59d2068f",
+          "23b7acd55785ed9498aea426499cb7f2a95d3a9cd9bc3332fc79a5a331589c68",
+          "cd76654a2b2b5195507f4307cb9653899fe18e3bebf88479f167a9adc4c23e60",
+          "8e5b555acb57d154adb45bad9836840a49c1d3830e4c451d14f9cea822e1e505"
+        ],
+        "cluster_rule_sha256": "68dd65302d26126bf4b0d508cfc116597f2dee7f0f8786b9fe7c7cae9307771e",
+        "comparison_count": 4,
+        "comparison_roster": [
+          [
+            "e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c",
+            "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7"
+          ],
+          [
+            "7b39ba55f974c061e4d290be5e33b9cdddd02388bfe76c2f435f8b017fe69484",
+            "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7"
+          ],
+          [
+            "5a1e310338a18acdd9985af198d87a26e0d14467f8e799b8550df3a85547a839",
+            "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7"
+          ],
+          [
+            "ac308126337b9ea6701fdc82554e2199fac53abf3ecba40586d34d89b13e97d3",
+            "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7"
+          ]
+        ],
+        "complete_cost_rule_sha256": "e827f6ca5d5116d76c5a0b252cc9784cecc6907ca4b08dcc94f2f7c0985fe6cb",
+        "cost_cap": [
+          "1",
+          "1"
+        ],
+        "cost_weight": [
+          "0",
+          "1"
+        ],
+        "look_ordinal": 1,
+        "maximum_clusters": 4096,
+        "parent_sha256": "e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c",
+        "planned_clusters": 20,
+        "required_mean_gain": [
+          "0",
+          "1"
+        ],
+        "risk_allocation_sha256": "460ff4d6ff91d1ddddc2c4ae9aef8f36de5adfb57e89ce2211d9c1ec9276d370",
+        "schema": "trnm-fixed-window-mean-net-benefit-v1/plan",
+        "total_alpha": [
+          "1",
+          "20"
+        ]
+      },
+      "future_drift_stability_verified": false,
+      "gain_range": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "look_ordinal": 1,
+      "mean_gate": true,
+      "mean_net_gain_interval": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "mean_net_gain_lower_bound": [
+        "240505365667",
+        "1000000000000"
+      ],
+      "numeric_method": "rational-log-series-upper-and-integer-sqrt-ceiling-v1",
+      "observation_sha256": "d70c6736fa8b03aa4a89b3d83c38d298fe2198c37686b509f8064e4561126ed4",
+      "parent_sha256": "e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c",
+      "plan_sha256": "e3e9d1cf91cc8aa54c0950e5e3f08230866acf48285248835d0be992231dadce",
+      "quality_only": true,
+      "required_mean_gain": [
+        "0",
+        "1"
+      ],
+      "risk_allocation_rule": "alpha/[K*j*(j+1)*t*(t+1)]",
+      "risk_allocation_sha256": "460ff4d6ff91d1ddddc2c4ae9aef8f36de5adfb57e89ce2211d9c1ec9276d370",
+      "risk_budget_consumed": false,
+      "sampling_authenticity_verified": false,
+      "schema": "trnm-fixed-window-mean-net-benefit-v1",
+      "settlement_authorized": false,
+      "useful_work_authorized": false
+    },
+    "small_wins": {
+      "adoption_authorized": false,
+      "alpha_per_test": [
+        "1",
+        "320"
+      ],
+      "candidate_ordinal": 1,
+      "candidate_sha256": "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7",
+      "cluster_rule_sha256": "68dd65302d26126bf4b0d508cfc116597f2dee7f0f8786b9fe7c7cae9307771e",
+      "clusters": 20,
+      "comparison_count": 4,
+      "complete_cost_authenticity_verified": false,
+      "complete_cost_rule_sha256": "e827f6ca5d5116d76c5a0b252cc9784cecc6907ca4b08dcc94f2f7c0985fe6cb",
+      "confidence_radius_upper": [
+        "759494634333",
+        "1000000000000"
+      ],
+      "directional_sign_tail_only": [
+        "1",
+        "1048576"
+      ],
+      "estimand": "equal-weight-mean-of-complete-cluster-net-gains",
+      "frozen_plan": {
+        "candidate_ordinal": 1,
+        "candidate_sha256": "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7",
+        "cluster_roster": [
+          "b428766a5771694edb3df30cb2582e0f63f6b89ddff1c75e22d442b96ff9bc28",
+          "4e1df61d3f80279f3e66880ca3ef76bb5e9d8fe6e1f11a345721d6822972e1f6",
+          "806ba4b14eacb2dc9b89bc0da79702d716d855c661a55b6b918b02c5a2f3dde2",
+          "cee7d4ca07ec2a85a54e3edfdb14823dabeddd61bbaf883ddc598742aeba007e",
+          "a86089c39c33ed5e1dff32ed1242989c641ca8048faf769eedab3ed02f87d304",
+          "4bb13c980be0eed0de490667db80372c445e3574a56f5e707bde2eb0df6a14e4",
+          "d0d364f29ba0a2778c7b6bc65dfb6cfbdefc00d848b6130dca6e2f50c3b45ec2",
+          "9097c4b50dab0241f66e6c676fb7f50ced1bb9a3d3b5fd0d79635c064a973cd4",
+          "18a025b4067a175f3881b45f7563789ce692bfa553017078443a962821c2094d",
+          "ca926d370dabc66a5bc372369e677e6d4961800370486718b158ea871bd15a7c",
+          "57c744aad12f4754fd28727e35a88c8df4b271372a04db412a93defe3e55fbb4",
+          "a4cc74b2a915a84a3223a94e501d1810a1ff17fa1ec7659f2022a9ba5cdab6b9",
+          "c232fbe04c4589f6919eb12c0f311378d8ba2710e4a225272214bab1fbe5a4e3",
+          "2cf322a43d96be1edbd80594303012bf6f52f5b27676cd6855f0a3a6b2f03b7b",
+          "a052597576b296651e8691e71093141752bae4e96fe4bb73e8be24ce627eb901",
+          "a2bc426d5fbebc3c31b9e989367d68ce92f59e006f5e5a000b725c328c91fda5",
+          "ab77b851a08aeed90ae43f9ac280c9c64860990af5533ee62b554d2c59d2068f",
+          "23b7acd55785ed9498aea426499cb7f2a95d3a9cd9bc3332fc79a5a331589c68",
+          "cd76654a2b2b5195507f4307cb9653899fe18e3bebf88479f167a9adc4c23e60",
+          "8e5b555acb57d154adb45bad9836840a49c1d3830e4c451d14f9cea822e1e505"
+        ],
+        "cluster_rule_sha256": "68dd65302d26126bf4b0d508cfc116597f2dee7f0f8786b9fe7c7cae9307771e",
+        "comparison_count": 4,
+        "comparison_roster": [
+          [
+            "e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c",
+            "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7"
+          ],
+          [
+            "7b39ba55f974c061e4d290be5e33b9cdddd02388bfe76c2f435f8b017fe69484",
+            "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7"
+          ],
+          [
+            "5a1e310338a18acdd9985af198d87a26e0d14467f8e799b8550df3a85547a839",
+            "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7"
+          ],
+          [
+            "ac308126337b9ea6701fdc82554e2199fac53abf3ecba40586d34d89b13e97d3",
+            "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7"
+          ]
+        ],
+        "complete_cost_rule_sha256": "e827f6ca5d5116d76c5a0b252cc9784cecc6907ca4b08dcc94f2f7c0985fe6cb",
+        "cost_cap": [
+          "1",
+          "1"
+        ],
+        "cost_weight": [
+          "0",
+          "1"
+        ],
+        "look_ordinal": 1,
+        "maximum_clusters": 4096,
+        "parent_sha256": "e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c",
+        "planned_clusters": 20,
+        "required_mean_gain": [
+          "0",
+          "1"
+        ],
+        "risk_allocation_sha256": "460ff4d6ff91d1ddddc2c4ae9aef8f36de5adfb57e89ce2211d9c1ec9276d370",
+        "schema": "trnm-fixed-window-mean-net-benefit-v1/plan",
+        "total_alpha": [
+          "1",
+          "20"
+        ]
+      },
+      "future_drift_stability_verified": false,
+      "gain_range": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "look_ordinal": 1,
+      "mean_gate": false,
+      "mean_net_gain_interval": [
+        [
+          "1",
+          "1000"
+        ],
+        [
+          "1",
+          "1000"
+        ]
+      ],
+      "mean_net_gain_lower_bound": [
+        "-758494634333",
+        "1000000000000"
+      ],
+      "numeric_method": "rational-log-series-upper-and-integer-sqrt-ceiling-v1",
+      "observation_sha256": "b05217bf30ed64549a9c4169934dc207f905c8af847a599363a1c57e0cfa7dbb",
+      "parent_sha256": "e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c",
+      "plan_sha256": "e3e9d1cf91cc8aa54c0950e5e3f08230866acf48285248835d0be992231dadce",
+      "quality_only": true,
+      "required_mean_gain": [
+        "0",
+        "1"
+      ],
+      "risk_allocation_rule": "alpha/[K*j*(j+1)*t*(t+1)]",
+      "risk_allocation_sha256": "460ff4d6ff91d1ddddc2c4ae9aef8f36de5adfb57e89ce2211d9c1ec9276d370",
+      "risk_budget_consumed": false,
+      "sampling_authenticity_verified": false,
+      "schema": "trnm-fixed-window-mean-net-benefit-v1",
+      "settlement_authorized": false,
+      "useful_work_authorized": false
+    }
+  },
+  "new_source_sha256": "d04a2d70ebc9e0e773d9388a31548ea9d8be8f1142a82e2675f406a42bfe0d6c",
+  "payment_authorized": false,
+  "python": "3.12.16",
+  "real_training": false,
+  "real_users": false,
+  "schema": "trnm-fixed-mean-benefit-executed-probe-v1",
+  "source_sha256": {
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+    "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+    "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+    "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+    "formal/pon-nakamoto-v1/evaluation.py": "64abdc175b20a446421371380e244f401f658662a55e925f4bfb76c956f87842",
+    "scripts/dev_clustered_usefulness.py": "43176e0abee08ff01d51229e953e1002384d0f198809112c60f1bea90d8af42d"
+  },
+  "upstream_reference_snapshot": "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f"
+}

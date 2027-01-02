@@ -1,0 +1,38 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/ci/test_pq_proof_profile_binding.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 4.518286542999931,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "c9b6a4ebee55a99a4de8bce8f3d3ec4ceab7d6318b2c14229723ddede53c7e40"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/ci/test_w1_upstream_security.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.5094435549999616,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "87726d78878fa26e5f2523072bd084f8810ea13d7f833ae16cc8a3846156303b"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/ci/pq_proof_profile_binding.py",
+      "--root",
+      "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot",
+      "--expected-profile-descriptor-sha256",
+      "e96bff7513667799594ead6e60efdb7fcb89a2d7f8ebb9272bb53875f9525e01"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.45367233199999646,
+    "stdout_sha256": "f700ef308840f76948e1d995400a92bc0118837d0eb98f5e28541ba8ec2d235f",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

@@ -12,8 +12,12 @@ use attribution::{observe_epoch, CpuWaitGuard, HistoryEpochSubstep};
 pub(crate) use attribution::{AdmissionGuard, HistoryAdmissionSubstep, NativeAttribution};
 mod kernel_cpu_observation;
 mod observation;
+mod sample_coverage;
 pub(super) use observation::{observe_host, HistoryHostPhase};
-pub use observation::{HistoryImportObservationSnapshot, HistoryImportObserver};
+pub use observation::{
+    HistoryImportObservationSnapshot, HistoryImportObserver, HistoryObservationClockBindingV1,
+    HistoryRuntimeAttributionSnapshotV1,
+};
 use std::{
     sync::{Mutex, TryLockError},
     thread,

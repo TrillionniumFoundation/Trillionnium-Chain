@@ -1,0 +1,748 @@
+test_actual_selected_profile_is_bound_without_security_promotion (__main__.ProofProfileBindingTests.test_actual_selected_profile_is_bound_without_security_promotion) ... ERROR
+test_arithmetic_example_cannot_be_used_as_research_register (__main__.ProofProfileBindingTests.test_arithmetic_example_cannot_be_used_as_research_register) ... ok
+test_boolean_is_not_a_descriptor_digest (__main__.ProofProfileBindingTests.test_boolean_is_not_a_descriptor_digest) ... ok
+test_boolean_is_not_an_input_byte_count (__main__.ProofProfileBindingTests.test_boolean_is_not_an_input_byte_count) ... ok
+test_candidate_can_require_one_exact_profile_descriptor (__main__.ProofProfileBindingTests.test_candidate_can_require_one_exact_profile_descriptor) ... ERROR
+test_changed_declared_audit_helper_is_refused (__main__.ProofProfileBindingTests.test_changed_declared_audit_helper_is_refused) ... 
+  test_changed_declared_audit_helper_is_refused (__main__.ProofProfileBindingTests.test_changed_declared_audit_helper_is_refused) (path='scripts/w1_control_tree_audit.py') ... ERROR
+  test_changed_declared_audit_helper_is_refused (__main__.ProofProfileBindingTests.test_changed_declared_audit_helper_is_refused) (path='scripts/w1_profile_source_map.py') ... ERROR
+  test_changed_declared_audit_helper_is_refused (__main__.ProofProfileBindingTests.test_changed_declared_audit_helper_is_refused) (path='scripts/w1_fri_transcript_audit.py') ... ERROR
+test_changed_guest_pin_is_refused (__main__.ProofProfileBindingTests.test_changed_guest_pin_is_refused) ... ERROR
+test_cli_preserves_historical_diagnostic_but_refuses_current_use (__main__.ProofProfileBindingTests.test_cli_preserves_historical_diagnostic_but_refuses_current_use) ... FAIL
+test_composed_current_mapping_has_one_fixed_identity_and_no_approval (__main__.ProofProfileBindingTests.test_composed_current_mapping_has_one_fixed_identity_and_no_approval) ... ERROR
+test_current_continuation_tamper_is_refused_with_old_mapping_unchanged (__main__.ProofProfileBindingTests.test_current_continuation_tamper_is_refused_with_old_mapping_unchanged) ... ok
+test_declared_audit_helpers_are_observed_without_changing_profile_identity (__main__.ProofProfileBindingTests.test_declared_audit_helpers_are_observed_without_changing_profile_identity) ... ERROR
+test_duplicate_selected_obligation_is_refused (__main__.ProofProfileBindingTests.test_duplicate_selected_obligation_is_refused) ... ok
+test_duplicate_selected_profile_key_is_refused (__main__.ProofProfileBindingTests.test_duplicate_selected_profile_key_is_refused) ... ok
+test_excluded_profile_must_keep_its_actual_source_identifier (__main__.ProofProfileBindingTests.test_excluded_profile_must_keep_its_actual_source_identifier) ... ERROR
+test_expected_v1_guest_cannot_replace_v2_identity (__main__.ProofProfileBindingTests.test_expected_v1_guest_cannot_replace_v2_identity) ... ERROR
+test_foreign_qrom_contract_cannot_replace_selected_mapping (__main__.ProofProfileBindingTests.test_foreign_qrom_contract_cannot_replace_selected_mapping) ... ok
+test_frozen_preceding_mode_refuses_changed_actual_source (__main__.ProofProfileBindingTests.test_frozen_preceding_mode_refuses_changed_actual_source) ... ok
+test_grown_mapping_retains_the_exact_original_byte_bound (__main__.ProofProfileBindingTests.test_grown_mapping_retains_the_exact_original_byte_bound) ... ok
+test_incomplete_or_duplicate_audit_helper_roster_is_refused (__main__.ProofProfileBindingTests.test_incomplete_or_duplicate_audit_helper_roster_is_refused) ... ok
+test_jointly_relabelled_system_terms_still_do_not_cover_selected_profile (__main__.ProofProfileBindingTests.test_jointly_relabelled_system_terms_still_do_not_cover_selected_profile) ... ok
+test_mapping_cannot_self_promote (__main__.ProofProfileBindingTests.test_mapping_cannot_self_promote) ... ok
+test_missing_current_continuation_cannot_fall_back_to_frozen_mapping (__main__.ProofProfileBindingTests.test_missing_current_continuation_cannot_fall_back_to_frozen_mapping) ... ok
+test_missing_declared_audit_helper_has_no_fallback (__main__.ProofProfileBindingTests.test_missing_declared_audit_helper_has_no_fallback) ... 
+  test_missing_declared_audit_helper_has_no_fallback (__main__.ProofProfileBindingTests.test_missing_declared_audit_helper_has_no_fallback) (path='scripts/w1_control_tree_audit.py') ... ERROR
+  test_missing_declared_audit_helper_has_no_fallback (__main__.ProofProfileBindingTests.test_missing_declared_audit_helper_has_no_fallback) (path='scripts/w1_profile_source_map.py') ... ERROR
+  test_missing_declared_audit_helper_has_no_fallback (__main__.ProofProfileBindingTests.test_missing_declared_audit_helper_has_no_fallback) (path='scripts/w1_fri_transcript_audit.py') ... ERROR
+test_missing_saved_receipt_has_no_source_or_git_fallback (__main__.ProofProfileBindingTests.test_missing_saved_receipt_has_no_source_or_git_fallback) ... ERROR
+test_missing_security_register_cannot_fall_back_to_historical_binding (__main__.ProofProfileBindingTests.test_missing_security_register_cannot_fall_back_to_historical_binding) ... ERROR
+test_missing_selected_obligation_is_refused (__main__.ProofProfileBindingTests.test_missing_selected_obligation_is_refused) ... ok
+test_native_register_cannot_be_relabelled_as_selected_budget (__main__.ProofProfileBindingTests.test_native_register_cannot_be_relabelled_as_selected_budget) ... ok
+test_native_system_experiment_is_reported_as_not_covering_risc0 (__main__.ProofProfileBindingTests.test_native_system_experiment_is_reported_as_not_covering_risc0) ... ERROR
+test_numeric_native_bounds_do_not_become_risc0_bounds (__main__.ProofProfileBindingTests.test_numeric_native_bounds_do_not_become_risc0_bounds) ... ERROR
+test_omitting_succinct_from_upstream_withdrawal_is_refused (__main__.ProofProfileBindingTests.test_omitting_succinct_from_upstream_withdrawal_is_refused) ... FAIL
+test_p3_cannot_replace_selected_profile_label (__main__.ProofProfileBindingTests.test_p3_cannot_replace_selected_profile_label) ... ok
+test_p3_goldilocks_and_tagged_sha3_remain_distinct_exclusions (__main__.ProofProfileBindingTests.test_p3_goldilocks_and_tagged_sha3_remain_distinct_exclusions) ... ERROR
+test_paper_metadata_does_not_verify_revision_equivalence (__main__.ProofProfileBindingTests.test_paper_metadata_does_not_verify_revision_equivalence) ... ERROR
+test_reused_v1_library_does_not_replace_the_v2_entry_image (__main__.ProofProfileBindingTests.test_reused_v1_library_does_not_replace_the_v2_entry_image) ... ERROR
+test_same_length_mapping_substitution_is_refused (__main__.ProofProfileBindingTests.test_same_length_mapping_substitution_is_refused) ... ok
+test_selected_numeric_budget_requires_a_separate_reviewed_schema (__main__.ProofProfileBindingTests.test_selected_numeric_budget_requires_a_separate_reviewed_schema) ... ok
+test_self_approving_the_historical_profile_cannot_reinstate_it (__main__.ProofProfileBindingTests.test_self_approving_the_historical_profile_cannot_reinstate_it) ... FAIL
+test_shrunken_mapping_is_refused_without_a_pin_refresh (__main__.ProofProfileBindingTests.test_shrunken_mapping_is_refused_without_a_pin_refresh) ... ok
+test_truncated_recorded_snapshot_has_a_structured_reader_error (__main__.ProofProfileBindingTests.test_truncated_recorded_snapshot_has_a_structured_reader_error) ... ok
+test_unknown_activation_field_is_refused (__main__.ProofProfileBindingTests.test_unknown_activation_field_is_refused) ... ok
+test_upstream_withdrawal_uses_the_same_real_profile_and_artifact_bytes (__main__.ProofProfileBindingTests.test_upstream_withdrawal_uses_the_same_real_profile_and_artifact_bytes) ... ERROR
+test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) ... 
+  test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='0000000000000000000000000000000000000000000000000000000000000000') ... ERROR
+  test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4') ... ERROR
+  test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='9e5766a7eb14cb972531e12aa0be6d21a1e545400d89add72656b63c0f6407ad') ... ERROR
+  test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='da0c97f1c549e10ecfc066f6b0a9721147dc3d430eab6f53d502cbc7b91dd48c') ... ERROR
+  test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='89e80683454b5b5e0152c0454602f0cf631e88ab1da62aaac18a350391fdaf69') ... ERROR
+
+======================================================================
+ERROR: test_actual_selected_profile_is_bound_without_security_promotion (__main__.ProofProfileBindingTests.test_actual_selected_profile_is_bound_without_security_promotion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 58, in test_actual_selected_profile_is_bound_without_security_promotion
+    result = binding.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_candidate_can_require_one_exact_profile_descriptor (__main__.ProofProfileBindingTests.test_candidate_can_require_one_exact_profile_descriptor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 393, in test_candidate_can_require_one_exact_profile_descriptor
+    first = binding.inspect(ROOT)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_changed_declared_audit_helper_is_refused (__main__.ProofProfileBindingTests.test_changed_declared_audit_helper_is_refused) (path='scripts/w1_control_tree_audit.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 194, in test_changed_declared_audit_helper_is_refused
+    binding.inspect(root)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_changed_declared_audit_helper_is_refused (__main__.ProofProfileBindingTests.test_changed_declared_audit_helper_is_refused) (path='scripts/w1_profile_source_map.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 194, in test_changed_declared_audit_helper_is_refused
+    binding.inspect(root)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_changed_declared_audit_helper_is_refused (__main__.ProofProfileBindingTests.test_changed_declared_audit_helper_is_refused) (path='scripts/w1_fri_transcript_audit.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 194, in test_changed_declared_audit_helper_is_refused
+    binding.inspect(root)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_changed_guest_pin_is_refused (__main__.ProofProfileBindingTests.test_changed_guest_pin_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 301, in test_changed_guest_pin_is_refused
+    binding.inspect(root)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_composed_current_mapping_has_one_fixed_identity_and_no_approval (__main__.ProofProfileBindingTests.test_composed_current_mapping_has_one_fixed_identity_and_no_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 98, in test_composed_current_mapping_has_one_fixed_identity_and_no_approval
+    result = binding.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_declared_audit_helpers_are_observed_without_changing_profile_identity (__main__.ProofProfileBindingTests.test_declared_audit_helpers_are_observed_without_changing_profile_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 170, in test_declared_audit_helpers_are_observed_without_changing_profile_identity
+    result = binding.inspect(ROOT, expected_profile_descriptor_sha256=
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_excluded_profile_must_keep_its_actual_source_identifier (__main__.ProofProfileBindingTests.test_excluded_profile_must_keep_its_actual_source_identifier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 369, in test_excluded_profile_must_keep_its_actual_source_identifier
+    binding.inspect(root)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_expected_v1_guest_cannot_replace_v2_identity (__main__.ProofProfileBindingTests.test_expected_v1_guest_cannot_replace_v2_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 337, in test_expected_v1_guest_cannot_replace_v2_identity
+    binding.inspect(root)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_missing_declared_audit_helper_has_no_fallback (__main__.ProofProfileBindingTests.test_missing_declared_audit_helper_has_no_fallback) (path='scripts/w1_control_tree_audit.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 184, in test_missing_declared_audit_helper_has_no_fallback
+    binding.inspect(root)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_missing_declared_audit_helper_has_no_fallback (__main__.ProofProfileBindingTests.test_missing_declared_audit_helper_has_no_fallback) (path='scripts/w1_profile_source_map.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 184, in test_missing_declared_audit_helper_has_no_fallback
+    binding.inspect(root)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_missing_declared_audit_helper_has_no_fallback (__main__.ProofProfileBindingTests.test_missing_declared_audit_helper_has_no_fallback) (path='scripts/w1_fri_transcript_audit.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 184, in test_missing_declared_audit_helper_has_no_fallback
+    binding.inspect(root)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_missing_saved_receipt_has_no_source_or_git_fallback (__main__.ProofProfileBindingTests.test_missing_saved_receipt_has_no_source_or_git_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 361, in test_missing_saved_receipt_has_no_source_or_git_fallback
+    binding.inspect(root)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_missing_security_register_cannot_fall_back_to_historical_binding (__main__.ProofProfileBindingTests.test_missing_security_register_cannot_fall_back_to_historical_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 124, in test_missing_security_register_cannot_fall_back_to_historical_binding
+    binding.inspect(root)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_native_system_experiment_is_reported_as_not_covering_risc0 (__main__.ProofProfileBindingTests.test_native_system_experiment_is_reported_as_not_covering_risc0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 159, in test_native_system_experiment_is_reported_as_not_covering_risc0
+    result = binding.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_numeric_native_bounds_do_not_become_risc0_bounds (__main__.ProofProfileBindingTests.test_numeric_native_bounds_do_not_become_risc0_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 266, in test_numeric_native_bounds_do_not_become_risc0_bounds
+    result = binding.inspect(root)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_p3_goldilocks_and_tagged_sha3_remain_distinct_exclusions (__main__.ProofProfileBindingTests.test_p3_goldilocks_and_tagged_sha3_remain_distinct_exclusions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 207, in test_p3_goldilocks_and_tagged_sha3_remain_distinct_exclusions
+    result = binding.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_paper_metadata_does_not_verify_revision_equivalence (__main__.ProofProfileBindingTests.test_paper_metadata_does_not_verify_revision_equivalence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 372, in test_paper_metadata_does_not_verify_revision_equivalence
+    result = binding.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_reused_v1_library_does_not_replace_the_v2_entry_image (__main__.ProofProfileBindingTests.test_reused_v1_library_does_not_replace_the_v2_entry_image)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 220, in test_reused_v1_library_does_not_replace_the_v2_entry_image
+    result = binding.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_upstream_withdrawal_uses_the_same_real_profile_and_artifact_bytes (__main__.ProofProfileBindingTests.test_upstream_withdrawal_uses_the_same_real_profile_and_artifact_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 105, in test_upstream_withdrawal_uses_the_same_real_profile_and_artifact_bytes
+    result = binding.inspect(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='0000000000000000000000000000000000000000000000000000000000000000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 410, in test_wrong_candidate_profile_descriptor_is_refused
+    binding.inspect(ROOT, expected_profile_descriptor_sha256=digest)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 410, in test_wrong_candidate_profile_descriptor_is_refused
+    binding.inspect(ROOT, expected_profile_descriptor_sha256=digest)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='9e5766a7eb14cb972531e12aa0be6d21a1e545400d89add72656b63c0f6407ad')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 410, in test_wrong_candidate_profile_descriptor_is_refused
+    binding.inspect(ROOT, expected_profile_descriptor_sha256=digest)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='da0c97f1c549e10ecfc066f6b0a9721147dc3d430eab6f53d502cbc7b91dd48c')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 410, in test_wrong_candidate_profile_descriptor_is_refused
+    binding.inspect(ROOT, expected_profile_descriptor_sha256=digest)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+ERROR: test_wrong_candidate_profile_descriptor_is_refused (__main__.ProofProfileBindingTests.test_wrong_candidate_profile_descriptor_is_refused) (digest='89e80683454b5b5e0152c0454602f0cf631e88ab1da62aaac18a350391fdaf69')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 410, in test_wrong_candidate_profile_descriptor_is_refused
+    binding.inspect(ROOT, expected_profile_descriptor_sha256=digest)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/pq_proof_profile_binding.py", line 252, in inspect
+    mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 196, in verified_current_mapping
+    raise UpstreamSecurityError(str(error)) from error
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+======================================================================
+FAIL: test_cli_preserves_historical_diagnostic_but_refuses_current_use (__main__.ProofProfileBindingTests.test_cli_preserves_historical_diagnostic_but_refuses_current_use)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 149, in test_cli_preserves_historical_diagnostic_but_refuses_current_use
+    self.assertEqual(diagnostic.returncode, 0, diagnostic.stderr)
+AssertionError: 2 != 0 : b'{"actual_lifetime_failure_bound": null, "current_proof_use_eligible": false, "production_activation": false, "reason": "preceding reviewed changes were removed or altered", "schema": "trnm-pq-proof-profile-binding-result-v2", "status": "REFUSE", "whole_chain_pq_qualified": false}\n'
+
+======================================================================
+FAIL: test_omitting_succinct_from_upstream_withdrawal_is_refused (__main__.ProofProfileBindingTests.test_omitting_succinct_from_upstream_withdrawal_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 131, in test_omitting_succinct_from_upstream_withdrawal_is_refused
+    with self.assertRaisesRegex(binding.upstream.UpstreamSecurityError, 'unreviewed upstream policy'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "unreviewed upstream policy" does not match "preceding reviewed changes were removed or altered"
+
+======================================================================
+FAIL: test_self_approving_the_historical_profile_cannot_reinstate_it (__main__.ProofProfileBindingTests.test_self_approving_the_historical_profile_cannot_reinstate_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/w1_upstream_security.py", line 194, in verified_current_mapping
+    current_mapping.verify_current_continuation(previous, current)
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 127, in verify_current_continuation
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/w1_qrom_current_implementation_audit.py", line 58, in require
+    raise AuditError(message)
+w1_qrom_current_implementation_audit.AuditError: preceding reviewed changes were removed or altered
+
+The above exception was the direct cause of the following exception:
+
+w1_upstream_security.UpstreamSecurityError: preceding reviewed changes were removed or altered
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/a705026a31dd/chain_audit/closure_snapshot/scripts/ci/test_pq_proof_profile_binding.py", line 139, in test_self_approving_the_historical_profile_cannot_reinstate_it
+    with self.assertRaisesRegex(binding.upstream.UpstreamSecurityError, 'self-promotion'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "self-promotion" does not match "preceding reviewed changes were removed or altered"
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.507s
+
+FAILED (failures=3, errors=26)

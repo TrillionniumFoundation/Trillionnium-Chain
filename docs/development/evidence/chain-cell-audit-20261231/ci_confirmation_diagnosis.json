@@ -1,0 +1,350 @@
+[
+  {
+    "lane": "enabled",
+    "all_named_tests_passed": true,
+    "named_test_count": 5,
+    "failures": [
+      "CONFIRMATION_TARGET"
+    ],
+    "source": {
+      "commit": "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f",
+      "tree": "6b477441670820c5623ecda432df8595e67f5286",
+      "tracked_source_identity": {
+        "schema": "trnm-ci-source-v1",
+        "kind": "head",
+        "tested_commit": "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f",
+        "tested_tree": "6b477441670820c5623ecda432df8595e67f5286",
+        "candidate": "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f",
+        "base": null,
+        "prospective_merge": null,
+        "tracked_worktree_verified": true,
+        "tracked_entries": 42722,
+        "tracked_bytes": 4056449140,
+        "tests_executed_by_identity_check": false
+      },
+      "test_sha256": "3e7910f9a61f23fe6cc99597980c6e4e23f693623b2da52aac0d7cfbb099fc38"
+    },
+    "phases": [
+      {
+        "mode": "attack-free-baseline",
+        "workers": 0,
+        "window_ns": 4000000000,
+        "business": {
+          "required_signed_transactions": 1,
+          "business_start_delay_ns": 156953,
+          "business_started_before_original_window_end": true,
+          "original_window_remaining_at_business_start_ns": 3999843047,
+          "pre_business_window_overrun_ns": 0,
+          "reported_independently_confirmed_in_window": 1,
+          "unconfirmed": 0,
+          "unknown": 0,
+          "independent_confirmed_transactions_per_window_second": 0.25,
+          "observed_success_latency_ns": 1890282859,
+          "successful_latency": {
+            "samples": 1,
+            "missing_samples": 0,
+            "min_ns": 1890282859,
+            "max_ns": 1890282859,
+            "minimum_samples": {
+              "p50": 2,
+              "p95": 20,
+              "p99": 100
+            },
+            "method": "nearest-rank; descriptive only; p50 needs 2, p95 20, p99 100 samples; independence and confidence are not established",
+            "p50_ns": null,
+            "p95_ns": null,
+            "p99_ns": null
+          },
+          "unconfirmed_latency_lower_bound_ns": null,
+          "lower_bound_reaches_original_window_end": null,
+          "reported_finite_business_target_met": true
+        },
+        "outcome_counts": {
+          "signed_submit_ack": {
+            "status_counts": {
+              "ok": 7
+            },
+            "status_missing": 0,
+            "raw_client_error_counts": {},
+            "raw_refusal_error_counts": {},
+            "returned_after_call_deadline": 0,
+            "returned_after_original_window": 0,
+            "diagnostic_text_is_typed_error": false,
+            "unobserved_attempts": null,
+            "scope": "observed client returns only; retries and polls are not unique business transactions; late flags overlap status counts; missing calls cannot be reconstructed"
+          },
+          "history_response": {
+            "status_counts": {
+              "ok": 7
+            },
+            "status_missing": 0,
+            "raw_client_error_counts": {},
+            "raw_refusal_error_counts": {},
+            "returned_after_call_deadline": 0,
+            "returned_after_original_window": 0,
+            "diagnostic_text_is_typed_error": false,
+            "unobserved_attempts": null,
+            "scope": "observed client returns only; retries and polls are not unique business transactions; late flags overlap status counts; missing calls cannot be reconstructed"
+          },
+          "independent_page_replay": {}
+        }
+      },
+      {
+        "mode": "from-zero-pressure",
+        "workers": 16,
+        "window_ns": 4000000000,
+        "business": {
+          "required_signed_transactions": 1,
+          "business_start_delay_ns": 86584726,
+          "business_started_before_original_window_end": true,
+          "original_window_remaining_at_business_start_ns": 3913415274,
+          "pre_business_window_overrun_ns": 0,
+          "reported_independently_confirmed_in_window": 0,
+          "unconfirmed": 1,
+          "unknown": 0,
+          "independent_confirmed_transactions_per_window_second": 0.0,
+          "observed_success_latency_ns": null,
+          "successful_latency": {
+            "samples": 0,
+            "missing_samples": 0,
+            "min_ns": null,
+            "max_ns": null,
+            "minimum_samples": {
+              "p50": 2,
+              "p95": 20,
+              "p99": 100
+            },
+            "method": "nearest-rank; descriptive only; p50 needs 2, p95 20, p99 100 samples; independence and confidence are not established",
+            "p50_ns": null,
+            "p95_ns": null,
+            "p99_ns": null
+          },
+          "unconfirmed_latency_lower_bound_ns": 3913415274,
+          "lower_bound_reaches_original_window_end": true,
+          "reported_finite_business_target_met": false
+        },
+        "outcome_counts": {
+          "signed_submit_ack": {
+            "status_counts": {
+              "ok": 7
+            },
+            "status_missing": 0,
+            "raw_client_error_counts": {},
+            "raw_refusal_error_counts": {},
+            "returned_after_call_deadline": 0,
+            "returned_after_original_window": 0,
+            "diagnostic_text_is_typed_error": false,
+            "unobserved_attempts": null,
+            "scope": "observed client returns only; retries and polls are not unique business transactions; late flags overlap status counts; missing calls cannot be reconstructed"
+          },
+          "history_response": {
+            "status_counts": {
+              "ok": 3
+            },
+            "status_missing": 0,
+            "raw_client_error_counts": {},
+            "raw_refusal_error_counts": {},
+            "returned_after_call_deadline": 0,
+            "returned_after_original_window": 0,
+            "diagnostic_text_is_typed_error": false,
+            "unobserved_attempts": null,
+            "scope": "observed client returns only; retries and polls are not unique business transactions; late flags overlap status counts; missing calls cannot be reconstructed"
+          },
+          "independent_page_replay": {}
+        }
+      }
+    ],
+    "process_cost": {
+      "state": "observed",
+      "error": null,
+      "original_controller_exit": 1,
+      "original_native_child_exit": 1,
+      "original_native_passed": false,
+      "exact_original_window_cpu_ns": null
+    },
+    "process_cost_phase_keys": [
+      [
+        "mode",
+        "process_cost"
+      ],
+      [
+        "mode",
+        "process_cost"
+      ]
+    ]
+  },
+  {
+    "lane": "disabled",
+    "all_named_tests_passed": true,
+    "named_test_count": 5,
+    "failures": [
+      "CONFIRMATION_TARGET"
+    ],
+    "source": {
+      "commit": "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f",
+      "tree": "6b477441670820c5623ecda432df8595e67f5286",
+      "tracked_source_identity": {
+        "schema": "trnm-ci-source-v1",
+        "kind": "head",
+        "tested_commit": "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f",
+        "tested_tree": "6b477441670820c5623ecda432df8595e67f5286",
+        "candidate": "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f",
+        "base": null,
+        "prospective_merge": null,
+        "tracked_worktree_verified": true,
+        "tracked_entries": 42722,
+        "tracked_bytes": 4056449140,
+        "tests_executed_by_identity_check": false
+      },
+      "test_sha256": "3e7910f9a61f23fe6cc99597980c6e4e23f693623b2da52aac0d7cfbb099fc38"
+    },
+    "phases": [
+      {
+        "mode": "attack-free-baseline",
+        "workers": 0,
+        "window_ns": 4000000000,
+        "business": {
+          "required_signed_transactions": 1,
+          "business_start_delay_ns": 151598,
+          "business_started_before_original_window_end": true,
+          "original_window_remaining_at_business_start_ns": 3999848402,
+          "pre_business_window_overrun_ns": 0,
+          "reported_independently_confirmed_in_window": 1,
+          "unconfirmed": 0,
+          "unknown": 0,
+          "independent_confirmed_transactions_per_window_second": 0.25,
+          "observed_success_latency_ns": 2702273559,
+          "successful_latency": {
+            "samples": 1,
+            "missing_samples": 0,
+            "min_ns": 2702273559,
+            "max_ns": 2702273559,
+            "minimum_samples": {
+              "p50": 2,
+              "p95": 20,
+              "p99": 100
+            },
+            "method": "nearest-rank; descriptive only; p50 needs 2, p95 20, p99 100 samples; independence and confidence are not established",
+            "p50_ns": null,
+            "p95_ns": null,
+            "p99_ns": null
+          },
+          "unconfirmed_latency_lower_bound_ns": null,
+          "lower_bound_reaches_original_window_end": null,
+          "reported_finite_business_target_met": true
+        },
+        "outcome_counts": {
+          "signed_submit_ack": {
+            "status_counts": {
+              "ok": 7
+            },
+            "status_missing": 0,
+            "raw_client_error_counts": {},
+            "raw_refusal_error_counts": {},
+            "returned_after_call_deadline": 0,
+            "returned_after_original_window": 0,
+            "diagnostic_text_is_typed_error": false,
+            "unobserved_attempts": null,
+            "scope": "observed client returns only; retries and polls are not unique business transactions; late flags overlap status counts; missing calls cannot be reconstructed"
+          },
+          "history_response": {
+            "status_counts": {
+              "ok": 7
+            },
+            "status_missing": 0,
+            "raw_client_error_counts": {},
+            "raw_refusal_error_counts": {},
+            "returned_after_call_deadline": 0,
+            "returned_after_original_window": 0,
+            "diagnostic_text_is_typed_error": false,
+            "unobserved_attempts": null,
+            "scope": "observed client returns only; retries and polls are not unique business transactions; late flags overlap status counts; missing calls cannot be reconstructed"
+          },
+          "independent_page_replay": {}
+        }
+      },
+      {
+        "mode": "from-zero-pressure",
+        "workers": 16,
+        "window_ns": 4000000000,
+        "business": {
+          "required_signed_transactions": 1,
+          "business_start_delay_ns": 7070231,
+          "business_started_before_original_window_end": true,
+          "original_window_remaining_at_business_start_ns": 3992929769,
+          "pre_business_window_overrun_ns": 0,
+          "reported_independently_confirmed_in_window": 0,
+          "unconfirmed": 1,
+          "unknown": 0,
+          "independent_confirmed_transactions_per_window_second": 0.0,
+          "observed_success_latency_ns": null,
+          "successful_latency": {
+            "samples": 0,
+            "missing_samples": 0,
+            "min_ns": null,
+            "max_ns": null,
+            "minimum_samples": {
+              "p50": 2,
+              "p95": 20,
+              "p99": 100
+            },
+            "method": "nearest-rank; descriptive only; p50 needs 2, p95 20, p99 100 samples; independence and confidence are not established",
+            "p50_ns": null,
+            "p95_ns": null,
+            "p99_ns": null
+          },
+          "unconfirmed_latency_lower_bound_ns": 3992929769,
+          "lower_bound_reaches_original_window_end": true,
+          "reported_finite_business_target_met": false
+        },
+        "outcome_counts": {
+          "signed_submit_ack": {
+            "status_counts": {
+              "ok": 7
+            },
+            "status_missing": 0,
+            "raw_client_error_counts": {},
+            "raw_refusal_error_counts": {},
+            "returned_after_call_deadline": 0,
+            "returned_after_original_window": 0,
+            "diagnostic_text_is_typed_error": false,
+            "unobserved_attempts": null,
+            "scope": "observed client returns only; retries and polls are not unique business transactions; late flags overlap status counts; missing calls cannot be reconstructed"
+          },
+          "history_response": {
+            "status_counts": {
+              "ok": 5
+            },
+            "status_missing": 0,
+            "raw_client_error_counts": {},
+            "raw_refusal_error_counts": {},
+            "returned_after_call_deadline": 0,
+            "returned_after_original_window": 0,
+            "diagnostic_text_is_typed_error": false,
+            "unobserved_attempts": null,
+            "scope": "observed client returns only; retries and polls are not unique business transactions; late flags overlap status counts; missing calls cannot be reconstructed"
+          },
+          "independent_page_replay": {}
+        }
+      }
+    ],
+    "process_cost": {
+      "state": "disabled_observed",
+      "error": null,
+      "original_controller_exit": 1,
+      "original_native_child_exit": 1,
+      "original_native_passed": false,
+      "exact_original_window_cpu_ns": null
+    },
+    "process_cost_phase_keys": [
+      [
+        "mode",
+        "process_cost"
+      ],
+      [
+        "mode",
+        "process_cost"
+      ]
+    ]
+  }
+]

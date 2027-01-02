@@ -1,0 +1,34 @@
+{
+  "reviewer": "/root/wsp_research",
+  "scope": "functional source continuity, unchanged descriptor canonicalization and flags; no cryptographic strength or attack analysis",
+  "source_commit": "f47dd87a23cb8ab9793c5afcb94f21e2d468a70f",
+  "changed_file_sha256": {
+    "scripts/ci/w1_upstream_security.py": "8c7bfc3a526e66666cb1e8aa783e00f8ea62ffa3318e8c08538fdfeeddd81099",
+    "scripts/ci/test_w1_upstream_security.py": "bc7b62520387d11e363f78dc6bc487224443466c8baba3f67da209660056e9e2",
+    "scripts/ci/test_pq_proof_profile_binding.py": "e029198ee51770139eda662f1fa91056f4a4ea9b9bf1a8c1ca4ec22bccfe715f",
+    ".github/workflows/chain-hepta-closure-candidate.yml": "0c495e91987b5ea898c26ca0cf6937ffe56fc9bae4ae83d3dbf7d52e77419f23"
+  },
+  "algorithm_unchanged_sha256_verified": "26c1d944c59e00ab3196d9af0f7846cb1ca5917ed22be735e3720a9e69211eee",
+  "prior_descriptor_recomputed": "1e7d82812a38e2c856ad5dfaa333871ea6f63b540ba3d0ddb9bac34e4ae81073",
+  "current_descriptor_recomputed": "e96bff7513667799594ead6e60efdb7fcb89a2d7f8ebb9272bb53875f9525e01",
+  "only_changed_descriptor_key": "current_source_mapping_sha256",
+  "all_selected_and_observed_file_digests_checked": true,
+  "independent_targeted_tests": {
+    "count": 6,
+    "exit_code": 0,
+    "elapsed_seconds": 1.24,
+    "cases": [
+      "missing intermediate continuation",
+      "tampered intermediate continuation",
+      "tampered latest continuation",
+      "old/wrong descriptor pins refused",
+      "workflow exact current descriptor accepted",
+      "source bound without qualification promotion"
+    ]
+  },
+  "findings": [],
+  "conclusion": "Minimum mechanical continuity correction is correct for fixed reviewed source snapshots; original and intermediate pins remain mandatory, both continuation bytes enter before/after observations, historical descriptors are still rejected for current use.",
+  "qualification_promoted": false,
+  "production_activation": false,
+  "full_44_plus_16_tests": "implementation agent run; not repeated in full by independent reviewer"
+}

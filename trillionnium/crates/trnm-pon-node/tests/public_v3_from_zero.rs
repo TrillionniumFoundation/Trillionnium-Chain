@@ -1456,8 +1456,9 @@ fn signed_confirmation_phase_with_builder(
         if row["status"] == "ok" && row["returned_after_window"] == false {
             let replay_started_ns = ns(epoch);
             let page_cpu = ThreadCpuStamp::start();
-            let import_observer = ingress::HistoryImportObserver::new_with_kernel_cpu_observation();
-            let imported =
+            let import_observer =
+                ingress::HistoryImportObserver::new_with_kernel_cpu_observation_at(epoch);
+            let (imported, replay_counter_window) = request_cost::observe_sync(epoch, || {
                 serde_json::from_value::<ingress::Page>(row["response"]["value"].clone())
                     .map_err(|error| error.to_string())
                     .and_then(|page| {
@@ -1472,11 +1473,13 @@ fn signed_confirmation_phase_with_builder(
                             Some(&import_observer),
                         )
                         .map_err(|error| error.to_string())
-                    });
+                    })
+            });
             let replay_ended_ns = ns(epoch);
             // Capture the actual calling-thread CPU once. Wall intervals may
             // overlap other threads; these two totals must not be summed.
             let replay_thread_cpu_ns = cpu_elapsed(page_cpu);
+            let runtime_attribution = import_observer.snapshot_with_runtime_attribution();
             independent_history_page_replay.push(json!({
                 "history_call_index": history_calls.len(),
                 "history_request_ended_ns": row["ended_ns"].clone(),
@@ -1488,7 +1491,15 @@ fn signed_confirmation_phase_with_builder(
                 "next_after": imported.as_ref().ok().map(hex::encode),
                 "replay_accepted": imported.is_ok(),
                 "replay_error": imported.as_ref().err(),
-                "native_import_observation": import_observer.snapshot(),
+                "native_import_observation": runtime_attribution.native,
+                "runtime_attribution": {
+                    "schema": "pon-confirmation-replay-runtime-attribution-v1",
+                    "shared_clock_binding": runtime_attribution.clock_binding,
+                    "phase_sample_coverage": runtime_attribution.phase_sample_coverage,
+                    "counter_window": replay_counter_window,
+                    "exact_request_cpu_ns": null,
+                    "qualification": false,
+                },
                 "clock_scope": "independent verifier caller thread; wall spans all waits, CPU only this thread",
             }));
             match imported {
@@ -1682,6 +1693,8 @@ fn signed_confirmation_phase_with_builder(
 
 #[path = "public_v3_from_zero/phase_cost.rs"]
 mod phase_cost;
+#[path = "public_v3_from_zero/request_cost.rs"]
+mod request_cost;
 
 #[path = "public_v3_from_zero/fresh_challenge.rs"]
 mod fresh_challenge;

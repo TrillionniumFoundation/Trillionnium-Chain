@@ -100,6 +100,8 @@ class UpstreamSecurityTests(unittest.TestCase):
         self.assertEqual(result['preceding_mapping_contract_sha256'],
                          security.current_mapping.PREVIOUS_CURRENT_CONTRACT_SHA256)
         self.assertEqual(result['current_source_mapping_sha256'], security.current_mapping.CONTRACT_SHA256)
+        self.assertEqual(result['source_files_sha256'][security.current_mapping.PRIOR_CONTINUATION_CONTRACT],
+                         security.current_mapping.PRIOR_CONTINUATION_CONTRACT_SHA256)
         self.assertEqual(result['status'], 'KNOWN_AFFECTED_SELECTED_PROFILE')
         self.assertEqual(len(result['affected_locked_packages']), 15)
         requirements = {row['id']: row['sdk_requirement'] for row in result['backend_observations']}

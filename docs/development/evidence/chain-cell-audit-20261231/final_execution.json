@@ -1,0 +1,27 @@
+[
+  {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_fixed_mean_benefit_v1"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 8.54097068200008,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "01d84f300f48cf106247375815e4cf9ab86b1670c89f575f871122ca5f2bc7dd"
+  },
+  {
+    "command": [
+      "python3",
+      "probe_mean_benefit_v1.py",
+      "--output",
+      "mean_benefit_probe_bound.json"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.7565087520000588,
+    "stdout_sha256": "614a93c62be6c034a1b1676a7fa84d49116a3e313dc583dae960a5efe80c23c0",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

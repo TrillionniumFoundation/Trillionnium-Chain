@@ -1,0 +1,37 @@
+{
+  "review_scope": "independent numerical and statistical-bound checks; no repository mutation",
+  "random_log_checks": 160,
+  "max_decimal_log_overshoot": "1.09016722984699101096601884701300764633522585250964769000230048190319910490585875289821069210360826892557679596682526841304260050369876731E-21",
+  "interval_all_16_corners_pass": true,
+  "cost_interval_exact_gain_bounds": [
+    "-11/10",
+    "2/5"
+  ],
+  "max_allowed_plan_evaluated": true,
+  "max_allowed_plan_gate": false,
+  "replication_counterexample": {
+    "independent_episodes": 20,
+    "copies_per_episode": 100,
+    "nominal_per_test_alpha": "1/80",
+    "claimed_independent_rows": 2000,
+    "exact_false_admission_probability": "215955/524288",
+    "probability_decimal": 0.41190147399902344,
+    "interpretation": "distinct declared cluster ids cannot establish underlying episode independence"
+  },
+  "conditions_correct": true,
+  "revised_interface_review": {
+    "module_source_sha256": "d04a2d70ebc9e0e773d9388a31548ea9d8be8f1142a82e2675f406a42bfe0d6c",
+    "repository_unit_tests_passed": 14,
+    "independent_plan_mutations": 10,
+    "independent_observation_fields_mutated": 4,
+    "reordered_and_substituted_cluster_rejected": true,
+    "rho_zero_quality_only_explicit": true,
+    "equal_weight_cluster_estimand_explicit": true,
+    "all_input_binding_checks_passed": true,
+    "remaining_conditions": [
+      "Actual prospectivity, independence or conditional-mean sampling, complete bounded costs, and irreversible risk consumption require the external owner/ledger.",
+      "Intervals require certain coverage or a separately allocated coverage error budget.",
+      "Hash uniqueness does not establish disjoint underlying members or independent episodes."
+    ]
+  }
+}

@@ -2564,7 +2564,10 @@ fn call_authenticated_durable_inner(
 }
 
 pub(crate) mod history_import;
-pub use history_import::{HistoryImportObservationSnapshot, HistoryImportObserver};
+pub use history_import::{
+    HistoryImportObservationSnapshot, HistoryImportObserver, HistoryObservationClockBindingV1,
+    HistoryRuntimeAttributionSnapshotV1,
+};
 
 // Retained native test fixtures used the old local five-argument reader.
 // Keep that crate-private test surface, but route it through the same paid

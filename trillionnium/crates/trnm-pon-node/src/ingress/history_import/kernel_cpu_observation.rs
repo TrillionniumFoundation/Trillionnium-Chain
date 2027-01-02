@@ -861,3 +861,152 @@ mod tests {
         assert_eq!(snapshot.records[0].native_accepted, Some(false));
     }
 }
+
+#[derive(Clone, Debug, Serialize)]
+pub struct HistoryPhaseSampleCoverageRecordV1 {
+    pub packet_index: Option<usize>,
+    pub phase: SubmitPhase,
+    pub coverage: super::sample_coverage::NativeSampleCoverageV1,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct HistoryPhaseSampleCoverageSnapshotV1 {
+    pub schema: &'static str,
+    pub interval_capacity: usize,
+    pub sample_capacity: usize,
+    pub expected_intervals: usize,
+    pub records: Vec<HistoryPhaseSampleCoverageRecordV1>,
+    pub snapshot_errors: Vec<&'static str>,
+    pub exact_request_cpu_ns: Option<u64>,
+    pub qualification: bool,
+}
+
+impl KernelCpuSidecar {
+    /// Read only stored rows. This method performs no parent/CPU/OS sample,
+    /// changes no original qualification, and owns no second boundary callback.
+    pub(super) fn native_coverage(
+        &self,
+        native: &HistoryImportObservationSnapshot,
+    ) -> HistoryPhaseSampleCoverageSnapshotV1 {
+        use super::sample_coverage::{partition, NativeWindow, SampleWindow};
+
+        fn window(sample: &BoundarySample) -> Option<SampleWindow> {
+            Some(SampleWindow {
+                started_ns: sample.sample_started_ns?,
+                ended_ns: sample.sample_ended_ns?,
+                wall_ns: sample.sample_wall_ns?,
+            })
+        }
+
+        let expected_intervals = native
+            .phases
+            .iter()
+            .chain(
+                native
+                    .packets
+                    .iter()
+                    .flat_map(|packet| packet.phases.iter()),
+            )
+            .filter(|phase| phase.started && SELECTED.contains(&phase.phase))
+            .count();
+        let mut records = Vec::with_capacity(TASKS * SELECTED.len());
+        let mut snapshot_errors = Vec::with_capacity(TASKS + 1);
+        for (slot_index, slot) in self.slots.iter().enumerate() {
+            let rows = match slot.rows.try_lock() {
+                Ok(rows) => rows.clone(),
+                Err(_) => {
+                    snapshot_errors.push("coverage_slot_snapshot_unavailable");
+                    continue;
+                }
+            };
+            for (index, row) in rows.into_iter().enumerate() {
+                if !row.started {
+                    continue;
+                }
+                let phase = if slot_index == 0 {
+                    Some(&native.phases[index_of_phase(SELECTED[index])])
+                } else {
+                    native
+                        .packets
+                        .iter()
+                        .find(|packet| packet.packet_index == slot_index - 1)
+                        .map(|packet| &packet.phases[index_of_phase(SELECTED[index])])
+                };
+                let native_window = match phase {
+                    Some(phase) => NativeWindow {
+                        started_ns: phase.started_ns,
+                        ended_ns: phase.ended_ns,
+                        wall_ns: phase.wall_ns,
+                        completed: phase.started
+                            && phase.completed
+                            && row.native_returned
+                            && phase.phase == SELECTED[index]
+                            && phase.accepted == row.native_accepted,
+                    },
+                    None => NativeWindow {
+                        started_ns: None,
+                        ended_ns: None,
+                        wall_ns: None,
+                        completed: false,
+                    },
+                };
+                let qualified = native.measurement_failures == 0 && qualified_delta(&row).is_ok();
+                let coverage = partition(
+                    native_window,
+                    row.before.as_ref().and_then(window),
+                    row.after.as_ref().and_then(window),
+                    qualified,
+                );
+                records.push(HistoryPhaseSampleCoverageRecordV1 {
+                    packet_index: slot_index.checked_sub(1),
+                    phase: SELECTED[index],
+                    coverage,
+                });
+            }
+        }
+        if records.len() != expected_intervals {
+            snapshot_errors.push("coverage_native_interval_count_mismatch");
+        }
+        HistoryPhaseSampleCoverageSnapshotV1 {
+            schema: "pon-local-history-phase-sample-coverage-v1",
+            interval_capacity: TASKS * SELECTED.len(),
+            sample_capacity: TASKS * SELECTED.len() * 2,
+            expected_intervals,
+            records,
+            snapshot_errors,
+            exact_request_cpu_ns: None,
+            qualification: false,
+        }
+    }
+}
+
+#[cfg(test)]
+mod runtime_coverage_readback_tests {
+    use super::super::observation::HistoryImportObserver;
+    use super::*;
+
+    #[test]
+    fn coverage_readback_does_not_resample_or_change_original_result() {
+        let observer = HistoryImportObserver::new_with_kernel_cpu_observation_at(Instant::now());
+        // Merely a phase label: no business Work primitive is invoked.
+        observer.page().phase(SubmitPhase::Work).finish(false);
+        let before = observer.snapshot();
+        let wrapper = observer.snapshot_with_runtime_attribution();
+        let after = observer.snapshot();
+        assert_eq!(
+            serde_json::to_value(&before.kernel_cpu_observation).unwrap(),
+            serde_json::to_value(&after.kernel_cpu_observation).unwrap(),
+        );
+        assert_eq!(
+            serde_json::to_value(&before.kernel_cpu_observation).unwrap(),
+            serde_json::to_value(&wrapper.native.kernel_cpu_observation).unwrap(),
+        );
+        let coverage = wrapper.phase_sample_coverage.unwrap();
+        assert_eq!(coverage.interval_capacity, 51);
+        assert_eq!(coverage.sample_capacity, 102);
+        assert_eq!(coverage.records.len(), 1);
+        assert!(coverage.records[0].coverage.error.is_some());
+        assert_eq!(coverage.exact_request_cpu_ns, None);
+        assert!(!coverage.qualification);
+    }
+}

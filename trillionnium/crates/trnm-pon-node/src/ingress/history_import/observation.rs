@@ -1,6 +1,8 @@
 //! Optional local import measurements. No resource, proof or owner authority.
 use super::attribution::{HistoryNativeAttributionSnapshot, NativeAttribution};
-use super::kernel_cpu_observation::{HistoryKernelCpuObservationSnapshot, KernelCpuSidecar};
+use super::kernel_cpu_observation::{
+    HistoryKernelCpuObservationSnapshot, HistoryPhaseSampleCoverageSnapshotV1, KernelCpuSidecar,
+};
 use crate::ingress::public_v3::{
     request_observation::{TaskObservation, ThreadCpuStamp},
     SubmitPhase, SubmitPhaseObservation,
@@ -122,6 +124,7 @@ struct Context {
 /// CPU account or a prior failure. Construct another observer for another page.
 pub struct HistoryImportObserver {
     epoch: Instant,
+    shared_clock_binding: Option<HistoryObservationClockBindingV1>,
     page: TaskObservation,
     packets: [TaskObservation; MAX_HISTORY_IMPORT_OBSERVATION_PACKETS],
     active_packet: AtomicUsize,
@@ -131,6 +134,26 @@ pub struct HistoryImportObserver {
     page_attribution: NativeAttribution,
     packet_attribution: [NativeAttribution; MAX_HISTORY_IMPORT_OBSERVATION_PACKETS],
     kernel_cpu: Option<KernelCpuSidecar>,
+}
+
+/// Local clock provenance only; not a cross-process clock or an authority token.
+#[derive(Clone, Copy, Debug, Serialize)]
+pub struct HistoryObservationClockBindingV1 {
+    pub schema: &'static str,
+    pub source: &'static str,
+    pub observer_created_ns: Option<u64>,
+    pub external_clock_join_qualified: bool,
+}
+
+/// Opt-in wrapper. The retained native observation schema is not extended.
+#[derive(Clone, Debug, Serialize)]
+pub struct HistoryRuntimeAttributionSnapshotV1 {
+    pub schema: &'static str,
+    pub clock_binding: Option<HistoryObservationClockBindingV1>,
+    pub native: HistoryImportObservationSnapshot,
+    pub phase_sample_coverage: Option<HistoryPhaseSampleCoverageSnapshotV1>,
+    pub exact_request_cpu_ns: Option<u64>,
+    pub qualification: bool,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -197,8 +220,31 @@ impl HistoryImportObserver {
         Self::with_kernel_cpu(true)
     }
 
+    /// Explicitly reuse the caller's existing process-local Instant epoch.
+    /// This changes only diagnostic coordinates, never the original deadline.
+    /// The creation offset is measured here, not copied from replay_started_ns.
+    pub fn new_with_kernel_cpu_observation_at(epoch: Instant) -> Self {
+        let observer_created_ns = Instant::now()
+            .checked_duration_since(epoch)
+            .and_then(|elapsed| u64::try_from(elapsed.as_nanos()).ok());
+        let binding = HistoryObservationClockBindingV1 {
+            schema: "pon-history-shared-instant-epoch-v1",
+            source: "caller_supplied_process_local_instant",
+            observer_created_ns,
+            external_clock_join_qualified: false,
+        };
+        Self::with_epoch(true, epoch, Some(binding))
+    }
+
     fn with_kernel_cpu(enabled: bool) -> Self {
-        let epoch = Instant::now();
+        Self::with_epoch(enabled, Instant::now(), None)
+    }
+
+    fn with_epoch(
+        enabled: bool,
+        epoch: Instant,
+        shared_clock_binding: Option<HistoryObservationClockBindingV1>,
+    ) -> Self {
         let page = TaskObservation::local(epoch);
         let packets = std::array::from_fn(|_| TaskObservation::local(epoch));
         let kernel_cpu = enabled.then(|| KernelCpuSidecar::new(epoch));
@@ -207,6 +253,7 @@ impl HistoryImportObserver {
         }
         Self {
             epoch,
+            shared_clock_binding,
             page,
             packets,
             active_packet: AtomicUsize::new(MAX_HISTORY_IMPORT_OBSERVATION_PACKETS),
@@ -225,6 +272,24 @@ impl HistoryImportObserver {
     ) {
         if let Some(sidecar) = &self.kernel_cpu {
             sidecar.bind(kernel);
+        }
+    }
+
+    /// Read the original completed snapshot and a separate coverage assessment.
+    /// No new parent sample is taken and no original qualification is changed.
+    pub fn snapshot_with_runtime_attribution(&self) -> HistoryRuntimeAttributionSnapshotV1 {
+        let native = self.snapshot();
+        let phase_sample_coverage = self
+            .kernel_cpu
+            .as_ref()
+            .map(|sidecar| sidecar.native_coverage(&native));
+        HistoryRuntimeAttributionSnapshotV1 {
+            schema: "pon-local-history-runtime-attribution-v1",
+            clock_binding: self.shared_clock_binding,
+            native,
+            phase_sample_coverage,
+            exact_request_cpu_ns: None,
+            qualification: false,
         }
     }
 
@@ -854,5 +919,61 @@ mod tests {
         assert!(row.cpu_clock_unknown_calls >= 1);
         assert_eq!(row.thread_cpu_ns, None);
         assert!(row.wall_ns.is_some());
+    }
+}
+
+#[cfg(test)]
+mod runtime_clock_tests {
+    use super::*;
+
+    #[test]
+    fn legacy_snapshot_shape_has_no_new_clock_or_runtime_fields() {
+        let observer = HistoryImportObserver::new();
+        let value = serde_json::to_value(observer.snapshot()).unwrap();
+        assert!(value.get("clock_binding").is_none());
+        assert!(value.get("phase_sample_coverage").is_none());
+        assert!(observer.shared_clock_binding.is_none());
+    }
+
+    #[test]
+    fn shared_constructor_uses_actual_caller_epoch_and_measured_creation() {
+        let epoch = Instant::now();
+        let observer = HistoryImportObserver::new_with_kernel_cpu_observation_at(epoch);
+        assert_eq!(observer.epoch, epoch);
+        let created = observer
+            .shared_clock_binding
+            .unwrap()
+            .observer_created_ns
+            .unwrap();
+        observer.page().phase(SubmitPhase::Context).finish(true);
+        let wrapper = observer.snapshot_with_runtime_attribution();
+        let phase = &wrapper.native.phases[SubmitPhase::Context as usize];
+        assert_eq!(wrapper.native.phases.len(), 19);
+        assert!(phase.started_ns.unwrap() >= created);
+        assert!(!wrapper.clock_binding.unwrap().external_clock_join_qualified);
+        assert_eq!(wrapper.exact_request_cpu_ns, None);
+        assert!(!wrapper.qualification);
+    }
+
+    #[test]
+    fn future_epoch_is_visible_as_missing_clock_not_a_zero_offset() {
+        let epoch = Instant::now()
+            .checked_add(std::time::Duration::from_secs(60))
+            .unwrap();
+        let observer = HistoryImportObserver::new_with_kernel_cpu_observation_at(epoch);
+        assert_eq!(
+            observer.shared_clock_binding.unwrap().observer_created_ns,
+            None
+        );
+        observer.page().phase(SubmitPhase::Context).finish(true);
+        let snapshot = observer.snapshot();
+        assert_eq!(
+            snapshot.phases[SubmitPhase::Context as usize].started_ns,
+            None
+        );
+        assert_eq!(
+            snapshot.phases[SubmitPhase::Context as usize].ended_ns,
+            None
+        );
     }
 }

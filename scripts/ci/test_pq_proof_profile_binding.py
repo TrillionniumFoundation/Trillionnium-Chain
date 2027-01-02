@@ -25,6 +25,7 @@ class ProofProfileBindingTests(unittest.TestCase):
         cls.mapping = json.loads((ROOT / binding.MAPPING).read_bytes())
         cls.system = json.loads((ROOT / binding.lifetime.DEFAULT_MANIFEST).read_bytes())
         cls.paths = {binding.DEFAULT_MANIFEST, binding.MAPPING,
+                     binding.upstream.current_mapping.PRIOR_CONTINUATION_CONTRACT,
                      binding.upstream.current_mapping.CONTRACT,
                      binding.lifetime.DEFAULT_MANIFEST, binding.upstream.DEFAULT_MANIFEST}
         cls.paths.update(row['path'] for group in ('project_files', 'saved_v2_files', 'audit_helpers')
@@ -168,7 +169,7 @@ class ProofProfileBindingTests(unittest.TestCase):
 
     def test_declared_audit_helpers_are_observed_without_changing_profile_identity(self):
         result = binding.inspect(ROOT, expected_profile_descriptor_sha256=
-                                 '1e7d82812a38e2c856ad5dfaa333871ea6f63b540ba3d0ddb9bac34e4ae81073')
+                                 'e96bff7513667799594ead6e60efdb7fcb89a2d7f8ebb9272bb53875f9525e01')
         for row in self.mapping['audit_helpers']:
             self.assertEqual(result['source_files_sha256'][row['path']], row['sha256'])
         self.assertEqual(result['selected_input_observation_count'], len(self.paths))
@@ -342,6 +343,20 @@ class ProofProfileBindingTests(unittest.TestCase):
         with self.assertRaisesRegex(binding.SourceReadError, 'missing source'):
             binding.inspect(root)
 
+    def test_missing_preceding_continuation_cannot_jump_to_latest(self):
+        root = self.checkout()
+        (root / binding.upstream.current_mapping.PRIOR_CONTINUATION_CONTRACT).unlink()
+        with self.assertRaisesRegex(binding.SourceReadError, 'missing source'):
+            binding.inspect(root)
+
+    def test_preceding_continuation_tamper_is_refused_with_latest_unchanged(self):
+        root = self.checkout()
+        path = root / binding.upstream.current_mapping.PRIOR_CONTINUATION_CONTRACT
+        path.write_bytes(path.read_bytes() + b'\n')
+        with self.assertRaisesRegex(binding.upstream.UpstreamSecurityError,
+                                    'unreviewed preceding selected source continuation'):
+            binding.inspect(root)
+
     def test_current_continuation_tamper_is_refused_with_old_mapping_unchanged(self):
         root = self.checkout()
         path = root / binding.upstream.current_mapping.CONTRACT
@@ -401,6 +416,7 @@ class ProofProfileBindingTests(unittest.TestCase):
 
     def test_wrong_candidate_profile_descriptor_is_refused(self):
         for digest in ('0' * 64,
+                       '1e7d82812a38e2c856ad5dfaa333871ea6f63b540ba3d0ddb9bac34e4ae81073',
                        '2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4',
                        '9e5766a7eb14cb972531e12aa0be6d21a1e545400d89add72656b63c0f6407ad',
                        'da0c97f1c549e10ecfc066f6b0a9721147dc3d430eab6f53d502cbc7b91dd48c',

@@ -1,0 +1,19 @@
+test_float_nan_boolean_and_unbounded_inputs_refuse (test_fixed_mean_benefit_v1.ExactNumericBounds.test_float_nan_boolean_and_unbounded_inputs_refuse) ... ok
+test_log_upper_against_high_precision_independent_decimal (test_fixed_mean_benefit_v1.ExactNumericBounds.test_log_upper_against_high_precision_independent_decimal) ... ok
+test_sqrt_is_upward_and_minimal_on_grid (test_fixed_mean_benefit_v1.ExactNumericBounds.test_sqrt_is_upward_and_minimal_on_grid) ... ok
+test_alpha_spending_candidate_look_comparisons (test_fixed_mean_benefit_v1.MeanEvidence.test_alpha_spending_candidate_look_comparisons) ... ok
+test_comparison_and_cluster_rosters_are_frozen (test_fixed_mean_benefit_v1.MeanEvidence.test_comparison_and_cluster_rosters_are_frozen) ... ok
+test_declared_risk_and_sampling_metadata_are_bound_to_result (test_fixed_mean_benefit_v1.MeanEvidence.test_declared_risk_and_sampling_metadata_are_bound_to_result) ... ok
+test_exact_null_binomial_families_respect_per_test_budget (test_fixed_mean_benefit_v1.MeanEvidence.test_exact_null_binomial_families_respect_per_test_budget) ... ok
+test_frozen_horizon_missing_cost_and_duplicate_cluster_refuse (test_fixed_mean_benefit_v1.MeanEvidence.test_frozen_horizon_missing_cost_and_duplicate_cluster_refuse) ... ok
+test_full_cost_difference_changes_decision (test_fixed_mean_benefit_v1.MeanEvidence.test_full_cost_difference_changes_decision) ... ok
+test_large_consistent_gain_can_pass (test_fixed_mean_benefit_v1.MeanEvidence.test_large_consistent_gain_can_pass) ... ok
+test_plan_and_observation_digests_change_with_exact_input (test_fixed_mean_benefit_v1.MeanEvidence.test_plan_and_observation_digests_change_with_exact_input) ... ok
+test_positive_cost_interval_is_conservative (test_fixed_mean_benefit_v1.MeanEvidence.test_positive_cost_interval_is_conservative) ... ok
+test_small_wins_do_not_become_positive_mean_evidence (test_fixed_mean_benefit_v1.MeanEvidence.test_small_wins_do_not_become_positive_mean_evidence) ... ok
+test_unknown_cost_is_an_interval_not_zero (test_fixed_mean_benefit_v1.MeanEvidence.test_unknown_cost_is_an_interval_not_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 8.276s
+
+OK
