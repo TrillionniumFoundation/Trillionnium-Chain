@@ -1,0 +1,156 @@
+{
+  "schema": "pft.alltime-first-execution.provider-receipt.v1",
+  "request_id": "pft-alltime-field-colab-20270102-05110-v1",
+  "source_commit": "7268b19ef17b102dd8f2e0fc928ca5f495686954",
+  "source_sha256": "959d631d9748a23e3611798fb6d8a7210c9ab35ba84a04c13868c20f32cbf9b2",
+  "provider": "colab",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "provider_attempts": {
+    "runtime": 1,
+    "kernel": 1,
+    "science_submit": 1,
+    "release": 1
+  },
+  "effects": {
+    "allocate": {
+      "at": "2027-01-02T20:18:03.275753+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2027-01-02T20:18:13.749533+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2027-01-02T20:20:51.274632+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2027-01-02T20:18:25.232178+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2027-01-02T20:18:23.903218+00:00",
+      "status": "confirmed"
+    }
+  },
+  "run_observation": {
+    "state": "succeeded",
+    "cloud_execution_stopped": true,
+    "code_sha256": "959d631d9748a23e3611798fb6d8a7210c9ab35ba84a04c13868c20f32cbf9b2",
+    "submit_attempts": 1
+  },
+  "artifacts": {
+    "pft_alltime_field_v1_05110_artifacts.zip": {
+      "sha256": "ac1d50a094bb46f261d2860f3dc5d327601eb83eece3ee48dd0d322a0ebe4184",
+      "size": 2858522
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "1b4faa6ab6ef4aa6bb5198ac27de454848afacd4bbd5c10a9799064bc3d47035",
+      "size": 972
+    }
+  },
+  "release_phase": "released",
+  "events": [
+    {
+      "at": "2027-01-02T20:17:00.158409+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2027-01-02T20:17:58.816277+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2027-01-02T20:18:03.275775+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2027-01-02T20:18:13.744719+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2027-01-02T20:18:13.749542+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2027-01-02T20:18:23.899046+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2027-01-02T20:18:23.903231+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2027-01-02T20:18:25.224602+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2027-01-02T20:18:25.229365+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2027-01-02T20:18:25.232185+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2027-01-02T20:19:05.783103+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2027-01-02T20:19:10.269780+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2027-01-02T20:20:48.403778+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2027-01-02T20:20:51.270800+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2027-01-02T20:20:51.274646+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2027-01-02T20:21:12.938381+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2027-01-02T20:21:12.951984+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "account_and_runtime_endpoints_omitted": true,
+  "scientific_retries": 0
+}
