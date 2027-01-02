@@ -1,0 +1,55 @@
+{
+  "schema": "ordinary-v3-precheck-metadata-correction-v2",
+  "original_precheck_sha256": "fd7489d40b36b1bc811ac54dd424599fdec2ad25d4cf1e5a218df434175cbcb3",
+  "original_result_sha256": "b486ffdf7bc68dc1c54a1ca594a773340f81c794be8903cb3fd4d851894f2c7c",
+  "prior_correction_sha256": "40b607dd9b36ddaf15fee99be3d729b42c1e26c613e4ddbb20a69c8a2452355f",
+  "historical_copied_fields": {
+    "source.git_status": " M scripts/dev_clustered_usefulness.py\n M scripts/dev_retained_panel_ledger.py\n M scripts/test_dev_retained_panel_mixture.py\n?? scripts/qualify_retained_panel_stratified.py\n?? scripts/test_dev_retained_panel_stratified.py\n",
+    "source.overlay_manifest_sha256": "a9439933d98ecc431000f86369c87fa4def2d191df7bbb49080e912445efba7c"
+  },
+  "historical_fields_origin": "Both fields refer to the original five-source build overlay. They are not the six-source qualification status/manifest. The six explicit overlay_sources hashes in PRECHECK002 were correctly updated and checked before launch.",
+  "original_receipts_preserved": true,
+  "current_readback": {
+    "observation_scope": "post-qualification readback only; no reconstruction of a missing pre-run status or new pre-run manifest",
+    "base_commit": "403c99e82d97fe160eaedcfb5a496bac3ca16605",
+    "base_tree": "93a46799ec5e0af7a33edfa8e67cc1e8e941b0cf",
+    "git_status": " M scripts/dev_clustered_usefulness.py\n M scripts/dev_retained_panel_ledger.py\n M scripts/test_dev_retained_panel_mixture.py\n?? scripts/qualify_retained_panel_stratified.py\n?? scripts/test_dev_retained_panel_stratified.py\n?? scripts/test_qualify_retained_panel_stratified.py\n",
+    "overlay_sources": {
+      "scripts/dev_retained_panel_ledger.py": {
+        "sha256": "e904eef6f920937ed5d66ae8b16298de9bc26ca453d3e2572eac6cd898548b19",
+        "git_blob_oid": "64e4cd427816829ebf21a7ef514342abbbf450fc",
+        "bytes": 48621
+      },
+      "scripts/dev_clustered_usefulness.py": {
+        "sha256": "e6473cac4450822d38790555a486df3a7cc6e80d7bb94fb57080d3c6b8d26f9d",
+        "git_blob_oid": "20ccd0a2b39534ecc6f6deba274f451aea1730c9",
+        "bytes": 30763
+      },
+      "scripts/test_dev_retained_panel_stratified.py": {
+        "sha256": "283612b21221c05368e2c3838a10d800a2a04080fcdecacd7bd312a537a7b8e5",
+        "git_blob_oid": "875477bac57f4df4d8a270173b5fa44d343853ff",
+        "bytes": 22965
+      },
+      "scripts/test_dev_retained_panel_mixture.py": {
+        "sha256": "6410eb16c663eca46dfed5fef5ea4e780055a3f4c4c737aa5578de7a5f040b33",
+        "git_blob_oid": "1e88333e8ef8a60197131459711ff765b9aa3068",
+        "bytes": 6947
+      },
+      "scripts/qualify_retained_panel_stratified.py": {
+        "sha256": "6d7978a89961f7744a2b2025345e961367e45a410239221b7147f1029e2724b0",
+        "git_blob_oid": "d3f6e32ec24aa29ae70f8a80036ee6d05af732dc",
+        "bytes": 28176
+      },
+      "scripts/test_qualify_retained_panel_stratified.py": {
+        "sha256": "7ef3ea5b7fdbb19f44e8a195b171bcec30ff318419a3473f0f22c791b434d456",
+        "git_blob_oid": "41ce0d614eb9b9f69b4f17466d754f1779784ae6",
+        "bytes": 6694
+      }
+    }
+  },
+  "native_reruns": 0,
+  "unit_reruns": 0,
+  "source_modified": false,
+  "binary_modified": false,
+  "execution_result_changed": false
+}

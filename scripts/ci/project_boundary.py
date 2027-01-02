@@ -1226,6 +1226,106 @@ PQ_V31_EXACT_SOURCE_BLOBS = {'.github/workflows/chain-hepta-closure-candidate.ym
  'trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs': 'af362c380409fbd5922a5bf823272d0c7f8ddc21',
  'trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/request_cost.rs': '1f8101a37b284c1c2cc7e10d1645262ba51aabe2'}
 
+# Explicit V32 ordinary retained-panel V3 controller source identity continuation.
+PQ_V32_SUCCESSOR = 'config/pon/pq-current-source-successor-v32.json'
+PQ_V32_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V32.json'
+PQ_V32_CHECK = 'scripts/ci/check_pq_current_source_successor_v32.py'
+PQ_V32_TEST = 'scripts/ci/test_pq_current_source_successor_v32.py'
+PQ_V32_PATHS = (PQ_V32_SUCCESSOR, PQ_V32_REVIEW, PQ_V32_CHECK, PQ_V32_TEST)
+PQ_V32_PREVIOUS = {'commit': '403c99e82d97fe160eaedcfb5a496bac3ca16605',
+ 'current_delta_sha256': '1e7bc33be71861470af3ebb3d7974feb7cc1baffd82d34e57b16ec12bc73c683',
+ 'exact_entry_count': 874,
+ 'manifest_blob': '8b1adf04b124977faac5a8d3627921fc9cad8003',
+ 'manifest_sha256': '7b8561ca12de2b081c7a43fc3ea6229bfa1bc13be58860660709cdfd44adc228',
+ 'review_blob': 'a330bcf17eac098e7b3502b8e61aafd25fdfe0b8',
+ 'review_sha256': 'b0076ff8ad455d67ffb8cc3d8692523b92c7873d4da55a4cec85f1741dcb2bda',
+ 'tree': '93a46799ec5e0af7a33edfa8e67cc1e8e941b0cf'}
+PQ_V32_ENTRY_COUNT = 898
+PQ_V32_DELTA_PATHS = frozenset(['docs/development/evidence/native-panel-stratified-v3-20270102/REPORT.md',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/controller-unit004.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/controller-unit004.stderr.txt',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/current-input-review001.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/current-input-unit001.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/current-input-unit001.stderr.txt',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/native-build001.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification-summary.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification001.failed.process.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification001.failed.results.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.precheck-correction002.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.precheck-correction003.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.precheck.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.process.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.results.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.stderr.txt',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.stdout.txt',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/root-controller-review004.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/root-current-input-review001.json',
+ 'scripts/ci/check_pq_current_source_successor_v32.py',
+ 'scripts/ci/project_boundary.py',
+ 'scripts/ci/test_pq_current_source_successor_v32.py',
+ 'scripts/ci/test_project_boundary.py',
+ 'scripts/dev_clustered_usefulness.py',
+ 'scripts/dev_retained_panel_ledger.py',
+ 'scripts/qualify_retained_panel_stratified.py',
+ 'scripts/test_dev_retained_panel_mixture.py',
+ 'scripts/test_dev_retained_panel_stratified.py',
+ 'scripts/test_qualify_retained_panel_stratified.py',
+ 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs'])
+PQ_V32_ADDED_SOURCE_PATHS = frozenset(['docs/development/evidence/native-panel-stratified-v3-20270102/REPORT.md',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/controller-unit004.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/controller-unit004.stderr.txt',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/current-input-review001.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/current-input-unit001.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/current-input-unit001.stderr.txt',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/native-build001.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification-summary.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification001.failed.process.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification001.failed.results.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.precheck-correction002.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.precheck-correction003.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.precheck.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.process.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.results.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.stderr.txt',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.stdout.txt',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/root-controller-review004.json',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/root-current-input-review001.json',
+ 'scripts/ci/check_pq_current_source_successor_v32.py',
+ 'scripts/ci/test_pq_current_source_successor_v32.py',
+ 'scripts/qualify_retained_panel_stratified.py',
+ 'scripts/test_dev_retained_panel_stratified.py',
+ 'scripts/test_qualify_retained_panel_stratified.py'])
+PQ_V32_CYCLIC_SOURCE_PATHS = frozenset(['scripts/ci/check_pq_current_source_successor_v32.py',
+ 'scripts/ci/project_boundary.py',
+ 'scripts/ci/test_pq_current_source_successor_v32.py',
+ 'scripts/ci/test_project_boundary.py'])
+PQ_V32_EXACT_SOURCE_BLOBS = {'docs/development/evidence/native-panel-stratified-v3-20270102/REPORT.md': '74b3ee233de0eb731be7bab06fe004dd25b67705',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/controller-unit004.json': '948c5bf8ad7baedee83d7f68123cb54afde9048e',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/controller-unit004.stderr.txt': '8f3b675bd12651eb3c45a56cfee5fdcb4f5578eb',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/current-input-review001.json': '2161e2630c8de278c7848ef263d815ee3c9ecad5',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/current-input-unit001.json': 'e961bc71f12675462a2adec90a3233f46ae103ab',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/current-input-unit001.stderr.txt': '627dd1b095e1152cdba60c5a7bb60fd9f4575684',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/native-build001.json': '0852c0fefae0ce7bb6963a2aa5d3922bdb228ea3',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification-summary.json': '3e233c5c14894eeb6d57c07d29d770ab0a80f16f',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification001.failed.process.json': 'ff7d7840a6dbc66d7e8e429b5e221699a2a843fc',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification001.failed.results.json': '12b086903991145b91df4c09fbc326e5a86cbe8b',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.precheck-correction002.json': 'df33fe4d7287c06f744f3384a5bab302b2c2e123',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.precheck-correction003.json': 'c3c045a5566b10be5f0d030f09e089751f9540fd',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.precheck.json': 'fff94b3dd9209bb5085b9ddab53c19e513f0062e',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.process.json': '1115ea1f87301bbdbf790da51676eef89ac95312',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.results.json': '72b6c0b3a0ae1d91febcea2ca2b1b1b5d71b719d',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.stderr.txt': 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/qualification002.stdout.txt': '0c49acfc5331391b4603311bad162f4fcb45d688',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/root-controller-review004.json': 'eb6340a5c9debdec35d74ac372af9a55ad0327ca',
+ 'docs/development/evidence/native-panel-stratified-v3-20270102/root-current-input-review001.json': '966e68fa3d9fd1ccda4d9935ebd400825cdd29b2',
+ 'scripts/dev_clustered_usefulness.py': '20ccd0a2b39534ecc6f6deba274f451aea1730c9',
+ 'scripts/dev_retained_panel_ledger.py': '64e4cd427816829ebf21a7ef514342abbbf450fc',
+ 'scripts/qualify_retained_panel_stratified.py': 'd3f6e32ec24aa29ae70f8a80036ee6d05af732dc',
+ 'scripts/test_dev_retained_panel_mixture.py': '1e88333e8ef8a60197131459711ff765b9aa3068',
+ 'scripts/test_dev_retained_panel_stratified.py': '875477bac57f4df4d8a270173b5fa44d343853ff',
+ 'scripts/test_qualify_retained_panel_stratified.py': '41ce0d614eb9b9f69b4f17466d754f1779784ae6',
+ 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs': 'fd45d3facc281a6bf785431fe3a37b1f53335148'}
+
 def require(ok,msg):
     if not ok: raise ValueError(msg)
 def git(*args):
@@ -1487,6 +1587,15 @@ def require_v31_source_base(previous,bridge_previous,bridge,git_bytes,fail_unles
     return {'commit':previous['commit'],'tree':previous['tree']}
 
 
+def require_v32_source_base(previous,bridge_previous,bridge,git_bytes,fail_unless):
+    """The historical document bridge is not the parent of the V32 checkpoint."""
+    historical=require_source_base_bridge(bridge_previous,bridge,git_bytes,fail_unless)
+    fail_unless(git_bytes('rev-parse',previous['commit']+'^{tree}').decode().strip()==previous['tree'],
+                'frozen previous source tree differs')
+    git_bytes('merge-base','--is-ancestor',historical['commit'],previous['commit'])
+    return {'commit':previous['commit'],'tree':previous['tree']}
+
+
 def require_pq_source_pins(mode, head):
     """Check the declared current-source pins against the exact Git publication.
 
@@ -1545,7 +1654,13 @@ def require_pq_source_pins(mode, head):
     marker_pattern=rb'(?:config/pon/pq-current-source-successor-v|docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V|scripts/ci/(?:check|test)_pq_current_source_successor_v)([0-9]+)\.(?:json|py)'
     for path in entries:
         marker=re.fullmatch(marker_pattern,path)
-        fail_unless(marker is None or int(marker[1])<=31,'unsupported future publication marker')
+        fail_unless(marker is None or int(marker[1])<=32,'unsupported future publication marker')
+    current_v32 = any(path.encode() in entries for path in PQ_V32_PATHS)
+    if current_v32:
+        fail_unless(all(path.encode() in entries for path in PQ_V32_PATHS),
+                    'incomplete explicit v32 publication paths')
+        fail_unless(all(path.encode() in entries for path in PQ_V31_PATHS),
+                    'v32 previous v31 publication paths absent')
     current_v31 = any(path.encode() in entries for path in PQ_V31_PATHS)
     if current_v31:
         fail_unless(all(path.encode() in entries for path in PQ_V31_PATHS),
@@ -2065,6 +2180,18 @@ def require_pq_source_pins(mode, head):
         prior=json.loads(old_v30_manifest_raw,object_pairs_hook=unique)
         prior_review=json.loads(old_v30_review_raw,object_pairs_hook=unique)
         version,successor_path,review_path='v31',PQ_V31_SUCCESSOR,PQ_V31_REVIEW
+    if current_v32:
+        fail_unless(regular_oid(PQ_V31_SUCCESSOR)==PQ_V32_PREVIOUS['manifest_blob'] and
+                    regular_oid(PQ_V31_REVIEW)==PQ_V32_PREVIOUS['review_blob'],
+                    'v32 frozen previous v31 manifest/review differs')
+        old_v31_manifest_raw=git_bytes('cat-file','blob',regular_oid(PQ_V31_SUCCESSOR))
+        old_v31_review_raw=git_bytes('cat-file','blob',regular_oid(PQ_V31_REVIEW))
+        fail_unless(hashlib.sha256(old_v31_manifest_raw).hexdigest()==PQ_V32_PREVIOUS['manifest_sha256'] and
+                    hashlib.sha256(old_v31_review_raw).hexdigest()==PQ_V32_PREVIOUS['review_sha256'],
+                    'v32 frozen previous v31 raw identity differs')
+        prior=json.loads(old_v31_manifest_raw,object_pairs_hook=unique)
+        prior_review=json.loads(old_v31_review_raw,object_pairs_hook=unique)
+        version,successor_path,review_path='v32',PQ_V32_SUCCESSOR,PQ_V32_REVIEW
     if current_v3 or regular_oid(PQ_CORPUS) == PQ_PREDECESSOR or PQ_SUCCESSOR.encode() in entries:
         successor = read_json(successor_path)
         fail_unless(successor.get('schema') == 'trnm-pq-current-source-successor-'+version and
@@ -2085,9 +2212,9 @@ def require_pq_source_pins(mode, head):
         fail_unless(type(changes) is dict and type(new) is dict and type(rows) is dict and
                     set(changes) <= set(pins) and not set(new) & set(pins) and
                     set(rows) == set(changes) | set(new), 'invalid successor coverage')
-        if current_v31 or current_v30 or current_v29 or current_v28 or current_v27 or current_v26 or current_v25 or current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11 or current_v10:
+        if current_v32 or current_v31 or current_v30 or current_v29 or current_v28 or current_v27 or current_v26 or current_v25 or current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11 or current_v10:
             current = next(version for version, selected in (
-                (31, current_v31), (30, current_v30), (29, current_v29), (28, current_v28), (27, current_v27), (26, current_v26), (25, current_v25), (24, current_v24), (23, current_v23), (22, current_v22), (21, current_v21), (20, current_v20), (19, current_v19), (18, current_v18), (17, current_v17), (16, current_v16), (15, current_v15), (14, current_v14),
+                (32, current_v32), (31, current_v31), (30, current_v30), (29, current_v29), (28, current_v28), (27, current_v27), (26, current_v26), (25, current_v25), (24, current_v24), (23, current_v23), (22, current_v22), (21, current_v21), (20, current_v20), (19, current_v19), (18, current_v18), (17, current_v17), (16, current_v16), (15, current_v15), (14, current_v14),
                 (13, current_v13), (12, current_v12), (11, current_v11), (10, current_v10))
                 if selected)
             prior_identity,exact_count,exact_paths,exact_donors = {
@@ -2113,6 +2240,7 @@ def require_pq_source_pins(mode, head):
                 29:(PQ_V29_PREVIOUS,PQ_V29_ENTRY_COUNT,PQ_V29_DELTA_PATHS,PQ_V29_EXACT_SOURCE_BLOBS),
                 30:(PQ_V30_PREVIOUS,PQ_V30_ENTRY_COUNT,PQ_V30_DELTA_PATHS,PQ_V30_EXACT_SOURCE_BLOBS),
                 31:(PQ_V31_PREVIOUS,PQ_V31_ENTRY_COUNT,PQ_V31_DELTA_PATHS,PQ_V31_EXACT_SOURCE_BLOBS),
+                32:(PQ_V32_PREVIOUS,PQ_V32_ENTRY_COUNT,PQ_V32_DELTA_PATHS,PQ_V32_EXACT_SOURCE_BLOBS),
             }[current]
             extra_fields={'previous_v'+str(current-1)}
             if current == 20:
@@ -2131,7 +2259,7 @@ def require_pq_source_pins(mode, head):
                          5:PQ_V6_PREVIOUS,6:PQ_V7_PREVIOUS,7:PQ_V8_PREVIOUS,
                          8:PQ_V9_PREVIOUS,9:PQ_V10_PREVIOUS,10:PQ_V11_PREVIOUS,
                          11:PQ_V12_PREVIOUS,12:PQ_V13_PREVIOUS,13:PQ_V14_PREVIOUS,
-                         14:PQ_V15_PREVIOUS,15:PQ_V16_PREVIOUS,16:PQ_V17_PREVIOUS,17:PQ_V18_PREVIOUS,18:PQ_V19_PREVIOUS,19:PQ_V20_PREVIOUS,20:PQ_V21_PREVIOUS,21:PQ_V22_PREVIOUS,22:PQ_V23_PREVIOUS,23:PQ_V24_PREVIOUS,24:PQ_V25_PREVIOUS,25:PQ_V26_PREVIOUS,26:PQ_V27_PREVIOUS,27:PQ_V28_PREVIOUS,28:PQ_V29_PREVIOUS,29:PQ_V30_PREVIOUS,30:PQ_V31_PREVIOUS}
+                         14:PQ_V15_PREVIOUS,15:PQ_V16_PREVIOUS,16:PQ_V17_PREVIOUS,17:PQ_V18_PREVIOUS,18:PQ_V19_PREVIOUS,19:PQ_V20_PREVIOUS,20:PQ_V21_PREVIOUS,21:PQ_V22_PREVIOUS,22:PQ_V23_PREVIOUS,23:PQ_V24_PREVIOUS,24:PQ_V25_PREVIOUS,25:PQ_V26_PREVIOUS,26:PQ_V27_PREVIOUS,27:PQ_V28_PREVIOUS,28:PQ_V29_PREVIOUS,29:PQ_V30_PREVIOUS,30:PQ_V31_PREVIOUS,31:PQ_V32_PREVIOUS}
             fail_unless(all(successor.get('previous_v'+str(v))==envelopes[v]
                             for v in range(2,current)),
                         version+' previous frozen envelope identity differs')
@@ -2266,6 +2394,16 @@ def require_pq_source_pins(mode, head):
                             'v31 frozen historical source base bridge differs')
                 fail_unless(not exact_paths & set(PQ_V20_SOURCE_BASE_BRIDGE['added_paths']),
                             'v31 source delta cannot rewrite the frozen document bridge')
+            if current == 32:
+                fail_unless(set(new_map)==set(old_map)|PQ_V32_ADDED_SOURCE_PATHS,
+                            'v32 exact newly reviewed source coverage differs')
+                fail_unless(set(exact_donors)==exact_paths-PQ_V32_CYCLIC_SOURCE_PATHS,
+                            'v32 complete non-cyclic donor roster differs')
+                fail_unless(successor.get('source_base_bridge')==prior.get('source_base_bridge')
+                            ==PQ_V20_SOURCE_BASE_BRIDGE,
+                            'v32 frozen historical source base bridge differs')
+                fail_unless(not exact_paths & set(PQ_V20_SOURCE_BASE_BRIDGE['added_paths']),
+                            'v32 source delta cannot rewrite the frozen document bridge')
             fail_unless(hashlib.sha256(canonical_json(delta)).hexdigest()==successor.get('current_delta_sha256'),
                         version+' exact current delta identities differ')
             fail_unless(not any(p.startswith(('formal/','qualification/','evidence/')) for p in delta),
@@ -2282,7 +2420,7 @@ def require_pq_source_pins(mode, head):
                         all(v is False for v in successor['qualification'].values()),
                         version+' qualification promotion refused')
             require_review_receipts(ledger,prior_review,delta,fail_unless)
-            if current_v31 or current_v30 or current_v29 or current_v28 or current_v27 or current_v26 or current_v25 or current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11:
+            if current_v32 or current_v31 or current_v30 or current_v29 or current_v28 or current_v27 or current_v26 or current_v25 or current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11:
                 executed='scripts/ci/project_boundary.py'
                 raw_executed=(ROOT/executed).read_bytes()
                 executed_oid=hashlib.sha1(b'blob '+str(len(raw_executed)).encode()+b'\0'+raw_executed).hexdigest()
@@ -2332,6 +2470,9 @@ def require_pq_source_pins(mode, head):
                         prior_identity,PQ_V20_PREVIOUS,PQ_V20_SOURCE_BASE_BRIDGE,git_bytes,fail_unless)
                 elif current == 31:
                     checkpoint_previous=require_v31_source_base(
+                        prior_identity,PQ_V20_PREVIOUS,PQ_V20_SOURCE_BASE_BRIDGE,git_bytes,fail_unless)
+                elif current == 32:
+                    checkpoint_previous=require_v32_source_base(
                         prior_identity,PQ_V20_PREVIOUS,PQ_V20_SOURCE_BASE_BRIDGE,git_bytes,fail_unless)
                 require_source_checkpoint(mode,head,successor,ledger,git_bytes,regular_oid,fail_unless,
                                           checkpoint_previous,exact_paths,{successor_path,review_path})

@@ -1,0 +1,18 @@
+{
+  "schema": "independent-root-current-input-review-v1",
+  "reviewer": "/root",
+  "reviewed_files": [
+    "CURRENT_INPUT_DIFF_001.patch",
+    "scripts/test_qualify_retained_panel_stratified.py",
+    "CURRENT_INPUT_UNIT_001.json",
+    "NATIVE_BUILD_RESULT_001.json",
+    "NATIVE_QUALIFY_001/RESULTS.json",
+    "NATIVE_QUALIFY_PROCESS_001.json"
+  ],
+  "driver_sha256": "6d7978a89961f7744a2b2025345e961367e45a410239221b7147f1029e2724b0",
+  "test_sha256": "7ef3ea5b7fdbb19f44e8a195b171bcec30ff318419a3473f0f22c791b434d456",
+  "findings": "Independent constructor shares only four ordinary methods. Current three fixture pins and original head bytes retained; pair only has new authored rows. Input context, cross-file identities and declared synthetic labels clear. No expected output injection. Original controller/statistics source and actual ELF unchanged.",
+  "authorized_next": "Separate qualification002 of all eight cases using exact ELF 4e0acf6e64d7a6e40ea48b6f542e16ffcfa241322f28f84f3c168c720869b463; keep failed001, native45/controller200 second limits and original20/128 statistical terms.",
+  "additional_root_native_runs": 0,
+  "scope": "ordinary functional qualification only; no global risk owner or production proof"
+}

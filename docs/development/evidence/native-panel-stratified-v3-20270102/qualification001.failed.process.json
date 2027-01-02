@@ -1,0 +1,25 @@
+{
+  "schema": "ordinary-v3-functional-process-result-v1",
+  "returncode": 1,
+  "elapsed_seconds": 1.647423324000556,
+  "precheck_sha256": "86b29a8514dc72e32d7274557f98b99f3eab947fb35905371bc478c58a5a37f8",
+  "stdout_sha256": "48b04503450efbe7cd2f72cb4455ce3fe775c2155a172ec115453781d53ec0c3",
+  "stderr_sha256": "bd504dc85abf819e162d53eaaf056010773eb352a3c5340f5483df7b50749c11",
+  "result_path": "/home/qq/work/chain-native-stratified-v3-a705-transfer002/NATIVE_QUALIFY_001/RESULTS.json",
+  "result_sha256": "3bac54cdecbb671bb1da97a9d5a131fb73c5cd790fbfffe025a2bd735dbe5075",
+  "binary_unchanged": true,
+  "overlay_unchanged": true,
+  "completed_case_names": [],
+  "failed_case_names": [
+    "four-cells",
+    "wrong-cell",
+    "allocation-binding",
+    "retained-result-only",
+    "after-execute",
+    "changed-input",
+    "missing-cost",
+    "cost-upper"
+  ],
+  "owned_worker_executions_in_passed_cases": 0,
+  "source_and_binary_unchanged": true
+}

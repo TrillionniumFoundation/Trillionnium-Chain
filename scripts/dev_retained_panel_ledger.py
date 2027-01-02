@@ -24,7 +24,8 @@ import time
 
 from dev_clustered_usefulness import (
     MAX_CLUSTERS, Interval, LocalEvidenceLedger, Measurement, MixtureEvidenceLedger, MixtureTerms,
-    Terms, canonical, pair, pin, require, unpair,
+    STRATIFIED_SCHEMA, StratifiedEvidenceLedger, StratifiedTerms,
+    Terms, canonical, checked_strata, pair, pin, require, unpair,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,6 +34,10 @@ from ci_observation import run as owned_run
 
 PROFILE = "trnm-local-native-panel-cluster-join-v1"
 MIXTURE_PROFILE = "trnm-local-native-panel-cluster-join-v2"
+STRATIFIED_PROFILE = "trnm-local-native-panel-cluster-join-v3"
+STRATIFIED_RISK_SCHEMA = "trnm-local-native-panel-stratified-risk-namespace-v1"
+STRATIFIED_ALLOCATION_SCHEMA = "trnm-local-declared-stratified-risk-allocation-v1"
+STRATIFIED_ENROLLMENT = "trnm-local-native-panel-stratified-enrollment-v1"
 PROSPECTIVE_PROFILE = "trnm-local-native-panel-q24-prospective-join-v1"
 RISK_SCHEMA = "trnm-local-native-panel-mixture-risk-namespace-v1"
 ALLOCATION_SCHEMA = "trnm-local-declared-risk-allocation-v1"
@@ -228,12 +233,144 @@ def open_join_ledger(manifest):
     if profile == PROFILE:
         require("risk_namespace" not in manifest, "JOIN_V1_RISK_NAMESPACE")
         return LocalEvidenceLedger(Path(manifest["ledger"]))
+    if profile == STRATIFIED_PROFILE:
+        require("risk_namespace" in manifest, "JOIN_PROFILE")
+        binding = stratified_namespace(Path(manifest["risk_namespace"]["root"]))
+        require(binding == manifest["risk_namespace"] and manifest["ledger"] == binding["ledger"],
+                "JOIN_RISK_MANIFEST_BINDING")
+        return StratifiedEvidenceLedger(Path(binding["ledger"]))
     require(profile in (MIXTURE_PROFILE, PROSPECTIVE_PROFILE)
             and "risk_namespace" in manifest, "JOIN_PROFILE")
     binding = mixture_namespace(Path(manifest["risk_namespace"]["root"]))
     require(binding == manifest["risk_namespace"] and manifest["ledger"] == binding["ledger"],
             "JOIN_RISK_MANIFEST_BINDING")
     return MixtureEvidenceLedger(Path(binding["ledger"]))
+
+
+def checked_stratified_allocation(value, root):
+    """A separately declared V3 allocation, never proof of a global owner."""
+    require(type(value) is dict and set(value) == {
+        "schema", "declared_owner_scope_sha256", "allocation_id_sha256",
+        "alpha", "backend", "namespace"
+    } and value["schema"] == STRATIFIED_ALLOCATION_SCHEMA,
+            "JOIN_STRATIFIED_ALLOCATION_FIELDS")
+    require(value["backend"] == STRATIFIED_SCHEMA
+            and type(value["namespace"]) is str and value["namespace"] == str(root),
+            "JOIN_STRATIFIED_ALLOCATION_BINDING")
+    return checked_allocation(dict(
+        schema=ALLOCATION_SCHEMA,
+        declared_owner_scope_sha256=value["declared_owner_scope_sha256"],
+        allocation_id_sha256=value["allocation_id_sha256"], alpha=value["alpha"]))
+
+
+def stratified_namespace(root):
+    """Reopen one original V3 ledger; V1/V2 are never migrated or imported."""
+    require(root.is_absolute() and root.resolve(strict=True) == root
+            and root.stat().st_mode & 0o077 == 0, "JOIN_RISK_PRIVATE_ROOT")
+    raw = read(root / "RISK_NAMESPACE.json")
+    value = strict_json(raw)
+    require(wire(value) == raw and set(value) == {
+        "schema", "profile", "root", "ledger", "allocation"
+    } and value["schema"] == STRATIFIED_RISK_SCHEMA
+        and value["profile"] == STRATIFIED_PROFILE
+        and value["root"] == str(root) and value["ledger"] == str(root / "ledger.sqlite3"),
+        "JOIN_STRATIFIED_NAMESPACE_BINDING")
+    alpha = checked_stratified_allocation(value["allocation"], root)
+    ready = strict_json(read(root / "READY.json"))
+    require(ready == {"schema": STRATIFIED_RISK_SCHEMA + "/ready",
+                      "namespace_sha256": digest(raw)}, "JOIN_RISK_NAMESPACE_INCOMPLETE")
+    ledger_path = root / "ledger.sqlite3"
+    metadata = ledger_path.lstat()
+    require(stat.S_ISREG(metadata.st_mode) and metadata.st_nlink == 1
+            and ledger_path.resolve(strict=True) == ledger_path, "JOIN_RISK_LEDGER_FILE")
+    ledger = StratifiedEvidenceLedger(ledger_path)
+    try:
+        require(ledger.budget_observation()["total_alpha"] == pair(alpha), "JOIN_RISK_LEDGER_ALPHA")
+    finally:
+        ledger.close()
+    return dict(root=str(root), ledger=str(ledger_path), namespace_sha256=digest(raw),
+                allocation_sha256=identity(value["allocation"]), alpha=pair(alpha),
+                backend=STRATIFIED_SCHEMA, allocation_authenticity_verified=False,
+                global_risk_owner_verified=False)
+
+
+def create_stratified_namespace(root, allocation):
+    """Create a fresh, separately allocated V3 namespace with no reset path.
+
+    The backend/path binding prevents accidentally reusing an unchanged local
+    declaration. Re-declaration, complete-host copies and other risk owners
+    remain outside this local controller's authority.
+    """
+    require(root.is_absolute() and root.parent.resolve(strict=True) == root.parent,
+            "JOIN_RISK_ROOT")
+    alpha = checked_stratified_allocation(allocation, root)
+    root.mkdir(mode=0o700)
+    sync_dir(root.parent)
+    contract = dict(schema=STRATIFIED_RISK_SCHEMA, profile=STRATIFIED_PROFILE,
+                    root=str(root), ledger=str(root / "ledger.sqlite3"), allocation=allocation)
+    save(root / "RISK_NAMESPACE.json", contract)
+    StratifiedEvidenceLedger.create(root / "ledger.sqlite3", alpha).close()
+    save(root / "READY.json", dict(schema=STRATIFIED_RISK_SCHEMA + "/ready",
+                                   namespace_sha256=identity(contract)))
+    return stratified_namespace(root)
+
+
+def make_stratified_enrollment(spec, risk_namespace_sha256, strata, stratum, member_ids):
+    """Freeze the whole roster and this complete cluster before native outcomes.
+
+    Source/category digests are declarations. They do not authenticate operators,
+    independence or a global exposure guard.
+    """
+    checked_spec(spec)
+    pin(risk_namespace_sha256)
+    checked_strata(strata)
+    require(type(stratum) is tuple and len(stratum) == 2 and stratum in strata,
+            "JOIN_STRATIFIED_STRATUM")
+    require(len(strata) * spec["minimum_clusters"] <= spec["maximum_clusters"],
+            "STRATUM_INSUFFICIENT_TOTAL_CAPACITY")
+    require(type(member_ids) is tuple and len(member_ids) == len(spec["members"]),
+            "JOIN_STRATIFIED_MEMBERS")
+    for member in member_ids:
+        pin(member)
+    require(len(set(member_ids)) == len(member_ids)
+            and len({row["root"] for row in spec["members"]}) == len(member_ids),
+            "JOIN_STRATIFIED_DUPLICATE_MEMBER")
+    return dict(schema=STRATIFIED_ENROLLMENT, risk_namespace_sha256=risk_namespace_sha256,
+                spec=strict_json(wire(spec)), strata=[list(item) for item in strata],
+                stratum=list(stratum),
+                members=[dict(root=row["root"], member_sha256=member)
+                         for row, member in zip(spec["members"], member_ids, strict=True)],
+                source_category_authenticity_verified=False,
+                global_provenance_exposure_guard=False, global_risk_owner_verified=False,
+                evaluation_permission_issued=False, useful_work_authorized=False,
+                settlement_authorized=False)
+
+
+def checked_stratified_enrollment(raw, expected_sha256, spec, risk_namespace_sha256):
+    pin(expected_sha256)
+    require(type(raw) is bytes and 0 < len(raw) <= MAX_BYTES
+            and digest(raw) == expected_sha256, "JOIN_STRATIFIED_ENROLLMENT_PIN")
+    value = strict_json(raw)
+    require(type(value) is dict and value.get("schema") == STRATIFIED_ENROLLMENT
+            and wire(value) == raw, "JOIN_STRATIFIED_ENROLLMENT_CANONICAL")
+    require(type(value.get("strata")) is list
+            and all(type(item) is list and len(item) == 2 for item in value["strata"])
+            and type(value.get("stratum")) is list and len(value["stratum"]) == 2,
+            "JOIN_STRATIFIED_ROSTER")
+    require(type(value.get("members")) is list
+            and all(type(row) is dict and set(row) == {"root", "member_sha256"}
+                    for row in value["members"]), "JOIN_STRATIFIED_MEMBERS")
+    expected = make_stratified_enrollment(
+        spec, risk_namespace_sha256, tuple(tuple(item) for item in value["strata"]),
+        tuple(value["stratum"]), tuple(row["member_sha256"] for row in value["members"]))
+    require(wire(value) == wire(expected), "JOIN_STRATIFIED_ENROLLMENT_CHANGED")
+    return expected
+
+
+def match_stratified_descriptor(descriptor, member):
+    require(descriptor["root"] == member["root"]
+            and descriptor["member_sha256"] == member["member_sha256"],
+            "JOIN_STRATIFIED_MEMBER_CHANGED")
 
 
 def hash_array(value):
@@ -384,11 +521,24 @@ def checked_spec(spec):
 
 
 def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mixture_root=None,
-           prospective_raw=None, prospective_sha256=None):
+           prospective_raw=None, prospective_sha256=None, stratified_root=None,
+           stratified_raw=None, stratified_sha256=None):
     require(sys.platform == "linux", "JOIN_LINUX_NATIVE_REQUIRED")
     cap, cost_weight, net_margin = checked_spec(spec)
-    risk = mixture_namespace(mixture_root) if mixture_root is not None else None
-    profile = MIXTURE_PROFILE if risk is not None else PROFILE
+    require(not (mixture_root is not None and stratified_root is not None),
+            "JOIN_RISK_BACKEND_CONFLICT")
+    require((stratified_raw is None) == (stratified_sha256 is None)
+            and (stratified_root is None) == (stratified_raw is None),
+            "JOIN_STRATIFIED_PIN_REQUIRED")
+    require(stratified_root is None or prospective_raw is None,
+            "JOIN_PROSPECTIVE_BACKEND_CONFLICT")
+    risk = (stratified_namespace(stratified_root) if stratified_root is not None
+            else mixture_namespace(mixture_root) if mixture_root is not None else None)
+    profile = (STRATIFIED_PROFILE if stratified_root is not None
+               else MIXTURE_PROFILE if risk is not None else PROFILE)
+    stratified = (checked_stratified_enrollment(
+        stratified_raw, stratified_sha256, spec, risk["namespace_sha256"])
+        if stratified_root is not None else None)
     require(risk is None or str(ledger_path) == risk["ledger"], "JOIN_RISK_LEDGER_PATH")
     prospective = None
     require((prospective_raw is None) == (prospective_sha256 is None), "JOIN_PROSPECTIVE_PIN_REQUIRED")
@@ -409,10 +559,14 @@ def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mix
     members = []
     # Validate all declared input bytes before even the first native status call.
     prepared = None
-    if prospective is not None:
+    if prospective is not None or stratified is not None:
         prepared = [describe(Path(row["root"]), binary_pin) for row in spec["members"]]
-        for descriptor, expected in zip(prepared, prospective["members"], strict=True):
-            q24.match_descriptor(descriptor, expected)
+        if prospective is not None:
+            for descriptor, expected in zip(prepared, prospective["members"], strict=True):
+                q24.match_descriptor(descriptor, expected)
+        else:
+            for descriptor, expected in zip(prepared, stratified["members"], strict=True):
+                match_stratified_descriptor(descriptor, expected)
     for i, row in enumerate(spec["members"]):
         descriptor = prepared[i] if prepared is not None else describe(Path(row["root"]), binary_pin)
         receipt, status = command(binary, Path(row["root"]), "panel-status", run_root / f"preflight-{i:02d}")
@@ -425,14 +579,17 @@ def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mix
     require(all(m["systems"] == members[0]["systems"] for m in members), "JOIN_MIXED_SYSTEMS")
     ids = tuple(m["member_sha256"] for m in members)
     require(len(set(ids)) == len(ids), "JOIN_DUPLICATE_PANEL")
-    terms_type = MixtureTerms if risk is not None else Terms
+    terms_type = (StratifiedTerms if stratified is not None
+                  else MixtureTerms if risk is not None else Terms)
     terms = terms_type(members[0]["systems"]["parent"], members[0]["systems"]["candidate"],
                   pin(spec["sampling_rule_sha256"]),
                   identity(dict(profile=profile, loss=LOSS_RULE, allocation=COST_RULE,
                                 unit="cpu_seconds", external_rule=pin(spec["complete_cost_rule_sha256"]))),
                   cost_weight=cost_weight, cost_cap=cap,
                   net_margin=net_margin,
-                  minimum_clusters=spec["minimum_clusters"], maximum_clusters=spec["maximum_clusters"])
+                  minimum_clusters=spec["minimum_clusters"], maximum_clusters=spec["maximum_clusters"],
+                  **({"strata": tuple(tuple(item) for item in stratified["strata"])}
+                     if stratified is not None else {}))
     terms_wire = terms.wire()
     trial = identity(terms_wire)
     manifest = dict(profile=profile, ledger=str(ledger_path), run_root=str(run_root),
@@ -446,6 +603,9 @@ def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mix
     if prospective is not None:
         manifest["prospective_enrollment"] = prospective
         manifest["prospective_enrollment_sha256"] = prospective_sha256
+    if stratified is not None:
+        manifest["stratified_enrollment"] = stratified
+        manifest["stratified_enrollment_sha256"] = stratified_sha256
     # Complete durable manifest precedes the atomic entire-membership commit.
     save(run_root / "MANIFEST.json", manifest)
     cluster = identity({"profile": profile + "/cluster", "manifest_sha256": identity(manifest),
@@ -453,7 +613,8 @@ def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mix
     ledger = open_join_ledger(manifest)
     try:
         require(ledger.reserve(terms) == trial, "JOIN_TRIAL_ID")
-        ordinal = ledger.commit_cluster(trial, cluster, ids)
+        ordinal = (ledger.commit_cluster(trial, cluster, ids, stratum=tuple(stratified["stratum"]))
+                   if stratified is not None else ledger.commit_cluster(trial, cluster, ids))
         crash(stop_at, "after-enrollment")
         save(run_root / "ENROLLED.json", dict(trial_sha256=trial, cluster_sha256=cluster,
                                               ordinal=ordinal, manifest_sha256=identity(manifest)))
@@ -524,7 +685,8 @@ class NativePanelJoin:
         raw = read(root / "MANIFEST.json")
         self.manifest = strict_json(raw)
         m = self.manifest
-        require(wire(m) == raw and m["profile"] in (PROFILE, MIXTURE_PROFILE, PROSPECTIVE_PROFILE)
+        require(wire(m) == raw and m["profile"] in (
+            PROFILE, MIXTURE_PROFILE, PROSPECTIVE_PROFILE, STRATIFIED_PROFILE)
                 and m["run_root"] == str(root),
                 "JOIN_MANIFEST")
         prospective = m["profile"] == PROSPECTIVE_PROFILE
@@ -544,6 +706,25 @@ class NativePanelJoin:
         else:
             require("prospective_enrollment" not in m and "prospective_enrollment_sha256" not in m,
                     "JOIN_PROSPECTIVE_PROFILE_REQUIRED")
+        self.stratum = None
+        if m["profile"] == STRATIFIED_PROFILE:
+            require("stratified_enrollment" in m and "stratified_enrollment_sha256" in m
+                    and "risk_namespace" in m, "JOIN_STRATIFIED_MANIFEST")
+            value = m["stratified_enrollment"]
+            value = checked_stratified_enrollment(
+                wire(value), m["stratified_enrollment_sha256"], value["spec"],
+                m["risk_namespace"]["namespace_sha256"])
+            require(len(m["members"]) == len(value["members"]), "JOIN_STRATIFIED_MEMBERS")
+            for actual, expected in zip(m["members"], value["members"], strict=True):
+                match_stratified_descriptor(actual, expected)
+            require([dict(root=row["root"], external_complete_cost_bounds=row["external_complete_cost_bounds"])
+                     for row in m["members"]] == value["spec"]["members"],
+                    "JOIN_STRATIFIED_COSTS")
+            require(m["terms"]["strata"] == value["strata"], "JOIN_STRATIFIED_TERMS_ROSTER")
+            self.stratum = tuple(value["stratum"])
+        else:
+            require("stratified_enrollment" not in m and "stratified_enrollment_sha256" not in m,
+                    "JOIN_STRATIFIED_PROFILE_REQUIRED")
         self.members = tuple(row["member_sha256"] for row in m["members"])
         require(all(commitment_id(row["commitment"]) == row["member_sha256"] for row in m["members"]),
                 "JOIN_MEMBER_ID_CHANGED")
@@ -563,6 +744,12 @@ class NativePanelJoin:
             return None
         require(t["terms"] == canonical(self.manifest["terms"]) and c["trial"] == self.trial
                 and c["members"] == canonical(list(self.members)), "JOIN_LEDGER_BINDING")
+        if self.stratum is not None:
+            binding = self.ledger.db.execute(
+                "SELECT trial,source,category FROM cluster_strata WHERE cluster=?",
+                (self.cluster,)).fetchone()
+            require(binding is not None and tuple(binding) == (self.trial, *self.stratum),
+                    "JOIN_STRATIFIED_LEDGER_BINDING")
         return c
 
     def status(self):
@@ -576,7 +763,12 @@ class NativePanelJoin:
                     ledger=self.ledger.observation(self.trial) if c is not None else None,
                     budget=self.ledger.budget_observation(),
                     complete_cost_authenticity_verified=False, evaluation_permission_issued=False,
-                    useful_work_authorized=False, settlement_authorized=False)
+                    useful_work_authorized=False, settlement_authorized=False,
+                    **(dict(declared_stratum=list(self.stratum),
+                            stratified_enrollment_sha256=self.manifest["stratified_enrollment_sha256"],
+                            risk_namespace=self.manifest["risk_namespace"],
+                            global_risk_owner_verified=False)
+                       if self.stratum is not None else {}))
 
     def execute(self, stop_at=None):
         with run_lock(self.root):
@@ -652,7 +844,10 @@ def main():
     create = sub.add_parser("create-mixture-namespace")
     create.add_argument("--namespace", type=Path, required=True)
     create.add_argument("--allocation", type=Path, required=True)
-    for name in ("enroll", "enroll-mixture", "enroll-prospective-mixture"):
+    create_stratified = sub.add_parser("create-stratified-namespace")
+    create_stratified.add_argument("--namespace", type=Path, required=True)
+    create_stratified.add_argument("--allocation", type=Path, required=True)
+    for name in ("enroll", "enroll-mixture", "enroll-prospective-mixture", "enroll-stratified"):
         prepare = sub.add_parser(name)
         prepare.add_argument("--ledger" if name == "enroll" else "--namespace", type=Path, required=True)
         prepare.add_argument("--run", type=Path, required=True)
@@ -663,6 +858,9 @@ def main():
         if name == "enroll-prospective-mixture":
             prepare.add_argument("--prospective", type=Path, required=True)
             prepare.add_argument("--prospective-sha256", required=True)
+        if name == "enroll-stratified":
+            prepare.add_argument("--stratified", type=Path, required=True)
+            prepare.add_argument("--stratified-sha256", required=True)
     for name in ("run", "status"):
         child = sub.add_parser(name)
         child.add_argument("--run", type=Path, required=True)
@@ -671,14 +869,20 @@ def main():
     args = parser.parse_args()
     if args.action == "create-mixture-namespace":
         result = create_mixture_namespace(args.namespace, strict_json(read(args.allocation)))
-    elif args.action in ("enroll", "enroll-mixture", "enroll-prospective-mixture"):
-        mixture_root = args.namespace if args.action != "enroll" else None
-        ledger = mixture_root / "ledger.sqlite3" if mixture_root is not None else args.ledger
+    elif args.action == "create-stratified-namespace":
+        result = create_stratified_namespace(args.namespace, strict_json(read(args.allocation)))
+    elif args.action in ("enroll", "enroll-mixture", "enroll-prospective-mixture", "enroll-stratified"):
+        stratified = args.action == "enroll-stratified"
+        mixture_root = args.namespace if args.action != "enroll" and not stratified else None
+        ledger = args.namespace / "ledger.sqlite3" if args.action != "enroll" else args.ledger
         prospective = args.action == "enroll-prospective-mixture"
         result = enroll(ledger, args.run, args.binary, args.binary_sha256,
                         strict_json(read(args.spec)), args.stop_at, mixture_root=mixture_root,
                         prospective_raw=read(args.prospective) if prospective else None,
-                        prospective_sha256=args.prospective_sha256 if prospective else None)
+                        prospective_sha256=args.prospective_sha256 if prospective else None,
+                        stratified_root=args.namespace if stratified else None,
+                        stratified_raw=read(args.stratified) if stratified else None,
+                        stratified_sha256=args.stratified_sha256 if stratified else None)
     else:
         joined = NativePanelJoin(args.run)
         try:

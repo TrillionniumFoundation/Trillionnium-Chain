@@ -1,0 +1,50 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-W",
+    "error::ResourceWarning",
+    "-m",
+    "unittest",
+    "-v",
+    "test_dev_retained_panel_stratified",
+    "test_dev_retained_panel_mixture",
+    "test_dev_retained_panel_ledger_inputs",
+    "test_dev_retained_panel_rationals",
+    "test_dev_retained_panel_growth",
+    "test_dev_clustered_usefulness_v3"
+  ],
+  "command_exit_code": 0,
+  "verification_exit_code": 0,
+  "resource_warning_count": 0,
+  "unraisable_notice_present": false,
+  "observed_test_summary": [
+    "Ran 57 tests in 4.118s"
+  ],
+  "seconds": 4.221343553013867,
+  "source_before": {
+    "scripts/dev_retained_panel_ledger.py": "e904eef6f920937ed5d66ae8b16298de9bc26ca453d3e2572eac6cd898548b19",
+    "scripts/dev_clustered_usefulness.py": "e6473cac4450822d38790555a486df3a7cc6e80d7bb94fb57080d3c6b8d26f9d",
+    "scripts/test_dev_retained_panel_stratified.py": "283612b21221c05368e2c3838a10d800a2a04080fcdecacd7bd312a537a7b8e5",
+    "scripts/test_dev_retained_panel_mixture.py": "6410eb16c663eca46dfed5fef5ea4e780055a3f4c4c737aa5578de7a5f040b33"
+  },
+  "source_after": {
+    "scripts/dev_retained_panel_ledger.py": "e904eef6f920937ed5d66ae8b16298de9bc26ca453d3e2572eac6cd898548b19",
+    "scripts/dev_clustered_usefulness.py": "e6473cac4450822d38790555a486df3a7cc6e80d7bb94fb57080d3c6b8d26f9d",
+    "scripts/test_dev_retained_panel_stratified.py": "283612b21221c05368e2c3838a10d800a2a04080fcdecacd7bd312a537a7b8e5",
+    "scripts/test_dev_retained_panel_mixture.py": "6410eb16c663eca46dfed5fef5ea4e780055a3f4c4c737aa5578de7a5f040b33"
+  },
+  "source_unchanged": true,
+  "native_executions": 0,
+  "new_native_builds": 0,
+  "logs": {
+    "UNIT_004.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "UNIT_004.stderr": {
+      "bytes": 10526,
+      "sha256": "d837dde7bc7425832a39a21e5aad542dfc4e006604a985df031c95b624f80ecc"
+    }
+  }
+}

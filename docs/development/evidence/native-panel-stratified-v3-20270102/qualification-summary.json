@@ -1,0 +1,253 @@
+{
+  "schema": "ordinary-native-stratified-v3-public-summary-v1",
+  "date": "2027-01-02",
+  "base_commit": "403c99e82d97fe160eaedcfb5a496bac3ca16605",
+  "base_tree": "93a46799ec5e0af7a33edfa8e67cc1e8e941b0cf",
+  "tested_source_form": "exact base Git tree plus the six explicitly pinned Python sources; no Rust or native dependency change",
+  "code_sha256": {
+    "scripts/dev_retained_panel_ledger.py": "e904eef6f920937ed5d66ae8b16298de9bc26ca453d3e2572eac6cd898548b19",
+    "scripts/dev_clustered_usefulness.py": "e6473cac4450822d38790555a486df3a7cc6e80d7bb94fb57080d3c6b8d26f9d",
+    "scripts/test_dev_retained_panel_mixture.py": "6410eb16c663eca46dfed5fef5ea4e780055a3f4c4c737aa5578de7a5f040b33",
+    "scripts/test_dev_retained_panel_stratified.py": "283612b21221c05368e2c3838a10d800a2a04080fcdecacd7bd312a537a7b8e5",
+    "scripts/qualify_retained_panel_stratified.py": "6d7978a89961f7744a2b2025345e961367e45a410239221b7147f1029e2724b0",
+    "scripts/test_qualify_retained_panel_stratified.py": "7ef3ea5b7fdbb19f44e8a195b171bcec30ff318419a3473f0f22c791b434d456"
+  },
+  "functional_job": {
+    "host": "ai395",
+    "job_id": "1a2d78bda80-2493-2cbc",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "elapsed_seconds": 383.4896566870011
+  },
+  "actual_elf": {
+    "target": "hepta_head_owned_target",
+    "package": "trnm-pon-node",
+    "profile": "dev",
+    "test": false,
+    "bytes": 227109616,
+    "sha256": "4e0acf6e64d7a6e40ea48b6f542e16ffcfa241322f28f84f3c168c720869b463",
+    "fresh": true,
+    "build_job_id": "1a2d77816e5-2493-2bf0"
+  },
+  "cases": [
+    {
+      "case": "four-cells",
+      "status": "PASS",
+      "owned_worker_executions": 4,
+      "closed_clusters": 4,
+      "cluster_state": "complete",
+      "allocated_candidates": 1
+    },
+    {
+      "case": "wrong-cell",
+      "status": "PASS",
+      "owned_worker_executions": 0,
+      "closed_clusters": 0,
+      "cluster_state": "no cluster allocated",
+      "allocated_candidates": 0
+    },
+    {
+      "case": "allocation-binding",
+      "status": "PASS",
+      "owned_worker_executions": 0,
+      "closed_clusters": 0,
+      "cluster_state": "no cluster allocated",
+      "allocated_candidates": 0
+    },
+    {
+      "case": "retained-result-only",
+      "status": "PASS",
+      "owned_worker_executions": 0,
+      "closed_clusters": 0,
+      "cluster_state": "pending",
+      "allocated_candidates": 1
+    },
+    {
+      "case": "after-execute",
+      "status": "PASS",
+      "owned_worker_executions": 1,
+      "closed_clusters": 0,
+      "cluster_state": "pending",
+      "allocated_candidates": 1
+    },
+    {
+      "case": "changed-input",
+      "status": "PASS",
+      "owned_worker_executions": 0,
+      "closed_clusters": 0,
+      "cluster_state": "pending",
+      "allocated_candidates": 1
+    },
+    {
+      "case": "missing-cost",
+      "status": "PASS",
+      "owned_worker_executions": 1,
+      "closed_clusters": 0,
+      "cluster_state": "pending",
+      "allocated_candidates": 1
+    },
+    {
+      "case": "cost-upper",
+      "status": "PASS",
+      "owned_worker_executions": 1,
+      "closed_clusters": 0,
+      "cluster_state": "pending",
+      "allocated_candidates": 1
+    }
+  ],
+  "counting_unit": "owned process-owner worker attempts only; native prepare/panel-prepare/panel-status commands are separate executions",
+  "owned_worker_executions": 7,
+  "statistical_gates": {
+    "minimum_clusters_per_stratum": 20,
+    "maximum_clusters": 128,
+    "observed_closed_clusters_per_stratum": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "all_strata_crossed": false,
+    "first_crossing": null,
+    "namespace_alpha_decimal": "1/40",
+    "first_candidate_alpha_decimal": "1/80",
+    "backend": "trnm-conditional-source-category-net-usefulness-v3",
+    "cost_weight_decimal": "1/1000",
+    "cost_cap_decimal": "1000",
+    "declared_complete_cost_envelope_decimal": "[0,100] CPU seconds per arm",
+    "net_margin_decimal": "0",
+    "ordinary_cost_controls_changed": false
+  },
+  "prospective_scope": {
+    "controller_enforces": "complete source\u00d7category roster and complete current-cluster member list before dispatch",
+    "experiment_additionally_freezes": "all four experiment cluster/member plans before first result",
+    "all_future_clusters_frozen_by_controller": false
+  },
+  "evidence_files": [
+    {
+      "file": "qualification002.results.json",
+      "sha256": "b486ffdf7bc68dc1c54a1ca594a773340f81c794be8903cb3fd4d851894f2c7c"
+    },
+    {
+      "file": "qualification002.process.json",
+      "sha256": "6f868979dc643c8d0a719d0374ba4d921dafdc9402af0b2e8ee877e6abf05e1a"
+    },
+    {
+      "file": "qualification002.precheck.json",
+      "sha256": "fd7489d40b36b1bc811ac54dd424599fdec2ad25d4cf1e5a218df434175cbcb3"
+    },
+    {
+      "file": "qualification002.stdout.txt",
+      "sha256": "1053016d775c1e509b18a1aece5fabce146af2633c2eec54a680db157ea86514"
+    },
+    {
+      "file": "qualification002.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "qualification001.failed.results.json",
+      "sha256": "3bac54cdecbb671bb1da97a9d5a131fb73c5cd790fbfffe025a2bd735dbe5075"
+    },
+    {
+      "file": "qualification001.failed.process.json",
+      "sha256": "31985ec496d9d51a8d8cf127bff9de79ba617ede60126fe3235e522e24330d79"
+    },
+    {
+      "file": "native-build001.json",
+      "sha256": "a71d4ef81202e336eb9cd050549ec0bda38d6f45722c6281532ed16071f00650"
+    },
+    {
+      "file": "root-current-input-review001.json",
+      "sha256": "6e2e03dcb9489603d84ceca7074fcae52c08c623dd148baa88fde14ade689371"
+    },
+    {
+      "file": "current-input-unit001.json",
+      "sha256": "2106847aebafdae7a175ebc26ce1cb14484d260c3b12f9ac4c55e58b2049bdb7"
+    },
+    {
+      "file": "current-input-unit001.stderr.txt",
+      "sha256": "45a98a9f714bc2d915492959e83615539167d6e759be813d34381bb09c71502c"
+    },
+    {
+      "file": "current-input-review001.json",
+      "sha256": "1309f7a6677bc576f369624db6a211ccb312faa0b47af6f2debb18adf29a1ce7"
+    },
+    {
+      "file": "controller-unit004.json",
+      "sha256": "e76b43dc8b930e2e533073bb75787a62f0e459bf24ca25ad07bc73a228d7e113"
+    },
+    {
+      "file": "controller-unit004.stderr.txt",
+      "sha256": "d837dde7bc7425832a39a21e5aad542dfc4e006604a985df031c95b624f80ecc"
+    },
+    {
+      "file": "root-controller-review004.json",
+      "sha256": "dc9122209173ae9df2436c056a1a209a094b4162e981dd155550796415304e2b"
+    },
+    {
+      "file": "qualification002.precheck-correction002.json",
+      "sha256": "40b607dd9b36ddaf15fee99be3d729b42c1e26c613e4ddbb20a69c8a2452355f"
+    },
+    {
+      "file": "qualification002.precheck-correction003.json",
+      "sha256": "de10c4bc083aa0a8987efaf161193031e5736c21b01a09a833aa45d34bbc3519"
+    }
+  ],
+  "failures_retained": [
+    {
+      "attempt": "qualification001",
+      "status": "failed/1",
+      "reason": "Historical helper constructor required missing retired fixture; no native call reached",
+      "results_sha256": "3bac54cdecbb671bb1da97a9d5a131fb73c5cd790fbfffe025a2bd735dbe5075"
+    }
+  ],
+  "limits": {
+    "local_namespace_only": true,
+    "global_risk_owner_verified": false,
+    "allocation_authenticity_verified": false,
+    "source_category_authenticity_verified": false,
+    "complete_cost_authenticity_verified": false,
+    "independent_sampling": false,
+    "remote_rollback_resistance": false,
+    "evaluation_permission_issued": false,
+    "useful_work_authorized": false,
+    "settlement_authorized": false,
+    "production_activation": false,
+    "training_benefit_measured": false,
+    "foundation_model_convergence_demonstrated": false
+  },
+  "unit_observations": [
+    {
+      "receipt": "controller-unit004.json",
+      "host": "rog",
+      "job_id": "1a2d743ca4e-2493-2940",
+      "tests_passed": 57,
+      "test_seconds": 4.118,
+      "process_seconds": 4.2213,
+      "resource_warnings": 0
+    },
+    {
+      "receipt": "current-input-unit001.json",
+      "host": "ai395",
+      "job_id": "1a2d786a68d-2493-2c8d",
+      "tests_passed": 4,
+      "test_seconds": 0.002,
+      "process_seconds": 0.1149019889999181,
+      "native_calls": 0
+    }
+  ],
+  "unit_observation_semantics": "Two separate runs covering 61 distinct ordinary tests; not a fabricated single 61-test native run.",
+  "precheck_metadata_correction": {
+    "original_receipt_preserved": true,
+    "corrected_descriptive_fields": [
+      "source.git_status",
+      "source.overlay_manifest_sha256"
+    ],
+    "six_explicit_source_hashes_checked_before_execution": true,
+    "current_readback_scope": "post-qualification observation, not reconstructed pre-run metadata",
+    "latest_correction": "qualification002.precheck-correction003.json",
+    "native_reruns": 0,
+    "unit_reruns": 0
+  }
+}

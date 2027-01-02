@@ -1,0 +1,9 @@
+{"case": "four-cells", "status": "PASS", "owned_worker_executions": 4}
+{"case": "wrong-cell", "status": "PASS", "owned_worker_executions": 0}
+{"case": "allocation-binding", "status": "PASS", "owned_worker_executions": 0}
+{"case": "retained-result-only", "status": "PASS", "owned_worker_executions": 0}
+{"case": "after-execute", "status": "PASS", "owned_worker_executions": 1}
+{"case": "changed-input", "status": "PASS", "owned_worker_executions": 0}
+{"case": "missing-cost", "status": "PASS", "owned_worker_executions": 1}
+{"case": "cost-upper", "status": "PASS", "owned_worker_executions": 1}
+{"result": "PASS", "cases": 8, "owned_worker_executions": 7}

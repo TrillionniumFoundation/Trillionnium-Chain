@@ -1,0 +1,145 @@
+{
+  "schema": "ordinary-v3-functional-precheck-v1",
+  "build_result_sha256": "a71d4ef81202e336eb9cd050549ec0bda38d6f45722c6281532ed16071f00650",
+  "build_job_terminal_status": {
+    "at_unix_ms": 1798911360295,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2d77816e5-2493-2bf0",
+    "launch_nonce": "4cb098899996ae1183c5b5bc7a989a2c",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 7388,
+        "stored": 7388
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source": {
+    "base_commit": "403c99e82d97fe160eaedcfb5a496bac3ca16605",
+    "base_tree": "93a46799ec5e0af7a33edfa8e67cc1e8e941b0cf",
+    "overlay_manifest_sha256": "a9439933d98ecc431000f86369c87fa4def2d191df7bbb49080e912445efba7c",
+    "overlay_sources": {
+      "scripts/dev_retained_panel_ledger.py": "e904eef6f920937ed5d66ae8b16298de9bc26ca453d3e2572eac6cd898548b19",
+      "scripts/dev_clustered_usefulness.py": "e6473cac4450822d38790555a486df3a7cc6e80d7bb94fb57080d3c6b8d26f9d",
+      "scripts/test_dev_retained_panel_stratified.py": "283612b21221c05368e2c3838a10d800a2a04080fcdecacd7bd312a537a7b8e5",
+      "scripts/test_dev_retained_panel_mixture.py": "6410eb16c663eca46dfed5fef5ea4e780055a3f4c4c737aa5578de7a5f040b33",
+      "scripts/qualify_retained_panel_stratified.py": "6d7978a89961f7744a2b2025345e961367e45a410239221b7147f1029e2724b0",
+      "scripts/test_qualify_retained_panel_stratified.py": "7ef3ea5b7fdbb19f44e8a195b171bcec30ff318419a3473f0f22c791b434d456"
+    },
+    "git_status": " M scripts/dev_clustered_usefulness.py\n M scripts/dev_retained_panel_ledger.py\n M scripts/test_dev_retained_panel_mixture.py\n?? scripts/qualify_retained_panel_stratified.py\n?? scripts/test_dev_retained_panel_stratified.py\n",
+    "build_inputs": {
+      "trillionnium/Cargo.lock": "6827df52a5e8fe2e3ec721f603ec8dbca97ea29310bc9ededb09908688f2adde",
+      "trillionnium/Cargo.toml": "6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a",
+      "trillionnium/crates/trnm-pon-node/Cargo.toml": "3fd395694f0351295379e95285b04e9e6031d44c60084307869cf1bd8be13957",
+      "rust-toolchain.toml": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+      "trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs": "d47d59c79c89cbba131457245d19efcd7760df37c338bb1637872a77a4d39bf1",
+      "scripts/dev_hepta_head_owned.py": "a5f5ba0048041e0653ccc337db999c682789510812f66f56790836d1682348f0"
+    },
+    "base_plus_explicit_reviewed_overlay": true,
+    "current_inputs": {
+      "scripts/qualify_retained_panel_stratified.py": "6d7978a89961f7744a2b2025345e961367e45a410239221b7147f1029e2724b0",
+      "scripts/test_qualify_retained_panel_stratified.py": "7ef3ea5b7fdbb19f44e8a195b171bcec30ff318419a3473f0f22c791b434d456",
+      "scripts/qualify_hepta_retained_panel.py": "ef54fa657593e16b91cd3227a6493fd23641dc0b9de2889e0f88f7073fbb92b5",
+      "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-parent.json": "8bb934f55124153aed5816a9c11d2169d9bc9e14d3901879e4517fc98677b98b",
+      "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-candidate.json": "71d34ed3364ac4805c8e9d571f4e78ffb04bd5cc79e3a968acb869b471b83973",
+      "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-contract.json": "92f36078ed6a54b2aaa40fb82ffef21665d52a6826778e52cc1002d802d73637",
+      "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs": "68625b6d45e7f4843870b3f4ab3a7a47e9a48bfee0f06079c2c79262ac2faa80"
+    }
+  },
+  "original_build_source": {
+    "base_commit": "403c99e82d97fe160eaedcfb5a496bac3ca16605",
+    "base_tree": "93a46799ec5e0af7a33edfa8e67cc1e8e941b0cf",
+    "overlay_manifest_sha256": "a9439933d98ecc431000f86369c87fa4def2d191df7bbb49080e912445efba7c",
+    "overlay_sources": {
+      "scripts/dev_retained_panel_ledger.py": "e904eef6f920937ed5d66ae8b16298de9bc26ca453d3e2572eac6cd898548b19",
+      "scripts/dev_clustered_usefulness.py": "e6473cac4450822d38790555a486df3a7cc6e80d7bb94fb57080d3c6b8d26f9d",
+      "scripts/test_dev_retained_panel_stratified.py": "283612b21221c05368e2c3838a10d800a2a04080fcdecacd7bd312a537a7b8e5",
+      "scripts/test_dev_retained_panel_mixture.py": "6410eb16c663eca46dfed5fef5ea4e780055a3f4c4c737aa5578de7a5f040b33",
+      "scripts/qualify_retained_panel_stratified.py": "d2f15a84822eba3ae81bb505241339dfb36dab0c71b1f913ee2c252d65ef2715"
+    },
+    "git_status": " M scripts/dev_clustered_usefulness.py\n M scripts/dev_retained_panel_ledger.py\n M scripts/test_dev_retained_panel_mixture.py\n?? scripts/qualify_retained_panel_stratified.py\n?? scripts/test_dev_retained_panel_stratified.py\n",
+    "build_inputs": {
+      "trillionnium/Cargo.lock": "6827df52a5e8fe2e3ec721f603ec8dbca97ea29310bc9ededb09908688f2adde",
+      "trillionnium/Cargo.toml": "6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a",
+      "trillionnium/crates/trnm-pon-node/Cargo.toml": "3fd395694f0351295379e95285b04e9e6031d44c60084307869cf1bd8be13957",
+      "rust-toolchain.toml": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+      "trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs": "d47d59c79c89cbba131457245d19efcd7760df37c338bb1637872a77a4d39bf1",
+      "scripts/dev_hepta_head_owned.py": "a5f5ba0048041e0653ccc337db999c682789510812f66f56790836d1682348f0"
+    },
+    "base_plus_explicit_reviewed_overlay": true
+  },
+  "current_input_unit_sha256": "2106847aebafdae7a175ebc26ce1cb14484d260c3b12f9ac4c55e58b2049bdb7",
+  "independent_root_review_sha256": "6e2e03dcb9489603d84ceca7074fcae52c08c623dd148baa88fde14ade689371",
+  "native_elf": {
+    "path": "/home/qq/work/chain-native-stratified-v3-a705-transfer002/artifacts/hepta_head_owned_target",
+    "sha256": "4e0acf6e64d7a6e40ea48b6f542e16ffcfa241322f28f84f3c168c720869b463",
+    "bytes": 227109616,
+    "original_cargo_artifact": "/home/qq/work/chain-native-stratified-v3-a705-transfer002/target/debug/examples/hepta_head_owned_target",
+    "byte_identical_copy": true
+  },
+  "target": {
+    "kind": [
+      "example"
+    ],
+    "crate_types": [
+      "bin"
+    ],
+    "name": "hepta_head_owned_target",
+    "src_path": "/home/qq/work/chain-native-stratified-v3-a705-transfer002/repo/trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs",
+    "edition": "2021",
+    "doc": false,
+    "doctest": false,
+    "test": false
+  },
+  "profile": {
+    "opt_level": "0",
+    "debuginfo": 2,
+    "debug_assertions": true,
+    "overflow_checks": true,
+    "test": false
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/qq/work/chain-native-stratified-v3-a705-transfer002/repo/scripts/qualify_retained_panel_stratified.py",
+    "--repo",
+    "/home/qq/work/chain-native-stratified-v3-a705-transfer002/repo",
+    "--source-commit",
+    "403c99e82d97fe160eaedcfb5a496bac3ca16605",
+    "--binary",
+    "/home/qq/work/chain-native-stratified-v3-a705-transfer002/artifacts/hepta_head_owned_target",
+    "--binary-sha256",
+    "4e0acf6e64d7a6e40ea48b6f542e16ffcfa241322f28f84f3c168c720869b463",
+    "--output",
+    "/home/qq/work/chain-native-stratified-v3-a705-transfer002/NATIVE_QUALIFY_002"
+  ],
+  "eight_original_cases_requested": true,
+  "counting_unit": "owned_worker_executions; setup/status native ELF commands are not included",
+  "historical_campaign_run_called": false,
+  "repository_research_lane_called": false,
+  "global_risk_owner_verified": false
+}

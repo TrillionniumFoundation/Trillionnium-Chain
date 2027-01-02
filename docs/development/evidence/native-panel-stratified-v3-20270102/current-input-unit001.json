@@ -1,0 +1,37 @@
+{
+  "schema": "ordinary-native-v3-current-fixture-repair-v1",
+  "base_commit": "403c99e82d97fe160eaedcfb5a496bac3ca16605",
+  "preflight_exit": 0,
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-W",
+    "error::ResourceWarning",
+    "-m",
+    "unittest",
+    "-v",
+    "test_qualify_retained_panel_stratified"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.1149019889999181,
+  "source_sha256": {
+    "scripts/qualify_retained_panel_stratified.py": "6d7978a89961f7744a2b2025345e961367e45a410239221b7147f1029e2724b0",
+    "scripts/test_qualify_retained_panel_stratified.py": "7ef3ea5b7fdbb19f44e8a195b171bcec30ff318419a3473f0f22c791b434d456",
+    "scripts/qualify_hepta_retained_panel.py": "ef54fa657593e16b91cd3227a6493fd23641dc0b9de2889e0f88f7073fbb92b5",
+    "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-parent.json": "8bb934f55124153aed5816a9c11d2169d9bc9e14d3901879e4517fc98677b98b",
+    "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-candidate.json": "71d34ed3364ac4805c8e9d571f4e78ffb04bd5cc79e3a968acb869b471b83973",
+    "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-contract.json": "92f36078ed6a54b2aaa40fb82ffef21665d52a6826778e52cc1002d802d73637",
+    "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs": "68625b6d45e7f4843870b3f4ab3a7a47e9a48bfee0f06079c2c79262ac2faa80"
+  },
+  "source_unchanged": true,
+  "old_driver_sha256": "d2f15a84822eba3ae81bb505241339dfb36dab0c71b1f913ee2c252d65ef2715",
+  "diff_sha256": "6902673fc53f422f13cf94893e42f58b03a90838de674fa6199e536ed7ba6429",
+  "native_calls": 0,
+  "core_controller_and_statistics_edited": false,
+  "historical_helper_edited": false,
+  "historical_constructor_or_run_called": false,
+  "historical_fixture_restored": false,
+  "standalone_native_qualification_pending": true,
+  "CURRENT_INPUT_UNIT_001.stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "CURRENT_INPUT_UNIT_001.stderr_sha256": "45a98a9f714bc2d915492959e83615539167d6e759be813d34381bb09c71502c"
+}

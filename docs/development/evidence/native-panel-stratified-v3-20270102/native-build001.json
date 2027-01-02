@@ -1,0 +1,171 @@
+{
+  "schema": "ordinary-exact-native-example-build-result-v1",
+  "status": "built",
+  "source_before": {
+    "base_commit": "403c99e82d97fe160eaedcfb5a496bac3ca16605",
+    "base_tree": "93a46799ec5e0af7a33edfa8e67cc1e8e941b0cf",
+    "overlay_manifest_sha256": "a9439933d98ecc431000f86369c87fa4def2d191df7bbb49080e912445efba7c",
+    "overlay_sources": {
+      "scripts/dev_retained_panel_ledger.py": "e904eef6f920937ed5d66ae8b16298de9bc26ca453d3e2572eac6cd898548b19",
+      "scripts/dev_clustered_usefulness.py": "e6473cac4450822d38790555a486df3a7cc6e80d7bb94fb57080d3c6b8d26f9d",
+      "scripts/test_dev_retained_panel_stratified.py": "283612b21221c05368e2c3838a10d800a2a04080fcdecacd7bd312a537a7b8e5",
+      "scripts/test_dev_retained_panel_mixture.py": "6410eb16c663eca46dfed5fef5ea4e780055a3f4c4c737aa5578de7a5f040b33",
+      "scripts/qualify_retained_panel_stratified.py": "d2f15a84822eba3ae81bb505241339dfb36dab0c71b1f913ee2c252d65ef2715"
+    },
+    "git_status": " M scripts/dev_clustered_usefulness.py\n M scripts/dev_retained_panel_ledger.py\n M scripts/test_dev_retained_panel_mixture.py\n?? scripts/qualify_retained_panel_stratified.py\n?? scripts/test_dev_retained_panel_stratified.py\n",
+    "build_inputs": {
+      "trillionnium/Cargo.lock": "6827df52a5e8fe2e3ec721f603ec8dbca97ea29310bc9ededb09908688f2adde",
+      "trillionnium/Cargo.toml": "6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a",
+      "trillionnium/crates/trnm-pon-node/Cargo.toml": "3fd395694f0351295379e95285b04e9e6031d44c60084307869cf1bd8be13957",
+      "rust-toolchain.toml": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+      "trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs": "d47d59c79c89cbba131457245d19efcd7760df37c338bb1637872a77a4d39bf1",
+      "scripts/dev_hepta_head_owned.py": "a5f5ba0048041e0653ccc337db999c682789510812f66f56790836d1682348f0"
+    },
+    "base_plus_explicit_reviewed_overlay": true
+  },
+  "source_after": {
+    "base_commit": "403c99e82d97fe160eaedcfb5a496bac3ca16605",
+    "base_tree": "93a46799ec5e0af7a33edfa8e67cc1e8e941b0cf",
+    "overlay_manifest_sha256": "a9439933d98ecc431000f86369c87fa4def2d191df7bbb49080e912445efba7c",
+    "overlay_sources": {
+      "scripts/dev_retained_panel_ledger.py": "e904eef6f920937ed5d66ae8b16298de9bc26ca453d3e2572eac6cd898548b19",
+      "scripts/dev_clustered_usefulness.py": "e6473cac4450822d38790555a486df3a7cc6e80d7bb94fb57080d3c6b8d26f9d",
+      "scripts/test_dev_retained_panel_stratified.py": "283612b21221c05368e2c3838a10d800a2a04080fcdecacd7bd312a537a7b8e5",
+      "scripts/test_dev_retained_panel_mixture.py": "6410eb16c663eca46dfed5fef5ea4e780055a3f4c4c737aa5578de7a5f040b33",
+      "scripts/qualify_retained_panel_stratified.py": "d2f15a84822eba3ae81bb505241339dfb36dab0c71b1f913ee2c252d65ef2715"
+    },
+    "git_status": " M scripts/dev_clustered_usefulness.py\n M scripts/dev_retained_panel_ledger.py\n M scripts/test_dev_retained_panel_mixture.py\n?? scripts/qualify_retained_panel_stratified.py\n?? scripts/test_dev_retained_panel_stratified.py\n",
+    "build_inputs": {
+      "trillionnium/Cargo.lock": "6827df52a5e8fe2e3ec721f603ec8dbca97ea29310bc9ededb09908688f2adde",
+      "trillionnium/Cargo.toml": "6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a",
+      "trillionnium/crates/trnm-pon-node/Cargo.toml": "3fd395694f0351295379e95285b04e9e6031d44c60084307869cf1bd8be13957",
+      "rust-toolchain.toml": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+      "trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs": "d47d59c79c89cbba131457245d19efcd7760df37c338bb1637872a77a4d39bf1",
+      "scripts/dev_hepta_head_owned.py": "a5f5ba0048041e0653ccc337db999c682789510812f66f56790836d1682348f0"
+    },
+    "base_plus_explicit_reviewed_overlay": true
+  },
+  "package_id": "path+file:///home/qq/work/chain-native-stratified-v3-a705-transfer002/repo/trillionnium/crates/trnm-pon-node#0.1.0",
+  "target": {
+    "kind": [
+      "example"
+    ],
+    "crate_types": [
+      "bin"
+    ],
+    "name": "hepta_head_owned_target",
+    "src_path": "/home/qq/work/chain-native-stratified-v3-a705-transfer002/repo/trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs",
+    "edition": "2021",
+    "doc": false,
+    "doctest": false,
+    "test": false
+  },
+  "compiler_artifact": {
+    "reason": "compiler-artifact",
+    "package_id": "path+file:///home/qq/work/chain-native-stratified-v3-a705-transfer002/repo/trillionnium/crates/trnm-pon-node#0.1.0",
+    "manifest_path": "/home/qq/work/chain-native-stratified-v3-a705-transfer002/repo/trillionnium/crates/trnm-pon-node/Cargo.toml",
+    "target": {
+      "kind": [
+        "example"
+      ],
+      "crate_types": [
+        "bin"
+      ],
+      "name": "hepta_head_owned_target",
+      "src_path": "/home/qq/work/chain-native-stratified-v3-a705-transfer002/repo/trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs",
+      "edition": "2021",
+      "doc": false,
+      "doctest": false,
+      "test": false
+    },
+    "profile": {
+      "opt_level": "0",
+      "debuginfo": 2,
+      "debug_assertions": true,
+      "overflow_checks": true,
+      "test": false
+    },
+    "features": [
+      "default"
+    ],
+    "filenames": [
+      "/home/qq/work/chain-native-stratified-v3-a705-transfer002/target/debug/examples/hepta_head_owned_target"
+    ],
+    "executable": "/home/qq/work/chain-native-stratified-v3-a705-transfer002/target/debug/examples/hepta_head_owned_target",
+    "fresh": false
+  },
+  "native_elf": {
+    "path": "/home/qq/work/chain-native-stratified-v3-a705-transfer002/artifacts/hepta_head_owned_target",
+    "sha256": "4e0acf6e64d7a6e40ea48b6f542e16ffcfa241322f28f84f3c168c720869b463",
+    "bytes": 227109616,
+    "original_cargo_artifact": "/home/qq/work/chain-native-stratified-v3-a705-transfer002/target/debug/examples/hepta_head_owned_target",
+    "byte_identical_copy": true
+  },
+  "steps": [
+    {
+      "name": "NATIVE_PREFLIGHT_001",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "returncode": 0,
+      "seconds": 0.04213150100258645
+    },
+    {
+      "name": "CARGO_VERSION_001",
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "-Vv"
+      ],
+      "returncode": 0,
+      "seconds": 0.09214108600281179
+    },
+    {
+      "name": "RUSTC_VERSION_001",
+      "argv": [
+        "/home/qq/.cargo/bin/rustc",
+        "-Vv"
+      ],
+      "returncode": 0,
+      "seconds": 0.09059609699761495
+    },
+    {
+      "name": "CARGO_METADATA_001",
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "metadata",
+        "--locked",
+        "--no-deps",
+        "--format-version",
+        "1",
+        "--manifest-path",
+        "trillionnium/Cargo.toml"
+      ],
+      "returncode": 0,
+      "seconds": 0.045596827010740526
+    },
+    {
+      "name": "NATIVE_BUILD_001",
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "build",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--example",
+        "hepta_head_owned_target",
+        "--profile",
+        "dev",
+        "--jobs",
+        "2",
+        "--message-format=json-render-diagnostics"
+      ],
+      "returncode": 0,
+      "seconds": 57.176717997994274
+    }
+  ],
+  "owned_worker_executions": 0,
+  "qualification_not_started": true
+}

@@ -784,7 +784,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_unknown_future_publication_markers_cannot_fallback(self):
         original_head = self.head
-        for marker in self._publication_markers(32):
+        for marker in self._publication_markers(33):
             with self.subTest(marker=marker):
                 self.write(marker, '{}\n')
                 self.git('add', marker)
@@ -4515,6 +4515,435 @@ class ProjectBoundaryTests(unittest.TestCase):
             self._v31_checker_checkpoint(state)
 
 
+
+    def test_v32_all_nonempty_partial_marker_subsets_refuse_staged_and_push(self):
+        original_head = self.head
+        markers = self._publication_markers(32)
+        for mask in range(1, 15):
+            selected = [p for i, p in enumerate(markers) if mask & (1 << i)]
+            with self.subTest(mask=mask):
+                for path in selected:
+                    self.write(path, '{}\n')
+                self.git('add', *selected)
+                reason = 'incomplete explicit v32 publication paths'
+                self.rejected(self.preflight('--staged'), reason)
+                self.passed(self.preflight('--push', updates=self.update()))
+                self.git('commit', '-m', 'Partial V32 marker fixture')
+                self.head = self.git('rev-parse', 'HEAD')
+                self.rejected(self.preflight('--push', updates=self.update()), reason)
+                self.git('reset', '--hard', original_head)
+                self.head = original_head
+
+    def test_v32_complete_markers_require_frozen_v31_markers(self):
+        markers = self._publication_markers(32)
+        for path in markers:
+            self.write(path, '{}\n')
+        self.git('add', *markers)
+        reason = 'v32 previous v31 publication paths absent'
+        self.rejected(self.preflight('--staged'), reason)
+        self.git('commit', '-m', 'Missing V31 predecessor marker fixture')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.rejected(self.preflight('--push', updates=self.update()), reason)
+
+    def test_v32_frozen_previous_raw_metadata_cannot_change_whitespace(self):
+        original_head = self.head
+        for altered_slot in (0, 1):
+            with self.subTest(altered_slot=altered_slot):
+                for prior in range(2, 32):
+                    markers = self._publication_markers(prior)
+                    for path in markers[:2]:
+                        target = self.root / path
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_bytes((ROOT / path).read_bytes())
+                    if prior >= 3:
+                        for path in markers[2:]:
+                            self.write(path, '# Frozen-version marker fixture\n')
+                for path in self._publication_markers(32):
+                    self.write(path, '{}\n')
+                altered = self.root / self._publication_markers(31)[altered_slot]
+                altered.write_bytes(altered.read_bytes() + b'\n')
+                self.git('add', '.')
+                reason = 'v32 frozen previous v31 manifest/review differs'
+                self.rejected(self.preflight('--staged'), reason)
+                self.git('commit', '-m', 'Frozen V31 raw metadata mutation fixture')
+                self.head = self.git('rev-parse', 'HEAD')
+                self.rejected(self.preflight('--push', updates=self.update()), reason)
+                self.git('reset', '--hard', original_head)
+                self.head = original_head
+
+    def test_v32_contract_matches_exact_source_successor(self):
+        import check_pq_current_source_successor_v32 as successor
+        spec = importlib.util.spec_from_file_location(
+            'boundary_v32_constants', ROOT / 'scripts/ci/project_boundary.py')
+        boundary = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(boundary)
+        self.assertEqual(boundary.PQ_V32_PREVIOUS, successor.PREVIOUS_V31)
+        self.assertEqual(boundary.PQ_V32_PREVIOUS['commit'],
+                         '403c99e82d97fe160eaedcfb5a496bac3ca16605')
+        self.assertEqual(boundary.PQ_V32_ENTRY_COUNT, successor.MAX_ADVANCEMENTS)
+        self.assertEqual(boundary.PQ_V32_ENTRY_COUNT, 898)
+        self.assertEqual(boundary.PQ_V32_DELTA_PATHS, successor.CURRENT_DELTA_PATHS)
+        self.assertEqual(boundary.PQ_V32_ADDED_SOURCE_PATHS, successor.ADDED_SOURCE_PATHS)
+        self.assertEqual(boundary.PQ_V32_CYCLIC_SOURCE_PATHS, successor.CYCLIC_SOURCE_PATHS)
+        self.assertEqual(boundary.PQ_V32_EXACT_SOURCE_BLOBS, successor.EXACT_DONOR_CURRENT_BLOBS)
+        self.assertEqual(set(boundary.PQ_V32_EXACT_SOURCE_BLOBS),
+                         boundary.PQ_V32_DELTA_PATHS - boundary.PQ_V32_CYCLIC_SOURCE_PATHS)
+        self.assertEqual(boundary.PQ_V20_SOURCE_BASE_BRIDGE, successor.SOURCE_BASE_BRIDGE)
+        self.assertNotEqual(boundary.PQ_V32_PREVIOUS['commit'],
+                            boundary.PQ_V20_SOURCE_BASE_BRIDGE['commit'])
+
+
+    def _v32_real_dispatch_fixture(self, mode, *, wrong_previous=False):
+        """Exercise the real dispatcher with deliberately incomplete coverage.
+
+        All old envelopes are exact. The 874-row fixture must reach and fail
+        the next 898-row gate; it can never qualify a source publication.
+        The temporary Git object alternate is read-only with respect to ROOT.
+        """
+        import check_pq_current_source_successor_v32 as successor
+        spec = importlib.util.spec_from_file_location(
+            'boundary_v32_real_dispatch', ROOT / 'scripts/ci/project_boundary.py')
+        boundary = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(boundary)
+        env = {**self.env, 'GIT_NO_LAZY_FETCH': '1'}
+
+        def execute(where, *args, data=None):
+            return subprocess.run(
+                ['git', '--no-replace-objects', '-c', 'protocol.allow=never', *args],
+                cwd=where, env=env, input=data, capture_output=True,
+                check=True, timeout=15).stdout
+
+        current = execute(ROOT, 'rev-parse', 'HEAD').decode().strip()
+        if execute(ROOT, 'ls-tree', current, '--', successor.MANIFEST):
+            committed = json.loads(execute(ROOT, 'show', current + ':' + successor.MANIFEST))
+            current = committed['reviewed_source_commit']
+        source_tree = execute(ROOT, 'rev-parse', current + '^{tree}').decode().strip()
+        common = Path(execute(ROOT, 'rev-parse', '--git-common-dir').decode().strip())
+        common = common if common.is_absolute() else ROOT / common
+        objects = (common / 'objects').resolve()
+        temporary = tempfile.TemporaryDirectory(prefix='v32-real-dispatch-', dir=self.root)
+        self.addCleanup(temporary.cleanup)
+        fixture = Path(temporary.name)
+        execute(fixture, 'init', '-b', 'fix/chain-v32-dispatch-fixture')
+        (fixture / '.git/objects/info/alternates').write_text(str(objects) + '\n')
+        execute(fixture, 'config', 'user.name', 'Boundary dispatcher fixture')
+        execute(fixture, 'config', 'user.email', 'boundary-dispatch@example.invalid')
+        execute(fixture, 'config', 'commit.gpgsign', 'false')
+        execute(fixture, 'config', 'core.hooksPath', os.devnull)
+        execute(fixture, 'update-ref', 'HEAD', current)
+        execute(fixture, 'read-tree', current)
+        parent = successor.PREVIOUS_V31['commit']
+        manifest = json.loads(execute(ROOT, 'show', parent + ':' + successor.v31.MANIFEST))
+        review = json.loads(execute(ROOT, 'show', parent + ':' + successor.v31.REVIEW_LEDGER))
+        manifest['schema'] = successor.SCHEMA
+        manifest['previous_v31'] = dict(successor.PREVIOUS_V31)
+        if wrong_previous:
+            manifest['previous_v31']['commit'] = '0' * 40
+        review['schema'] = successor.REVIEW_SCHEMA
+        for record in (manifest, review):
+            record['reviewed_source_commit'] = current
+            record['reviewed_source_tree'] = source_tree
+        review_raw = successor.canonical(review)
+        manifest['review_ledger_sha256'] = hashlib.sha256(review_raw).hexdigest()
+        self.assertEqual(len(manifest['source_advancements'])
+                         + len(manifest['new_coverage_paths']), 874)
+        for path, raw in ((successor.MANIFEST, successor.canonical(manifest)),
+                          (successor.REVIEW_LEDGER, review_raw)):
+            oid = execute(fixture, 'hash-object', '-w', '--stdin', data=raw).decode().strip()
+            execute(fixture, 'update-index', '--add', '--cacheinfo', '100644', oid, path)
+        # Before source commit C exists, HEAD still lacks the new checker/test.
+        # Stage their actual reviewed working bytes only in this negative fixture.
+        # The deliberately incomplete 874-row envelope remains non-publishable.
+        for path in (boundary.PQ_V32_CHECK, boundary.PQ_V32_TEST):
+            self.assertFalse((ROOT / path).is_symlink())
+            raw = (ROOT / path).read_bytes()
+            oid = execute(fixture, 'hash-object', '-w', '--stdin', data=raw).decode().strip()
+            execute(fixture, 'update-index', '--add', '--cacheinfo', '100644', oid, path)
+        marker_paths = execute(fixture, 'ls-files', '--error-unmatch', '--',
+                               *boundary.PQ_V32_PATHS).decode().splitlines()
+        self.assertEqual(set(marker_paths), set(boundary.PQ_V32_PATHS))
+        head = current
+        if mode == '--push':
+            # Unchanged parent entries can remain promisor-only in sparse checkouts.
+            tree = execute(fixture, 'write-tree', '--missing-ok').decode().strip()
+            head = execute(fixture, 'commit-tree', tree, '-p', current,
+                           data=b'Non-publishable dispatcher fixture\n').decode().strip()
+            execute(fixture, 'update-ref', 'HEAD', head, current)
+        boundary.ROOT = fixture
+        return boundary, head
+
+    def test_v32_real_dispatch_checks_complete_frozen_envelopes(self):
+        for mode in ('--staged', '--push'):
+            with self.subTest(mode=mode):
+                boundary, head = self._v32_real_dispatch_fixture(mode)
+                with self.assertRaisesRegex(ValueError, 'v32 exact current entry count differs'):
+                    boundary.require_pq_source_pins(mode, head)
+
+    def test_v32_real_dispatch_refuses_wrong_latest_previous_descriptor(self):
+        for mode in ('--staged', '--push'):
+            with self.subTest(mode=mode):
+                boundary, head = self._v32_real_dispatch_fixture(mode, wrong_previous=True)
+                with self.assertRaisesRegex(ValueError, 'v32 previous frozen envelope identity differs'):
+                    boundary.require_pq_source_pins(mode, head)
+
+    def _v32_checkpoint_fixture(self, *, omit_inventory_path=None, substitute_inventory_path=None):
+        """Real local objects for two distinct ancestry checks, not publication evidence."""
+        historical = self._v31_checkpoint_fixture()
+        self._checkpoint_commit_metadata()
+        boundary = historical['boundary']
+        previous = {'commit': self.head, 'tree': self.git('rev-parse', 'HEAD^{tree}')}
+        source_paths = boundary.PQ_V32_DELTA_PATHS
+        # First-reviewed original pins remain advancements, not new-only coverage.
+        original_pins = json.loads((ROOT / boundary.PQ_CORPUS).read_text())['pinned_blobs']
+        metadata_paths = frozenset(self._publication_markers(32)[:2])
+        inventory = historical['inventory']
+        for path in source_paths - {inventory}:
+            self.write(path, 'reviewed V32 source fixture: ' + path + '\n')
+        names = set(self.git('ls-files').splitlines()) | source_paths | metadata_paths
+        inventory_paths = {p for p in names if p.startswith(('trillionnium/crates/', 'config/'))
+                           and (Path(p).suffix in {'.rs', '.json', '.der'}
+                                or Path(p).name == 'Cargo.toml')}
+        inventory_paths.update(('trillionnium/Cargo.toml', 'trillionnium/Cargo.lock', inventory))
+        if omit_inventory_path is not None:
+            self.assertIn(omit_inventory_path, inventory_paths)
+            inventory_paths.remove(omit_inventory_path)
+        if substitute_inventory_path is not None:
+            self.assertIsNotNone(omit_inventory_path)
+            self.assertNotIn(substitute_inventory_path, names)
+            inventory_paths.add(substitute_inventory_path)
+        self.write(inventory, self._checkpoint_inventory_text(inventory_paths))
+        self.git('add', *sorted(source_paths))
+        self.git('commit', '-m', 'Non-publishable V32 source checkpoint fixture')
+        checkpoint = self.git('rev-parse', 'HEAD')
+        successor = {'reviewed_source_commit': checkpoint,
+                     'reviewed_source_tree': self.git('rev-parse', 'HEAD^{tree}'),
+                     'source_advancements': {}, 'new_coverage_paths': {},
+                     'source_base_bridge': historical['bridge']}
+        ledger = {'rows': {}}
+        for path in sorted(source_paths):
+            category = ('source_advancements' if path in original_pins
+                        else 'new_coverage_paths')
+            successor[category][path] = {'new_blob': self.git('rev-parse', checkpoint + ':' + path)}
+            raw = self._checkpoint_git_bytes(
+                'diff', '--binary', '--full-index', '--no-color', '--no-ext-diff',
+                '--no-textconv', '--no-renames', previous['commit'], checkpoint, '--', path)
+            ledger['rows'][path] = {'origin_commit': checkpoint,
+                                    'source_diff_sha256': hashlib.sha256(raw).hexdigest()}
+        self.write(self._publication_markers(32)[0], json.dumps(successor))
+        self.write(self._publication_markers(32)[1], json.dumps(ledger))
+        self.git('add', *sorted(metadata_paths))
+        self.head = checkpoint
+        return {'boundary': boundary, 'previous': previous, 'successor': successor,
+                'ledger': ledger, 'source_paths': source_paths, 'metadata_paths': metadata_paths,
+                'checkpoint': checkpoint, 'inventory': inventory,
+                'historical_previous': historical['historical_previous'],
+                'inherited_pins': {**historical.get('inherited_pins', {}), **{
+                    path: row['new_blob'] for path, row in {
+                        **historical['successor']['source_advancements'],
+                        **historical['successor']['new_coverage_paths']}.items()}},
+                'bridge': historical['bridge']}
+
+    def _v32_checkpoint_check(self, state, mode):
+        boundary = state['boundary']
+        observed = boundary.require_v32_source_base(
+            state['previous'], state['historical_previous'], state['bridge'],
+            self._checkpoint_git_bytes, boundary.require)
+        self.assertEqual(observed, state['previous'])
+        return self._checkpoint_check({**state, 'bridge': None}, mode)
+
+    def _v32_checker_checkpoint(self, state):
+        import check_pq_current_source_successor_v32 as successor
+        # Only the independently supplied fixture identities are substituted.
+        # Readers, history, source-parent checks and inventory rendering are real.
+        with mock.patch.object(successor, 'PREVIOUS_V31', state['previous']), \
+                mock.patch.object(successor, 'HISTORICAL_BRIDGE_PREVIOUS', state['historical_previous']), \
+                mock.patch.object(successor, 'SOURCE_BASE_BRIDGE', state['bridge']):
+            effective = {'pinned_blobs': dict(state['inherited_pins'])}
+            effective['pinned_blobs'].update({
+                path: row['new_blob'] for path, row in {
+                    **state['successor']['source_advancements'],
+                    **state['successor']['new_coverage_paths']}.items()})
+            return successor.verify_source_checkpoint(
+                self.root.resolve(), self.git('rev-parse', 'HEAD'), self.git('rev-parse', 'HEAD^{tree}'),
+                state['successor'], state['ledger'], effective)
+
+    def test_v32_exact_current_parent_and_metadata_child_preserve_historical_bridge(self):
+        state = self._v32_checkpoint_fixture()
+        self.assertNotEqual(state['previous']['commit'], state['bridge']['commit'])
+        self.assertIsNone(self._v32_checkpoint_check(state, '--staged'))
+        with self.assertRaisesRegex(ValueError, 'current metadata commit is not direct reviewed source child'):
+            self._v32_checkpoint_check(state, '--push')
+        self._checkpoint_commit_metadata()
+        for mode in ('--staged', '--push'):
+            self.assertIsNone(self._v32_checkpoint_check(state, mode))
+        self.assertGreater(self._v32_checker_checkpoint(state), 0)
+
+    def test_v32_historical_bridge_cannot_replace_current_source_parent(self):
+        import check_pq_current_source_successor_v32 as successor
+        state = self._v32_checkpoint_fixture()
+        self._checkpoint_commit_metadata()
+        wrong = self.git('commit-tree', state['successor']['reviewed_source_tree'],
+                         '-p', state['bridge']['commit'], '-m', 'Wrong historical parent fixture')
+        state['successor']['reviewed_source_commit'] = wrong
+        with self.assertRaisesRegex(ValueError, 'reviewed source checkpoint is not direct previous child'):
+            self._v32_checkpoint_check(state, '--push')
+        with self.assertRaisesRegex(successor.SuccessorError,
+                                    'reviewed source checkpoint is not direct source-base child'):
+            self._v32_checker_checkpoint(state)
+
+    def test_v32_source_diff_is_relative_to_current_parent_not_historical_bridge(self):
+        import check_pq_current_source_successor_v32 as successor
+        state = self._v32_checkpoint_fixture()
+        self._checkpoint_commit_metadata()
+        path = 'scripts/ci/project_boundary.py'
+        raw = self._checkpoint_git_bytes(
+            'diff', '--binary', '--full-index', '--no-color', '--no-ext-diff', '--no-textconv',
+            '--no-renames', state['bridge']['commit'], state['checkpoint'], '--', path)
+        wrong = hashlib.sha256(raw).hexdigest()
+        self.assertNotEqual(wrong, state['ledger']['rows'][path]['source_diff_sha256'])
+        state['ledger']['rows'][path]['source_diff_sha256'] = wrong
+        with self.assertRaisesRegex(ValueError, 'reviewed source delta bytes differ'):
+            self._v32_checkpoint_check(state, '--push')
+        with self.assertRaisesRegex(successor.SuccessorError, 'reviewed source delta bytes differ'):
+            self._v32_checker_checkpoint(state)
+
+    def test_v32_missing_future_manifest_from_native_inventory_is_rejected(self):
+        import check_pq_current_source_successor_v32 as successor
+        # This successor adds only its future manifest to the native inventory.
+        # Omitting it removes the entire required inventory source delta.
+        state = self._v32_checkpoint_fixture(omit_inventory_path=self._publication_markers(32)[0])
+        with self.assertRaisesRegex(ValueError,
+                                    '^reviewed source checkpoint path set differs$'):
+            self._v32_checkpoint_check(state, '--staged')
+        self._checkpoint_commit_metadata()
+        with self.assertRaisesRegex(successor.SuccessorError,
+                                    '^reviewed source checkpoint path set differs$'):
+            self._v32_checker_checkpoint(state)
+
+    def test_v32_same_count_inventory_substitution_cannot_hide_future_manifest(self):
+        import check_pq_current_source_successor_v32 as successor
+        state = self._v32_checkpoint_fixture(
+            omit_inventory_path=self._publication_markers(32)[0],
+            substitute_inventory_path='config/pon/unreviewed-v32-inventory-substitute.json')
+        # A same-count wrong entry preserves a real inventory source delta, so
+        # the content guard must reject it independently of the source path set.
+        with self.assertRaisesRegex(ValueError, 'native source inventory path roster differs'):
+            self._v32_checkpoint_check(state, '--staged')
+        self._checkpoint_commit_metadata()
+        with self.assertRaisesRegex(successor.SuccessorError, 'inventory'):
+            self._v32_checker_checkpoint(state)
+
+    def test_v32_missing_retained_prior_configuration_from_inventory_is_rejected(self):
+        import check_pq_current_source_successor_v32 as successor
+        path = 'config/pon/pq-current-source-successor-v31.json'
+        state = self._v32_checkpoint_fixture(omit_inventory_path=path)
+        with self.assertRaisesRegex(ValueError, 'native source inventory path roster differs'):
+            self._v32_checkpoint_check(state, '--staged')
+        self._checkpoint_commit_metadata()
+        with self.assertRaisesRegex(successor.SuccessorError, 'inventory'):
+            self._v32_checker_checkpoint(state)
+
+    def test_v32_metadata_child_cannot_add_source_or_an_extra_path(self):
+        import check_pq_current_source_successor_v32 as successor
+        state = self._v32_checkpoint_fixture()
+        self.write('unreviewed-v32.txt', 'not a metadata path\n')
+        self.git('add', 'unreviewed-v32.txt')
+        self._checkpoint_commit_metadata()
+        with self.assertRaisesRegex(ValueError, 'unexpected metadata-child source change'):
+            self._v32_checkpoint_check(state, '--push')
+        with self.assertRaisesRegex(successor.SuccessorError, 'unexpected metadata-child source change'):
+            self._v32_checker_checkpoint(state)
+
+    def test_v32_wrong_frozen_current_parent_tree_is_rejected(self):
+        import check_pq_current_source_successor_v32 as successor
+        state = self._v32_checkpoint_fixture()
+        self._checkpoint_commit_metadata()
+        state['previous']['tree'] = state['bridge']['tree']
+        with self.assertRaisesRegex(ValueError, 'frozen previous source tree differs'):
+            self._v32_checkpoint_check(state, '--push')
+        with self.assertRaisesRegex(successor.SuccessorError, 'frozen previous source tree differs'):
+            self._v32_checker_checkpoint(state)
+
+    def test_v32_actual_historical_bridge_parent_is_still_checked(self):
+        import check_pq_current_source_successor_v32 as successor
+        state = self._v32_checkpoint_fixture()
+        self._checkpoint_commit_metadata()
+        state['bridge']['commit'] = self.git(
+            'commit-tree', state['bridge']['tree'], '-p', state['previous']['commit'],
+            '-m', 'Invalid historical bridge parent fixture')
+        with self.assertRaisesRegex(ValueError, 'source base bridge is not the exact direct child'):
+            self._v32_checkpoint_check(state, '--push')
+        with self.assertRaisesRegex(successor.SuccessorError, 'source base bridge is not the exact direct child'):
+            self._v32_checker_checkpoint(state)
+
+    def test_v32_unrelated_current_parent_cannot_claim_the_historical_bridge(self):
+        import check_pq_current_source_successor_v32 as successor
+        state = self._v32_checkpoint_fixture()
+        self._checkpoint_commit_metadata()
+        state['previous']['commit'] = self.git(
+            'commit-tree', state['previous']['tree'], '-m', 'Unrelated same-tree predecessor fixture')
+        with self.assertRaises(subprocess.CalledProcessError):
+            self._v32_checkpoint_check(state, '--push')
+        with self.assertRaisesRegex(successor.SuccessorError, 'Git source identity unavailable or oversized'):
+            self._v32_checker_checkpoint(state)
+
+    def test_v32_checkpoint_checks_are_read_only(self):
+        state = self._v32_checkpoint_fixture()
+        self._checkpoint_commit_metadata()
+        before = (self.git('show-ref'), self.git('config', '--local', '--list'),
+                  self.git('status', '--porcelain'), self.git('diff', 'HEAD'))
+        self.assertIsNone(self._v32_checkpoint_check(state, '--push'))
+        self.assertGreater(self._v32_checker_checkpoint(state), 0)
+        self.assertEqual(before, (self.git('show-ref'), self.git('config', '--local', '--list'),
+                                 self.git('status', '--porcelain'), self.git('diff', 'HEAD')))
+
+    def test_v32_retained_prior_owner_source_must_stay_in_effective_pins(self):
+        import check_pq_current_source_successor_v32 as successor
+        state = self._v32_checkpoint_fixture()
+        self._checkpoint_commit_metadata()
+        path = 'trillionnium/crates/trnm-checkpoint-store/src/bin/trnm-cell-adoption-floor-v1.rs'
+        self.assertNotIn(path, state['source_paths'])
+        self.assertIn(path, state['inherited_pins'])
+        del state['inherited_pins'][path]
+        with self.assertRaisesRegex(successor.SuccessorError,
+                                    'unreviewed committed current PQ coverage path'):
+            self._v32_checker_checkpoint(state)
+
+
+
+    def test_v32_committed_child_keeps_original_clean_index_refusal(self):
+        state = self._v32_checkpoint_fixture()
+        self._checkpoint_commit_metadata()
+        path = 'scripts/dev_retained_panel_ledger.py'
+        exact = self._checkpoint_git_bytes('show', 'HEAD:' + path)
+        self.write(path, 'unreviewed staged source fixture\n')
+        self.git('add', path)
+        (self.root / path).write_bytes(exact)
+        with self.assertRaisesRegex(ValueError, 'committed metadata child requires a clean index'):
+            self._v32_checkpoint_check(state, '--staged')
+        self.assertIsNone(self._v32_checkpoint_check(state, '--push'))
+
+    def test_v32_extra_source_path_is_rejected(self):
+        state = self._v32_checkpoint_fixture()
+        self.git('reset', '--hard', state['checkpoint'])
+        self.write('unreviewed-v32-extra-source.py', '# extra fixture source\n')
+        self.git('add', 'unreviewed-v32-extra-source.py')
+        self.git('commit', '--amend', '--no-edit')
+        state['successor']['reviewed_source_commit'] = self.git('rev-parse', 'HEAD')
+        state['successor']['reviewed_source_tree'] = self.git('rev-parse', 'HEAD^{tree}')
+        with self.assertRaisesRegex(ValueError, 'reviewed source checkpoint path set differs'):
+            self._v32_checkpoint_check(state, '--staged')
+
+    def test_v32_missing_source_path_is_rejected(self):
+        state = self._v32_checkpoint_fixture()
+        self.git('reset', '--hard', state['checkpoint'])
+        path = 'scripts/ci/project_boundary.py'
+        self.git('checkout', state['previous']['commit'], '--', path)
+        self.git('commit', '--amend', '--no-edit')
+        state['successor']['reviewed_source_commit'] = self.git('rev-parse', 'HEAD')
+        state['successor']['reviewed_source_tree'] = self.git('rev-parse', 'HEAD^{tree}')
+        with self.assertRaisesRegex(ValueError, 'reviewed source checkpoint path set differs'):
+            self._v32_checkpoint_check(state, '--staged')
 
     def test_checkpoint_source_only_head_never_passes_push(self):
         state = self._checkpoint_fixture()

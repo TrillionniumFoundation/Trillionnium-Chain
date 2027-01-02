@@ -144,11 +144,15 @@ class LocalEvidenceLedger:
     def __init__(self, path):
         path = Path(path).resolve(strict=True)
         self.db = sqlite3.connect(path, isolation_level=None, timeout=10)
-        self.db.row_factory = sqlite3.Row
-        self.db.execute("PRAGMA foreign_keys=ON")
-        self.db.execute("PRAGMA synchronous=FULL")
-        require(self.db.execute("SELECT schema FROM budget").fetchone()[0] == self.schema,
-                "CLUSTER_LEDGER_SCHEMA")
+        try:
+            self.db.row_factory = sqlite3.Row
+            self.db.execute("PRAGMA foreign_keys=ON")
+            self.db.execute("PRAGMA synchronous=FULL")
+            require(self.db.execute("SELECT schema FROM budget").fetchone()[0] == self.schema,
+                    "CLUSTER_LEDGER_SCHEMA")
+        except BaseException:
+            self.db.close()
+            raise
 
     @classmethod
     def create(cls, path, alpha_total=Fraction(1, 20)):

@@ -1,0 +1,68 @@
+{
+  "schema": "ordinary-native-v3-current-input-review-v1",
+  "base_commit": "403c99e82d97fe160eaedcfb5a496bac3ca16605",
+  "native_binary_sha256": "4e0acf6e64d7a6e40ea48b6f542e16ffcfa241322f28f84f3c168c720869b463",
+  "previous_build_result": "NATIVE_BUILD_RESULT_001.json",
+  "failed_first_qualification": "NATIVE_QUALIFY_001/RESULTS.json",
+  "reviewed_current_inputs": {
+    "scripts/qualify_retained_panel_stratified.py": "6d7978a89961f7744a2b2025345e961367e45a410239221b7147f1029e2724b0",
+    "scripts/test_qualify_retained_panel_stratified.py": "7ef3ea5b7fdbb19f44e8a195b171bcec30ff318419a3473f0f22c791b434d456",
+    "scripts/qualify_hepta_retained_panel.py": "ef54fa657593e16b91cd3227a6493fd23641dc0b9de2889e0f88f7073fbb92b5",
+    "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-parent.json": "8bb934f55124153aed5816a9c11d2169d9bc9e14d3901879e4517fc98677b98b",
+    "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-candidate.json": "71d34ed3364ac4805c8e9d571f4e78ffb04bd5cc79e3a968acb869b471b83973",
+    "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-contract.json": "92f36078ed6a54b2aaa40fb82ffef21665d52a6826778e52cc1002d802d73637",
+    "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs": "68625b6d45e7f4843870b3f4ab3a7a47e9a48bfee0f06079c2c79262ac2faa80"
+  },
+  "read_current_rust_codec": "head field order; retained contract/artifact binding; unsigned width 5..256; parameter/input/output Q24 bounds; exact toward-zero arithmetic; frozen auxiliary; no authority",
+  "reused_current_fixture_head_bytes": true,
+  "authored_input_rows": {
+    "future": [
+      16777216,
+      0,
+      0,
+      0,
+      0
+    ],
+    "retention": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "authored_label_actions": [
+    "fresh-q24-action-b",
+    "fresh-q24-action-b"
+  ],
+  "numerical_control": "independent Python test only: future parent action-a / candidate action-b; retention both action-b",
+  "runtime_expected_result_loaded": false,
+  "historical_fixture_restored": false,
+  "historical_helper_unchanged": true,
+  "historical_constructor_or_run_called": false,
+  "callable_methods": [
+    "OrdinaryNativePanel.__init__",
+    "fresh_current_inputs",
+    "Campaign.prepare",
+    "Campaign.call",
+    "Campaign.record",
+    "Campaign.attempts"
+  ],
+  "statistical_terms_changed": false,
+  "original_minimum_clusters": 20,
+  "per_controller_timeout_seconds": 200,
+  "per_native_setup_timeout_seconds": 45,
+  "unit_job": "1a2d786a68d-2493-2c8d",
+  "unit_tests": 4,
+  "unit_status": "succeeded/0 complete durable",
+  "owned_worker_executions": 0,
+  "next_action": "new separately persisted qualification002 after parent review; same original ELF bytes",
+  "false_flags": {
+    "source_category_authenticity_verified": false,
+    "complete_cost_authenticity_verified": false,
+    "global_risk_owner_verified": false,
+    "independent_sampling": false,
+    "useful_work_authorized": false,
+    "production_activation": false
+  }
+}

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Local namespace and backend tests; no native process or utility study."""
+from contextlib import closing
 from fractions import Fraction
 import hashlib
 import json
@@ -119,7 +120,7 @@ class MixtureNamespaceTests(unittest.TestCase):
 
     def test_modified_total_alpha_is_rejected(self):
         binding = self.create()
-        with sqlite3.connect(binding["ledger"]) as db:
+        with closing(sqlite3.connect(binding["ledger"])) as db, db:
             db.execute("UPDATE budget SET alpha=?", (json.dumps(pair(Fraction(1, 20))),))
         with self.assertRaisesRegex(ValueError, "JOIN_RISK_LEDGER_ALPHA"):
             mixture_namespace(self.namespace)
