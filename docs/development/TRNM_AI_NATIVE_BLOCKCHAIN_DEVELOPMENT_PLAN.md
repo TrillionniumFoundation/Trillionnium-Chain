@@ -15971,3 +15971,30 @@ open and four new controls remain outside this tested commit and NOT_RUN here.
 The [signed W1 receipt-origin reader](../research/PON_W1_EXECUTION_RECEIPT_BRIDGE_V1.md) retains its exact original pinned scalar/accounting source and negative controls; it authenticates only the statement of the pinned signing key, not physical execution, native admission, signer independence, payment, adoption or production. Its original donor is `34e3d8b9550c46708c2b62a5e7145922f68a7d6f`.
 
 The [joint lifetime/service finite-law checker](../protocol/pon-nakamoto-v1/details/JOINT_LIFETIME_SERVICE_V1.md) retains exact original source and tests from `aba692750bfc5c7dc1a840a885ef0ceca2018859`. It composes declared target/time/credit, entry debt, adaptive starts, complete service and non-refundable lifetime spending; actual environmental laws, all-strategy coverage, CP/CG/CQ, six-successor and lifetime risk remain open. Original frozen formal documents retain their historical identity; these two opt-in research continuations are separately registered in the original CI test lanes.
+
+
+## 2027-01-01: bounded FieldTask application adapter
+
+The [FieldTask V1 interface](PFT_FIELD_TASK_V1.md) adds discriminated
+FieldSolve/FieldEvaluate/FieldUpdate contracts and a fresh frozen numerical
+profile. Fixed-head work executes a finite Cholesky solve, exact-profile XW
+readout, or paired ridge-to-parent update. The analytic Gaussian family uses
+explicit source-pinned private-ci producers for actual construction, evaluation
+and weighted protected readout fitting. Compensated semantic feedback is a
+separate family with its own artifact and generator semantics. Independent
+standard-library readers check fixed basis, point values, declared protection,
+projected stationarity and feedback coefficients without calling the producers.
+Pure solves and evaluations do not invent training datasets.
+
+Scientific results, independent improvement, actual consumer use, native
+payment and consensus weight remain separate. The adapter invokes no funded
+operation, creates no qualified-work membership and awards zero additional
+consensus credit. Existing development payment and current native-selection
+owners retain their effects; reference conditional fees are not relabeled as
+transfers. New artifacts are not silently accepted by the native XW loader.
+
+Retained tests cover original five-row numerical data, actual producers,
+separate-process readback, protected/full-protection updates, matched feedback
+and refusal controls. Exact-commit integration qualification, native
+loader/consumer adapters and monetary or production activation remain separate
+gates, not completed by these application observations.
