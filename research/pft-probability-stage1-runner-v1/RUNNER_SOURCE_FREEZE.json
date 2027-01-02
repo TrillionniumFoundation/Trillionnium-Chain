@@ -1,0 +1,98 @@
+{
+  "dependencies": {
+    "base_source_sha256": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad",
+    "numpy_scipy_versions_not_frozen_by_original_stage1": true,
+    "platform": "linux",
+    "probability_source_sha256": "b5ca7e5c9374ca30d13074b6492c43d1a3fa5a6354455e2c303e71614daeaa67",
+    "python_minimum": "3.9",
+    "runtime_versions_recorded_by_actual_producer": true
+  },
+  "execution_authority": "root after static review; no execution by author",
+  "files": [
+    {
+      "bytes": 18964,
+      "git_blob_sha": "129ba8c50e680f1816f84f8418a506446869f211",
+      "lines": 353,
+      "path": "run_stage1_once.py",
+      "sha256": "c03d1cf565295d884d53abc51fd7e93b506ac285a79c5cfdd7085c20971acec5"
+    },
+    {
+      "bytes": 6012,
+      "git_blob_sha": "0de37e6e08fc821cb983c999648939e328d44fe7",
+      "lines": 111,
+      "path": "run_stage1_cold.py",
+      "sha256": "710c975d776d123ba51feeeb3cf3d21c580d11b19fc2ab2fa5611d84e71364f2"
+    },
+    {
+      "bytes": 14499,
+      "git_blob_sha": "15166c2acf7c049e367b540d7dbe920b34034c8b",
+      "lines": 288,
+      "path": "stage1_run_audit.py",
+      "sha256": "996ea10ae279cddddd642ae149d794f51f22b74d82509db2c1d04ae655c7d2e7"
+    },
+    {
+      "bytes": 10988,
+      "git_blob_sha": "a2c15bbc0cc7e6d5b3e2c827a95eb5c4bf54f60f",
+      "lines": 212,
+      "path": "stage1_run_support.py",
+      "sha256": "e848b2af0fe4219fa00281e83d2144a55a98360baff09784902220b6ef1131fc"
+    },
+    {
+      "bytes": 7322,
+      "git_blob_sha": "eb38b1dea3dd09b928e6a33099fc485e88418d9f",
+      "lines": 83,
+      "path": "RUNNER_SPEC.md",
+      "sha256": "4a6c0ebaa3cc7d370cd8f43af8e20706266fff90ee8ded6953d8bd63702c83ad"
+    },
+    {
+      "bytes": 1523,
+      "git_blob_sha": "ed53d9abd7ec01181a778f3b558dbd5ed8b69d5e",
+      "lines": 18,
+      "path": "RUNNER_STATIC_REVIEW.md",
+      "sha256": "75196ffd65da6973c9a2bc1bc83f202ae950b34b3ec1b0dca19b7d628cd15277"
+    },
+    {
+      "bytes": 1733,
+      "git_blob_sha": "7c1b6385579afa001b16d3f437d5706c68ded070",
+      "lines": 52,
+      "path": "RUNNER_STATIC_PARSE.json",
+      "sha256": "7c629840f1ec56802c97ba20723f395d6e076b71bc41200b3885cb75229ca0b3"
+    }
+  ],
+  "intended_repository_directory": "research/pft-probability-stage1-runner-v1",
+  "native_economic_activation": false,
+  "original_stage1_13_files_unchanged": true,
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "runtime_budget_scope": "audit calls and managed bytes are per process; supervisor wall covers worker process group",
+  "runtime_limits": {
+    "address_space_bytes": 2147483648,
+    "audited_calls": 100000,
+    "cpu_seconds": 360,
+    "managed_bytes": 268435456,
+    "minimum_output_free_bytes": 536870912,
+    "per_file_bytes": 33554432,
+    "single_capture_bytes": 8388608,
+    "wall_seconds": 600
+  },
+  "schema": "trnm.pft.stage1-once-runner-freeze.v1",
+  "scientific_quality_evaluated": false,
+  "stage1_freeze_sha256": "31fe9af106d1d12edf76982af190e3f7dafb5e3767408163f1be23c29f9bf491",
+  "stage1_parent_commit": "29abf1dd04347cf14b2c665a765fbdd72a2a1ebd",
+  "status": "frozen-for-first-execution-not-executed",
+  "test_execution_count": 0,
+  "test_methods": [
+    "test_01_evaluate_and_independent_cold_reader",
+    "test_02_global_raw_counts_and_exact_retention",
+    "test_03_contract_partition_parent_and_discriminants",
+    "test_04_false_local_normalization_and_false_counts",
+    "test_05_zero_weight_zero_mass_and_unobserved_column",
+    "test_06_rounding_budget_json_and_effect_separation"
+  ],
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}
