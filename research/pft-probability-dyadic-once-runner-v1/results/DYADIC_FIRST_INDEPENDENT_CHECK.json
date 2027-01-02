@@ -1,0 +1,85 @@
+{
+  "archive_sha256": "f3c2ad96e1583a2814b8b14ce8dc5c24757fb386fba41ed13bab3fea9595289e",
+  "checker_cost_before_final_encoding": {
+    "cpu_ns": 96497923,
+    "wall_ns": 96889711
+  },
+  "checker_sha256": "f78a14cdf0f6863f12ed5ccdbf91a1c8daa2a28cf35d0799250a89f6d4545dfb",
+  "details": {
+    "archive_members": 37,
+    "declared_budget_ticks": 19456,
+    "frozen_metadata_checker_reconciliation": {
+      "actual_budget_tick_categories": {
+        "add": 1235,
+        "binary64_conversion": 58,
+        "binary64_nonnegative_add": 232,
+        "binary64_readback": 59,
+        "compare": 1279,
+        "divide": 124,
+        "fraction_normalization": 2903,
+        "fraction_validation": 3579,
+        "json_encoding": 204,
+        "json_string_size": 8444,
+        "multiply": 312,
+        "scaled_integer": 418,
+        "subtract": 609
+      },
+      "budget_constructors": 103,
+      "budget_failures": 49,
+      "captures": 229,
+      "method": "independent event/capture/count reconciliation; no numerical replay",
+      "original_budget_rejections": 7,
+      "public_calls": 90,
+      "reward_or_cpu_units_assigned": false,
+      "status": "verified_complete_normal_trace",
+      "trace_bytes": 512016,
+      "trace_records": 860,
+      "trace_sha256": "b83da77c0096a0d7254adbec2b391aa7e1378111c47241899e8f92ea6a213aaf",
+      "unittest_transcript_bytes": 960,
+      "unittest_transcript_sha256": "232a4d4f090ddf11041afcaa7754fbf31ef64f4a6c8fb5c21f7813519a4737cb"
+    },
+    "metadata_checker_modules_loaded": 1,
+    "numerical_sources_imported": 0,
+    "original_assertions_reexecuted": false,
+    "original_case_outcomes": [
+      {
+        "name": "test_01_largest_remainders_and_ties",
+        "status": "passed"
+      },
+      {
+        "name": "test_02_exact_slack_boundaries_and_dimension_one",
+        "status": "passed"
+      },
+      {
+        "name": "test_03_actual_saved_gap_and_probability_contract",
+        "status": "passed"
+      },
+      {
+        "name": "test_04_binary64_precision_and_maximum_dimension",
+        "status": "passed"
+      },
+      {
+        "name": "test_05_invalid_inputs_and_budget_rejections",
+        "status": "passed"
+      },
+      {
+        "name": "test_06_corrupted_outputs_and_independent_reader",
+        "status": "passed"
+      }
+    ],
+    "record_partition": {
+      "capture": 229,
+      "event": 631
+    },
+    "root_verified_checkpoint_prefixes": 8,
+    "source_files": 21
+  },
+  "metadata_checker_modules_loaded": 1,
+  "model_numerics_recomputed": false,
+  "numerical_sources_imported": 0,
+  "receipt_sha256": "3138898f9f781aacc9fa846a3bfe835fadbd08bcbd44c8e6da115a4dc8e1463e",
+  "schema": "pft.dyadic-simplex-retained-evidence-check.v1",
+  "scientific_functions_executed": 0,
+  "scope": "source and artifact identities, frozen read-only trace checker, all checkpoint prefixes",
+  "status": "verified"
+}
